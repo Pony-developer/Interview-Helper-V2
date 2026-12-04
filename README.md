@@ -201,6 +201,7 @@ Run `npm run seed:build` after editing content, and `npm run db:seed` to publish
 | `npm run db:seed` | Validate content and apply `supabase/seed.sql` to the linked project, in parts |
 | `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` |
 | `npm run icons` | Regenerate favicon / apple / PWA icons from `src/app/icon.svg` |
+| `npx tsx scripts/verify-git-practice.ts [--write]` | Run every Git practice on the in-browser Git simulator (`src/lib/git-sim`); `--write` fills in the expected repository snapshots |
 
 ## Security notes
 

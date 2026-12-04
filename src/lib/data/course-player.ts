@@ -19,7 +19,7 @@ export type CourseSlide = OutlineSlide & {
   questions: QuizQuestion[] | null;
   practice: PracticeInfo | null;
 };
-export type PracticeInfo = { language: "csharp" | "sql"; starter: string; setup: string };
+export type PracticeInfo = { language: "csharp" | "sql" | "git"; starter: string; setup: string };
 export type SlideProgress = { score: number; completed: boolean; attempts: number; lastCode: string | null };
 export type CourseProgress = { signedIn: boolean; bySlide: Record<string, SlideProgress>; certificateId: string | null };
 
@@ -171,7 +171,7 @@ export async function getCourseSlide(outline: CourseOutline, slideSlug: string, 
       body: loc(data.body as never, locale),
       questions: localizeQuestions(data.quiz as RawQuiz | null, locale),
       practice: practice
-        ? { language: practice.language === "sql" ? "sql" : "csharp", starter: practice.starter ?? "", setup: practice.setup ?? "" }
+        ? { language: practice.language === "sql" || practice.language === "git" ? practice.language : "csharp", starter: practice.starter ?? "", setup: practice.setup ?? "" }
         : null,
     };
   } catch (e) {

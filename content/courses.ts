@@ -103,6 +103,29 @@ export const courses: CourseContent[] = [
     ],
   },
   {
+    slug: "git",
+    title: { en: "Git and Git Flow", uk: "Git і Git Flow" },
+    summary: {
+      en: "Version control the way teams use it: commits and the staging area, branches, merges and conflicts, rebase and cleaning up history, undoing mistakes with reset, revert and the reflog, remotes, pull requests and team workflows, then Git Flow with feature, release and hotfix branches, by hand and with the git flow tool, and Git for Dynamics 365 solutions. Every practice runs in a Git simulator right in your browser, plus a free Git playground.",
+      uk: "Контроль версій так, як ним користуються команди: коміти та індекс, гілки, злиття й конфлікти, rebase і прибирання історії, скасування помилок через reset, revert і reflog, віддалені репозиторії, pull request і командні процеси, а далі Git Flow з гілками feature, release і hotfix, вручну та інструментом git flow, і Git для рішень Dynamics 365. Кожна практика виконується в симуляторі Git просто у браузері, плюс вільна Git-пісочниця.",
+    },
+    topics: [
+      { en: "What version control is, installing and configuring Git, the three areas", uk: "Що таке контроль версій, встановлення й налаштування Git, три області" },
+      { en: "Recording changes: add, commit, status, diff, .gitignore and good commit messages", uk: "Фіксація змін: add, commit, status, diff, .gitignore і добрі повідомлення комітів" },
+      { en: "History: log, references, ~ and ^, the object model", uk: "Історія: log, посилання, ~ і ^, об'єктна модель" },
+      { en: "Branches, switching and detached HEAD", uk: "Гілки, перемикання й від'єднаний HEAD" },
+      { en: "Merging: fast-forward, three-way, conflicts and squash merges", uk: "Злиття: fast-forward, тристороннє, конфлікти й squash" },
+      { en: "Rebase, interactive rebase, amend and cherry-pick", uk: "Rebase, інтерактивний rebase, amend і cherry-pick" },
+      { en: "Undoing: restore, reset, revert and the reflog", uk: "Скасування: restore, reset, revert і reflog" },
+      { en: "Stash, tags and semantic versions", uk: "Stash, теги й семантичні версії" },
+      { en: "Remotes: clone, fetch, push, pull, force-with-lease", uk: "Віддалені репозиторії: clone, fetch, push, pull, force-with-lease" },
+      { en: "Team workflows: pull requests, GitHub flow, trunk-based development", uk: "Командні процеси: pull request, GitHub flow, trunk-based development" },
+      { en: "Git Flow: develop, feature, release and hotfix branches and the git flow tool", uk: "Git Flow: гілки develop, feature, release і hotfix та інструмент git flow" },
+      { en: "Git for Dynamics 365: solutions in Git, branches per environment, versions and tags", uk: "Git у Dynamics 365: рішення в Git, гілки й середовища, версії та теги" },
+      { en: "Interview questions and a release-day final challenge", uk: "Питання співбесіди та фінальне випробування «день релізу»" },
+    ],
+  },
+  {
     slug: "dynamics-crm",
     title: { en: "Dynamics CRM Development", uk: "Розробка для Dynamics CRM" },
     summary: {

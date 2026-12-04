@@ -129,6 +129,9 @@ export function deriveCourseTasks(
               correct: qq.correct,
             });
           });
+        } else if (slide.language === "git") {
+          // Interview tasks have no Git simulator: Git practices stay in the course.
+          errors.push(`course-tasks: ${key}/${slide.slug} is a Git practice: skip it`);
         } else {
           const file = slide.language === "sql" ? "query.sql" : "Program.cs";
           const hasBody = slide.body.en.trim() && slide.body.uk.trim();

@@ -40,6 +40,7 @@ describe("CodeEditor", () => {
     expect(languageFor("src/app.component.ts")).not.toBeNull();
     expect(languageFor("index.html")).not.toBeNull();
     expect(languageFor("styles.scss")).not.toBeNull();
-    expect(languageFor("bash")).toBeNull();
+    expect(languageFor("bash")).not.toBeNull(); // Git practices are shell commands
+    expect(languageFor("cobol")).toBeNull();
   });
 });

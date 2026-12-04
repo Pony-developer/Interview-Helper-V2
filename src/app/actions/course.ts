@@ -93,7 +93,7 @@ export async function runPracticeAction(id: string, code: string): Promise<RunRe
 
   if (!isSupabaseConfigured()) {
     const slide = localSlide(id);
-    if (slide?.kind !== "practice") return { ok: false, error: "invalid" };
+    if (slide?.kind !== "practice" || slide.language !== "csharp") return { ok: false, error: "invalid" };
     const run = await runCSharp(code);
     const passed = run.status === "ok" && normalize(run.output) === normalize(slide.expectedOutput);
     return {
@@ -118,20 +118,21 @@ export async function runPracticeAction(id: string, code: string): Promise<RunRe
   return { ok: true, run, outcome: data as PracticeOutcome };
 }
 
-export type SqlSubmitResponse = { ok: true; outcome: PracticeOutcome | null } | { ok: false; error: "invalid" | "server" };
+export type BrowserSubmitResponse = { ok: true; outcome: PracticeOutcome | null } | { ok: false; error: "invalid" | "server" };
 
 /**
- * Grades a PostgreSQL practice. SQL runs in the learner's browser (PGlite), so the output arrives with
- * the code; this is the same trust model as course_submit_practice, which anyone may call directly.
+ * Grades a practice that runs in the learner's browser: PostgreSQL (PGlite) or Git (the simulator).
+ * The output arrives with the code; this is the same trust model as course_submit_practice, which
+ * anyone may call directly. For Git the output is the repository snapshot (src/lib/git-sim/snapshot.ts).
  * `output` is null when the code failed with an error: the code is then only saved (signed-in users).
  */
-export async function submitSqlPracticeAction(id: string, code: string, output: string | null): Promise<SqlSubmitResponse> {
+export async function submitBrowserPracticeAction(id: string, code: string, output: string | null): Promise<BrowserSubmitResponse> {
   const outputOk = output === null || z.string().max(100_000).safeParse(output).success;
   if (!slideId.safeParse(id).success || !codeSchema.safeParse(code).success || !outputOk) return { ok: false, error: "invalid" };
 
   if (!isSupabaseConfigured()) {
     const slide = localSlide(id);
-    if (slide?.kind !== "practice" || slide.language !== "sql") return { ok: false, error: "invalid" };
+    if (slide?.kind !== "practice" || slide.language === "csharp") return { ok: false, error: "invalid" };
     if (output === null) return { ok: true, outcome: null };
     const passed = normalize(output) === normalize(slide.expectedOutput);
     return { ok: true, outcome: { passed, score: passed ? slide.maxScore : 0, max: slide.maxScore, saved: false } };

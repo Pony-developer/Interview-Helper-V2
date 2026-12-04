@@ -16,6 +16,7 @@ import {
   syntaxHighlighting,
 } from "@codemirror/language";
 import { csharp } from "@codemirror/legacy-modes/mode/clike";
+import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { pgSQL } from "@codemirror/legacy-modes/mode/sql";
 import { Annotation, Compartment, EditorState, type Extension } from "@codemirror/state";
 import {
@@ -66,6 +67,11 @@ export function languageFor(hint: string | undefined): LanguageSupport | null {
     case "pgsql":
     case "postgres":
       return new LanguageSupport(StreamLanguage.define(pgSQL));
+    case "sh":
+    case "bash":
+    case "shell":
+    case "git":
+      return new LanguageSupport(StreamLanguage.define(shell));
     default:
       return null;
   }

@@ -605,6 +605,13 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
           db.query("select public.admin_save_course_slide($1::jsonb, true)", [JSON.stringify(slide("cobol"))]),
         ).rejects.toThrow(/Unknown practice language/);
         await db.query("select public.admin_delete_course_slide($1)", [id]);
+
+        // Git practices (the in-browser simulator) keep their setup script too.
+        const gitSlide = { ...slide("git"), practice: { language: "git", setup: "git init", starter: "# go", solution: "git status", expected_output: "HEAD: main", max_score: 5 } };
+        const gitId = (await db.query<{ id: string }>("select public.admin_save_course_slide($1::jsonb, true) as id", [JSON.stringify(gitSlide)])).rows[0].id;
+        const savedGit = (await db.query<{ s: { practice: Record<string, string> } }>("select public.admin_get_course_slide($1) as s", [gitId])).rows[0].s;
+        expect(savedGit.practice).toEqual({ language: "git", setup: "git init", starter: "# go" });
+        await db.query("select public.admin_delete_course_slide($1)", [gitId]);
       });
     });
 

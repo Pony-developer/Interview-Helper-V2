@@ -6,6 +6,7 @@ import { Markdown } from "@/components/content/Markdown";
 import { AdminSlideBar } from "@/components/courses/player/AdminSlideBar";
 import { KindIcon } from "@/components/courses/player/kind-icon";
 import { MarkViewed } from "@/components/courses/player/MarkViewed";
+import { GitPracticeSlide } from "@/components/courses/player/GitPracticeSlide";
 import { PracticeSlide } from "@/components/courses/player/PracticeSlide";
 import { QuizSlide } from "@/components/courses/player/QuizSlide";
 import { toLocale } from "@/i18n/locale";
@@ -139,11 +140,22 @@ export default async function CourseSlidePage({ params }: Params) {
             />
           ) : null}
 
-          {slide.kind === "practice" && slide.practice ? (
+          {slide.kind === "practice" && slide.practice?.language === "git" ? (
+            <GitPracticeSlide
+              key={slide.id}
+              slideId={slide.id}
+              setup={slide.practice.setup}
+              starter={slide.practice.starter}
+              savedCode={mine?.lastCode ?? null}
+              maxScore={slide.maxScore}
+              signedIn={progress.signedIn}
+              signInNote={signInNote}
+            />
+          ) : slide.kind === "practice" && slide.practice ? (
             <PracticeSlide
               key={slide.id}
               slideId={slide.id}
-              language={slide.practice.language}
+              language={slide.practice.language === "sql" ? "sql" : "csharp"}
               setup={slide.practice.setup}
               starter={slide.practice.starter}
               savedCode={mine?.lastCode ?? null}

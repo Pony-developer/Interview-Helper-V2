@@ -3,7 +3,7 @@
 import { Database, Play, RotateCcw, TerminalSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type KeyboardEvent, type ReactNode } from "react";
-import { runPracticeAction, submitSqlPracticeAction, type RunResponse } from "@/app/actions/course";
+import { runPracticeAction, submitBrowserPracticeAction, type RunResponse } from "@/app/actions/course";
 import { CodeEditor } from "@/components/admin/CodeEditor";
 import { useRouter } from "@/i18n/navigation";
 import type { RunResult } from "@/lib/runner/csharp";
@@ -96,7 +96,7 @@ export function PracticeSlide({
       return null;
     }
     const failed = result.status === "error";
-    const graded = await submitSqlPracticeAction(slideId, code, failed ? null : result.output);
+    const graded = await submitBrowserPracticeAction(slideId, code, failed ? null : result.output);
     const run: RunResult = { status: "ok", output: result.output, exitCode: failed ? 1 : 0, runtimeError: failed ? result.error : null };
     if (!graded.ok) return { ok: true, run, outcome: null };
     return { ok: true, run, outcome: graded.outcome };

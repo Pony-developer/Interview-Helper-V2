@@ -22,9 +22,15 @@ export type SlideDef =
       kind: "practice";
       slug: string;
       title: Localized;
-      /** "csharp" runs on Wandbox; "sql" runs on PostgreSQL (PGlite) in the learner's browser. */
-      language: "csharp" | "sql";
-      /** SQL only: creates the tables and data the task works on. Shown to the learner, run before their code. */
+      /**
+       * "csharp" runs on Wandbox; "sql" runs on PostgreSQL (PGlite) in the learner's browser; "git" runs on the
+       * Git simulator (src/lib/git-sim) in the browser and is graded by the final repository snapshot.
+       */
+      language: "csharp" | "sql" | "git";
+      /**
+       * SQL: creates the tables and data the task works on. Git: shell and git commands that build the starting
+       * repository. Shown to the learner, run before their code.
+       */
       setup?: string;
       /** Code the editor starts with. */
       starter: string;

@@ -130,7 +130,7 @@ export async function getAdminSlide(id: string): Promise<{ state: SlideFormState
       title: toLoc(s.title),
       body: toLoc(s.body),
       questions,
-      language: s.practice?.language === "sql" ? "sql" : "csharp",
+      language: s.practice?.language === "sql" || s.practice?.language === "git" ? s.practice.language : "csharp",
       setup: s.practice?.setup ?? "",
       starter: s.practice?.starter ?? "",
       solution: s.solution ?? "",

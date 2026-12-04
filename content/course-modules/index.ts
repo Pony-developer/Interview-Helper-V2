@@ -5,6 +5,7 @@ import { designPatternsModules } from "./design-patterns";
 import { dotnetInterviewModules } from "./dotnet-interview";
 import { dynamicsCrmModules } from "./dynamics-crm";
 import { frontendInterviewModules } from "./frontend-interview";
+import { gitModules } from "./git";
 import type { ModuleDef } from "./types";
 
 export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
@@ -18,4 +19,5 @@ export const courseModules: Record<string, ModuleDef[]> = {
   "dotnet-interview": dotnetInterviewModules,
   "dynamics-crm": dynamicsCrmModules,
   "frontend-interview": frontendInterviewModules,
+  git: gitModules,
 };

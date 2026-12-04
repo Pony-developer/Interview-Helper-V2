@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, and finally the platform itself: plug-ins, solutions, integrations and security.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, і насамкінець сама платформа: плагіни, рішення, інтеграції та безпека.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, and finally the platform itself: plug-ins, solutions, integrations and security.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, і насамкінець сама платформа: плагіни, рішення, інтеграції та безпека.",
     },
     outcomes: [
       {
@@ -63,8 +63,19 @@ export const paths: PathContent[] = [
         en: "Build plug-ins and Custom APIs, ship them in managed solutions, and design security roles, teams and integrations",
         uk: "Створювати плагіни та Custom API, постачати їх у керованих рішеннях, проєктувати ролі безпеки, команди та інтеграції",
       },
+      {
+        en: "Work in Git like a team member: branches and pull requests, merge conflicts, rebase and undoing mistakes, and Git Flow releases and hotfixes of versioned Dynamics 365 solutions",
+        uk: "Працювати в Git як учасник команди: гілки й pull request, конфлікти злиття, rebase і скасування помилок, релізи та hotfix версійних рішень Dynamics 365 за Git Flow",
+      },
     ],
     steps: [
+      {
+        course: "git",
+        why: {
+          en: "Start with the tool every team uses from day one. Branches, pull requests, conflict resolution and undoing mistakes in Git are part of every task you'll do, and Git Flow is how many Dynamics 365 teams ship versioned solutions through DEV, UAT and production. The last modules connect Git to solutions, environments and release tags, which the Dynamics CRM course builds on later.",
+          uk: "Почніть з інструмента, яким кожна команда користується з першого дня. Гілки, pull request, розв'язання конфліктів і скасування помилок у Git — частина кожної вашої задачі, а Git Flow — те, як багато команд Dynamics 365 випускають версійні рішення через DEV, UAT і продакшн. Останні модулі пов'язують Git із рішеннями, середовищами й тегами релізів, на чому згодом будується курс Dynamics CRM.",
+        },
+      },
       {
         course: "csharp",
         why: {
@@ -115,6 +126,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "git"],
   },
 ];

@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUp, ExternalLink, Play, Plus, Trash2, X } from "lucide-
 import { useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
-import { CSHARP_STARTER, emptyLoc, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { CSHARP_STARTER, emptyLoc, GIT_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { runGitPractice } from "@/lib/git-sim";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
 import { btn, callAction, CodeArea, Field, inputCls, LocalizedField, monoCls, SaveBar, Section, SourceBadge, type SaveStatus } from "../fields";
 
@@ -163,6 +164,17 @@ export function SlideEditor({
   async function runSolution() {
     setRunning(true);
     setRunNote(null);
+    if (s.language === "git") {
+      const run = runGitPractice(s.setup, s.solution);
+      setRunning(false);
+      const failed = [...run.setup, ...run.transcript].filter((e) => e.error);
+      set("expectedOutput", run.output);
+      return setRunNote(
+        failed.length
+          ? { tone: "error", text: `Snapshot filled in, but some commands failed:\n${failed.map((e) => `$ ${e.command}\n${e.output}`).join("\n")}` }
+          : { tone: "ok", text: "Expected repository snapshot filled in from the solution." },
+      );
+    }
     if (s.language === "sql") {
       const result = await runSqlInBrowser(s.setup, s.solution);
       setRunning(false);
@@ -255,9 +267,11 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : "C# practice"}
           description={
-            s.language === "sql"
+            s.language === "git"
+              ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
+              : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
               : "Learners start from the starter code. A run passes when the program prints exactly the expected output (trailing spaces and blank lines are ignored)."
           }
@@ -267,9 +281,9 @@ ${result.error}` });
               id="slide-language"
               value={s.language}
               onChange={(e) => {
-                const language = e.target.value === "sql" ? "sql" : "csharp";
-                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : CSHARP_STARTER;
+                const language = e.target.value === "sql" ? "sql" : e.target.value === "git" ? "git" : "csharp";
+                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -281,11 +295,20 @@ ${result.error}` });
             >
               <option value="csharp">C# (Wandbox)</option>
               <option value="sql">PostgreSQL (in the browser)</option>
+              <option value="git">Git (simulator in the browser)</option>
             </select>
           </Field>
-          {s.language === "sql" ? (
-            <Field label="Setup script" htmlFor="slide-setup" hint="CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor.">
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language="sql" value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+          {s.language === "sql" || s.language === "git" ? (
+            <Field
+              label="Setup script"
+              htmlFor="slide-setup"
+              hint={
+                s.language === "git"
+                  ? "Shell and git commands that build the starting repository (teammate commit … simulates pushes by others). Learners can read it."
+                  : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
+              }
+            >
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
           <Field label="Starter code" htmlFor="slide-starter">
@@ -296,7 +319,7 @@ ${result.error}` });
           </Field>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : "Running on Wandbox…") : "Run solution and fill expected output"}
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" ? "Running the Git simulator…" : "Running on Wandbox…") : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>

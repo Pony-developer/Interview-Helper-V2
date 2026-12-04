@@ -29,9 +29,9 @@ export type SlideFormState = {
   title: Loc;
   body: Loc;
   questions: QuestionForm[];
-  /** Practice: "csharp" runs on Wandbox, "sql" on PostgreSQL (PGlite) in the browser. */
-  language: "csharp" | "sql";
-  /** SQL practice: the script that creates the practice database. */
+  /** Practice: "csharp" runs on Wandbox; "sql" on PostgreSQL (PGlite) and "git" on the Git simulator, both in the browser. */
+  language: "csharp" | "sql" | "git";
+  /** SQL / Git practice: the script that creates the practice database or the starting repository. */
   setup: string;
   starter: string;
   solution: string;
@@ -75,6 +75,9 @@ class Program
 `;
 
 export const SQL_STARTER = `-- Write your query here
+`;
+
+export const GIT_STARTER = `# Type the commands in the terminal, or write them here one per line
 `;
 
 export function newSlideState(kind: SlideKind, course: string, moduleId: string): SlideFormState {

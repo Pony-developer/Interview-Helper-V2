@@ -36,7 +36,8 @@
     "account": "Account",
     "admin": "Admin",
     "adminPanel": "Admin panel",
-    "contact": "Contact"
+    "contact": "Contact",
+    "gitPlayground": "Git playground"
   },
   "auth": {
     "title": "Sign in to Assay",
@@ -698,5 +699,90 @@
       "submit": "Send message",
       "subjectFrom": "Message from {name}"
     }
+  },
+  "git": {
+    "noCommits": "No commits yet: make the first one with git add and git commit.",
+    "notARepo": "This folder is not a Git repository yet: run git init (or git clone).",
+    "graphLabel": "Commit graph with {count, plural, one {# commit} other {# commits}}",
+    "teammate": "teammate",
+    "terminalLog": "Terminal output",
+    "terminalHint": "Type a command and press Enter. Try git status, or help for the list of commands.",
+    "commandInput": "Command",
+    "placeholder": "git status",
+    "views": "Repository views",
+    "graphTab": "History",
+    "filesTab": "Files",
+    "head": "HEAD",
+    "unborn": "no commits yet",
+    "detached": "detached at",
+    "inProgress": "In progress",
+    "conflicts": "{count, plural, one {# conflict} other {# conflicts}}",
+    "stash": "Stash",
+    "remotes": "Remotes",
+    "files": "Working tree",
+    "emptyFolder": "The folder is empty.",
+    "deletedFile": "(deleted in the working tree)",
+    "emptyFile": "(empty file)",
+    "state": {
+      "conflict": "conflict",
+      "staged": "staged",
+      "modified": "modified",
+      "deleted": "deleted",
+      "untracked": "untracked",
+      "clean": "committed"
+    },
+    "practice": {
+      "setup": "Starting repository",
+      "setupShow": "Show how it was built",
+      "setupNote": "These commands ran before you start, so the repository is already in this state. Your terminal opens right after them.",
+      "mode": "How to enter commands",
+      "terminal": "Terminal",
+      "script": "Script",
+      "startOver": "Start over",
+      "scriptNote": "Every command you typed, one per line. Fix a mistake anywhere and replay them all from the starting repository.",
+      "scriptEditor": "Commands, one per line",
+      "runScript": "Replay from the start",
+      "poweredBy": "Runs on a Git simulator in your browser: nothing is installed or sent anywhere until you check.",
+      "playground": "Open the free playground",
+      "check": "Check my repository",
+      "checking": "Checking…",
+      "result": "Result",
+      "passed": "Accepted: your repository matches the goal.",
+      "failed": "Not yet: the repository doesn't match the goal. Compare the history and files with the task.",
+      "saved": "Score and commands saved.",
+      "server": "Couldn't check right now. Try again.",
+      "whatWasChecked": "What was checked (your repository's snapshot)"
+    }
+  },
+  "gitPlayground": {
+    "title": "Git playground",
+    "metaDescription": "Practise Git in your browser: a real-feeling terminal with commits, branches, merges, conflicts, rebase, stash, remotes and git-flow, with a live commit graph.",
+    "intro": "A safe sandbox to try any Git command: branches, merges and conflicts, rebase, cherry-pick, reset and reflog, stash, remotes with a simulated teammate, and git-flow. Break things freely and start over in one click.",
+    "scenario": "Start from",
+    "reset": "Start over",
+    "scenarios": {
+      "empty": "An empty folder",
+      "history": "A small project with history",
+      "conflict": "A merge conflict waiting to happen",
+      "team": "A shared repository with a teammate",
+      "gitflow": "A git-flow project"
+    },
+    "scenarioHints": {
+      "empty": "Nothing here yet. Start with git init, create a file with echo \"Hello\" > README.md, then git add and git commit.",
+      "history": "A shop project with a few commits on main and a feature branch. Explore it with git log --oneline --graph --all.",
+      "conflict": "main and feature/discount changed the same line of prices.txt. Run git merge feature/discount and resolve the conflict.",
+      "team": "You cloned a repository that a teammate keeps pushing to. Try git fetch, git pull --rebase and git push. Simulate a push of theirs with teammate commit main \"Message\" file.txt=content.",
+      "gitflow": "git flow init has already run: main and develop exist. Try git flow feature start, git flow release start and git flow hotfix start."
+    },
+    "cheatsheet": "Cheat sheet",
+    "cheats": {
+      "basics": "Basics",
+      "branches": "Branches",
+      "undo": "Undo",
+      "remote": "Remotes",
+      "files": "Files"
+    },
+    "simulatorNote": "This is a simulator, not real Git: it has no editor (pass messages with -m), works in one folder and supports the commands listed under help. Everything runs in your browser.",
+    "cta": "Learn it step by step in the Git and Git Flow course"
   }
 }

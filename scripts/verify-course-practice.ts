@@ -33,7 +33,7 @@ async function main() {
     if (only && course !== only) continue;
     for (const mod of modules) {
       for (const slide of mod.slides) {
-        if (slide.kind !== "practice") continue;
+        if (slide.kind !== "practice" || slide.language !== "csharp") continue;
         const label = `${course}/${slide.slug}`;
         const solved = await runCSharp(slide.solution);
         if (solved.status !== "ok" || normalize(solved.output) !== normalize(slide.expectedOutput)) {
