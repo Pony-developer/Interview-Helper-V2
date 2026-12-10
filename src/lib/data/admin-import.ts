@@ -65,8 +65,8 @@ export async function loadImportCatalog(): Promise<ImportCourse[]> {
         id: m.id,
         title: en(m.title),
         slides: slides.data
-          // Git practices run on the in-browser simulator, which interview tasks do not support.
-          .filter((s) => s.module_id === m.id && !(s.kind === "practice" && (s.practice as { language?: string } | null)?.language === "git"))
+          // Git and config practices are graded in the browser by the course player; interview tasks do not support them.
+          .filter((s) => s.module_id === m.id && !(s.kind === "practice" && ["git", "config"].includes((s.practice as { language?: string } | null)?.language ?? "")))
           .map((s): ImportSlide => {
             const quiz = s.quiz as RawQuiz;
             const practice = s.practice as { language?: string } | null;

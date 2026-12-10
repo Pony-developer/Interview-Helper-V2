@@ -24,12 +24,13 @@ export type SlideDef =
       title: Localized;
       /**
        * "csharp" runs on Wandbox; "sql" runs on PostgreSQL (PGlite) in the learner's browser; "git" runs on the
-       * Git simulator (src/lib/git-sim) in the browser and is graded by the final repository snapshot.
+       * Git simulator (src/lib/git-sim) in the browser and is graded by the final repository snapshot; "config"
+       * is a DevOps file (Dockerfile, YAML, Terraform…) graded in the browser by a checklist (src/lib/config-check).
        */
-      language: "csharp" | "sql" | "git";
+      language: "csharp" | "sql" | "git" | "config";
       /**
        * SQL: creates the tables and data the task works on. Git: shell and git commands that build the starting
-       * repository. Shown to the learner, run before their code.
+       * repository. Shown to the learner, run before their code. Config: the checklist as JSON (ConfigSpec).
        */
       setup?: string;
       /** Code the editor starts with. */

@@ -612,6 +612,13 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         const savedGit = (await db.query<{ s: { practice: Record<string, string> } }>("select public.admin_get_course_slide($1) as s", [gitId])).rows[0].s;
         expect(savedGit.practice).toEqual({ language: "git", setup: "git init", starter: "# go" });
         await db.query("select public.admin_delete_course_slide($1)", [gitId]);
+
+        // …and config practices their checklist.
+        const configSlide = { ...slide("config"), practice: { language: "config", setup: "{}", starter: "FROM a", solution: "FROM b", expected_output: "[x] base", max_score: 5 } };
+        const configId = (await db.query<{ id: string }>("select public.admin_save_course_slide($1::jsonb, true) as id", [JSON.stringify(configSlide)])).rows[0].id;
+        const savedConfig = (await db.query<{ s: { practice: Record<string, string> } }>("select public.admin_get_course_slide($1) as s", [configId])).rows[0].s;
+        expect(savedConfig.practice).toEqual({ language: "config", setup: "{}", starter: "FROM a" });
+        await db.query("select public.admin_delete_course_slide($1)", [configId]);
       });
     });
 

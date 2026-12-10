@@ -16,8 +16,11 @@ import {
   syntaxHighlighting,
 } from "@codemirror/language";
 import { csharp } from "@codemirror/legacy-modes/mode/clike";
+import { dockerFile } from "@codemirror/legacy-modes/mode/dockerfile";
+import { nginx } from "@codemirror/legacy-modes/mode/nginx";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { pgSQL } from "@codemirror/legacy-modes/mode/sql";
+import { yaml } from "@codemirror/legacy-modes/mode/yaml";
 import { Annotation, Compartment, EditorState, type Extension } from "@codemirror/state";
 import {
   drawSelection,
@@ -71,7 +74,18 @@ export function languageFor(hint: string | undefined): LanguageSupport | null {
     case "bash":
     case "shell":
     case "git":
+    // Terraform has no CodeMirror mode here; the shell one colours its strings and comments well enough.
+    case "hcl":
+    case "tf":
       return new LanguageSupport(StreamLanguage.define(shell));
+    case "yaml":
+    case "yml":
+      return new LanguageSupport(StreamLanguage.define(yaml));
+    case "dockerfile":
+      return new LanguageSupport(StreamLanguage.define(dockerFile));
+    case "nginx":
+    case "conf":
+      return new LanguageSupport(StreamLanguage.define(nginx));
     default:
       return null;
   }

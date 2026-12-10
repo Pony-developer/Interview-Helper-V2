@@ -10,6 +10,7 @@
  * skills, so a frontend candidate who picks "recursion" never gets a C# program to write. Quizzes may
  * also carry a shared, language-neutral skill (sql, system-design, design-patterns…) when the module is
  * about that concept rather than C# syntax. SQL practices run in the browser (PGlite) and use `sql`.
+ * Config practices (Dockerfiles, YAML…) are never copied: the interview has no checker for them.
  */
 import type { QuizDef } from "@/lib/content/schema";
 
@@ -34,7 +35,7 @@ export type CourseTaskRule = {
 export const DOTNET_SKILLS = ["csharp", "dotnet", "aspnet-core", "linq", "dotnet-async"] as const;
 
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "dotnet-interview", "design-patterns"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "dotnet-interview", "design-patterns", "devops"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -168,5 +169,27 @@ export const courseTaskRules: CourseTaskRule[] = [
     ["behavioral", 3, CS, { quizSkills: ["design-patterns", w("csharp")] }],
     ["behavioral-more", 3, CS, { quizSkills: ["design-patterns", w("csharp")] }],
     ["in-practice", 3, CS, { quizSkills: ["design-patterns", w("csharp")] }],
+    ["dynamics", 3, CS, { quizSkills: ["dynamics-crm", w("design-patterns")] }],
+  ]),
+
+  // ── DevOps (quizzes and SQL practices; config practices stay in the course) ─
+  ...rules("devops", [
+    ["foundations", 2, ["ci-cd"], { slides: { "dora-sql": { skills: ["sql"], complexity: 3 } } }],
+    ["linux-shell-networking", 2, ["linux"]],
+    ["docker-basics", 2, ["docker"]],
+    ["dockerfiles", 3, ["docker"]],
+    ["compose-registries", 2, ["docker"]],
+    ["kubernetes-basics", 2, ["kubernetes"]],
+    ["kubernetes-apps", 3, ["kubernetes"]],
+    ["kubernetes-platform", 4, ["kubernetes", w("helm"), w("argo-cd")], { slides: { "gitops-rollback": "skip" } }],
+    ["ci-cd", 3, ["ci-cd"], { slides: { "expand-contract-sql": { skills: ["sql"], complexity: 4 } } }],
+    ["github-actions", 3, ["github-actions", w("ci-cd")]],
+    ["gitlab-azure-jenkins", 3, ["ci-cd", w("gitlab-ci"), w("jenkins"), w("azure")]],
+    ["infrastructure-as-code", 3, ["terraform", w("ansible")]],
+    ["cloud", 3, ["aws", w("azure"), w("nginx")]],
+    ["observability", 3, ["monitoring", w("logging")], { slides: { "error-budget-sql": { skills: ["sql"] } } }],
+    ["devsecops", 3, ["ci-cd", w("web-security")]],
+    ["sre", 3, ["monitoring"], { slides: { "incident-sql": { skills: ["sql"], complexity: 4 } } }],
+    ["devops-interview", 3, ["ci-cd", w("docker"), w("kubernetes")]],
   ]),
 ];

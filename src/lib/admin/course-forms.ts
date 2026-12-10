@@ -29,9 +29,9 @@ export type SlideFormState = {
   title: Loc;
   body: Loc;
   questions: QuestionForm[];
-  /** Practice: "csharp" runs on Wandbox; "sql" on PostgreSQL (PGlite) and "git" on the Git simulator, both in the browser. */
-  language: "csharp" | "sql" | "git";
-  /** SQL / Git practice: the script that creates the practice database or the starting repository. */
+  /** Practice: "csharp" runs on Wandbox; "sql" (PGlite), "git" (simulator) and "config" (checklist) run in the browser. */
+  language: "csharp" | "sql" | "git" | "config";
+  /** SQL / Git practice: the script that creates the practice database or the starting repository. Config: the checklist (JSON). */
   setup: string;
   starter: string;
   solution: string;

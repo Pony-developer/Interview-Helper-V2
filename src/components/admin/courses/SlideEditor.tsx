@@ -5,6 +5,7 @@ import { useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
 import { CSHARP_STARTER, emptyLoc, GIT_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { parseSpec, runConfigChecks } from "@/lib/config-check";
 import { runGitPractice } from "@/lib/git-sim";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
 import { btn, callAction, CodeArea, Field, inputCls, LocalizedField, monoCls, SaveBar, Section, SourceBadge, type SaveStatus } from "../fields";
@@ -175,6 +176,20 @@ export function SlideEditor({
           : { tone: "ok", text: "Expected repository snapshot filled in from the solution." },
       );
     }
+    if (s.language === "config") {
+      setRunning(false);
+      const spec = parseSpec(s.setup);
+      if (!spec) return setRunNote({ tone: "error", text: "The checklist isn't valid JSON: it needs file, format and checks (id, label.en, label.uk, rules)." });
+      const run = runConfigChecks(spec, s.solution);
+      if (!run.ok) return setRunNote({ tone: "error", text: `The solution doesn't parse: ${run.error}` });
+      set("expectedOutput", run.output);
+      const failed = run.results.filter((r) => !r.ok);
+      return setRunNote(
+        failed.length
+          ? { tone: "error", text: `Filled in, but the solution fails these checks:\n${failed.map((r) => `${r.id}: ${r.label.en}`).join("\n")}` }
+          : { tone: "ok", text: "The solution passes every check. Expected result filled in." },
+      );
+    }
     if (s.language === "sql") {
       const result = await runSqlInBrowser(s.setup, s.solution);
       setRunning(false);
@@ -197,6 +212,7 @@ ${result.error}` });
     });
   }
 
+  const codeLanguage = s.language === "config" ? parseSpec(s.setup)?.format : s.language;
   const updateQuestion = (i: number, q: QuestionForm) => set("questions", s.questions.map((x, xi) => (xi === i ? q : x)));
   const moveQuestion = (i: number, dir: -1 | 1) => {
     const next = [...s.questions];
@@ -267,9 +283,11 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : "C# practice"}
           description={
-            s.language === "git"
+            s.language === "config"
+              ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
+              : s.language === "git"
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
@@ -281,9 +299,9 @@ ${result.error}` });
               id="slide-language"
               value={s.language}
               onChange={(e) => {
-                const language = e.target.value === "sql" ? "sql" : e.target.value === "git" ? "git" : "csharp";
+                const language = e.target.value as SlideFormState["language"];
                 const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : CSHARP_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -296,30 +314,33 @@ ${result.error}` });
               <option value="csharp">C# (Wandbox)</option>
               <option value="sql">PostgreSQL (in the browser)</option>
               <option value="git">Git (simulator in the browser)</option>
+              <option value="config">Config file (checklist in the browser)</option>
             </select>
           </Field>
-          {s.language === "sql" || s.language === "git" ? (
+          {s.language !== "csharp" ? (
             <Field
-              label="Setup script"
+              label={s.language === "config" ? "Checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
               hint={
-                s.language === "git"
+                s.language === "config"
+                  ? "file, format (yaml, dockerfile, shell, hcl, nginx, text) and checks; the rules are described in src/lib/config-check. Learners see the labels."
+                  : s.language === "git"
                   ? "Shell and git commands that build the starting repository (teammate commit … simulates pushes by others). Learners can read it."
                   : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
               }
             >
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
           <Field label="Starter code" htmlFor="slide-starter">
-            <CodeArea id="slide-starter" ariaLabel="Starter code" language={s.language} value={s.starter} onChange={(v) => set("starter", v)} rows={14} />
+            <CodeArea id="slide-starter" ariaLabel="Starter code" language={codeLanguage} value={s.starter} onChange={(v) => set("starter", v)} rows={14} />
           </Field>
           <Field label="Reference solution" htmlFor="slide-solution" hint="Never shown to learners.">
-            <CodeArea id="slide-solution" ariaLabel="Reference solution" language={s.language} value={s.solution} onChange={(v) => set("solution", v)} rows={14} />
+            <CodeArea id="slide-solution" ariaLabel="Reference solution" language={codeLanguage} value={s.solution} onChange={(v) => set("solution", v)} rows={14} />
           </Field>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" ? "Running the Git simulator…" : "Running on Wandbox…") : "Run solution and fill expected output"}
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>

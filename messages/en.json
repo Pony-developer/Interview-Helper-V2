@@ -245,6 +245,21 @@
       "question": "Question {n}",
       "error": "Couldn't check your answers. Try again."
     },
+    "config": {
+      "reset": "Reset file",
+      "editor": "Editor: {file}",
+      "poweredBy": "Checked in your browser: the file is read, never executed.",
+      "check": "Check the file",
+      "checking": "Checking…",
+      "checklist": "Requirements",
+      "passed": "Accepted: every requirement is met.",
+      "failed": "Not yet: {done} of {total} requirements met.",
+      "syntaxError": "The file doesn't parse:",
+      "saved": "Score and file saved.",
+      "server": "Couldn't check right now. Try again.",
+      "met": "met",
+      "notMet": "not met"
+    },
     "practice": {
       "run": "Run and check",
       "running": "Compiling and running…",

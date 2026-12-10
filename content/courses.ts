@@ -89,8 +89,8 @@ export const courses: CourseContent[] = [
     slug: "design-patterns",
     title: { en: "Design Patterns", uk: "Патерни проєктування" },
     summary: {
-      en: "The classic design patterns explained in plain words: for each one a real-life picture, the problem it solves, a short C# example, when to use it and when not to. Then the patterns hiding in .NET and Dynamics 365 plug-ins, the anti-patterns, and how to talk about all of it in an interview, with a quiz and coding practice in every module.",
-      uk: "Класичні патерни проєктування простими словами: для кожного життєва аналогія, задача, яку він розв'язує, короткий приклад на C#, коли його застосовувати, а коли ні. Далі патерни, що ховаються в .NET і плагінах Dynamics 365, антипатерни та як говорити про все це на співбесіді, із квізом і практикою коду в кожному модулі.",
+      en: "The classic design patterns explained in plain words: for each one a real-life picture, the problem it solves, a short C# example, when to use it and when not to. Then the patterns hiding in .NET and Dynamics 365 plug-ins, the anti-patterns, and how to talk about all of it in an interview, and a module on the patterns and practices specific to Dynamics 365: namespacing client scripts, form scripts, stateless plug-ins, data access, integration, configuration and the platform's own anti-patterns. A quiz and coding practice in every module.",
+      uk: "Класичні патерни проєктування простими словами: для кожного життєва аналогія, задача, яку він розв'язує, короткий приклад на C#, коли його застосовувати, а коли ні. Далі патерни, що ховаються в .NET і плагінах Dynamics 365, антипатерни та як говорити про все це на співбесіді, а також модуль про патерни й практики, специфічні для Dynamics 365: простори імен у клієнтських скриптах, скрипти форм, плагіни без стану, доступ до даних, інтеграція, конфігурація та антипатерни самої платформи. Квіз і практика коду в кожному модулі.",
     },
     topics: [
       { en: "What a pattern is: interfaces, composition and the three families", uk: "Що таке патерн: інтерфейси, композиція та три родини" },
@@ -100,6 +100,7 @@ export const courses: CourseContent[] = [
       { en: "More behavioral: State, Iterator, Mediator, Memento, Visitor", uk: "Ще поведінкові: State, Iterator, Mediator, Memento, Visitor" },
       { en: "Patterns in .NET: DI, Repository, Unit of Work, events, streams, LINQ", uk: "Патерни в .NET: DI, Repository, Unit of Work, події, потоки, LINQ" },
       { en: "Patterns in Dynamics 365 plug-ins, anti-patterns and interview answers", uk: "Патерни в плагінах Dynamics 365, антипатерни та відповіді на співбесіді" },
+      { en: "Dynamics 365 practices: JS namespacing, form scripts, plug-ins, data access, retries, configuration", uk: "Практики Dynamics 365: простори імен у JS, скрипти форм, плагіни, доступ до даних, повтори, конфігурація" },
     ],
   },
   {
@@ -123,6 +124,32 @@ export const courses: CourseContent[] = [
       { en: "Git Flow: develop, feature, release and hotfix branches and the git flow tool", uk: "Git Flow: гілки develop, feature, release і hotfix та інструмент git flow" },
       { en: "Git for Dynamics 365: solutions in Git, branches per environment, versions and tags", uk: "Git у Dynamics 365: рішення в Git, гілки й середовища, версії та теги" },
       { en: "Interview questions and a release-day final challenge", uk: "Питання співбесіди та фінальне випробування «день релізу»" },
+    ],
+  },
+  {
+    slug: "devops",
+    title: { en: "DevOps", uk: "DevOps" },
+    summary: {
+      en: "From a commit to a healthy production: Linux and shell, Docker images and Compose, Kubernetes from the first pod to Helm and GitOps, CI/CD with GitHub Actions, GitLab CI, Azure Pipelines and Jenkins, Terraform and Ansible, cloud, monitoring, security and incident response. You write real Dockerfiles, manifests and pipelines in the browser and a checklist grades them, with a quiz in every module and interview questions at the end.",
+      uk: "Від коміту до здорового продакшну: Linux і shell, образи Docker і Compose, Kubernetes від першого пода до Helm і GitOps, CI/CD з GitHub Actions, GitLab CI, Azure Pipelines і Jenkins, Terraform та Ansible, хмара, моніторинг, безпека й реагування на інциденти. Ви пишете справжні Dockerfile, маніфести й конвеєри в браузері, а їх перевіряє чекліст; у кожному модулі є тест, а наприкінці — питання співбесід.",
+    },
+    topics: [
+      { en: "What DevOps is, the path from commit to production, DORA metrics", uk: "Що таке DevOps, шлях від коміту до продакшну, метрики DORA" },
+      { en: "Linux, safe shell scripts and network debugging", uk: "Linux, безпечні shell-скрипти та діагностика мережі" },
+      { en: "Docker: containers, layers, volumes and networks", uk: "Docker: контейнери, шари, томи та мережі" },
+      { en: "Dockerfiles: caching, multi-stage builds, small and safe images", uk: "Dockerfile: кеш, багатоетапні збірки, малі та безпечні образи" },
+      { en: "Docker Compose, registries and tags", uk: "Docker Compose, реєстри та теги" },
+      { en: "Kubernetes basics: Pods, Deployments, Services, Ingress, debugging", uk: "Основи Kubernetes: Pod, Deployment, Service, Ingress, діагностика" },
+      { en: "Kubernetes applications: config, secrets, probes, resources, autoscaling, storage, jobs", uk: "Застосунки в Kubernetes: конфігурація, секрети, проби, ресурси, автомасштабування, сховище, завдання" },
+      { en: "RBAC, network policies, Helm, Kustomize and GitOps with Argo CD", uk: "RBAC, мережеві політики, Helm, Kustomize і GitOps з Argo CD" },
+      { en: "CI/CD: pipeline design, deployment strategies, zero-downtime database changes", uk: "CI/CD: проєктування конвеєра, стратегії розгортання, зміни бази без простою" },
+      { en: "Pipelines in GitHub Actions, GitLab CI, Azure DevOps and Jenkins", uk: "Конвеєри в GitHub Actions, GitLab CI, Azure DevOps і Jenkins" },
+      { en: "Infrastructure as code: Terraform and Ansible", uk: "Інфраструктура як код: Terraform і Ansible" },
+      { en: "Cloud: services, networks, access, cost, nginx and load balancing", uk: "Хмара: сервіси, мережі, доступ, вартість, nginx і балансування" },
+      { en: "Observability: Prometheus, Grafana, logs, traces, SLOs and alerts", uk: "Спостережуваність: Prometheus, Grafana, логи, трейси, SLO та сповіщення" },
+      { en: "DevSecOps: scanning, secrets, supply chain", uk: "DevSecOps: сканування, секрети, ланцюг постачання" },
+      { en: "SRE: incidents, postmortems, backups, disaster recovery", uk: "SRE: інциденти, постмортеми, резервні копії, відновлення" },
+      { en: "Interview questions for Junior, Middle and Senior, scenarios and a final challenge", uk: "Питання співбесід для Junior, Middle і Senior, сценарії та фінальне випробування" },
     ],
   },
   {
