@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { dockerRunScript } from "./extra-practices";
 import { L, lecture, q, quiz } from "./shared";
 
 export const dockerBasicsModule: ModuleDef = {
@@ -9,6 +10,7 @@ export const dockerBasicsModule: ModuleDef = {
     lecture("docker-cli", L("Everyday Docker commands", "Щоденні команди Docker")),
     lecture("images-layers", L("Images, layers and the build cache", "Образи, шари та кеш збірки")),
     lecture("volumes-networks", L("Volumes and networks", "Томи та мережі")),
+    dockerRunScript,
     quiz("docker-basics-quiz", L("Quiz: Docker basics", "Тест: основи Docker"), [
       q(
         "vm",

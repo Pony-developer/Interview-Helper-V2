@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { k8sStatefulset } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz } from "./shared";
 
 const POD = "spec.template.spec";
@@ -309,6 +310,7 @@ spec:
         ["volume", "The claim `backups` is mounted at `/backups`", "PVC `backups` під'єднано до `/backups`", { doc: "CronJob", path: "spec.jobTemplate.spec.template.spec.volumes.persistentVolumeClaim.claimName", eq: "backups" }, { doc: "CronJob", path: "spec.jobTemplate.spec.template.spec.containers.volumeMounts.mountPath", re: "^/backups/?$" }],
       ],
     }),
+    k8sStatefulset,
     quiz("k8s-apps-quiz", L("Quiz: Applications in Kubernetes", "Тест: застосунки в Kubernetes"), [
       q(
         "probe-diff",

@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { systemdUnit } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz } from "./shared";
 
 export const linuxModule: ModuleDef = {
@@ -61,6 +62,7 @@ exit 1
         ["health", "A loop checks `/health` and the script ends with `exit 1` if it never answers", "Цикл перевіряє `/health`, і без відповіді скрипт завершується `exit 1`", { order: ["systemctl restart", "^(for|while|until) ", "/health|done"] }, { has: "localhost:\\$\\{?PORT\\}?/health" }, { has: "exit 1" }],
       ],
     }),
+    systemdUnit,
     lecture("networking-basics", L("Networking for debugging", "Мережі для діагностики")),
     quiz("linux-quiz", L("Quiz: Linux, shell and networking", "Тест: Linux, shell і мережі"), [
       q(

@@ -4,9 +4,10 @@ import { ArrowDown, ArrowUp, ExternalLink, Play, Plus, Trash2, X } from "lucide-
 import { useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
-import { CSHARP_STARTER, emptyLoc, GIT_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { CSHARP_STARTER, emptyLoc, GIT_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
 import { parseSpec, runConfigChecks } from "@/lib/config-check";
 import { runGitPractice } from "@/lib/git-sim";
+import { runJsInBrowser } from "@/lib/runner/js-client";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
 import { btn, callAction, CodeArea, Field, inputCls, LocalizedField, monoCls, SaveBar, Section, SourceBadge, type SaveStatus } from "../fields";
 
@@ -199,6 +200,18 @@ ${result.error}` });
       set("expectedOutput", result.output);
       return setRunNote({ tone: "ok", text: "Expected output filled in from the solution." });
     }
+    if (s.language === "javascript") {
+      const result = await runJsInBrowser(s.solution);
+      setRunning(false);
+      if (result.status === "unavailable") return setRunNote({ tone: "error", text: `The solution couldn't run (${result.reason}).` });
+      if (result.status === "syntax-error") return setRunNote({ tone: "error", text: result.message });
+      set("expectedOutput", result.output);
+      return setRunNote(
+        result.error
+          ? { tone: "error", text: `Output copied, but the program also failed:\n${result.error}` }
+          : { tone: "ok", text: "Expected output filled in from the solution." },
+      );
+    }
     const res = await callAction(() => adminRunCSharpAction(s.solution));
     setRunning(false);
     if (!res.ok) return setRunNote({ tone: "error", text: res.errors.join(" ") });
@@ -283,7 +296,7 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
@@ -291,6 +304,8 @@ ${result.error}` });
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
+              : s.language === "javascript"
+              ? "Runs in a Web Worker in the learner's browser (no DOM or network; top-level await works). A run passes when console.log prints exactly the expected output."
               : "Learners start from the starter code. A run passes when the program prints exactly the expected output (trailing spaces and blank lines are ignored)."
           }
         >
@@ -300,8 +315,8 @@ ${result.error}` });
               value={s.language}
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
-                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : CSHARP_STARTER;
+                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -315,9 +330,10 @@ ${result.error}` });
               <option value="sql">PostgreSQL (in the browser)</option>
               <option value="git">Git (simulator in the browser)</option>
               <option value="config">Config file (checklist in the browser)</option>
+              <option value="javascript">JavaScript (in the browser)</option>
             </select>
           </Field>
-          {s.language !== "csharp" ? (
+          {s.language !== "csharp" && s.language !== "javascript" ? (
             <Field
               label={s.language === "config" ? "Checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
@@ -340,7 +356,7 @@ ${result.error}` });
           </Field>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>

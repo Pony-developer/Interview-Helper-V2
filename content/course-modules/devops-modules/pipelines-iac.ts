@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { terraformTeam } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz } from "./shared";
 
 export const otherCiModule: ModuleDef = {
@@ -310,6 +311,7 @@ output "bucket_arn" {
       ],
     }),
     lecture("terraform-state", L("Terraform: state, modules and teams", "Terraform: стан, модулі та команда")),
+    terraformTeam,
     lecture("ansible", L("Ansible", "Ansible")),
     configPractice({
       slug: "ansible-web",

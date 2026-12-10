@@ -7,6 +7,7 @@ import { runPracticeAction, submitBrowserPracticeAction, type RunResponse } from
 import { CodeEditor } from "@/components/admin/CodeEditor";
 import { useRouter } from "@/i18n/navigation";
 import type { RunResult } from "@/lib/runner/csharp";
+import { runJsInBrowser } from "@/lib/runner/js-client";
 import { preloadSql, runSqlInBrowser } from "@/lib/runner/sql-client";
 import { CertificateEarned } from "./CertificateMeter";
 
@@ -31,10 +32,12 @@ function writeDraft(slideId: string, code: string | null) {
 }
 
 /**
- * SQL runs in the browser, so its run is reported in the C# shapes: a query error becomes a
- * "runtime error" next to the output, and a failure to start PostgreSQL is "unavailable".
+ * SQL and JavaScript run in the browser, so their runs are reported in the C# shapes: a query error or
+ * an exception becomes a "runtime error" next to the output, and a failure to start is "unavailable".
  */
-type SqlFailure = "sqlTimeout" | "sqlLoad" | "tooLarge";
+type BrowserFailure = "sqlTimeout" | "sqlLoad" | "jsTimeout" | "jsLoad" | "tooLarge";
+
+const FILE_NAME = { csharp: "Program.cs", sql: "query.sql", javascript: "main.js" };
 
 export function PracticeSlide({
   slideId,
@@ -47,7 +50,7 @@ export function PracticeSlide({
   signInNote,
 }: {
   slideId: string;
-  language?: "csharp" | "sql";
+  language?: "csharp" | "sql" | "javascript";
   /** SQL only: the script that creates the practice database. */
   setup?: string;
   starter: string;
@@ -65,10 +68,11 @@ export function PracticeSlide({
   const [code, setCode] = useState(() => readDraft(slideId) ?? savedCode ?? starter);
   const [response, setResponse] = useState<RunResponse | null>(null);
   const [pending, startTransition] = useTransition();
-  const [sqlFailure, setSqlFailure] = useState<SqlFailure | null>(null);
+  const [browserFailure, setBrowserFailure] = useState<BrowserFailure | null>(null);
   const sql = language === "sql";
-  // SQL runs locally, so anyone can run it; only saving the score needs an account.
-  const runnable = sql || canRun;
+  const js = language === "javascript";
+  // SQL and JavaScript run locally, so anyone can run them; only saving the score needs an account.
+  const runnable = sql || js || canRun;
 
   useEffect(() => {
     if (sql) preloadSql();
@@ -82,8 +86,8 @@ export function PracticeSlide({
   function run() {
     if (!runnable || pending) return;
     startTransition(async () => {
-      setSqlFailure(null);
-      const res = sql ? await runSql() : await runPracticeAction(slideId, code);
+      setBrowserFailure(null);
+      const res = sql ? await runSql() : js ? await runJs() : await runPracticeAction(slideId, code);
       setResponse(res);
       if (res?.ok && res.outcome?.saved) router.refresh();
     });
@@ -92,7 +96,7 @@ export function PracticeSlide({
   async function runSql(): Promise<RunResponse | null> {
     const result = await runSqlInBrowser(setup, code);
     if (result.status === "unavailable") {
-      setSqlFailure(result.reason === "timeout" ? "sqlTimeout" : result.reason === "load" ? "sqlLoad" : "tooLarge");
+      setBrowserFailure(result.reason === "timeout" ? "sqlTimeout" : result.reason === "load" ? "sqlLoad" : "tooLarge");
       return null;
     }
     const failed = result.status === "error";
@@ -100,6 +104,21 @@ export function PracticeSlide({
     const run: RunResult = { status: "ok", output: result.output, exitCode: failed ? 1 : 0, runtimeError: failed ? result.error : null };
     if (!graded.ok) return { ok: true, run, outcome: null };
     return { ok: true, run, outcome: graded.outcome };
+  }
+
+  async function runJs(): Promise<RunResponse | null> {
+    const result = await runJsInBrowser(code);
+    if (result.status === "unavailable") {
+      setBrowserFailure(result.reason === "timeout" ? "jsTimeout" : result.reason === "load" ? "jsLoad" : "tooLarge");
+      return null;
+    }
+    const failed = result.status === "syntax-error" || result.error !== null;
+    const graded = await submitBrowserPracticeAction(slideId, code, failed ? null : result.output);
+    const run: RunResult =
+      result.status === "syntax-error"
+        ? { status: "compile-error", messages: result.message }
+        : { status: "ok", output: result.output, exitCode: failed ? 1 : 0, runtimeError: result.error };
+    return { ok: true, run, outcome: graded.ok ? graded.outcome : null };
   }
 
   function onKeyDownCapture(e: KeyboardEvent<HTMLDivElement>) {
@@ -115,11 +134,12 @@ export function PracticeSlide({
   const failure = response && !response.ok ? response.error : null;
 
   let status: { tone: "pass" | "fail" | "warn"; text: string } | null = null;
-  if (sqlFailure) status = { tone: "warn", text: t(sqlFailure) };
+  if (browserFailure) status = { tone: "warn", text: t(browserFailure) };
   else if (sql && run_?.status === "ok" && run_.runtimeError) status = { tone: "fail", text: t("sqlError") };
+  else if (js && run_?.status === "ok" && run_.runtimeError) status = { tone: "fail", text: t("jsError") };
   else if (failure) status = { tone: "warn", text: t(failure === "sign-in" ? "signInToRun" : failure === "invalid" ? "tooLarge" : "server") };
   else if (run_?.status === "unavailable") status = { tone: "warn", text: t(run_.reason === "too-large" ? "tooLarge" : run_.reason) };
-  else if (run_?.status === "compile-error") status = { tone: "fail", text: t("compileError") };
+  else if (run_?.status === "compile-error") status = { tone: "fail", text: t(js ? "jsSyntaxError" : "compileError") };
   else if (outcome) status = { tone: outcome.passed ? "pass" : "fail", text: outcome.passed ? t("passed") : t("failed") };
 
   return (
@@ -144,7 +164,7 @@ export function PracticeSlide({
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
             </span>
-            <span className="ml-2 rounded-md bg-white/10 px-2.5 py-1 font-mono text-xs text-forest-50">{sql ? "query.sql" : "Program.cs"}</span>
+            <span className="ml-2 rounded-md bg-white/10 px-2.5 py-1 font-mono text-xs text-forest-50">{FILE_NAME[language]}</span>
           </div>
           <button
             type="button"
@@ -156,13 +176,13 @@ export function PracticeSlide({
           </button>
         </div>
         <div className="p-2 sm:p-3">
-          <CodeEditor value={code} onChange={change} language={language} rows={sql ? 12 : 16} ariaLabel={t(sql ? "sqlEditor" : "editor")} />
+          <CodeEditor value={code} onChange={change} language={language} rows={sql ? 12 : 16} ariaLabel={t(sql ? "sqlEditor" : js ? "jsEditor" : "editor")} />
         </div>
         <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p className="text-xs leading-relaxed text-forest-200">
-            {sql ? (
+            {sql || js ? (
               <>
-                {t("sqlPoweredBy")} {canRun ? null : signInNote}
+                {t(sql ? "sqlPoweredBy" : "jsPoweredBy")} {canRun ? null : signInNote}
               </>
             ) : canRun ? (
               t("poweredBy")
@@ -177,7 +197,7 @@ export function PracticeSlide({
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Play aria-hidden className="h-4 w-4 fill-current" />
-            {pending ? t(sql ? "sqlRunning" : "running") : t("run")}
+            {pending ? t(sql ? "sqlRunning" : js ? "jsRunning" : "running") : t("run")}
             <kbd className="hidden rounded border border-forest-950/20 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold sm:inline">{t("shortcut")}</kbd>
           </button>
         </div>
@@ -185,7 +205,7 @@ export function PracticeSlide({
 
       {!pending && outcome?.certificate?.new ? <CertificateEarned id={outcome.certificate.id} /> : null}
 
-      {pending || response || sqlFailure ? (
+      {pending || response || browserFailure ? (
         <section aria-live="polite" aria-busy={pending} className="overflow-hidden rounded-3xl bg-forest-950 text-forest-50 shadow-card">
           <header className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-gold-300">
@@ -204,7 +224,7 @@ export function PracticeSlide({
               <div className="h-1 overflow-hidden rounded-full bg-white/10">
                 <div className="h-full w-full animate-shimmer rounded-full bg-[linear-gradient(90deg,transparent,var(--color-gold-400),transparent)] bg-[length:50%_100%] bg-no-repeat" />
               </div>
-              <p className="mt-3 font-mono text-sm text-forest-200">{t(sql ? "sqlRunning" : "running")}</p>
+              <p className="mt-3 font-mono text-sm text-forest-200">{t(sql ? "sqlRunning" : js ? "jsRunning" : "running")}</p>
             </div>
           ) : (
             <div className="space-y-4 px-5 py-5">

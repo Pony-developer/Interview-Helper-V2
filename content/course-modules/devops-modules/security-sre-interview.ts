@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { backupScript, securityScan } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz, sqlPractice } from "./shared";
 
 const POD = "spec.template.spec";
@@ -86,6 +87,7 @@ spec:
         ["dangerous", "No privileged mode, no Docker socket", "Без привілейованого режиму й сокета Docker", { doc: "Deployment/reports", path: `${POD}.containers.securityContext.privileged`, not: "true" }, { doc: "Deployment/reports", path: `${POD}.volumes.hostPath`, exists: false }, { not: "docker\\.sock" }],
       ],
     }),
+    securityScan,
     quiz("devsecops-quiz", L("Quiz: DevSecOps", "Тест: DevSecOps"), [
       q(
         "shift-left",
@@ -226,6 +228,7 @@ ORDER BY severity;
       expectedOutput: " severity | incidents | mttd | mtta | mttr | after_deploy_pct\n----------+-----------+------+------+------+------------------\n SEV1     |         2 |    4 |    2 |   60 |              100\n SEV2     |         3 |   11 |   10 |   47 |               33\n SEV3     |         1 |   90 |   30 |  360 |                0\n(3 rows)\n",
     }),
     lecture("reliability-dr", L("Backups, recovery and resilience", "Резервні копії, відновлення та стійкість")),
+    backupScript,
     quiz("sre-quiz", L("Quiz: Incidents and reliability", "Тест: інциденти та надійність"), [
       q(
         "first",

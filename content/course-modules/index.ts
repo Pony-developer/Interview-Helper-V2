@@ -7,6 +7,7 @@ import { dotnetInterviewModules } from "./dotnet-interview";
 import { dynamicsCrmModules } from "./dynamics-crm";
 import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
+import { javascriptModules } from "./javascript";
 import type { ModuleDef } from "./types";
 
 export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
@@ -22,4 +23,5 @@ export const courseModules: Record<string, ModuleDef[]> = {
   "dynamics-crm": dynamicsCrmModules,
   "frontend-interview": frontendInterviewModules,
   git: gitModules,
+  javascript: javascriptModules,
 };

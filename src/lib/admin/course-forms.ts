@@ -29,8 +29,8 @@ export type SlideFormState = {
   title: Loc;
   body: Loc;
   questions: QuestionForm[];
-  /** Practice: "csharp" runs on Wandbox; "sql" (PGlite), "git" (simulator) and "config" (checklist) run in the browser. */
-  language: "csharp" | "sql" | "git" | "config";
+  /** Practice: "csharp" runs on Wandbox; "sql" (PGlite), "git" (simulator), "config" (checklist) and "javascript" (worker) run in the browser. */
+  language: "csharp" | "sql" | "git" | "config" | "javascript";
   /** SQL / Git practice: the script that creates the practice database or the starting repository. Config: the checklist (JSON). */
   setup: string;
   starter: string;
@@ -78,6 +78,9 @@ export const SQL_STARTER = `-- Write your query here
 `;
 
 export const GIT_STARTER = `# Type the commands in the terminal, or write them here one per line
+`;
+
+export const JS_STARTER = `// Write your code here
 `;
 
 export function newSlideState(kind: SlideKind, course: string, moduleId: string): SlideFormState {

@@ -289,7 +289,14 @@
       "sqlLoad": "Couldn't start PostgreSQL in your browser. Reload the page and try again.",
       "sqlPoweredBy": "Runs on PostgreSQL 18 (PGlite) right in your browser, on a fresh database every run.",
       "schema": "Practice database",
-      "schemaShow": "Show tables and data"
+      "schemaShow": "Show tables and data",
+      "jsEditor": "JavaScript editor",
+      "jsRunning": "Running…",
+      "jsSyntaxError": "The code has a syntax error",
+      "jsError": "The program stopped with an error.",
+      "jsTimeout": "The program ran longer than 5 seconds and was stopped. Check for an endless loop.",
+      "jsLoad": "Couldn't start the JavaScript runner. Reload the page and try again.",
+      "jsPoweredBy": "Runs right in your browser. Print results with console.log."
     }
   },
   "courses": {

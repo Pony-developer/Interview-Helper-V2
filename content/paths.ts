@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the JavaScript that form scripts and web resources run on, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі JavaScript, на якому працюють скрипти форм і веб-ресурси, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -58,6 +58,10 @@ export const paths: PathContent[] = [
       {
         en: "Explain transactions and locking, since synchronous plugins run inside the platform's database transaction",
         uk: "Пояснювати транзакції та блокування, адже синхронні плагіни виконуються всередині транзакції платформи",
+      },
+      {
+        en: "Write the client side in modern JavaScript: async form scripts, Web API calls, events and error handling that don't freeze or break the form",
+        uk: "Писати клієнтську частину сучасним JavaScript: асинхронні скрипти форм, виклики Web API, події та обробку помилок, які не заморожують і не ламають форму",
       },
       {
         en: "Build plug-ins and Custom APIs, ship them in managed solutions, and design security roles, teams and integrations",
@@ -109,17 +113,24 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "javascript",
+        why: {
+          en: "Everything a user clicks on a form runs JavaScript: form scripts, ribbon commands, web resources and PCF controls. Learn the language before its Client API: functions and callbacks, this, promises and async/await, events, modules and error handling. The modules on algorithms and interview drills can wait until the end of the path.",
+          uk: "Усе, що користувач натискає на формі, виконує JavaScript: скрипти форм, команди стрічки, веб-ресурси та PCF-контроли. Опануйте мову раніше за її Client API: функції та колбеки, this, проміси й async/await, події, модулі та обробку помилок. Модулі про алгоритми та підготовку до співбесід можна лишити на кінець шляху.",
+        },
+      },
+      {
         course: "dynamics-crm",
         why: {
-          en: "Now the platform itself: Dataverse tables, solutions and ALM, the SDK, plug-ins in the event pipeline, Custom APIs, integrations, form scripts and the security model. This is where the C#, patterns and SQL from the earlier stages turn into Dynamics 365 work.",
-          uk: "Тепер сама платформа: таблиці Dataverse, рішення та ALM, SDK, плагіни в конвеєрі подій, Custom API, інтеграції, скрипти форм і модель безпеки. Саме тут C#, патерни й SQL із попередніх етапів перетворюються на роботу з Dynamics 365.",
+          en: "Now the platform itself: Dataverse tables, solutions and ALM, the SDK, plug-ins in the event pipeline, Custom APIs, integrations, form scripts and the security model. This is where the C#, patterns, SQL and JavaScript from the earlier stages turn into Dynamics 365 work.",
+          uk: "Тепер сама платформа: таблиці Dataverse, рішення та ALM, SDK, плагіни в конвеєрі подій, Custom API, інтеграції, скрипти форм і модель безпеки. Саме тут C#, патерни, SQL і JavaScript із попередніх етапів перетворюються на роботу з Dynamics 365.",
         },
       },
       {
         course: "devops",
         why: {
-          en: "Next, get your work to production. Start with CI/CD, Azure Pipelines and secrets: that is how solutions and plug-ins move from DEV to UAT and production without manual steps. Docker, Kubernetes, Terraform and monitoring matter most for the integrations and Azure services around Dynamics 365, and interviewers for Middle and Senior roles ask about them.",
-          uk: "Далі доставте свою роботу в продакшн. Почніть із CI/CD, Azure Pipelines і секретів: саме так рішення та плагіни переходять із DEV в UAT і продакшн без ручних кроків. Docker, Kubernetes, Terraform і моніторинг найпотрібніші для інтеграцій та сервісів Azure навколо Dynamics 365, і про них питають на співбесідах рівня Middle і Senior.",
+          en: "Next, get your work to production. Start with CI/CD, Azure Pipelines and the module on DevOps for Dynamics 365: that is how solutions and plug-ins move from DEV to UAT and production without manual steps. Docker, Kubernetes, Terraform and monitoring matter most for the integrations and Azure services around Dynamics 365, and interviewers for Middle and Senior roles ask about them.",
+          uk: "Далі доставте свою роботу в продакшн. Почніть із CI/CD, Azure Pipelines і модуля про DevOps для Dynamics 365: саме так рішення та плагіни переходять із DEV в UAT і продакшн без ручних кроків. Docker, Kubernetes, Terraform і моніторинг найпотрібніші для інтеграцій та сервісів Azure навколо Dynamics 365, і про них питають на співбесідах рівня Middle і Senior.",
         },
       },
       {
@@ -137,6 +148,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql", "git", "ci-cd"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "javascript", "git", "ci-cd"],
   },
 ];

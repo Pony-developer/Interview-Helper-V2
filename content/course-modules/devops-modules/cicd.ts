@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { ghaReusable, hotfixRelease } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz, sqlPractice } from "./shared";
 
 export const cicdModule: ModuleDef = {
@@ -60,6 +61,7 @@ SELECT id, name, full_name FROM customers ORDER BY id;
 `,
       expectedOutput: " id |       name       |    full_name\n----+------------------+------------------\n  1 | Olena Melnyk     | Olena Melnyk\n  2 | Ivan Bondarenko  | Ivan Bondarenko\n  3 | Maria Shevchenko | Maria Shevchenko\n(3 rows)\n",
     }),
+    hotfixRelease,
     quiz("ci-cd-quiz", L("Quiz: CI/CD principles", "Тест: принципи CI/CD"), [
       q(
         "delivery-deployment",
@@ -340,6 +342,7 @@ jobs:
         ["pinned", "`acme/notify` is pinned to the full commit SHA", "`acme/notify` зафіксовано на повному SHA коміту", { path: "jobs.check.steps.uses", eq: "acme/notify@8f4b7f84864484a7bf31766abe9204da3cbe65b3" }],
       ],
     }),
+    ghaReusable,
     quiz("github-actions-quiz", L("Quiz: GitHub Actions", "Тест: GitHub Actions"), [
       q(
         "parallel",

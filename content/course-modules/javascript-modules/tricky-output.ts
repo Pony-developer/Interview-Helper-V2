@@ -1,0 +1,458 @@
+import type { ModuleDef } from "../types";
+import { L, lecture, q, quiz } from "./shared";
+
+export const trickyOutputModule: ModuleDef = {
+  slug: "tricky-output",
+  title: L("What does it print?", "Що це надрукує?"),
+  slides: [
+    lecture("output-method", L("How to solve \"what does it print\"", "Як розв'язувати «що надрукує»")),
+    quiz("output-types", L("Quiz: What does it print: types", "Квіз: Що надрукує: типи"), [
+      q(
+        "t1",
+        L("What does this print?\n\n```js\nconsole.log([] + [], [] == false, !![]);\n```", "Що це надрукує?\n\n```js\nconsole.log([] + [], [] == false, !![]);\n```"),
+        [
+          L("`0`, `true`, `false`", "`0`, `true`, `false`"),
+          L("`[]`, `false`, `false`", "`[]`, `false`, `false`"),
+          L("An empty string, `true`, `true`", "Порожній рядок, `true`, `true`"),
+          L("A TypeError", "TypeError"),
+        ],
+        "c",
+      ),
+      q(
+        "t2",
+        L("What does this print?\n\n```js\nconsole.log(1 < 2 < 3, 3 > 2 > 1);\n```", "Що це надрукує?\n\n```js\nconsole.log(1 < 2 < 3, 3 > 2 > 1);\n```"),
+        [
+          L("`true false`", "`true false`"),
+          L("`true true`", "`true true`"),
+          L("`false true`", "`false true`"),
+          L("`false false`", "`false false`"),
+        ],
+        "a",
+      ),
+      q(
+        "t3",
+        L("What does this print?\n\n```js\nconsole.log(\"5\" * \"2\", \"5\" + 2, \"5\" - - \"2\");\n```", "Що це надрукує?\n\n```js\nconsole.log(\"5\" * \"2\", \"5\" + 2, \"5\" - - \"2\");\n```"),
+        [
+          L("`10 52 7`", "`10 52 7`"),
+          L("`NaN 52 NaN`", "`NaN 52 NaN`"),
+          L("`52 52 7`", "`52 52 7`"),
+          L("`10 7 3`", "`10 7 3`"),
+        ],
+        "a",
+      ),
+      q(
+        "t4",
+        L("What does this print?\n\n```js\nconsole.log(null + 1, undefined + 1, true + 1);\n```", "Що це надрукує?\n\n```js\nconsole.log(null + 1, undefined + 1, true + 1);\n```"),
+        [
+          L("`1 1 2`", "`1 1 2`"),
+          L("`null1 undefined1 true1`", "`null1 undefined1 true1`"),
+          L("`NaN NaN 2`", "`NaN NaN 2`"),
+          L("`1 NaN 2`", "`1 NaN 2`"),
+        ],
+        "d",
+      ),
+      q(
+        "t5",
+        L("What does this print?\n\n```js\nconsole.log([1, 2, 3] + [4, 5]);\n```", "Що це надрукує?\n\n```js\nconsole.log([1, 2, 3] + [4, 5]);\n```"),
+        [
+          L("`1,2,3,4,5`", "`1,2,3,4,5`"),
+          L("`1,2,34,5`", "`1,2,34,5`"),
+          L("`[1, 2, 3, 4, 5]`", "`[1, 2, 3, 4, 5]`"),
+          L("`NaN`", "`NaN`"),
+        ],
+        "b",
+      ),
+      q(
+        "t6",
+        L("What does this print?\n\n```js\nconst a = { valueOf: () => 1, toString: () => \"2\" };\nconsole.log(a + 1, `${a}1`);\n```", "Що це надрукує?\n\n```js\nconst a = { valueOf: () => 1, toString: () => \"2\" };\nconsole.log(a + 1, `${a}1`);\n```"),
+        [
+          L("`21 2`", "`21 2`"),
+          L("`2 21`", "`2 21`"),
+          L("`21 21`", "`21 21`"),
+          L("`2 11`", "`2 11`"),
+        ],
+        "b",
+      ),
+      q(
+        "t7",
+        L("What does this print?\n\n```js\nconsole.log(typeof NaN, typeof [], typeof null, typeof class {});\n```", "Що це надрукує?\n\n```js\nconsole.log(typeof NaN, typeof [], typeof null, typeof class {});\n```"),
+        [
+          L("`number array object class`", "`number array object class`"),
+          L("`number object object function`", "`number object object function`"),
+          L("`undefined object null function`", "`undefined object null function`"),
+          L("`NaN array null class`", "`NaN array null class`"),
+        ],
+        "b",
+      ),
+      q(
+        "t8",
+        L("What does this print?\n\n```js\nconsole.log(parseInt(\"08\"), parseInt(\"3.9kg\"), Number(\"3.9kg\"));\n```", "Що це надрукує?\n\n```js\nconsole.log(parseInt(\"08\"), parseInt(\"3.9kg\"), Number(\"3.9kg\"));\n```"),
+        [
+          L("`0 3 3`", "`0 3 3`"),
+          L("`8 3.9 NaN`", "`8 3.9 NaN`"),
+          L("`0 3.9 3.9`", "`0 3.9 3.9`"),
+          L("`8 3 NaN`", "`8 3 NaN`"),
+        ],
+        "d",
+      ),
+      q(
+        "t9",
+        L("What does this print?\n\n```js\nconsole.log(0 || \"a\", 0 ?? \"a\", \"\" && \"b\", null?.x ?? \"c\");\n```", "Що це надрукує?\n\n```js\nconsole.log(0 || \"a\", 0 ?? \"a\", \"\" && \"b\", null?.x ?? \"c\");\n```"),
+        [
+          L("`a`, `0`, an empty string, `c`", "`a`, `0`, порожній рядок, `c`"),
+          L("`0`, `0`, an empty string, `null`", "`0`, `0`, порожній рядок, `null`"),
+          L("`a`, `a`, `b`, `c`", "`a`, `a`, `b`, `c`"),
+          L("`a`, `0`, `b`, `undefined`", "`a`, `0`, `b`, `undefined`"),
+        ],
+        "a",
+      ),
+      q(
+        "t10",
+        L("What does this print?\n\n```js\nconsole.log(Math.max(), Math.min(), Math.max([]));\n```", "Що це надрукує?\n\n```js\nconsole.log(Math.max(), Math.min(), Math.max([]));\n```"),
+        [
+          L("`-Infinity Infinity 0`", "`-Infinity Infinity 0`"),
+          L("`Infinity -Infinity NaN`", "`Infinity -Infinity NaN`"),
+          L("`undefined undefined NaN`", "`undefined undefined NaN`"),
+          L("`0 0 0`", "`0 0 0`"),
+        ],
+        "a",
+      ),
+    ]),
+    quiz("output-scope", L("Quiz: What does it print: scope and closures", "Квіз: Що надрукує: області та замикання"), [
+      q(
+        "s1",
+        L("What does this print?\n\n```js\nconsole.log(x);\nvar x = 5;\nconsole.log(x);\n```", "Що це надрукує?\n\n```js\nconsole.log(x);\nvar x = 5;\nconsole.log(x);\n```"),
+        [
+          L("`undefined`, then `5`", "`undefined`, потім `5`"),
+          L("`null`, then `5`", "`null`, потім `5`"),
+          L("A ReferenceError", "ReferenceError"),
+          L("`5`, then `5`", "`5`, потім `5`"),
+        ],
+        "a",
+      ),
+      q(
+        "s2",
+        L("What does this print?\n\n```js\nvar f = 1;\nfunction f() {}\nconsole.log(typeof f);\n```", "Що це надрукує?\n\n```js\nvar f = 1;\nfunction f() {}\nconsole.log(typeof f);\n```"),
+        [
+          L("`undefined`", "`undefined`"),
+          L("`function`", "`function`"),
+          L("A SyntaxError", "SyntaxError"),
+          L("`number`", "`number`"),
+        ],
+        "d",
+      ),
+      q(
+        "s3",
+        L("What does this print?\n\n```js\nlet a = 1;\nfunction outer() {\n  let a = 2;\n  return () => ++a;\n}\nconst inc = outer();\ninc();\nconsole.log(inc(), a);\n```", "Що це надрукує?\n\n```js\nlet a = 1;\nfunction outer() {\n  let a = 2;\n  return () => ++a;\n}\nconst inc = outer();\ninc();\nconsole.log(inc(), a);\n```"),
+        [
+          L("`4 4`", "`4 4`"),
+          L("`3 1`", "`3 1`"),
+          L("`4 1`", "`4 1`"),
+          L("`3 2`", "`3 2`"),
+        ],
+        "c",
+      ),
+      q(
+        "s4",
+        L("What does this print?\n\n```js\nfor (var i = 0; i < 2; i++) {\n  ((n) => setTimeout(() => console.log(n, i)))(i);\n}\n```", "Що це надрукує?\n\n```js\nfor (var i = 0; i < 2; i++) {\n  ((n) => setTimeout(() => console.log(n, i)))(i);\n}\n```"),
+        [
+          L("`0 1`, then `1 2`", "`0 1`, потім `1 2`"),
+          L("`0 2`, then `1 2`", "`0 2`, потім `1 2`"),
+          L("`0 0`, then `1 1`", "`0 0`, потім `1 1`"),
+          L("`2 2` twice", "`2 2` двічі"),
+        ],
+        "b",
+      ),
+      q(
+        "s5",
+        L("What does this print?\n\n```js\nconst f = function g() { return typeof g; };\nconsole.log(f(), typeof g);\n```", "Що це надрукує?\n\n```js\nconst f = function g() { return typeof g; };\nconsole.log(f(), typeof g);\n```"),
+        [
+          L("`undefined undefined`", "`undefined undefined`"),
+          L("`function undefined`", "`function undefined`"),
+          L("A ReferenceError", "ReferenceError"),
+          L("`function function`", "`function function`"),
+        ],
+        "b",
+      ),
+      q(
+        "s6",
+        L("What does this print?\n\n```js\nfunction test(a, b = a, c = () => a) {\n  a = 5;\n  return [a, b, c()].join();\n}\nconsole.log(test(1));\n```", "Що це надрукує?\n\n```js\nfunction test(a, b = a, c = () => a) {\n  a = 5;\n  return [a, b, c()].join();\n}\nconsole.log(test(1));\n```"),
+        [
+          L("`5,5,5`", "`5,5,5`"),
+          L("`5,1,1`", "`5,1,1`"),
+          L("`1,1,1`", "`1,1,1`"),
+          L("`5,1,5`", "`5,1,5`"),
+        ],
+        "d",
+      ),
+      q(
+        "s7",
+        L("What does this print?\n\n```js\ntry {\n  throw \"x\";\n} catch (e) {\n  var e2 = e;\n  let e3 = e;\n}\nconsole.log(e2, typeof e3, typeof e);\n```", "Що це надрукує?\n\n```js\ntry {\n  throw \"x\";\n} catch (e) {\n  var e2 = e;\n  let e3 = e;\n}\nconsole.log(e2, typeof e3, typeof e);\n```"),
+        [
+          L("`x string string`", "`x string string`"),
+          L("`x undefined undefined`", "`x undefined undefined`"),
+          L("`undefined undefined undefined`", "`undefined undefined undefined`"),
+          L("A ReferenceError", "ReferenceError"),
+        ],
+        "b",
+      ),
+      q(
+        "s8",
+        L("What does this print?\n\n```js\nconst makers = [1, 2].map((n) => ({ get: () => n, set: (v) => (n = v) }));\nmakers[0].set(9);\nconsole.log(makers[0].get(), makers[1].get());\n```", "Що це надрукує?\n\n```js\nconst makers = [1, 2].map((n) => ({ get: () => n, set: (v) => (n = v) }));\nmakers[0].set(9);\nconsole.log(makers[0].get(), makers[1].get());\n```"),
+        [
+          L("`9 2`", "`9 2`"),
+          L("`9 1`", "`9 1`"),
+          L("`9 9`", "`9 9`"),
+          L("`1 2`", "`1 2`"),
+        ],
+        "a",
+      ),
+      q(
+        "s9",
+        L("What does this print?\n\n```js\nconsole.log(typeof hello, typeof bye);\nif (true) {\n  function inner() {}\n  const bye = 1;\n}\nfunction hello() {}\n```", "Що це надрукує?\n\n```js\nconsole.log(typeof hello, typeof bye);\nif (true) {\n  function inner() {}\n  const bye = 1;\n}\nfunction hello() {}\n```"),
+        [
+          L("`function undefined`", "`function undefined`"),
+          L("`undefined undefined`", "`undefined undefined`"),
+          L("A ReferenceError", "ReferenceError"),
+          L("`function number`", "`function number`"),
+        ],
+        "a",
+      ),
+      q(
+        "s10",
+        L("What does this print?\n\n```js\nconst list = [];\nfor (const x of [1, 2, 3]) list.push(() => x * 10);\nconsole.log(list.map((f) => f()).join());\n```", "Що це надрукує?\n\n```js\nconst list = [];\nfor (const x of [1, 2, 3]) list.push(() => x * 10);\nconsole.log(list.map((f) => f()).join());\n```"),
+        [
+          L("`10,20,30`", "`10,20,30`"),
+          L("`30,30,30`", "`30,30,30`"),
+          L("`NaN,NaN,NaN`", "`NaN,NaN,NaN`"),
+          L("A TypeError: `const` can't change", "TypeError: `const` не може змінюватися"),
+        ],
+        "a",
+      ),
+    ]),
+    quiz("output-objects", L("Quiz: What does it print: this and objects", "Квіз: Що надрукує: this та об'єкти"), [
+      q(
+        "o1",
+        L("What does this print in strict mode?\n\n```js\nconst o = {\n  n: 1,\n  a() { return [1].map(() => this.n); },\n  b() { return [1].map(function () { return this?.n; }); },\n};\nconsole.log(o.a(), o.b());\n```", "Що це надрукує у строгому режимі?\n\n```js\nconst o = {\n  n: 1,\n  a() { return [1].map(() => this.n); },\n  b() { return [1].map(function () { return this?.n; }); },\n};\nconsole.log(o.a(), o.b());\n```"),
+        [
+          L("`[ undefined ] [ 1 ]`", "`[ undefined ] [ 1 ]`"),
+          L("`[ 1 ] [ undefined ]`", "`[ 1 ] [ undefined ]`"),
+          L("A TypeError", "TypeError"),
+          L("`[ 1 ] [ 1 ]`", "`[ 1 ] [ 1 ]`"),
+        ],
+        "b",
+      ),
+      q(
+        "o2",
+        L("What does this print?\n\n```js\nclass A {\n  x = 1;\n  arrow = () => this.x;\n  method() { return this?.x; }\n}\nconst { arrow, method } = new A();\nconsole.log(arrow(), method());\n```", "Що це надрукує?\n\n```js\nclass A {\n  x = 1;\n  arrow = () => this.x;\n  method() { return this?.x; }\n}\nconst { arrow, method } = new A();\nconsole.log(arrow(), method());\n```"),
+        [
+          L("`1 1`", "`1 1`"),
+          L("A TypeError", "TypeError"),
+          L("`undefined 1`", "`undefined 1`"),
+          L("`1 undefined`", "`1 undefined`"),
+        ],
+        "d",
+      ),
+      q(
+        "o3",
+        L("What does this print?\n\n```js\nconst proto = { list: [], n: 0 };\nconst a = Object.create(proto);\nconst b = Object.create(proto);\na.n++;\na.list.push(1);\nconsole.log(b.n, b.list.length, Object.keys(a).join());\n```", "Що це надрукує?\n\n```js\nconst proto = { list: [], n: 0 };\nconst a = Object.create(proto);\nconst b = Object.create(proto);\na.n++;\na.list.push(1);\nconsole.log(b.n, b.list.length, Object.keys(a).join());\n```"),
+        [
+          L("`1 1 n`", "`1 1 n`"),
+          L("`0 1 n`", "`0 1 n`"),
+          L("`0 0 n,list`", "`0 0 n,list`"),
+          L("`0 1 n,list`", "`0 1 n,list`"),
+        ],
+        "b",
+      ),
+      q(
+        "o4",
+        L("What does this print?\n\n```js\nconst o = { a: 1, get b() { return ++this.a; } };\nconst copy = { ...o };\no.b;\nconsole.log(copy.b, copy.a, o.a);\n```", "Що це надрукує?\n\n```js\nconst o = { a: 1, get b() { return ++this.a; } };\nconst copy = { ...o };\no.b;\nconsole.log(copy.b, copy.a, o.a);\n```"),
+        [
+          L("`2 1 3`", "`2 1 3`"),
+          L("`2 2 3`", "`2 2 3`"),
+          L("`4 3 4`", "`4 3 4`"),
+          L("`3 1 3`", "`3 1 3`"),
+        ],
+        "a",
+      ),
+      q(
+        "o5",
+        L("What does this print?\n\n```js\nlet a = { n: 1 };\nlet b = a;\na.x = a = { n: 2 };\nconsole.log(a.x, b.x.n);\n```", "Що це надрукує?\n\n```js\nlet a = { n: 1 };\nlet b = a;\na.x = a = { n: 2 };\nconsole.log(a.x, b.x.n);\n```"),
+        [
+          L("`undefined 2`", "`undefined 2`"),
+          L("A TypeError", "TypeError"),
+          L("`undefined undefined`", "`undefined undefined`"),
+          L("`{ n: 2 } 2`", "`{ n: 2 } 2`"),
+        ],
+        "a",
+      ),
+      q(
+        "o6",
+        L("What does this print?\n\n```js\nfunction F() {}\nconst f = new F();\nF.prototype = { hi: () => \"new\" };\nconst g = new F();\nconsole.log(typeof f.hi, g.hi(), f instanceof F);\n```", "Що це надрукує?\n\n```js\nfunction F() {}\nconst f = new F();\nF.prototype = { hi: () => \"new\" };\nconst g = new F();\nconsole.log(typeof f.hi, g.hi(), f instanceof F);\n```"),
+        [
+          L("`undefined new true`", "`undefined new true`"),
+          L("`function new true`", "`function new true`"),
+          L("A TypeError", "TypeError"),
+          L("`undefined new false`", "`undefined new false`"),
+        ],
+        "d",
+      ),
+      q(
+        "o7",
+        L("What does this print?\n\n```js\nclass P { static who() { return this.name; } }\nclass C extends P {}\nconst w = C.who;\nconsole.log(C.who(), P.who(), typeof w);\n```", "Що це надрукує?\n\n```js\nclass P { static who() { return this.name; } }\nclass C extends P {}\nconst w = C.who;\nconsole.log(C.who(), P.who(), typeof w);\n```"),
+        [
+          L("`C C function`", "`C C function`"),
+          L("`P P function`", "`P P function`"),
+          L("`C P function`", "`C P function`"),
+          L("`undefined undefined function`", "`undefined undefined function`"),
+        ],
+        "c",
+      ),
+      q(
+        "o8",
+        L("What does this print?\n\n```js\nconst o = Object.freeze({ deep: { n: 1 } });\no.deep.n = 2;\ntry { o.x = 1; } catch (e) { console.log(e.name); }\nconsole.log(o.deep.n, o.x);\n```", "Що це надрукує?\n\n```js\nconst o = Object.freeze({ deep: { n: 1 } });\no.deep.n = 2;\ntry { o.x = 1; } catch (e) { console.log(e.name); }\nconsole.log(o.deep.n, o.x);\n```"),
+        [
+          L("`TypeError`, then `1 undefined`", "`TypeError`, потім `1 undefined`"),
+          L("`1 undefined`", "`1 undefined`"),
+          L("`TypeError`, then `2 undefined`", "`TypeError`, потім `2 undefined`"),
+          L("`2 1`", "`2 1`"),
+        ],
+        "c",
+      ),
+      q(
+        "o9",
+        L("What does this print?\n\n```js\nconst key = {};\nconst m = new Map([[key, \"a\"], [{}, \"b\"]]);\nconsole.log(m.get(key), m.get({}), m.size);\n```", "Що це надрукує?\n\n```js\nconst key = {};\nconst m = new Map([[key, \"a\"], [{}, \"b\"]]);\nconsole.log(m.get(key), m.get({}), m.size);\n```"),
+        [
+          L("`undefined undefined 2`", "`undefined undefined 2`"),
+          L("`b b 1`", "`b b 1`"),
+          L("`a undefined 2`", "`a undefined 2`"),
+          L("`a b 2`", "`a b 2`"),
+        ],
+        "c",
+      ),
+      q(
+        "o10",
+        L("What does this print?\n\n```js\nconst { a: { b = 5 } = {}, ...rest } = { a: { b: null }, c: 1, d: 2 };\nconsole.log(b, rest);\n```", "Що це надрукує?\n\n```js\nconst { a: { b = 5 } = {}, ...rest } = { a: { b: null }, c: 1, d: 2 };\nconsole.log(b, rest);\n```"),
+        [
+          L("`null { a: { b: null }, c: 1, d: 2 }`", "`null { a: { b: null }, c: 1, d: 2 }`"),
+          L("`null { c: 1, d: 2 }`", "`null { c: 1, d: 2 }`"),
+          L("`5 { c: 1, d: 2 }`", "`5 { c: 1, d: 2 }`"),
+          L("`undefined { c: 1, d: 2 }`", "`undefined { c: 1, d: 2 }`"),
+        ],
+        "b",
+      ),
+    ]),
+    quiz("output-async", L("Quiz: What does it print: async code", "Квіз: Що надрукує: асинхронний код"), [
+      q(
+        "a1",
+        L("In which order?\n\n```js\nasync function f() {\n  console.log(1);\n  await g();\n  console.log(2);\n}\nconst g = async () => console.log(3);\nf().then(() => console.log(4));\nconsole.log(5);\n```", "У якому порядку?\n\n```js\nasync function f() {\n  console.log(1);\n  await g();\n  console.log(2);\n}\nconst g = async () => console.log(3);\nf().then(() => console.log(4));\nconsole.log(5);\n```"),
+        [
+          L("`1 3 5 2 4`", "`1 3 5 2 4`"),
+          L("`1 3 2 5 4`", "`1 3 2 5 4`"),
+          L("`1 5 3 2 4`", "`1 5 3 2 4`"),
+          L("`5 1 3 2 4`", "`5 1 3 2 4`"),
+        ],
+        "a",
+      ),
+      q(
+        "a2",
+        L("In which order?\n\n```js\nsetTimeout(() => console.log(\"t1\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"p1\");\n  setTimeout(() => console.log(\"t2\"), 0);\n}).then(() => console.log(\"p2\"));\n```", "У якому порядку?\n\n```js\nsetTimeout(() => console.log(\"t1\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"p1\");\n  setTimeout(() => console.log(\"t2\"), 0);\n}).then(() => console.log(\"p2\"));\n```"),
+        [
+          L("`p1 p2 t1 t2`", "`p1 p2 t1 t2`"),
+          L("`p1 p2 t2 t1`", "`p1 p2 t2 t1`"),
+          L("`p1 t1 p2 t2`", "`p1 t1 p2 t2`"),
+          L("`t1 p1 p2 t2`", "`t1 p1 p2 t2`"),
+        ],
+        "a",
+      ),
+      q(
+        "a3",
+        L("What does this print?\n\n```js\nPromise.reject(\"a\")\n  .then(() => console.log(\"b\"), (e) => { console.log(e); return \"c\"; })\n  .catch(() => console.log(\"d\"))\n  .then((v) => console.log(v));\n```", "Що це надрукує?\n\n```js\nPromise.reject(\"a\")\n  .then(() => console.log(\"b\"), (e) => { console.log(e); return \"c\"; })\n  .catch(() => console.log(\"d\"))\n  .then((v) => console.log(v));\n```"),
+        [
+          L("`a`, then `c`", "`a`, потім `c`"),
+          L("`b`, then `c`", "`b`, потім `c`"),
+          L("`d`, then `undefined`", "`d`, потім `undefined`"),
+          L("`a`, `d`, `undefined`", "`a`, `d`, `undefined`"),
+        ],
+        "a",
+      ),
+      q(
+        "a4",
+        L("What does this print?\n\n```js\nconst p = new Promise((resolve) => {\n  console.log(\"x\");\n  resolve(1);\n});\np.then(console.log);\np.then((v) => console.log(v + 1));\nconsole.log(\"y\");\n```", "Що це надрукує?\n\n```js\nconst p = new Promise((resolve) => {\n  console.log(\"x\");\n  resolve(1);\n});\np.then(console.log);\np.then((v) => console.log(v + 1));\nconsole.log(\"y\");\n```"),
+        [
+          L("`y x 1 2`", "`y x 1 2`"),
+          L("`x y 2 3`", "`x y 2 3`"),
+          L("`x 1 2 y`", "`x 1 2 y`"),
+          L("`x y 1 2`", "`x y 1 2`"),
+        ],
+        "d",
+      ),
+      q(
+        "a5",
+        L("What does this print?\n\n```js\n(async () => {\n  try {\n    Promise.reject(new Error(\"lost\")).catch(() => console.log(\"inner\"));\n    console.log(\"after\");\n  } catch {\n    console.log(\"outer\");\n  }\n})();\n```", "Що це надрукує?\n\n```js\n(async () => {\n  try {\n    Promise.reject(new Error(\"lost\")).catch(() => console.log(\"inner\"));\n    console.log(\"after\");\n  } catch {\n    console.log(\"outer\");\n  }\n})();\n```"),
+        [
+          L("`inner`, then `after`", "`inner`, потім `after`"),
+          L("`after`, then `inner`", "`after`, потім `inner`"),
+          L("`outer`", "`outer`"),
+          L("`after`, then `outer`", "`after`, потім `outer`"),
+        ],
+        "b",
+      ),
+      q(
+        "a6",
+        L("What does this print?\n\n```js\nasync function f() {\n  return Promise.all([1, Promise.resolve(2), new Promise((r) => setTimeout(r, 5, 3))]);\n}\nf().then((v) => console.log(v.length, v[2]));\n```", "Що це надрукує?\n\n```js\nasync function f() {\n  return Promise.all([1, Promise.resolve(2), new Promise((r) => setTimeout(r, 5, 3))]);\n}\nf().then((v) => console.log(v.length, v[2]));\n```"),
+        [
+          L("`3 undefined`", "`3 undefined`"),
+          L("`3`, a promise", "`3`, проміс"),
+          L("`3 3`", "`3 3`"),
+          L("`2 3`", "`2 3`"),
+        ],
+        "c",
+      ),
+      q(
+        "a7",
+        L("What does this print?\n\n```js\nconst results = [];\n[30, 10, 20].forEach(async (ms) => {\n  await new Promise((r) => setTimeout(r, ms));\n  results.push(ms);\n});\nsetTimeout(() => console.log(results.join()), 100);\nconsole.log(results.length);\n```", "Що це надрукує?\n\n```js\nconst results = [];\n[30, 10, 20].forEach(async (ms) => {\n  await new Promise((r) => setTimeout(r, ms));\n  results.push(ms);\n});\nsetTimeout(() => console.log(results.join()), 100);\nconsole.log(results.length);\n```"),
+        [
+          L("`0`, then an empty line", "`0`, потім порожній рядок"),
+          L("`3`, then `30,10,20`", "`3`, потім `30,10,20`"),
+          L("`0`, then `10,20,30`", "`0`, потім `10,20,30`"),
+          L("`0`, then `30,10,20`", "`0`, потім `30,10,20`"),
+        ],
+        "c",
+      ),
+      q(
+        "a8",
+        L("What does this print?\n\n```js\nfunction* g() {\n  try {\n    yield 1;\n    yield 2;\n  } finally {\n    console.log(\"clean\");\n  }\n}\nfor (const x of g()) {\n  console.log(x);\n  break;\n}\n```", "Що це надрукує?\n\n```js\nfunction* g() {\n  try {\n    yield 1;\n    yield 2;\n  } finally {\n    console.log(\"clean\");\n  }\n}\nfor (const x of g()) {\n  console.log(x);\n  break;\n}\n```"),
+        [
+          L("`clean`, then `1`", "`clean`, потім `1`"),
+          L("`1 2 clean`", "`1 2 clean`"),
+          L("`1`", "`1`"),
+          L("`1`, then `clean`", "`1`, потім `clean`"),
+        ],
+        "d",
+      ),
+      q(
+        "a9",
+        L("What does this print?\n\n```js\nPromise.race([\n  new Promise((r) => setTimeout(r, 20, \"slow\")),\n  new Promise((_, rej) => setTimeout(rej, 5, \"fast error\")),\n]).then((v) => console.log(\"ok\", v)).catch((e) => console.log(\"bad\", e));\n```", "Що це надрукує?\n\n```js\nPromise.race([\n  new Promise((r) => setTimeout(r, 20, \"slow\")),\n  new Promise((_, rej) => setTimeout(rej, 5, \"fast error\")),\n]).then((v) => console.log(\"ok\", v)).catch((e) => console.log(\"bad\", e));\n```"),
+        [
+          L("`bad fast error`", "`bad fast error`"),
+          L("`bad fast error`, then `ok slow`", "`bad fast error`, потім `ok slow`"),
+          L("`ok slow`", "`ok slow`"),
+          L("Nothing", "Нічого"),
+        ],
+        "a",
+      ),
+      q(
+        "a10",
+        L("In which order?\n\n```js\nqueueMicrotask(() => console.log(1));\nnew Promise((r) => r()).then(() => console.log(2));\n(async () => { await undefined; console.log(3); })();\nsetTimeout(() => console.log(4));\nconsole.log(5);\n```", "У якому порядку?\n\n```js\nqueueMicrotask(() => console.log(1));\nnew Promise((r) => r()).then(() => console.log(2));\n(async () => { await undefined; console.log(3); })();\nsetTimeout(() => console.log(4));\nconsole.log(5);\n```"),
+        [
+          L("`5 1 2 3 4`", "`5 1 2 3 4`"),
+          L("`5 2 1 3 4`", "`5 2 1 3 4`"),
+          L("`5 3 1 2 4`", "`5 3 1 2 4`"),
+          L("`1 2 3 5 4`", "`1 2 3 5 4`"),
+        ],
+        "a",
+      ),
+    ]),
+  ],
+};

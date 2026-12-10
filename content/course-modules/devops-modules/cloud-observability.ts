@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { alertmanagerRouting } from "./extra-practices";
 import { configPractice, L, lecture, q, quiz, sqlPractice } from "./shared";
 
 export const cloudModule: ModuleDef = {
@@ -196,6 +197,7 @@ export const observabilityModule: ModuleDef = {
         ["annotations", "Each has a `summary` and a `runbook_url`", "Кожне має `summary` і `runbook_url`", { path: "groups.rules[alert=HighErrorRate].annotations.summary", re: "\\S" }, { path: "groups.rules[alert=SlowRequests].annotations.summary", re: "\\S" }, { path: "groups.rules[alert=HighErrorRate].annotations.runbook_url", re: "^https://" }, { path: "groups.rules[alert=SlowRequests].annotations.runbook_url", re: "^https://" }],
       ],
     }),
+    alertmanagerRouting,
     lecture("slo-alerting", L("SLOs, error budgets and alerts", "SLO, бюджет помилок і сповіщення")),
     sqlPractice({
       slug: "error-budget-sql",
