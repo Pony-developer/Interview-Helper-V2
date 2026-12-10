@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, and finally the platform itself: plug-ins, solutions, integrations and security.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, і насамкінець сама платформа: плагіни, рішення, інтеграції та безпека.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -66,6 +66,10 @@ export const paths: PathContent[] = [
       {
         en: "Work in Git like a team member: branches and pull requests, merge conflicts, rebase and undoing mistakes, and Git Flow releases and hotfixes of versioned Dynamics 365 solutions",
         uk: "Працювати в Git як учасник команди: гілки й pull request, конфлікти злиття, rebase і скасування помилок, релізи та hotfix версійних рішень Dynamics 365 за Git Flow",
+      },
+      {
+        en: "Automate delivery: build, test and deploy through CI/CD pipelines, run integrations in containers, and keep them monitored and secure in the cloud",
+        uk: "Автоматизувати доставку: збирати, тестувати й розгортати через конвеєри CI/CD, запускати інтеграції в контейнерах, стежити за ними та захищати їх у хмарі",
       },
     ],
     steps: [
@@ -112,6 +116,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "devops",
+        why: {
+          en: "Next, get your work to production. Start with CI/CD, Azure Pipelines and secrets: that is how solutions and plug-ins move from DEV to UAT and production without manual steps. Docker, Kubernetes, Terraform and monitoring matter most for the integrations and Azure services around Dynamics 365, and interviewers for Middle and Senior roles ask about them.",
+          uk: "Далі доставте свою роботу в продакшн. Почніть із CI/CD, Azure Pipelines і секретів: саме так рішення та плагіни переходять із DEV в UAT і продакшн без ручних кроків. Docker, Kubernetes, Terraform і моніторинг найпотрібніші для інтеграцій та сервісів Azure навколо Dynamics 365, і про них питають на співбесідах рівня Middle і Senior.",
+        },
+      },
+      {
         course: "dotnet-interview",
         why: {
           en: "Before the interview, check the .NET side end to end: the typical Junior, Middle and Senior questions on the CLR, memory, async, collections, ASP.NET Core, databases and distributed systems, with model answers, quizzes and the coding tasks interviewers actually give. It turns what you learned in the C# and database stages into confident spoken answers.",
@@ -126,6 +137,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql", "git"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "git", "ci-cd"],
   },
 ];
