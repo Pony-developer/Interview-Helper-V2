@@ -249,7 +249,7 @@ export const courses: CourseContent[] = [
       { en: "Power Automate cloud flows on Dataverse: triggers, solutions, error handling and limits", uk: "Хмарні потоки Power Automate на Dataverse: тригери, рішення, обробка помилок і ліміти" },
       { en: "Data migration: load order, keys, bulk APIs, bypassing logic and reconciliation", uk: "Міграція даних: порядок завантаження, ключі, масові API, обхід логіки та звірка" },
       { en: "Diagnostics, query performance and optimistic concurrency", uk: "Діагностика, продуктивність запитів і оптимістична конкурентність" },
-      { en: "CRM emulator: 120 hands-on tasks with records, customization, FetchXML, plug-ins, form scripts, the Web API, security roles, support tickets and live interview tasks", uk: "Емулятор CRM: 120 практичних завдань із записами, налаштуванням, FetchXML, плагінами, скриптами форм, Web API, ролями безпеки, тікетами підтримки та живими завданнями співбесід" },
+      { en: "CRM emulator: 149 hands-on tasks with records, customization, FetchXML, plug-ins, form scripts, the Web API, security roles, support tickets, katas, sales and service projects and live interview tasks", uk: "Емулятор CRM: 149 практичних завдань із записами, налаштуванням, FetchXML, плагінами, скриптами форм, Web API, ролями безпеки, тікетами підтримки, вправами, проєктами продажів і підтримки та живими завданнями співбесід" },
       { en: "Interview preparation: common questions and design scenarios", uk: "Підготовка до співбесіди: типові питання та задачі на проєктування" },
     ],
   },

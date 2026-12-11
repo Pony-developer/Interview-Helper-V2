@@ -1,0 +1,1 @@
+It's the last week of the quarter. Find, with one `GET`, the **open** deals that should close **before 1 April 2026**. There is one: `Litware: pilot` (`0bb00000-0000-4000-8000-000000000003`). Put it **On Hold** (`statuscode` 2) and move its close date to 30 June 2026, in one `PATCH`.

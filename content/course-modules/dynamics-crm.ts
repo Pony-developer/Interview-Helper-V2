@@ -13,7 +13,9 @@ import { jsBasicsModule } from "./dynamics-crm-modules/js-basics";
 import { dataMigrationModule } from "./dynamics-crm-modules/data-migration";
 import { diagnosticsModule } from "./dynamics-crm-modules/diagnostics";
 import { emulatorAppModule, emulatorMakerModule } from "./dynamics-crm-modules/emulator-app";
+import { emulatorAsyncModule } from "./dynamics-crm-modules/emulator-async";
 import { emulatorClientModule } from "./dynamics-crm-modules/emulator-client";
+import { emulatorCodeReadingModule } from "./dynamics-crm-modules/emulator-code-reading";
 import { emulatorFetchModule } from "./dynamics-crm-modules/emulator-fetch";
 import { emulatorFinalModule } from "./dynamics-crm-modules/emulator-final";
 import { emulatorGymClientModule } from "./dynamics-crm-modules/emulator-gym-client";
@@ -21,7 +23,9 @@ import { emulatorGymDataModule } from "./dynamics-crm-modules/emulator-gym-data"
 import { emulatorGymFetchModule } from "./dynamics-crm-modules/emulator-gym-fetch";
 import { emulatorGymPluginsModule } from "./dynamics-crm-modules/emulator-gym-plugins";
 import { emulatorInterviewModule } from "./dynamics-crm-modules/emulator-interview";
+import { emulatorKatasModule } from "./dynamics-crm-modules/emulator-katas";
 import { emulatorPluginsModule } from "./dynamics-crm-modules/emulator-plugins";
+import { emulatorSalesProjectModule, emulatorServiceProjectModule } from "./dynamics-crm-modules/emulator-projects";
 import { emulatorSecurityModule } from "./dynamics-crm-modules/emulator-security";
 import { emulatorTicketsModule } from "./dynamics-crm-modules/emulator-tickets";
 import { emulatorWebApiModule } from "./dynamics-crm-modules/emulator-web-api";
@@ -67,6 +71,7 @@ export const dynamicsCrmModules: ModuleDef[] = [
   pluginQualityModule,
   emulatorPluginsModule,
   emulatorGymPluginsModule,
+  emulatorAsyncModule,
   extensibilityModule,
   powerAutomateModule,
   dataMigrationModule,
@@ -85,7 +90,11 @@ export const dynamicsCrmModules: ModuleDef[] = [
   emulatorSecurityModule,
   diagnosticsModule,
   emulatorTicketsModule,
+  emulatorKatasModule,
+  emulatorSalesProjectModule,
+  emulatorServiceProjectModule,
   emulatorFinalModule,
   interviewModule,
   emulatorInterviewModule,
+  emulatorCodeReadingModule,
 ];

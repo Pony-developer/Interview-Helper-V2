@@ -1,0 +1,1 @@
+Management wants to see the pipeline by rating. For **open** opportunities, grouped by rating (`opportunityratingcode`): the rating, the total estimated value and the number of deals, sorted by rating.
