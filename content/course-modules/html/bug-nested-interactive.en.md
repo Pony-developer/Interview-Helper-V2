@@ -1,0 +1,1 @@
+A button inside a link, a link inside a link, a paragraph inside a heading. The card must consist of a heading with a link to `/mars`, a paragraph, and beside them a button `Like` and a link `Olena` to `/olena`.

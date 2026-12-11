@@ -1,0 +1,1 @@
+“A colleague sent this for review. Fix everything you'd comment on.” The menu: a list of links, the current page `Home` is marked for screen readers, too; the search: a label, the right type, the right way of sending; the cards: articles with real headings, a working button, meaningful `alt`; no inline styles.

@@ -1,0 +1,1 @@
+The footer of a site: the contacts of the company in the special element (email `hello@spaceclub.ua`, clickable), navigation called `Footer` with a list of `Terms` (`/terms`) and `Privacy` (`/privacy`), small print `© 2026 Space Club`.

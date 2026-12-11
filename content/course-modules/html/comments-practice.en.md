@@ -1,0 +1,1 @@
+The old price is still on the page. Don't delete it: the sale ends in a week. **Comment it out**, so that it's in the code but not on the page. Above the heading, add a comment for your colleagues: any text that mentions `TODO`.

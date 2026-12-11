@@ -1,0 +1,1 @@
+A login form to `/login`: `Email` (`email`) and `Password` (`password`), both required and known to password managers; a checkbox `Remember me` (`remember`), chosen; a button `Log in`; a link `Forgot your password?` to `/reset`.

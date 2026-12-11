@@ -1,0 +1,1 @@
+Шапка сайту Power Pages із Liquid: якщо є `user`, показати `Hello, …!` з екранованим `user.fullname` і посилання `Sign out` на `/Account/Login/LogOff`; інакше — посилання `Sign in` на `/SignIn`. Усе — в `<header>`, після логотипа з посиланням на головну (`/logo.svg`, alt `Contoso, home page`).

@@ -1,0 +1,1 @@
+Sales by month in the `viewBox` `0 0 300 100`: a `polyline` through the points (0, 80), (100, 60), (200, 70), (300, 20), not filled, `teal`, 3 thick. On each point a circle of radius 4 with a tip in `<title>`: `20`, `40`, `30`, `80`. The name of the chart is `Sales grew to 80`.

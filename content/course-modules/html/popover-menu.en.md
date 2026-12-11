@@ -1,0 +1,1 @@
+Without JavaScript: the button `Profile` opens a menu with the links `Settings` (`/settings`) and `Log out` (`/logout`) in a list. It must close by a click outside. Inside is also a button `Close`, which only closes it.

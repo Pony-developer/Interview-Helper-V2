@@ -1,0 +1,1 @@
+A moderator reads a comment and presses one of three buttons; the server must learn which: `decision` is `approve`, `reject` or `spam`. The form goes to `/moderate`, POST, with the hidden `comment` = `42`. Enter must never mean "spam" by accident: the first one is `Approve`. `Reject` needs a reason, so there's a required field `reason`; the other two buttons skip the check.

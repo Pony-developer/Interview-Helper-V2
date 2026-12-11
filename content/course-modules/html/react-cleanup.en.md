@@ -1,0 +1,1 @@
+A developer wrote a component out of `div`s. This is the HTML it produced. Rewrite it as it should be: a form that works with Enter, a list, real buttons; the state "loading" must be heard. No `div` at all.

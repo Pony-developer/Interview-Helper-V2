@@ -1,0 +1,1 @@
+A hamburger menu. Right now the button says "three bars" and doesn't say whether the menu is open. Give it the name `Menu`, the state "closed" and the connection with the list. The list must be hidden until a script opens it.

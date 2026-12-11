@@ -1,0 +1,1 @@
+At the end of the article, the author left contacts. Mark them up with the special element; inside it the name is `<strong>`, the lines are separated by breaks. The date of publication is in `<time>`, and the sentence about the copyright is small print with the `©` character.

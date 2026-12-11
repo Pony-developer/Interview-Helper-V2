@@ -1,0 +1,1 @@
+Нотатка дизайнера: *«Card: Fixed 340, Auto layout vertical, gap 12, padding 24, radius 20. Shadow: X 0, Y 10, Blur 30, Spread −5, чорний 25%. Title: 22 / 28, bold. Text: 16 / 24, #555555. Tag: Hug, padding 4 × 12, radius 100, fill #E0F2F1, uppercase, letter spacing 5%.»*

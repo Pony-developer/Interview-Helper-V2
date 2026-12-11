@@ -1,0 +1,1 @@
+Pages 1, 2, 3 and the link `Next` (it leads to `?page=3`). The person is on the second page. It's navigation with the name `Pages` and a list. Addresses: `?page=1` and so on. The current page is also a link, marked as current.

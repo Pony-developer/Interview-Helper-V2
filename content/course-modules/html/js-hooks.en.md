@@ -1,0 +1,1 @@
+A to-do list works with inline handlers. Prepare the markup for the file `todo.js` (it's already connected): remove all the handlers, the buttons get `data-action` with the values `add`, `done` and `delete`, the list gets the id `todos`, and the task gets `data-id="7"`. The field needs a name that a script and a screen reader can use: `name="task"` and a label.

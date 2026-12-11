@@ -1,0 +1,1 @@
+The heavy GIF `waves.gif` (12 MB) was recoded into `waves.mp4` (900 KB). Replace it: it must play by itself, silently, in a circle, and not open full screen on a phone. Keep the description for those who can't see it in `aria-label`.

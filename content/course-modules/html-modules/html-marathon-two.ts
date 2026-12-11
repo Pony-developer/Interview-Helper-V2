@@ -1,0 +1,493 @@
+import type { ModuleDef } from "../types";
+import { L, lecture, q, quiz } from "./shared";
+
+export const htmlMarathonTwoModule: ModuleDef = {
+  slug: "html-marathon-two",
+  title: L("Quiz marathon: part two", "Марафон квізів: частина друга"),
+  slides: [
+    lecture("html-history", L("A short history of HTML", "Коротка історія HTML")),
+    quiz("marathon-spot", L("Quiz: Spot the mistake", "Квіз: Знайдіть помилку"), [
+      q(
+        "1",
+        L("What's wrong?\n\n```html\n<label for=\"mail\">Email</label>\n<input name=\"mail\" type=\"email\">\n```", "Що не так?\n\n```html\n<label for=\"mail\">Email</label>\n<input name=\"mail\" type=\"email\">\n```"),
+        [
+          L("`<label>` can't be outside a form", "`<label>` не може бути поза формою"),
+          L("The field has no `id=\"mail\"`", "У поля немає `id=\"mail\"`"),
+          L("`type=\"mail\"` is needed", "Потрібен `type=\"mail\"`"),
+          L("The label must be after the field", "Підпис має бути після поля"),
+        ],
+        "b",
+      ),
+      q(
+        "2",
+        L("What's wrong?\n\n```html\n<ul>\n  <a href=\"/\"><li>Home</li></a>\n</ul>\n```", "Що не так?\n\n```html\n<ul>\n  <a href=\"/\"><li>Home</li></a>\n</ul>\n```"),
+        [
+          L("Only `<li>` may be inside `<ul>`", "В `<ul>` може бути лише `<li>`"),
+          L("`<ol>` is needed", "Потрібен `<ol>`"),
+          L("`<li>` can't hold text", "`<li>` не може містити тексту"),
+          L("`href` is wrong", "Неправильний `href`"),
+        ],
+        "a",
+      ),
+      q(
+        "3",
+        L("What's wrong?\n\n```html\n<button type=\"button\" role=\"button\" aria-label=\"Save\">Save</button>\n```", "Що не так?\n\n```html\n<button type=\"button\" role=\"button\" aria-label=\"Save\">Save</button>\n```"),
+        [
+          L("`type=\"submit\"` is needed", "Потрібен `type=\"submit\"`"),
+          L("A button can't have text", "Кнопка не може мати тексту"),
+          L("The role and the label are superfluous", "Роль і підпис зайві"),
+          L("`aria-label` must be in Ukrainian", "`aria-label` має бути українською"),
+        ],
+        "c",
+      ),
+      q(
+        "4",
+        L("What's wrong?\n\n```html\n<img src=\"chart.png\" alt=\"chart.png\">\n```", "Що не так?\n\n```html\n<img src=\"chart.png\" alt=\"chart.png\">\n```"),
+        [
+          L("`title` is missing", "Бракує `title`"),
+          L("`alt` must be empty", "`alt` має бути порожнім"),
+          L("`alt` must say what the chart shows", "`alt` має казати, що показує графік"),
+          L("PNG is obsolete", "PNG застарів"),
+        ],
+        "c",
+      ),
+      q(
+        "5",
+        L("What's wrong?\n\n```html\n<video src=\"film.mp4\"></video>\n```", "Що не так?\n\n```html\n<video src=\"film.mp4\"></video>\n```"),
+        [
+          L("`alt` is missing", "Бракує `alt`"),
+          L("`<video>` must be in `<figure>`", "`<video>` має бути у `<figure>`"),
+          L("MP4 isn't supported", "MP4 не підтримується"),
+          L("Without `controls` nobody can start it", "Без `controls` його ніхто не запустить"),
+        ],
+        "d",
+      ),
+      q(
+        "6",
+        L("What's wrong?\n\n```html\n<input type=\"number\" name=\"card\" maxlength=\"16\">\n```", "Що не так?\n\n```html\n<input type=\"number\" name=\"card\" maxlength=\"16\">\n```"),
+        [
+          L("`name` is wrong", "Неправильний `name`"),
+          L("A card number isn't an amount", "Номер картки — не кількість"),
+          L("`<input>` must be closed", "`<input>` треба закрити"),
+          L("`maxlength` doesn't work for `number`", "`maxlength` не діє для `number`"),
+        ],
+        ["b", "d"],
+      ),
+      q(
+        "7",
+        L("What's wrong?\n\n```html\n<nav><h1>Menu</h1><ul>…</ul></nav>\n<main><h1>Tents</h1></main>\n```", "Що не так?\n\n```html\n<nav><h1>Menu</h1><ul>…</ul></nav>\n<main><h1>Tents</h1></main>\n```"),
+        [
+          L("`<nav>` can't have headings", "`<nav>` не може мати заголовків"),
+          L("The menu isn't what the page is about: one `h1` is needed", "Меню — не те, про що сторінка: потрібен один `h1`"),
+          L("`<main>` must be first", "`<main>` має бути першим"),
+          L("Nothing", "Нічого"),
+        ],
+        "b",
+      ),
+      q(
+        "8",
+        L("What's wrong?\n\n```html\n<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td colspan=\"2\">Olena</td><td>30</td></tr>\n</table>\n```", "Що не так?\n\n```html\n<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td colspan=\"2\">Olena</td><td>30</td></tr>\n</table>\n```"),
+        [
+          L("The second row has three columns instead of two", "У другому рядку три колонки замість двох"),
+          L("`<tbody>` is obligatory", "`<tbody>` обов'язковий"),
+          L("`colspan` works only in `<thead>`", "`colspan` діє лише в `<thead>`"),
+          L("`<th>` can't be in `<tr>`", "`<th>` не може бути в `<tr>`"),
+        ],
+        "a",
+      ),
+      q(
+        "9",
+        L("What's wrong?\n\n```html\n<a href=\"/delete?id=7\">Delete</a>\n```", "Що не так?\n\n```html\n<a href=\"/delete?id=7\">Delete</a>\n```"),
+        [
+          L("The address is too short", "Адреса закоротка"),
+          L("A GET link mustn't change data: a robot can follow it", "Посилання з GET не має змінювати дані: за ним може перейти робот"),
+          L("`id` can't be in an address", "`id` не може бути в адресі"),
+          L("`rel=\"delete\"` is missing", "Бракує `rel=\"delete\"`"),
+        ],
+        "b",
+      ),
+      q(
+        "10",
+        L("What's wrong?\n\n```html\n<iframe src=\"/report\"></iframe>\n```", "Що не так?\n\n```html\n<iframe src=\"/report\"></iframe>\n```"),
+        [
+          L("`src` must be absolute", "`src` має бути абсолютним"),
+          L("`<iframe>` is obsolete", "`<iframe>` застарів"),
+          L("The frame has no `title`", "Фрейм не має `title`"),
+          L("`sandbox` is obligatory", "`sandbox` обов'язковий"),
+        ],
+        "c",
+      ),
+    ]),
+    quiz("marathon-forms-two", L("Quiz: Forms in depth", "Квіз: Форми вглиб"), [
+      q(
+        "1",
+        L("Which of these values will be sent by `<input type=\"date\">` with May 12, 2026?", "Яке значення надішле `<input type=\"date\">` із 12 травня 2026?"),
+        [
+          L("`05/12/26`", "`05/12/26`"),
+          L("`1778544000`", "`1778544000`"),
+          L("`12.05.2026`", "`12.05.2026`"),
+          L("`2026-05-12`", "`2026-05-12`"),
+        ],
+        "d",
+      ),
+      q(
+        "2",
+        L("What does `<input pattern=\"\\d+\">` do with an empty value?", "Що зробить `<input pattern=\"\\d+\">` із порожнім значенням?"),
+        [
+          L("Puts a zero", "Поставить нуль"),
+          L("Depends on the browser", "Залежить від браузера"),
+          L("Lets it through", "Пропустить"),
+          L("Blocks it", "Не пропустить"),
+        ],
+        "c",
+      ),
+      q(
+        "3",
+        L("`<select multiple name=\"x\">` with two options chosen sends…", "`<select multiple name=\"x\">` із двома вибраними надішле…"),
+        [
+          L("`x=a,b`", "`x=a,b`"),
+          L("`x=b`", "`x=b`"),
+          L("`x[]=a,b`", "`x[]=a,b`"),
+          L("`x=a&x=b`", "`x=a&x=b`"),
+        ],
+        "d",
+      ),
+      q(
+        "4",
+        L("A form without `action` is sent…", "Форма без `action` надсилається…"),
+        [
+          L("nowhere", "нікуди"),
+          L("to the home page", "на головну"),
+          L("to the current page", "на поточну сторінку"),
+          L("by email", "поштою"),
+        ],
+        "c",
+      ),
+      q(
+        "5",
+        L("Which elements can be connected with a `<label>`?", "Які елементи можна пов'язати з `<label>`?"),
+        [
+          L("`<meter>`", "`<meter>`"),
+          L("`<textarea>`", "`<textarea>`"),
+          L("`<select>`", "`<select>`"),
+          L("`<p>`", "`<p>`"),
+        ],
+        ["a", "b", "c"],
+      ),
+      q(
+        "6",
+        L("What does `enctype=\"multipart/form-data\"` change?", "Що змінює `enctype=\"multipart/form-data\"`?"),
+        [
+          L("The language of the form", "Мову форми"),
+          L("The speed", "Швидкість"),
+          L("The way data are packed, so that files can be sent", "Спосіб пакування даних, щоб можна було надсилати файли"),
+          L("The encryption", "Шифрування"),
+        ],
+        "c",
+      ),
+      q(
+        "7",
+        L("How do you tell the browser that a field is for a one-time code?", "Як підказати браузеру, що це одноразовий код?"),
+        [
+          L("`autofill=\"none\"`", "`autofill=\"none\"`"),
+          L("`type=\"password\"`", "`type=\"password\"`"),
+          L("`autocomplete=\"one-time-code\"`", "`autocomplete=\"one-time-code\"`"),
+          L("`autocomplete=\"current-password\"`", "`autocomplete=\"current-password\"`"),
+        ],
+        "c",
+      ),
+      q(
+        "8",
+        L("`minlength=\"5\"` on an empty optional field…", "`minlength=\"5\"` на порожньому необов'язковому полі…"),
+        [
+          L("is an error", "помилка"),
+          L("blocks the form", "блокує форму"),
+          L("fills it with spaces", "заповнює пробілами"),
+          L("doesn't interfere", "не заважає"),
+        ],
+        "d",
+      ),
+      q(
+        "9",
+        L("What does `<button form=\"a\" formaction=\"/b\">` do?", "Що робить `<button form=\"a\" formaction=\"/b\">`?"),
+        [
+          L("Nothing: the attributes conflict", "Нічого: атрибути суперечать"),
+          L("Opens `/b` without sending", "Відкриває `/b` без надсилання"),
+          L("Sends two forms", "Надсилає дві форми"),
+          L("Sends the form with the id `a` to the address `/b`", "Надсилає форму з id `a` на адресу `/b`"),
+        ],
+        "d",
+      ),
+      q(
+        "10",
+        L("Why should the \"Send\" button not be switched off until the form is valid?", "Чому не варто вимикати кнопку «Надіслати», доки форма неправильна?"),
+        [
+          L("It's technically impossible", "Технічно неможливо"),
+          L("The button loses its name", "Кнопка втрачає назву"),
+          L("The person doesn't understand what's wrong", "Людина не розуміє, що не так"),
+          L("It's slow", "Це повільно"),
+        ],
+        "c",
+      ),
+    ]),
+    quiz("marathon-a11y-two", L("Quiz: Accessibility in depth", "Квіз: Доступність углиб"), [
+      q(
+        "1",
+        L("An icon `✓` means “yes” in a table. What's needed?", "Піктограма `✓` у таблиці означає «так». Що потрібно?"),
+        [
+          L("`alt=\"✓\"`", "`alt=\"✓\"`"),
+          L("`title=\"✓\"`", "`title=\"✓\"`"),
+          L("Nothing", "Нічого"),
+          L("A text alternative: `role=\"img\" aria-label=\"Yes\"`", "Текстова заміна: `role=\"img\" aria-label=\"Yes\"`"),
+        ],
+        "d",
+      ),
+      q(
+        "2",
+        L("What contrast must ordinary text have at the AA level?", "Який контраст має бути у звичайного тексту на рівні AA?"),
+        [
+          L("3 : 1", "3 : 1"),
+          L("2 : 1", "2 : 1"),
+          L("10 : 1", "10 : 1"),
+          L("4.5 : 1", "4.5 : 1"),
+        ],
+        "d",
+      ),
+      q(
+        "3",
+        L("Who uses Tab?", "Хто користується Tab?"),
+        [
+          L("Screen reader users", "Користувачі екранних читачів"),
+          L("Those who can't hold a mouse", "Ті, хто не може тримати мишу"),
+          L("Experienced users who are in a hurry", "Досвідчені користувачі, які поспішають"),
+          L("Nobody on computers", "На комп'ютерах ніхто"),
+        ],
+        ["a", "b", "c"],
+      ),
+      q(
+        "4",
+        L("`outline: none` on all the buttons. What's the harm?", "`outline: none` на всіх кнопках. У чому шкода?"),
+        [
+          L("The buttons vanish", "Кнопки зникають"),
+          L("The focus can't be seen", "Фокус не видно"),
+          L("The buttons can't be pressed", "Кнопки не натискаються"),
+          L("None", "Жодної"),
+        ],
+        "b",
+      ),
+      q(
+        "5",
+        L("What does a person hear?\n\n```html\n<button aria-label=\"Close\">Save</button>\n```", "Що почує людина?\n\n```html\n<button aria-label=\"Close\">Save</button>\n```"),
+        [
+          L("Nothing", "Нічого"),
+          L("“Save, button”", "«Save, кнопка»"),
+          L("“Close, button”", "«Close, кнопка»"),
+          L("“Close Save”", "«Close Save»"),
+        ],
+        "c",
+      ),
+      q(
+        "6",
+        L("What's `aria-live=\"polite\"` for?", "Для чого `aria-live=\"polite\"`?"),
+        [
+          L("Asks for permission", "Просить дозволу"),
+          L("Makes the voice quieter", "Робить голос тихішим"),
+          L("Reloads the block", "Перезавантажує блок"),
+          L("Reads changes aloud when the person pauses", "Озвучує зміни, коли людина робить паузу"),
+        ],
+        "d",
+      ),
+      q(
+        "7",
+        L("The order in the code is A, B, C, and CSS shows C, B, A. In what order will Tab go?", "У коді порядок A, B, C, а CSS показує C, B, A. У якому порядку піде Tab?"),
+        [
+          L("C, B, A", "C, B, A"),
+          L("Only A", "Лише A"),
+          L("A, B, C", "A, B, C"),
+          L("At random", "Випадково"),
+        ],
+        "c",
+      ),
+      q(
+        "8",
+        L("Why does a page need `lang`?", "Навіщо сторінці `lang`?"),
+        [
+          L("A screen reader chooses the pronunciation", "Екранний читач вибирає вимову"),
+          L("For the fonts", "Для шрифтів"),
+          L("For the encoding", "Для кодування"),
+          L("For the doctype", "Для doctype"),
+        ],
+        "a",
+      ),
+      q(
+        "9",
+        L("What's better than a `<div role=\"dialog\">`?", "Що краще за `<div role=\"dialog\">`?"),
+        [
+          L("`<dialog>`", "`<dialog>`"),
+          L("`<details>`", "`<details>`"),
+          L("`<iframe>`", "`<iframe>`"),
+          L("`<section role=\"dialog\">`", "`<section role=\"dialog\">`"),
+        ],
+        "a",
+      ),
+    ]),
+    quiz("marathon-speed-security", L("Quiz: Speed and security", "Квіз: Швидкість і безпека"), [
+      q(
+        "1",
+        L("What will load first?\n\n```html\n<img src=\"a.jpg\" loading=\"lazy\">\n<img src=\"b.jpg\" fetchpriority=\"high\">\n<img src=\"c.jpg\">\n```", "Що завантажиться першим?\n\n```html\n<img src=\"a.jpg\" loading=\"lazy\">\n<img src=\"b.jpg\" fetchpriority=\"high\">\n<img src=\"c.jpg\">\n```"),
+        [
+          L("All at once", "Усі водночас"),
+          L("`b.jpg`", "`b.jpg`"),
+          L("`a.jpg`", "`a.jpg`"),
+          L("`c.jpg`", "`c.jpg`"),
+        ],
+        "b",
+      ),
+      q(
+        "2",
+        L("A font preloaded without `crossorigin` is…", "Шрифт, передзавантажений без `crossorigin`,…"),
+        [
+          L("downloaded faster", "завантажиться швидше"),
+          L("downloaded later", "завантажиться пізніше"),
+          L("downloaded twice", "завантажиться двічі"),
+          L("not downloaded at all", "не завантажиться взагалі"),
+        ],
+        "c",
+      ),
+      q(
+        "3",
+        L("What's faster for the first screen?", "Що швидше для першого екрана?"),
+        [
+          L("HTML from the server", "HTML із сервера"),
+          L("HTML drawn by JavaScript", "HTML, намальований JavaScript"),
+          L("No difference", "Різниці немає"),
+          L("HTML inside an `<iframe>`", "HTML в `<iframe>`"),
+        ],
+        "a",
+      ),
+      q(
+        "4",
+        L("Where does `frame-ancestors` in CSP not work?", "Де не діє `frame-ancestors` у CSP?"),
+        [
+          L("On HTTPS", "На HTTPS"),
+          L("In `<meta>`: only in an HTTP header", "У `<meta>`: лише в HTTP-заголовку"),
+          L("In Chrome", "У Chrome"),
+          L("On phones", "На телефонах"),
+        ],
+        "b",
+      ),
+      q(
+        "5",
+        L("Which `sandbox` is dangerous for your own page in a frame?", "Який `sandbox` небезпечний для власної сторінки у фреймі?"),
+        [
+          L("`allow-forms`", "`allow-forms`"),
+          L("An empty one", "Порожній"),
+          L("`allow-scripts allow-same-origin`", "`allow-scripts allow-same-origin`"),
+          L("`allow-popups`", "`allow-popups`"),
+        ],
+        "c",
+      ),
+      q(
+        "6",
+        L("A key of an API is written in `data-key`. Who can see it?", "Ключ API записано в `data-key`. Хто його побачить?"),
+        [
+          L("Nobody", "Ніхто"),
+          L("Only those who are logged in", "Лише ті, хто увійшов"),
+          L("Only the administrator", "Лише адміністратор"),
+          L("Every visitor", "Кожен відвідувач"),
+        ],
+        "d",
+      ),
+      q(
+        "7",
+        L("What will escaping do with `<`?", "Що зробить екранування з `<`?"),
+        [
+          L("Leave it", "Лишить"),
+          L("Turn it into `&lt;`", "Перетворить на `&lt;`"),
+          L("Turn it into `\\<`", "Перетворить на `\\<`"),
+          L("Delete it", "Видалить"),
+        ],
+        "b",
+      ),
+      q(
+        "8",
+        L("What saves from the page jumping when a picture loads?", "Що рятує від стрибка сторінки, коли завантажується картинка?"),
+        [
+          L("`alt`", "`alt`"),
+          L("`decoding=\"async\"`", "`decoding=\"async\"`"),
+          L("`loading=\"lazy\"`", "`loading=\"lazy\"`"),
+          L("`width` and `height`", "`width` і `height`"),
+        ],
+        "d",
+      ),
+      q(
+        "9",
+        L("What is `preconnect` for?", "Для чого `preconnect`?"),
+        [
+          L("To check the internet", "Щоб перевірити інтернет"),
+          L("To connect with a server beforehand", "Щоб заздалегідь з'єднатися із сервером"),
+          L("To download a file", "Щоб завантажити файл"),
+          L("To log in", "Щоб увійти"),
+        ],
+        "b",
+      ),
+    ]),
+    quiz("marathon-history", L("Quiz: History and standards", "Квіз: Історія та стандарти"), [
+      q(
+        "1",
+        L("Who invented HTML?", "Хто вигадав HTML?"),
+        [
+          L("Larry Page", "Ларрі Пейдж"),
+          L("Brendan Eich", "Брендан Айк"),
+          L("Tim Berners-Lee", "Тім Бернерс-Лі"),
+          L("Bill Gates", "Білл Гейтс"),
+        ],
+        "c",
+      ),
+      q(
+        "2",
+        L("Why did XHTML lose?", "Чому XHTML програв?"),
+        [
+          L("It had no pictures", "У ньому не було картинок"),
+          L("It cost money", "Він коштував грошей"),
+          L("One mistake stopped the whole page from being shown", "Через одну помилку не показувалася вся сторінка"),
+          L("It was slower", "Він був повільніший"),
+        ],
+        "c",
+      ),
+      q(
+        "3",
+        L("Why aren't old tags removed from browsers?", "Чому старі теги не вилучають із браузерів?"),
+        [
+          L("It's technically impossible", "Це технічно неможливо"),
+          L("They're popular", "Вони популярні"),
+          L("They're too short", "Вони закороткі"),
+          L("So as not to break old pages", "Щоб не зламати старі сторінки"),
+        ],
+        "d",
+      ),
+      q(
+        "4",
+        L("Which tags did HTML5 add?", "Які теги додав HTML5?"),
+        [
+          L("`<form>`", "`<form>`"),
+          L("`<video>`", "`<video>`"),
+          L("`<table>`", "`<table>`"),
+          L("`<article>`", "`<article>`"),
+        ],
+        ["b", "d"],
+      ),
+      q(
+        "5",
+        L("What does “living standard” mean?", "Що означає «living standard»?"),
+        [
+          L("It's still a draft", "Це досі чернетка"),
+          L("It's written by living people", "Його пишуть живі люди"),
+          L("It's changed once in ten years", "Змінюється раз на десять років"),
+          L("It's updated continuously, with no versions", "Оновлюється безперервно, без версій"),
+        ],
+        "d",
+      ),
+    ]),
+  ],
+};

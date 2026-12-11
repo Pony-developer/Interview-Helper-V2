@@ -1,0 +1,1 @@
+A cookie dialog that isn't modal: the name is the heading `Cookies`, the description is the paragraph. Two equal buttons: `Reject` and `Accept`. A link to `/privacy` with a clear text. No box ticked in advance.

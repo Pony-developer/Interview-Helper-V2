@@ -1,0 +1,1 @@
+Filters whose result can be shared by a link: the form goes to `/tents` with GET and lies in a search landmark. `Price from` (`min`) and `to` (`max`), not negative; `Color` (`color`): a list with `Any` (empty), `Green` (`green`), `Orange` (`orange`); `In stock` (`stock`, value `1`) is chosen. A button `Show` and a link `Reset` to `/tents` (a link, not `type="reset"`).

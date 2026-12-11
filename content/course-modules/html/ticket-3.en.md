@@ -1,0 +1,1 @@
+A complaint from the marketing department: “The page isn't found in search, and in Telegram the link has no picture.” Find four causes: the page is closed from robots; the title is the same as on all the pages; the menu isn't links; the card's picture has a wrong address. The address of the site is `https://spaceclub.ua`, the page is about `Boots`, the menu leads to `/tents`.

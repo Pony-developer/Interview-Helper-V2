@@ -1,0 +1,1 @@
+The header of a Power Pages site with Liquid: if there's a `user`, show `Hello, …!` with the escaped `user.fullname` and a link `Sign out` to `/Account/Login/LogOff`; otherwise, a link `Sign in` to `/SignIn`. All of it is in `<header>`, after a logo linked to the home page (`/logo.svg`, alt `Contoso, home page`).

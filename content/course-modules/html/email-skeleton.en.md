@@ -1,0 +1,1 @@
+Make the frame of an email: a full-width table, inside it centered a table 600 wide, in it a cell with a padding of 24px and the text `Your order is on its way`. Both tables are only for layout. At the beginning is a hidden preheader `Arrives on Friday`.

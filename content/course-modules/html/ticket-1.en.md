@@ -1,0 +1,1 @@
+A complaint: “I press the eye to see the password, and the page reloads. I press Enter, and nothing is sent.” The form must be sent with Enter and by `Log in`; the eye (called `Show password`) must do nothing by itself.

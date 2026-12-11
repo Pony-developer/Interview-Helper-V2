@@ -1,0 +1,1 @@
+Someone decided that the more ARIA, the better. Remove everything that's unnecessary or harmful; not a single `role` and `aria-label` must be left. The list of links must again be a list, and the heading a heading. The link in the footer must be accessible to everyone.

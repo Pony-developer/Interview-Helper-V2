@@ -1,0 +1,1 @@
+The search found nothing. Show it: a heading `Nothing found`, a paragraph with the query `<tent>` (the person typed it with angle brackets!) in `<mark>`, and a button-like link `Show all tents` to `/tents`. Everything is in a block that's announced politely.

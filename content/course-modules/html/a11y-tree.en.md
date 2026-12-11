@@ -1,0 +1,1 @@
+Folders: `Documents` (expanded, inside `CV` and `Photos`), and `Music` (collapsed). Roles: `tree` (called `Files`), `treeitem`, `group` for the inner list. Only one item is in the Tab order: the first one (a roving tabindex).

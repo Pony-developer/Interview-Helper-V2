@@ -4,8 +4,10 @@ import { ArrowDown, ArrowUp, ExternalLink, Play, Plus, Trash2, X } from "lucide-
 import { useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
-import { CSHARP_STARTER, emptyLoc, GIT_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { CSHARP_STARTER, CSS_STARTER, emptyLoc, GIT_STARTER, HTML_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
 import { parseSpec, runConfigChecks } from "@/lib/config-check";
+import { parseCssSpec, runCssChecks } from "@/lib/css-check";
+import { parseHtmlSpec, runHtmlChecks } from "@/lib/html-check";
 import { runGitPractice } from "@/lib/git-sim";
 import { runJsInBrowser } from "@/lib/runner/js-client";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
@@ -191,6 +193,46 @@ export function SlideEditor({
           : { tone: "ok", text: "The solution passes every check. Expected result filled in." },
       );
     }
+    if (s.language === "css") {
+      const spec = parseCssSpec(s.setup);
+      if (!spec) {
+        setRunning(false);
+        return setRunNote({ tone: "error", text: "The checklist isn't valid JSON: it needs html and checks (id, label.en, label.uk, rules)." });
+      }
+      try {
+        const run = await runCssChecks(spec, s.solution);
+        if (!run.ok) return setRunNote({ tone: "error", text: run.error === "braces" ? "The curly braces of the solution don't match." : "A comment in the solution is never closed." });
+        set("expectedOutput", run.output);
+        const failed = run.results.filter((r) => !r.ok);
+        return setRunNote(
+          failed.length
+            ? { tone: "error", text: `Filled in, but the solution fails these checks:\n${failed.map((r) => `${r.id}: ${r.label.en}`).join("\n")}` }
+            : { tone: "ok", text: "The solution passes every check. Expected result filled in." },
+        );
+      } catch (e) {
+        return setRunNote({ tone: "error", text: `A rule can't be read: ${e instanceof Error ? e.message : String(e)}` });
+      } finally {
+        setRunning(false);
+      }
+    }
+    if (s.language === "html") {
+      setRunning(false);
+      const spec = parseHtmlSpec(s.setup);
+      if (!spec) return setRunNote({ tone: "error", text: "The checklist isn't valid JSON: it needs checks (id, label.en, label.uk, rules)." });
+      try {
+        const run = runHtmlChecks(spec, s.solution);
+        if (!run.ok) return setRunNote({ tone: "error", text: `The solution isn't valid HTML: ${JSON.stringify(run.problem)}` });
+        set("expectedOutput", run.output);
+        const failed = run.results.filter((r) => !r.ok);
+        return setRunNote(
+          failed.length
+            ? { tone: "error", text: `Filled in, but the solution fails these checks:\n${failed.map((r) => `${r.id}: ${r.label.en}`).join("\n")}` }
+            : { tone: "ok", text: "The solution passes every check. Expected result filled in." },
+        );
+      } catch (e) {
+        return setRunNote({ tone: "error", text: `A rule can't be read: ${e instanceof Error ? e.message : String(e)}` });
+      }
+    }
     if (s.language === "sql") {
       const result = await runSqlInBrowser(s.setup, s.solution);
       setRunning(false);
@@ -296,7 +338,7 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
@@ -304,6 +346,10 @@ ${result.error}` });
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
+              : s.language === "html"
+              ? "The learner writes markup and sees the page. Their browser parses it and checks what it contains (nothing is executed); a check passes when all of its rules do."
+              : s.language === "css"
+              ? "The learner styles the HTML from the checklist and sees it live. Their browser renders the page and checks computed styles and positions; a check passes when all of its rules do."
               : s.language === "javascript"
               ? "Runs in a Web Worker in the learner's browser (no DOM or network; top-level await works). A run passes when console.log prints exactly the expected output."
               : "Learners start from the starter code. A run passes when the program prints exactly the expected output (trailing spaces and blank lines are ignored)."
@@ -315,8 +361,8 @@ ${result.error}` });
               value={s.language}
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
-                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : CSHARP_STARTER;
+                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -331,21 +377,27 @@ ${result.error}` });
               <option value="git">Git (simulator in the browser)</option>
               <option value="config">Config file (checklist in the browser)</option>
               <option value="javascript">JavaScript (in the browser)</option>
+              <option value="css">CSS (rendered in the browser)</option>
+              <option value="html">HTML (checklist in the browser)</option>
             </select>
           </Field>
           {s.language !== "csharp" && s.language !== "javascript" ? (
             <Field
-              label={s.language === "config" ? "Checklist (JSON)" : "Setup script"}
+              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
               hint={
                 s.language === "config"
                   ? "file, format (yaml, dockerfile, shell, hcl, nginx, text) and checks; the rules are described in src/lib/config-check. Learners see the labels."
+                  : s.language === "html"
+                  ? "checks only; the rules are described in src/lib/html-check. Learners see the labels."
+                  : s.language === "css"
+                  ? "html (the page) and checks; the rules are described in src/lib/css-check. Learners see the HTML and the labels."
                   : s.language === "git"
                   ? "Shell and git commands that build the starting repository (teammate commit … simulates pushes by others). Learners can read it."
                   : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
               }
             >
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
           <Field label="Starter code" htmlFor="slide-starter">

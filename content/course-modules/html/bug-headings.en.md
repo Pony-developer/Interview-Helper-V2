@@ -1,0 +1,1 @@
+The table of contents from the headings makes no sense: there's no main one, levels are skipped, an empty heading gets in the way, and one is fake. It should be: `Mars` → `Climate` → `Winter`; `Moons`.

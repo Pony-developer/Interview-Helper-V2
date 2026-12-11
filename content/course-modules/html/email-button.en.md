@@ -1,0 +1,1 @@
+Finish the email. In the first row, the logo: `https://spaceclub.ua/logo.png`, 120 wide, with the alternative text `Space Club`, as a block. In the second, a button `Track the order`: a cell with the background `#0b5a43` (the attribute), in it a block link to `https://spaceclub.ua/track`, white, with a padding.

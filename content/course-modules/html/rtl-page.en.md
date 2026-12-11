@@ -1,0 +1,1 @@
+Prepare a page in Arabic: the language `ar` and the direction. On it there's a block of English text (a paragraph), which must go from left to right, and a comment field with a direction that depends on what the person types.

@@ -1,5 +1,6 @@
 import { advancedCsharpModules } from "./advanced-csharp";
 import { csharpModules } from "./csharp";
+import { cssModules } from "./css";
 import { databasesModules } from "./databases";
 import { designPatternsModules } from "./design-patterns";
 import { devopsModules } from "./devops";
@@ -7,6 +8,7 @@ import { dotnetInterviewModules } from "./dotnet-interview";
 import { dynamicsCrmModules } from "./dynamics-crm";
 import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
+import { htmlModules } from "./html";
 import { javascriptModules } from "./javascript";
 import type { ModuleDef } from "./types";
 
@@ -16,6 +18,7 @@ export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
 export const courseModules: Record<string, ModuleDef[]> = {
   "advanced-csharp": advancedCsharpModules,
   csharp: csharpModules,
+  css: cssModules,
   databases: databasesModules,
   "design-patterns": designPatternsModules,
   devops: devopsModules,
@@ -23,5 +26,6 @@ export const courseModules: Record<string, ModuleDef[]> = {
   "dynamics-crm": dynamicsCrmModules,
   "frontend-interview": frontendInterviewModules,
   git: gitModules,
+  html: htmlModules,
   javascript: javascriptModules,
 };

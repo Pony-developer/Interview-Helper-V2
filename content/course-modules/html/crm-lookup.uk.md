@@ -1,0 +1,1 @@
+Поле `Account` із вибраним записом, як у model-driven застосунку. Вибір — посилання на запис `/accounts/1` (`Contoso`) і кнопка `×` із назвою `Remove Contoso`; поруч — поле пошуку іншого (`type="search"`, назва `Search accounts`) і приховане поле з id запису: `accountid` = `1`. Усе разом — група `Account`.

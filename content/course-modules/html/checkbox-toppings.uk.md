@@ -1,0 +1,1 @@
+Піца: група `Toppings` із прапорцями `cheese`, `olives`, `ham`; сир і шинку вже вибрано. Нижче — окремий прапорець `I agree to the terms` з назвою `terms`: обов'язковий і не вибраний. Надіслано як є: `topping=cheese&topping=ham`.

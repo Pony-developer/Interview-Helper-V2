@@ -1,0 +1,1 @@
+A complaint: “I choose the orange tent, and a green one arrives. And the quantity is always 1.” The form must send, as it stands, `product=nova&color=green&count=1`, and a change of the fields must matter.

@@ -1,0 +1,1 @@
+The customer chose to pick the order up themselves, so the address isn't needed. Wrap the address fields in a group `Delivery address` and switch them all off with **one** attribute, without touching the fields.

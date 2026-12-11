@@ -1,0 +1,1 @@
+A card of a podcast episode as a separate article: the heading, the date for machines (`2026-05-12`), the player with the file `episode-7.mp3`, which doesn't load before the press of the button, and a transcript as a link to `episode-7.html`.

@@ -1,0 +1,1 @@
+Форма входу на `/login`: `Email` (`email`) і `Password` (`password`), обидва обов'язкові й відомі менеджерам паролів; прапорець `Remember me` (`remember`), вибраний; кнопка `Log in`; посилання `Forgot your password?` на `/reset`.

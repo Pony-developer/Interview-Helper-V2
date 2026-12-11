@@ -1,0 +1,1 @@
+Вікно `Delete 5 records?` із текстом `This can't be undone.` Воно термінове: діалог виду `alertdialog`, названий заголовком і описаний текстом. Дві кнопки: `Cancel` (фокус) і `Delete`; обидві закривають (форма з `method="dialog"`, значення `cancel` і `delete`).

@@ -1,0 +1,1 @@
+The list was made by someone who didn't read the lecture. The heading is inside the list, the sublist hangs between the items, and one item is a `<div>`. Fix it: the heading goes before the list, the sublist inside `Dogs`.

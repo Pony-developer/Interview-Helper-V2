@@ -1,0 +1,1 @@
+A review of a customer: a figure with a long quote `The best tent of my life.` and a caption with the author `Ivan Bondar` and the title of the article `Camping Today`. The rating is `5 out of 5`: show five stars `★★★★★`, but let a screen reader hear the words.

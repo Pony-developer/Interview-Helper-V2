@@ -1,0 +1,1 @@
+Rewrite the page without obsolete tags and attributes. The look doesn't matter (it'll be done in CSS), the meaning does: a heading, an abbreviation with an explanation, a crossed-out price, code, a section with the id `news` instead of `<a name>`.

@@ -1,0 +1,1 @@
+A chat window is a section called `Chat` (its heading `h2`). The messages are a list; new ones are announced by themselves. Two messages: `Ivan, 10:00: Hi!` and `Olena, 10:01: Hello!`, the time is for machines, too. Below is a form with a field `Message` (an invisible name) and a button `Send`.

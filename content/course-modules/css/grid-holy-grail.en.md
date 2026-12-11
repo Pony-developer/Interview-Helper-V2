@@ -1,0 +1,1 @@
+Build the classic page with `grid-template-areas`: header on top, menu on the left (180px), content, ads on the right (120px), footer at the bottom. On screens up to 600px everything goes in one column: header, content, menu, ads, footer.

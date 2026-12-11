@@ -1,0 +1,1 @@
+Make navigation called `Language` with a list of two links: `Українська` to `/uk/` and `English` to `/en/`. The current one is English. Say the language of each link's text and of the page it leads to.

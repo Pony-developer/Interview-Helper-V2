@@ -1,0 +1,1 @@
+Make a component `product-card` with a declarative shadow tree (`open`). Inside the shadow: `<h3>` with the slot `title` (by default `No name`) and then a nameless slot. Fill the component: the title is `Tent Nova`, the rest is a paragraph `For two people`.

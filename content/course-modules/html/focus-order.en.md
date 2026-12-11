@@ -1,0 +1,1 @@
+In the form, Tab jumps: Email → Send → Name. Besides, the paragraph gets the focus without need, and the closing cross can't be reached. Fix the order **without** positive `tabindex`: the code must be in the order `Name`, `Email`, `Send`, `Close`.

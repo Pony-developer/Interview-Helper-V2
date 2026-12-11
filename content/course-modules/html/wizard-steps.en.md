@@ -1,0 +1,1 @@
+A registration in two steps inside one form (`/register`, POST). Step 1: the group `Step 1 of 2: You` with the required `name`. Step 2: the group `Step 2 of 2: Company` with the required `company`; it isn't seen yet and mustn't interfere with the check. In step 1, a button `Next` that sends nothing (a script will open the second step); in step 2, `Register`.

@@ -1,0 +1,1 @@
+The page has two menus, and the screen reader calls both of them just "navigation". Give them names: the first is `Main`, the second is `Footer`. In the first one, the current page is `Blog`: mark its link with `aria-current="page"`.

@@ -1,0 +1,1 @@
+A window `Delete 5 records?` with the text `This can't be undone.` It's urgent: a dialog of the `alertdialog` kind, named by its heading and described by its text. Two buttons: `Cancel` (the focus) and `Delete`; both close it (a form with `method="dialog"`, values `cancel` and `delete`).

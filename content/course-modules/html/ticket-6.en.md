@@ -1,0 +1,1 @@
+After an editor's paste from Word the page moved: the styles of the site don't work. Clean the fragment: no `style`, `class`, `font`, `span`, empty paragraphs or `&nbsp;`. The heading must be a heading (`h2`), the list a list, bold text in the second paragraph important.

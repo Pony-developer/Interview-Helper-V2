@@ -1,0 +1,1 @@
+A script filters the goods by category and price. Add to each card `data-id`, `data-category` and `data-price` (a number without the currency): tent — id 1, `camping`, 149; boots — id 2, `shoes`, 89. The button of each card says what it does: `data-action="add"`.

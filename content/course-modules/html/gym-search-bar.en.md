@@ -1,0 +1,1 @@
+A search in a site's header: a landmark for search, a form to `/search`, a field `q` of the right type with an invisible name `Search the site`, the phone's Enter key says "search". The button has only an icon `🔍`, and its name is `Search`.

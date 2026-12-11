@@ -1,0 +1,1 @@
+The checker of structured data finds nothing: there are mistakes of JSON and of the dictionary. There are five of them. The result must be a `Recipe` `Borscht`, by the author (`Person`) `Olena`, with two ingredients in `recipeIngredient` and the time `PT1H30M` in `totalTime`.

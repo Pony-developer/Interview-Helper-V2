@@ -1,0 +1,1 @@
+"Make a registration form in five minutes." `Email`, `Password` (from 8 characters), a consent `I agree to the terms` with a link to `/terms` inside the label, a button `Sign up`. Sent to `/signup`. The interviewer looks at: labels, types, `name`, autofill, method.

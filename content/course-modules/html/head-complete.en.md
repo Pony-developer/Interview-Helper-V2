@@ -1,0 +1,1 @@
+From memory, the whole `<head>` of the page `https://spaceclub.ua/boots`: encoding (first), viewport, title (`Boots — Space Club`), description of 50–160 characters, canonical address, icon, stylesheet `/style.css`, a deferred script `/app.js`, the card: `og:title`, `og:image` (absolute), `og:url`.

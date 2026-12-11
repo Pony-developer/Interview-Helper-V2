@@ -122,7 +122,7 @@ export type BrowserSubmitResponse = { ok: true; outcome: PracticeOutcome | null 
 
 /**
  * Grades a practice that runs in the learner's browser: PostgreSQL (PGlite), JavaScript (a Web Worker),
- * Git (the simulator) or a config file (the checklist in src/lib/config-check; its output is one line per check).
+ * Git (the simulator), CSS (a rendered page checked by src/lib/css-check), HTML (src/lib/html-check) or a config file (the checklist in src/lib/config-check; its output is one line per check).
  * The output arrives with the code; this is the same trust model as course_submit_practice, which
  * anyone may call directly. For Git the output is the repository snapshot (src/lib/git-sim/snapshot.ts).
  * `output` is null when the code failed with an error: the code is then only saved (signed-in users).

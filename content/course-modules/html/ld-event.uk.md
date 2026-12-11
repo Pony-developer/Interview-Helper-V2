@@ -1,0 +1,1 @@
+JSON-LD події (`Event`) `Jazz in the Park`: починається (`startDate`) `2026-08-20T19:00`; місце (`location`) — `Place` із назвою `Star Park`; квитки (`offers`, `Offer`) коштують `300` `UAH` і продаються на (`url`) `https://spaceclub.ua/jazz`.

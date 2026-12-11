@@ -1,0 +1,1 @@
+A list of records, as in Dynamics 365. Add to the table a first column with checkboxes: in the header `Select all`, in the rows `Select Contoso` and `Select Fabrikam` (the names are invisible, through `aria-label`); the fields' name is `id`, the values are 1 and 2. Wrap the table in a scrollable region called `Accounts` that can be reached with Tab.

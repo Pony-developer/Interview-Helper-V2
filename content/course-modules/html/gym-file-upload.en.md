@@ -1,0 +1,1 @@
+A drop zone: a label `Choose a photo` with a field for several images (`name="photos"`), a hint `Up to 5 MB` connected with the field, and the progress of the upload: 30 of 100 with the name `Upload`.

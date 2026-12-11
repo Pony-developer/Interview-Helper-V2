@@ -1,0 +1,1 @@
+A complaint: “The reader says: *graphic 2847 jpg, clickable, 4, 5, clickable, Buy*, and Buy doesn't work from the keyboard.” Make the card accessible: the picture is of `boots`; the rating is `4 out of 5`; the heart is a toggle called `Add to favorites`, not pressed; `Buy` is a button.

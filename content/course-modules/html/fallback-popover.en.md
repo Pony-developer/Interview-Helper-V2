@@ -1,0 +1,1 @@
+A menu for all browsers. In new ones it's a popover; in old ones the attribute is ignored, and the menu would stay visible forever. Write in a `<style>` a rule that hides a closed popover: `[popover]:not(:popover-open) { display: none; }`. And give those without JavaScript and popovers another way: below is a paragraph in `<noscript>` with a link `Site map` to `/map`.

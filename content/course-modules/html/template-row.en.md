@@ -1,0 +1,1 @@
+A script will fill the table. Prepare for it a blank of a row with the id `row`: two cells with the classes `name` and `price`, and in the third a button `Delete` with `data-action="delete"`. The body of the table is empty for now and has the id `rows`.

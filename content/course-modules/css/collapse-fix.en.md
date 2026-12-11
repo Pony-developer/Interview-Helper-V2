@@ -1,0 +1,1 @@
+The gold hero should have 40px of gold above the heading, but the heading's margin escaped. Keep the heading's 40px margin and fix the **parent**. Then make the gap between the two paragraphs exactly 50px.

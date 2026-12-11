@@ -1,0 +1,1 @@
+The page of thanks for an order exists in two languages: Ukrainian at `https://spaceclub.ua/uk/thanks` and English at `https://spaceclub.ua/en/thanks`. Link the versions with each other (the default, `x-default`, is the English one) and forbid showing the page in search.

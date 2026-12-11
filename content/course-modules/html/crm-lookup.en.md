@@ -1,0 +1,1 @@
+The field `Account` with the chosen record, as in a model-driven app. The choice is a link to the record `/accounts/1` (`Contoso`) and a button `×` called `Remove Contoso`; next to them is a field for searching another one (`type="search"`, named `Search accounts`) and a hidden field with the record's id: `accountid` = `1`. All of it is a group `Account`.

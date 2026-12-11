@@ -1,0 +1,1 @@
+In the code, the words "Prices in dollars" are inside the table, but on the page they're above it, and the rows have different numbers of cells. Make the phrase the name of the table and even out the rows: the delivery of boots is free, so its cell is empty.

@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the JavaScript that form scripts and web resources run on, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі JavaScript, на якому працюють скрипти форм і веб-ресурси, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -62,6 +62,14 @@ export const paths: PathContent[] = [
       {
         en: "Write the client side in modern JavaScript: async form scripts, Web API calls, events and error handling that don't freeze or break the form",
         uk: "Писати клієнтську частину сучасним JavaScript: асинхронні скрипти форм, виклики Web API, події та обробку помилок, які не заморожують і не ламають форму",
+      },
+      {
+        en: "Mark up web resources, portal pages and forms in semantic, accessible and safe HTML that works from the keyboard and on any screen",
+        uk: "Розмічати веб-ресурси, сторінки порталів і форми семантичним, доступним і безпечним HTML, що працює з клавіатури та на будь-якому екрані",
+      },
+      {
+        en: "Style web resources, PCF controls and Power Pages in modern CSS: responsive layouts, themes and accessible states that don't leak onto the form",
+        uk: "Оформлювати веб-ресурси, PCF-контроли й Power Pages сучасним CSS: адаптивні розкладки, теми й доступні стани, які не витікають на форму",
       },
       {
         en: "Build plug-ins and Custom APIs, ship them in managed solutions, and design security roles, teams and integrations",
@@ -113,10 +121,24 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "html",
+        why: {
+          en: "Now the client side, starting with its foundation. HTML web resources on forms, PCF controls, Power Pages and email templates are all markup, and JavaScript works with the tree the browser builds from it. Focus on semantic structure, forms, accessibility and the module on HTML in Dynamics 365; the practice gyms and bug hunts are great for revising before the interview.",
+          uk: "Тепер клієнтська частина, і починається вона з основи. HTML веб-ресурси на формах, PCF-контроли, Power Pages і шаблони листів — усе це розмітка, а JavaScript працює з деревом, яке браузер із неї будує. Зосередьтеся на семантичній структурі, формах, доступності та модулі про HTML у Dynamics 365; тренажери й полювання на помилки добре підуть для повторення перед співбесідою.",
+        },
+      },
+      {
         course: "javascript",
         why: {
           en: "Everything a user clicks on a form runs JavaScript: form scripts, ribbon commands, web resources and PCF controls. Learn the language before its Client API: functions and callbacks, this, promises and async/await, events, modules and error handling. The modules on algorithms and interview drills can wait until the end of the path.",
           uk: "Усе, що користувач натискає на формі, виконує JavaScript: скрипти форм, команди стрічки, веб-ресурси та PCF-контроли. Опануйте мову раніше за її Client API: функції та колбеки, this, проміси й async/await, події, модулі та обробку помилок. Модулі про алгоритми та підготовку до співбесід можна лишити на кінець шляху.",
+        },
+      },
+      {
+        course: "css",
+        why: {
+          en: "JavaScript makes your web resources work; CSS makes them look like a part of the product. HTML web resources, PCF controls and Power Pages all need styles that fit any width of a form and don't leak onto it. Focus on selectors, the cascade, Flexbox, Grid and the module on CSS in Dynamics 365; the practice gyms can wait until the frontend interview stage.",
+          uk: "JavaScript змушує ваші веб-ресурси працювати, а CSS — мати вигляд частини продукту. HTML веб-ресурсам, PCF-контролам і Power Pages потрібні стилі, що пасують до будь-якої ширини форми й не витікають на неї. Зосередьтеся на селекторах, каскаді, Flexbox, Grid і модулі про CSS у Dynamics 365; тренажери можна лишити до етапу frontend-співбесіди.",
         },
       },
       {
@@ -148,6 +170,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql", "javascript", "git", "ci-cd"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "css", "git", "ci-cd"],
   },
 ];

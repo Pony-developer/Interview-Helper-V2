@@ -1,0 +1,1 @@
+Three steps: `Cart`, `Delivery`, `Payment`. The first one is done (a link back to `/cart`), the person is on the second, the third isn't available yet (just text). The steps go in order; the current one is marked as a `step`.

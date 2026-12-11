@@ -1,0 +1,1 @@
+A whole card must be clickable, and it also has a button. An `<a>` can't contain a button, so only the **heading** holds the link (CSS will stretch it over the card). Fix the nesting: an article, in it `h3` with a link to `/nova`, a paragraph, and a button `Compare`.

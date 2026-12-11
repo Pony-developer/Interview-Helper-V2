@@ -1,0 +1,1 @@
+“A field with suggestions of cities. How would you do it in the simplest way?” The right answer is native: a field `City` with hints `Kyiv`, `Lviv`, `Odesa`, required. Another city may also be typed. And the follow-up: “And if only these three are allowed?” Add a second field, `Delivery city`, where one can only choose (the first option is empty, required).

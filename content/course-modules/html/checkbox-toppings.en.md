@@ -1,0 +1,1 @@
+A pizza: the group `Toppings` with the checkboxes `cheese`, `olives`, `ham`; cheese and ham are already chosen. Below is a separate checkbox `I agree to the terms` with the name `terms`: it's required and not chosen. Sent as it stands: `topping=cheese&topping=ham`.

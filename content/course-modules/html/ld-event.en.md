@@ -1,0 +1,1 @@
+JSON-LD of an event (`Event`) `Jazz in the Park`: it starts (`startDate`) on `2026-08-20T19:00`; the place (`location`) is a `Place` named `Star Park`; the tickets (`offers`, `Offer`) cost `300` `UAH` and are sold at (`url`) `https://spaceclub.ua/jazz`.

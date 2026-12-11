@@ -1,0 +1,1 @@
+The same color and spacing are repeated everywhere. Create `--brand` (`rebeccapurple`), `--space` (`12px`) and `--radius` (`10px`) on `:root` and use them. The color name must appear in the file only **once**.

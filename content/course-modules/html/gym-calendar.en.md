@@ -1,0 +1,1 @@
+February 2027 begins on Monday and has 28 days: exactly 4 weeks. Make the first two weeks: a table called `February 2027`; the headers of days `Mo`…`Su` with full names in `abbr` (attribute of `th`: `abbr="Monday"`); every date is a `<time>` in a cell. Today is the 10th: mark it as the current date.

@@ -1,0 +1,1 @@
+A table `Plans`: the columns `Free` and `Pro`, the rows `Projects` (3, 100) and `Support` (no, yes). Instead of "no" and "yes" the design has the icons `✗` and `✓`: give them a text for a screen reader. In the footer, under each plan, a link `Choose Free` (`/free`) and `Choose Pro` (`/pro`). The corner cells are empty `td`.

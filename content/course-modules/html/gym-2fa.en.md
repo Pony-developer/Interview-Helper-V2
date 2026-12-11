@@ -1,0 +1,1 @@
+One field (not six!) for a code of six digits: the label `Code from the SMS`, a digital keyboard, the phone suggests the code, the focus is in the field from the start. Two buttons: `Confirm` and `Send again`; the second one goes to `/resend` without checking the field. The form is sent to `/verify`.

@@ -1,0 +1,1 @@
+A logo for the header of a site: a link to `/` with an SVG inside (`viewBox="0 0 120 40"`): a `currentColor` circle of radius 16 at (20, 20) and the text `Space` at (44, 26). The link is called `Space Club, home page`, and the picture itself is silent.

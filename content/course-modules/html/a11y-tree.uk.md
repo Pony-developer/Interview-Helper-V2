@@ -1,0 +1,1 @@
+Теки: `Documents` (розгорнута, у ній `CV` і `Photos`) та `Music` (згорнута). Ролі: `tree` (зветься `Files`), `treeitem`, `group` для внутрішнього списку. У порядку Tab лише один пункт: перший (roving tabindex).

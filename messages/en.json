@@ -245,6 +245,62 @@
       "question": "Question {n}",
       "error": "Couldn't check your answers. Try again."
     },
+    "css": {
+      "reset": "Reset CSS",
+      "editor": "CSS editor",
+      "poweredBy": "Your browser renders the page and checks it. Any CSS that gives the right result counts.",
+      "check": "Check the page",
+      "checking": "Checking…",
+      "checklist": "Requirements",
+      "passed": "Accepted: every requirement is met.",
+      "failed": "Not yet: {done} of {total} requirements met.",
+      "braces": "The curly braces don't match: check that every '{' has its '}'.",
+      "comment": "A comment is never closed: add */ at its end.",
+      "saved": "Score and code saved.",
+      "server": "Couldn't check right now. Try again.",
+      "met": "met",
+      "notMet": "not met",
+      "html": "The page's HTML",
+      "htmlShow": "Show the HTML",
+      "preview": "Live preview",
+      "size": "Preview width",
+      "sizes": {
+        "full": "Full width",
+        "tablet": "Tablet",
+        "phone": "Phone"
+      }
+    },
+    "html": {
+      "reset": "Reset HTML",
+      "editor": "HTML editor",
+      "poweredBy": "Your browser reads the markup and checks it. Any HTML with the right meaning counts; the wording is up to you unless the task gives it.",
+      "check": "Check the markup",
+      "checking": "Checking…",
+      "checklist": "Requirements",
+      "passed": "Accepted: every requirement is met.",
+      "failed": "Not yet: {done} of {total} requirements met.",
+      "problems": {
+        "unclosed": "Line {line}: `{tag}` is opened but never closed, or the tags are closed in the wrong order.",
+        "unexpected": "Line {line}: there is an end tag `{tag}` with nothing to close.",
+        "nesting": "Line {line}: `{tag}` can''t be placed inside `{parent}`.",
+        "selfClosing": "Line {line}: `{tag}` isn''t a void element, so it needs a real end tag instead of a slash.",
+        "duplicateId": "Line {line}: the id `{id}` is already used; an id must be unique.",
+        "duplicateAttribute": "Line {line}: the attribute `{name}` is written twice in one tag.",
+        "comment": "Line {line}: a comment is never closed.",
+        "tag": "Line {line}: a tag isn''t written correctly. Check the quotes, the spaces between attributes and the closing bracket."
+      },
+      "saved": "Score and code saved.",
+      "server": "Couldn''t check right now. Try again.",
+      "met": "met",
+      "notMet": "not met",
+      "preview": "Live preview",
+      "size": "Preview width",
+      "sizes": {
+        "full": "Full width",
+        "tablet": "Tablet",
+        "phone": "Phone"
+      }
+    },
     "config": {
       "reset": "Reset file",
       "editor": "Editor: {file}",

@@ -1,0 +1,1 @@
+A row of a table is edited in place. A form can't wrap a `<tr>`, so connect the fields with the form by its `id`: `edit`. It's sent to `/save` with POST and gives `id=7&name=Nova&price=149`. Give the fields invisible names `Name` and `Price`.

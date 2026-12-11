@@ -1,0 +1,1 @@
+There are three files of one photo: `lake-400.jpg`, `lake-800.jpg`, `lake-1600.jpg`; the number is the width. On screens from 900px the photo takes half of the window, otherwise all of it. Let the browser choose; the fallback is `lake-800.jpg`.

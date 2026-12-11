@@ -1,0 +1,1 @@
+A list of news, and every card has the same `Read more`. The text can't be changed (the designer insists), but the name for a screen reader must be unique: `Read more: A new comet`. Put the name together from two elements with `aria-labelledby`; write no `aria-label`.

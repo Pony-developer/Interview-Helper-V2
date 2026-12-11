@@ -1,0 +1,1 @@
+"A page of an admin panel. At the top: the logo *Contoso* and a button with the user's menu (*Olena*), which shows a link *Log out*. On the left: the menu *Accounts* (we're here) and *Contacts*. In the middle: the heading *Accounts*, a button *New* and a table with columns *Name* and *City*, one row: *Fabrikam*, *Lviv*. No JavaScript."

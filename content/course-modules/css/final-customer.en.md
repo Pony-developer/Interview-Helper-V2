@@ -1,0 +1,1 @@
+A web resource on the account form: a header, metrics and cases. It stands in a 320px side column or over the full width, so it adapts to its **container**. Colors come from the host's variables; there's a dark theme.

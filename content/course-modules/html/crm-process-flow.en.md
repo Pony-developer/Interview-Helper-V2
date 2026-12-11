@@ -1,0 +1,1 @@
+The stages of a deal: `Qualify` (done), `Develop` (now), `Propose`, `Close`. An ordered list inside navigation called `Sales stages`. Each stage is a button; the current one is marked as a step; the two last ones can't be pressed yet. The done one says so to a screen reader with the hidden text `(done)`: a `span` with the class `sr-only`.
