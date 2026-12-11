@@ -1,0 +1,1 @@
+Put everything on a 24px grid: the text has 24px lines, the heading is 28px with a 48px line, there are 48px above the heading and 24px below each paragraph. Every top edge must fall on a multiple of 24 from the article's top. Remember that the paragraph's bottom margin and the heading's top margin collapse.

@@ -1,0 +1,1 @@
+The status chips are drawn only with backgrounds and the toggle only with a shadow, so in Windows' high contrast mode they'd vanish. Add a `forced-colors` block that gives them borders in system colors, and give the chips a transparent border **outside** it so their size doesn't change.

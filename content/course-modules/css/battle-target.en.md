@@ -1,0 +1,1 @@
+A `#5d3a3a` stage 400×300 at the top left of the page. In its center there's a `#b5e0ba` circle of 200px, inside it a `#5d3a3a` circle of 100px, and inside that a `#b5e0ba` circle of 40px. Use one element and `box-shadow` rings, or several elements.

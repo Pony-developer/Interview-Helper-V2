@@ -1,0 +1,1 @@
+A `#222730` 400×300 stage with a `#4cab9a` 10px frame inside its edges. In the center a white plus: two bars 160×40, crossing at (200, 150). One element for the plus, the other bar is its pseudo-element.

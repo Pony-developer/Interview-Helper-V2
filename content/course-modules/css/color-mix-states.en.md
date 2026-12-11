@@ -1,0 +1,1 @@
+Only `--brand` is given. Build from it, with `color-mix`: hover is 20% darker (mixed with black), the pale background of `.soft` is 15% of the brand with white, and the border of `.outline` is the brand itself.

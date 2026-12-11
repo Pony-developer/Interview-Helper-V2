@@ -1,0 +1,1 @@
+A 400×300 stage: the sky is a vertical gradient from `#ffcf6e` at the top to `#ff6b6b` at the bottom; the sea is the lower 100px, `#2b4a6f`; the sun is a `#fff4d6` circle of 120px whose center lies exactly on the horizon at x = 200, half hidden by the sea.

@@ -1,0 +1,1 @@
+A `#0b2429` 400×300 stage. In its center a `#f3ac3c` circle of 200px with a mouth: a right-facing 90° sector is missing (use `conic-gradient`). Three `#f3ac3c` dots of 20px follow it on its horizontal center line at x = 330, 360 and 390 (their centers). Hint: draw the dots with shadows of one element.

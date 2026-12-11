@@ -1,0 +1,1 @@
+Make columns `full` and `content` (content at most 600px, at least 16px on the sides). Everything stands in `content`; `.wide` in `full`; `.half` goes from the left edge of the screen to the end of the content.

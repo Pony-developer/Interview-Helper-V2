@@ -1,0 +1,1 @@
+The header is 64px and sticky. After a jump to `#…` the headings must stop **below** it with 16px to spare; the jump is smooth unless the user asked for less motion; the page doesn't jump when a scrollbar appears.

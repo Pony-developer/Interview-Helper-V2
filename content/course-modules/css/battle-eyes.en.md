@@ -1,0 +1,1 @@
+A `#e3516e` 400×300 stage. Two `#fade8b` circles of 120px whose centers are at (130, 150) and (270, 150). In each, a `#51b5a9` pupil of 40px pressed to the right edge of the white (`right` 10px from its edge). Each pupil is its eye's `::after`.

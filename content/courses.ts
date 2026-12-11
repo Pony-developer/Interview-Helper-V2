@@ -104,8 +104,8 @@ export const courses: CourseContent[] = [
     slug: "css",
     title: { en: "CSS", uk: "CSS" },
     summary: {
-      en: "CSS from the first rule to finished pages: selectors and the cascade, Flexbox and Grid, responsive design, animation, dark themes, architecture and interview drills. More than 160 exercises with a live preview: you write CSS, see the page change, and your browser checks the result.",
-      uk: "CSS від першого правила до готових сторінок: селектори й каскад, Flexbox і Grid, адаптивність, анімація, темні теми, архітектура та підготовка до співбесід. Понад 160 вправ із переглядом наживо: ви пишете CSS, бачите, як змінюється сторінка, а браузер перевіряє результат.",
+      en: "CSS from the first rule to finished pages: selectors and the cascade, Flexbox and Grid, responsive design, animation, dark themes, architecture and interview drills. 200 exercises with a live preview: you write CSS, see the page change, and your browser checks the result.",
+      uk: "CSS від першого правила до готових сторінок: селектори й каскад, Flexbox і Grid, адаптивність, анімація, темні теми, архітектура та підготовка до співбесід. 200 вправ із переглядом наживо: ви пишете CSS, бачите, як змінюється сторінка, а браузер перевіряє результат.",
     },
     topics: [
       { en: "Basics: rules, selectors, the cascade, specificity and inheritance", uk: "Основи: правила, селектори, каскад, специфічність і успадкування" },
@@ -122,7 +122,8 @@ export const courses: CourseContent[] = [
       { en: "CSS in Dynamics 365: web resources, PCF controls and Power Pages", uk: "CSS у Dynamics 365: веб-ресурси, PCF-контроли й Power Pages" },
       { en: "Semantic HTML, dialogs and popovers, SVG, CSS together with JavaScript, design basics for developers", uk: "Семантичний HTML, діалоги й popover, SVG, CSS разом із JavaScript, основи дизайну для розробників" },
       { en: "Tools: Tailwind, Bootstrap, Sass, linters, visual tests and HTML emails", uk: "Інструменти: Tailwind, Bootstrap, Sass, лінтери, візуальні тести та HTML-листи" },
-      { en: "Six practice gyms, two bug hunts, a quiz marathon, mock interviews, cheat sheets and seven final projects", uk: "Шість тренажерів, два полювання на помилки, марафон квізів, пробні співбесіди, шпаргалки та сім підсумкових проєктів" },
+      { en: "In depth: oklch and relative colors, fine typography, languages and writing modes, anchor positioning, scrolling, accessibility modes, named grid lines", uk: "Глибше: oklch і відносні кольори, тонка типографіка, мови й напрямки письма, прив'язка до якоря, прокрутка, режими доступності, іменовані лінії grid" },
+      { en: "Eight practice gyms with interface clones and CSS battles, two bug hunts, two quiz marathons, mock interviews, cheat sheets and seven final projects", uk: "Вісім тренажерів із клонами інтерфейсів і CSS-батлами, два полювання на помилки, два марафони квізів, пробні співбесіди, шпаргалки та сім підсумкових проєктів" },
     ],
   },
   {

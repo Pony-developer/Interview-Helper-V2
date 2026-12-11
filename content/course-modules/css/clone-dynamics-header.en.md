@@ -1,0 +1,1 @@
+The header of a model-driven form: a record icon, the title and the table name, and on the right, key fields in columns with small gray labels above the values. On a narrow screen the fields go under the title.
