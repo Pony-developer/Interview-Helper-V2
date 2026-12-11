@@ -12,6 +12,19 @@ import { firstStepsModule } from "./dynamics-crm-modules/first-steps";
 import { jsBasicsModule } from "./dynamics-crm-modules/js-basics";
 import { dataMigrationModule } from "./dynamics-crm-modules/data-migration";
 import { diagnosticsModule } from "./dynamics-crm-modules/diagnostics";
+import { emulatorAppModule, emulatorMakerModule } from "./dynamics-crm-modules/emulator-app";
+import { emulatorClientModule } from "./dynamics-crm-modules/emulator-client";
+import { emulatorFetchModule } from "./dynamics-crm-modules/emulator-fetch";
+import { emulatorFinalModule } from "./dynamics-crm-modules/emulator-final";
+import { emulatorGymClientModule } from "./dynamics-crm-modules/emulator-gym-client";
+import { emulatorGymDataModule } from "./dynamics-crm-modules/emulator-gym-data";
+import { emulatorGymFetchModule } from "./dynamics-crm-modules/emulator-gym-fetch";
+import { emulatorGymPluginsModule } from "./dynamics-crm-modules/emulator-gym-plugins";
+import { emulatorInterviewModule } from "./dynamics-crm-modules/emulator-interview";
+import { emulatorPluginsModule } from "./dynamics-crm-modules/emulator-plugins";
+import { emulatorSecurityModule } from "./dynamics-crm-modules/emulator-security";
+import { emulatorTicketsModule } from "./dynamics-crm-modules/emulator-tickets";
+import { emulatorWebApiModule } from "./dynamics-crm-modules/emulator-web-api";
 import { executeModule } from "./dynamics-crm-modules/execute";
 import { extensibilityModule } from "./dynamics-crm-modules/extensibility";
 import { interviewModule } from "./dynamics-crm-modules/interview";
@@ -33,19 +46,27 @@ import type { ModuleDef } from "./types";
  * The C# practices model the Dataverse SDK in plain C# 7, so they run on Wandbox without NuGet packages:
  *   npx tsx scripts/verify-course-practice.ts      checks the C# practices
  *   npx tsx scripts/verify-sql-practice.ts --write fills in expectedOutput of the SQL practice
+ * The "CRM emulator" modules run in the browser on the simulator in src/lib/crm-sim:
+ *   npx tsx scripts/verify-crm-practice.ts         checks their practices
  */
 export const dynamicsCrmModules: ModuleDef[] = [
   platformModule,
   firstStepsModule,
+  emulatorAppModule,
+  emulatorMakerModule,
   solutionsModule,
   csharpBasicsModule,
   sdkModule,
   fetchDrillsModule,
+  emulatorFetchModule,
+  emulatorGymFetchModule,
   pluginFundamentalsModule,
   firstPluginsModule,
   workflowsModule,
   executeModule,
   pluginQualityModule,
+  emulatorPluginsModule,
+  emulatorGymPluginsModule,
   extensibilityModule,
   powerAutomateModule,
   dataMigrationModule,
@@ -53,10 +74,18 @@ export const dynamicsCrmModules: ModuleDef[] = [
   clientModule,
   clientAdvancedModule,
   clientBestPracticesModule,
+  emulatorClientModule,
+  emulatorGymClientModule,
   webResourcesModule,
   webApiModule,
+  emulatorWebApiModule,
+  emulatorGymDataModule,
   sampleAppModule,
   securityModule,
+  emulatorSecurityModule,
   diagnosticsModule,
+  emulatorTicketsModule,
+  emulatorFinalModule,
   interviewModule,
+  emulatorInterviewModule,
 ];

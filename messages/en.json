@@ -37,7 +37,8 @@
     "admin": "Admin",
     "adminPanel": "Admin panel",
     "contact": "Contact",
-    "gitPlayground": "Git playground"
+    "gitPlayground": "Git playground",
+    "crmPlayground": "CRM playground"
   },
   "auth": {
     "title": "Sign in to Assay",
@@ -862,5 +863,157 @@
     },
     "simulatorNote": "This is a simulator, not real Git: it has no editor (pass messages with -m), works in one folder and supports the commands listed under help. Everything runs in your browser.",
     "cta": "Learn it step by step in the Git and Git Flow course"
+  },
+  "crm": {
+    "app": "CRM emulator",
+    "appName": "Sales Hub",
+    "emulator": "emulator",
+    "actAs": "Act as another user",
+    "noRoles": "no roles",
+    "siteMap": "Site map",
+    "noPrivilege": "You have no read privilege on this table",
+    "groups": {
+      "sales": "Sales",
+      "service": "Service",
+      "custom": "Custom",
+      "system": "System"
+    },
+    "home": "Choose a table on the left, or type a command in the console below.",
+    "find": "Find on this page",
+    "view": "View",
+    "noRecords": "No records to show.",
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "related": "Related",
+    "readOnly": "Read-only",
+    "unsaved": "unsaved changes",
+    "saved": "saved",
+    "notSaved": "not saved yet",
+    "status": "Status",
+    "owner": "Owner",
+    "tabs": "Form tabs",
+    "required": "Required",
+    "recommended": "Recommended",
+    "principal": "User or team",
+    "reason": "Reason",
+    "resolution": "Resolution",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "loading": "Starting the CRM emulator…",
+    "actions": {
+      "new": "New",
+      "save": "Save",
+      "qualify": "Qualify",
+      "disqualify": "Disqualify",
+      "win": "Close as won",
+      "lose": "Close as lost",
+      "resolve": "Resolve case",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "assign": "Assign",
+      "share": "Share",
+      "delete": "Delete"
+    },
+    "prompts": {
+      "assign": "Assign \"{name}\" to",
+      "share": "Share \"{name}\" with",
+      "lose": "Why was it lost?",
+      "resolve": "How was it solved?",
+      "delete": "Delete \"{name}\"? This can''t be undone."
+    },
+    "failure": {
+      "load": "The CRM emulator couldn''t start. Reload the page and try again.",
+      "timeout": "A script ran for too long (an endless loop?), so the last command was undone."
+    },
+    "tools": {
+      "label": "Developer tools",
+      "console": "Console",
+      "events": "Event pipeline",
+      "code": "Scripts and plug-ins",
+      "columns": "Columns",
+      "consoleHint": "Every click shows up here as a command. Type your own: GET accounts?$select=name, or help for the list.",
+      "input": "Command",
+      "placeholder": "GET accounts?$select=name",
+      "noEvents": "Nothing has been saved yet. Create, change or delete a record to see the event pipeline.",
+      "noCode": "No scripts, business rules or plug-ins yet.",
+      "handlers": "Form event handlers",
+      "rules": "Business rules",
+      "plugins": "Plug-ins",
+      "steps": "Registered steps",
+      "browserConsole": "Browser console",
+      "traces": "Plug-in trace log",
+      "noTable": "Open a table or a record to see its columns."
+    },
+    "practice": {
+      "setup": "How the environment was prepared",
+      "setupNote": "This ran before you start, so the environment is already in this state.",
+      "mode": "How to work",
+      "app": "Emulator",
+      "commands": "Commands",
+      "commandsNote": "Everything you clicked and typed, one command per line. Fix a mistake anywhere and replay it all from the start.",
+      "reset": "Start over",
+      "editor": "Editor: {file}",
+      "try": {
+        "app": "Replay from the start",
+        "webapi": "Send the requests",
+        "fetch": "Run the query",
+        "form": "Load the script into the form",
+        "plugin": "Load the plug-ins"
+      },
+      "poweredBy": "Runs on a Dynamics CRM emulator in your browser: there is no real environment behind it, so nothing can break.",
+      "playground": "Open the free playground",
+      "check": "Check my work",
+      "checking": "Checking…",
+      "checklist": "Requirements",
+      "passed": "Accepted: every requirement is met.",
+      "failed": "Not yet: {done} of {total} requirements met.",
+      "broken": "This doesn''t run: {error}",
+      "saved": "Score and work saved.",
+      "server": "Couldn''t check right now. Try again.",
+      "met": "met",
+      "notMet": "not met",
+      "failure": {
+        "load": "The CRM emulator couldn''t start. Reload the page and try again.",
+        "timeout": "The check took too long: look for an endless loop in your code."
+      }
+    }
+  },
+  "crmPlayground": {
+    "title": "Dynamics CRM playground",
+    "metaDescription": "Practise Dynamics 365 CRM in your browser: a simplified emulator with accounts, leads and cases, the Web API, FetchXML, form scripts, plug-ins, business rules and security roles.",
+    "intro": "A simplified Dynamics CRM that runs in your browser. Work with records as a user would, then look under the hood: the Web API, FetchXML, form scripts, plug-ins, business rules and security roles. Break things freely and start over in one click.",
+    "scenario": "Start from",
+    "reset": "Start over",
+    "scenarios": {
+      "sales": "A sales app",
+      "scripts": "Form scripts",
+      "plugins": "Plug-ins",
+      "security": "Security roles",
+      "maker": "A custom table"
+    },
+    "scenarioHints": {
+      "sales": "Open an account, change it and save. Qualify a lead, close an opportunity, resolve a case. Every click appears in the console as a command you can type yourself.",
+      "scripts": "Three handlers of a form script are attached to the Account form. Change Relationship Type or clear Main Phone and save. Then edit the script below and apply it.",
+      "plugins": "Two plug-ins are registered: one refuses a credit limit above 100 000, the other creates a task for every new account. Try both and look at the Event pipeline tab.",
+      "security": "You are Roman Petrenko, a salesperson in Kyiv: you see only your business unit''s records. Switch users at the top right and compare.",
+      "maker": "A custom Project table with a lookup, a choice and a business rule. Set Stage to In progress and see what becomes required."
+    },
+    "code": "Your own code",
+    "script": "Form script",
+    "plugins": "Plug-ins",
+    "scriptNote": "JavaScript web resource. Attach its functions in the console: handler add account onload Contoso.Account.onLoad.",
+    "pluginsNote": "Plug-ins in JavaScript with the names of the C# SDK. Register them in the console: step add FollowUpTask Create of account postoperation.",
+    "apply": "Apply and restart",
+    "sample": "Insert the sample",
+    "cheatsheet": "Cheat sheet",
+    "cheats": {
+      "app": "The app",
+      "data": "Web API and FetchXML",
+      "custom": "Customization",
+      "code": "Scripts and plug-ins",
+      "security": "Security",
+      "look": "Look around"
+    },
+    "simulatorNote": "This is a learning emulator, not Dynamics 365: it has a handful of tables, plug-ins are written in JavaScript instead of C#, and names like Contoso are the usual sample data. Everything runs in your browser.",
+    "cta": "Learn it step by step in the Dynamics CRM Development course"
   }
 }

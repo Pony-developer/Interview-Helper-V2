@@ -29,9 +29,9 @@ export type SlideFormState = {
   title: Loc;
   body: Loc;
   questions: QuestionForm[];
-  /** Practice: "csharp" runs on Wandbox; "sql" (PGlite), "git" (simulator), "config" (checklist), "javascript" (worker), "css" (rendered page) and "html" (checklist) run in the browser. */
-  language: "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html";
-  /** SQL / Git practice: the script that creates the practice database or the starting repository. Config: the checklist (JSON). CSS: the HTML and the checklist (JSON). HTML: the checklist (JSON). */
+  /** Practice: "csharp" runs on Wandbox; "sql" (PGlite), "git" (simulator), "config" (checklist), "javascript" (worker), "css" (rendered page) "html" (checklist) and "crm" (CRM emulator) run in the browser. */
+  language: "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html" | "crm";
+  /** SQL / Git practice: the script that creates the practice database or the starting repository. Config: the checklist (JSON). CSS: the HTML and the checklist (JSON). HTML: the checklist (JSON). CRM: the environment and the checklist (JSON). */
   setup: string;
   starter: string;
   solution: string;
@@ -84,6 +84,9 @@ export const CSS_STARTER = `/* Write your styles here */
 `;
 
 export const HTML_STARTER = `<!-- Write your HTML here -->
+`;
+
+export const CRM_STARTER = `# Work in the emulator, or write commands here one per line
 `;
 
 export const JS_STARTER = `// Write your code here

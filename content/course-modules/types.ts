@@ -28,13 +28,14 @@ export type SlideDef =
        * is a DevOps file (Dockerfile, YAML, Terraform…) graded in the browser by a checklist (src/lib/config-check);
        * "javascript" runs in a Web Worker in the browser (src/lib/runner/js.ts); "css" styles a page that the
        * browser renders and checks (src/lib/css-check); "html" is markup that the browser parses and checks
-       * (src/lib/html-check).
+       * (src/lib/html-check); "crm" is work in the Dynamics CRM emulator (src/lib/crm-sim), graded by a checklist.
        */
-      language: "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html";
+      language: "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html" | "crm";
       /**
        * SQL: creates the tables and data the task works on. Git: shell and git commands that build the starting
        * repository. Shown to the learner, run before their code. Config: the checklist as JSON (ConfigSpec).
        * CSS: the HTML and the checklist as JSON (CssSpec). HTML: the checklist as JSON (HtmlSpec).
+       * CRM: the environment and the checklist as JSON (CrmSpec).
        */
       setup?: string;
       /** Code the editor starts with. */

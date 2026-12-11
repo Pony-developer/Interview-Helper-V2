@@ -4,10 +4,12 @@ import { ArrowDown, ArrowUp, ExternalLink, Play, Plus, Trash2, X } from "lucide-
 import { useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
-import { CSHARP_STARTER, CSS_STARTER, emptyLoc, GIT_STARTER, HTML_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
+import { CRM_STARTER, CSHARP_STARTER, CSS_STARTER, emptyLoc, GIT_STARTER, HTML_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
 import { parseSpec, runConfigChecks } from "@/lib/config-check";
 import { parseCssSpec, runCssChecks } from "@/lib/css-check";
 import { parseHtmlSpec, runHtmlChecks } from "@/lib/html-check";
+import { parseCrmSpec } from "@/lib/crm-sim";
+import { checkCrmInBrowser } from "@/lib/crm-sim/client";
 import { runGitPractice } from "@/lib/git-sim";
 import { runJsInBrowser } from "@/lib/runner/js-client";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
@@ -179,6 +181,21 @@ export function SlideEditor({
           : { tone: "ok", text: "Expected repository snapshot filled in from the solution." },
       );
     }
+    if (s.language === "crm") {
+      const spec = parseCrmSpec(s.setup);
+      const run = spec ? await checkCrmInBrowser(spec, s.solution) : null;
+      setRunning(false);
+      if (!spec || !run) return setRunNote({ tone: "error", text: "The setup isn't valid JSON: it needs mode (app, webapi, fetch, form, plugin) and checks (id, label.en, label.uk, rules)." });
+      if (typeof run === "string") return setRunNote({ tone: "error", text: `The emulator couldn't run the solution (${run}).` });
+      if (!run.ok) return setRunNote({ tone: "error", text: `The solution failed: ${run.error}` });
+      set("expectedOutput", run.output);
+      const failed = run.results.filter((r) => !r.ok);
+      return setRunNote(
+        failed.length
+          ? { tone: "error", text: `Filled in, but the solution fails these checks:\n${failed.map((r) => `${r.id}: ${spec.checks.find((c) => c.id === r.id)?.label.en}`).join("\n")}` }
+          : { tone: "ok", text: "The solution passes every check. Expected result filled in." },
+      );
+    }
     if (s.language === "config") {
       setRunning(false);
       const spec = parseSpec(s.setup);
@@ -338,10 +355,12 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
+              : s.language === "crm"
+              ? "The learner works in the Dynamics CRM emulator in their browser. The setup says what they write (app: clicks and commands, webapi, fetch, form, plugin), how the environment starts and what is checked."
               : s.language === "git"
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
@@ -361,8 +380,8 @@ ${result.error}` });
               value={s.language}
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
-                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : CSHARP_STARTER;
+                const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER || code === CRM_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -379,11 +398,12 @@ ${result.error}` });
               <option value="javascript">JavaScript (in the browser)</option>
               <option value="css">CSS (rendered in the browser)</option>
               <option value="html">HTML (checklist in the browser)</option>
+              <option value="crm">Dynamics CRM (emulator in the browser)</option>
             </select>
           </Field>
           {s.language !== "csharp" && s.language !== "javascript" ? (
             <Field
-              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : "Setup script"}
+              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
               hint={
                 s.language === "config"
@@ -392,12 +412,14 @@ ${result.error}` });
                   ? "checks only; the rules are described in src/lib/html-check. Learners see the labels."
                   : s.language === "css"
                   ? "html (the page) and checks; the rules are described in src/lib/css-check. Learners see the HTML and the labels."
+                  : s.language === "crm"
+                  ? "mode, seed (commands), plugins, script, demo and checks; the rules are described in src/lib/crm-sim/checks.ts. Learners see the labels."
                   : s.language === "git"
                   ? "Shell and git commands that build the starting repository (teammate commit … simulates pushes by others). Learners can read it."
                   : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
               }
             >
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
           <Field label="Starter code" htmlFor="slide-starter">

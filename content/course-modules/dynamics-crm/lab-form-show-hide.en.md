@@ -1,0 +1,1 @@
+The tab **Billing** (`BILLING_TAB`) matters only for customers. Write `Contoso.Account.showBilling`, which is attached to OnLoad *and* to OnChange of `customertypecode`: show the tab when Relationship Type is **Customer** (3), and hide it otherwise.

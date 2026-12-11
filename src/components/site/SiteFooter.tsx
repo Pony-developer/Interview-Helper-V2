@@ -67,6 +67,11 @@ export async function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className={linkClass} href="/crm-playground">
+                {nav("crmPlayground")}
+              </Link>
+            </li>
+            <li>
               <Link className={linkClass} href="/progress">
                 {nav("progress")}
               </Link>

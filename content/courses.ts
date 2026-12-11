@@ -226,8 +226,8 @@ export const courses: CourseContent[] = [
     slug: "dynamics-crm",
     title: { en: "Dynamics CRM Development", uk: "Розробка для Dynamics CRM" },
     summary: {
-      en: "Server- and client-side development on Dynamics 365 and Dataverse: the data model, solutions and ALM, the SDK and FetchXML, plug-ins and the event pipeline, Custom APIs and integrations, form scripts and PCF, and the security model, with C# and SQL practice that models the platform.",
-      uk: "Серверна та клієнтська розробка на Dynamics 365 і Dataverse: модель даних, рішення та ALM, SDK і FetchXML, плагіни та конвеєр подій, Custom API та інтеграції, скрипти форм і PCF, модель безпеки, з практикою на C# і SQL, що моделює платформу.",
+      en: "Server- and client-side development on Dynamics 365 and Dataverse: the data model, solutions and ALM, the SDK and FetchXML, plug-ins and the event pipeline, Custom APIs and integrations, form scripts and PCF, and the security model, with C# and SQL practice that models the platform and an in-browser CRM emulator to click, script, query and secure.",
+      uk: "Серверна та клієнтська розробка на Dynamics 365 і Dataverse: модель даних, рішення та ALM, SDK і FetchXML, плагіни та конвеєр подій, Custom API та інтеграції, скрипти форм і PCF, модель безпеки, з практикою на C# і SQL, що моделює платформу, та емулятором CRM у браузері, де можна натискати, писати скрипти й запити та налаштовувати доступ.",
     },
     topics: [
       { en: "Dynamics 365, Power Platform and Dataverse: tables, column types, data modelling, model-driven apps and platform services", uk: "Dynamics 365, Power Platform і Dataverse: таблиці, типи стовпців, моделювання даних, model-driven застосунки та сервіси платформи" },
@@ -249,6 +249,7 @@ export const courses: CourseContent[] = [
       { en: "Power Automate cloud flows on Dataverse: triggers, solutions, error handling and limits", uk: "Хмарні потоки Power Automate на Dataverse: тригери, рішення, обробка помилок і ліміти" },
       { en: "Data migration: load order, keys, bulk APIs, bypassing logic and reconciliation", uk: "Міграція даних: порядок завантаження, ключі, масові API, обхід логіки та звірка" },
       { en: "Diagnostics, query performance and optimistic concurrency", uk: "Діагностика, продуктивність запитів і оптимістична конкурентність" },
+      { en: "CRM emulator: 120 hands-on tasks with records, customization, FetchXML, plug-ins, form scripts, the Web API, security roles, support tickets and live interview tasks", uk: "Емулятор CRM: 120 практичних завдань із записами, налаштуванням, FetchXML, плагінами, скриптами форм, Web API, ролями безпеки, тікетами підтримки та живими завданнями співбесід" },
       { en: "Interview preparation: common questions and design scenarios", uk: "Підготовка до співбесіди: типові питання та задачі на проєктування" },
     ],
   },

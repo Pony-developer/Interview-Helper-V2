@@ -19,7 +19,7 @@ export type CourseSlide = OutlineSlide & {
   questions: QuizQuestion[] | null;
   practice: PracticeInfo | null;
 };
-export type PracticeLanguage = "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html";
+export type PracticeLanguage = "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html" | "crm";
 export type PracticeInfo = { language: PracticeLanguage; starter: string; setup: string };
 export type SlideProgress = { score: number; completed: boolean; attempts: number; lastCode: string | null };
 export type CourseProgress = { signedIn: boolean; bySlide: Record<string, SlideProgress>; certificateId: string | null };
@@ -172,7 +172,7 @@ export async function getCourseSlide(outline: CourseOutline, slideSlug: string, 
       body: loc(data.body as never, locale),
       questions: localizeQuestions(data.quiz as RawQuiz | null, locale),
       practice: practice
-        ? { language: practice.language === "sql" || practice.language === "git" || practice.language === "config" || practice.language === "javascript" || practice.language === "css" || practice.language === "html" ? practice.language : "csharp", starter: practice.starter ?? "", setup: practice.setup ?? "" }
+        ? { language: practice.language === "sql" || practice.language === "git" || practice.language === "config" || practice.language === "javascript" || practice.language === "css" || practice.language === "html" || practice.language === "crm" ? practice.language : "csharp", starter: practice.starter ?? "", setup: practice.setup ?? "" }
         : null,
     };
   } catch (e) {

@@ -21,6 +21,7 @@ Assay is an IT interview preparation tool. Pick the skills you want to train, or
 | `/progress` | Mastery per skill, passed/failed/untried status per task, interview history |
 | `/admin` | Admins only: create and edit quizzes, practice tasks (JavaScript, TypeScript, React, Angular, HTML/CSS), lectures and skills |
 | `/lectures`, `/lectures/[slug]` | Public lecture library (statically generated, in the sitemap) |
+| `/crm-playground` | A simplified Dynamics CRM in the browser: records, the Web API, FetchXML, form scripts, plug-ins and security roles |
 
 ### How tasks are chosen
 
@@ -203,6 +204,7 @@ Run `npm run seed:build` after editing content, and `npm run db:seed` to publish
 | `npm run icons` | Regenerate favicon / apple / PWA icons from `src/app/icon.svg` |
 | `npx tsx scripts/verify-git-practice.ts [--write]` | Run every Git practice on the in-browser Git simulator (`src/lib/git-sim`); `--write` fills in the expected repository snapshots |
 | `npx tsx scripts/verify-config-practice.ts [slide]` | Check every config practice (Dockerfiles, YAML, pipelines…): the solution passes its checklist (`src/lib/config-check`), the starter doesn't |
+| `npx tsx scripts/verify-crm-practice.ts [slide]` | Check every practice of the Dynamics CRM emulator (`src/lib/crm-sim`): the solution passes its checklist, the starter doesn't. With a slide it prints the transcript |
 
 ## Security notes
 

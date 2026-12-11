@@ -132,8 +132,8 @@ export function deriveCourseTasks(
         } else if (slide.language === "git") {
           // Interview tasks have no Git simulator: Git practices stay in the course.
           errors.push(`course-tasks: ${key}/${slide.slug} is a Git practice: skip it`);
-        } else if (slide.language === "config" || slide.language === "javascript" || slide.language === "css" || slide.language === "html") {
-          // Interview tasks have no config, CSS or HTML checker or JavaScript console runner either, so these always stay in the course.
+        } else if (slide.language === "config" || slide.language === "javascript" || slide.language === "css" || slide.language === "html" || slide.language === "crm") {
+          // Interview tasks have no config, CSS or HTML checker, CRM emulator or JavaScript console runner either, so these always stay in the course.
           continue;
         } else {
           const file = slide.language === "sql" ? "query.sql" : "Program.cs";

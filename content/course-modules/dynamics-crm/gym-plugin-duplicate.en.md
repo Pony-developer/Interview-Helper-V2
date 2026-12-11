@@ -1,0 +1,1 @@
+**UniqueEmail** runs before a contact is created. If another contact already has the same email (`emailaddress1`), refuse the new one and say **whose** email it is, by full name. A contact without an email is fine.

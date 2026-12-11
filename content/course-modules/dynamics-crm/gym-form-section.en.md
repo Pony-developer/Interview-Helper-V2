@@ -1,0 +1,1 @@
+The section **Outcome** (`OUTCOME` on the tab `SUMMARY_TAB`) of an opportunity makes sense only once the deal is closed. Write `Contoso.Opportunity.onLoad`: hide the section while the deal is open (`statecode` 0), show it otherwise.

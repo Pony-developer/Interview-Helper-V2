@@ -619,6 +619,13 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         const savedConfig = (await db.query<{ s: { practice: Record<string, string> } }>("select public.admin_get_course_slide($1) as s", [configId])).rows[0].s;
         expect(savedConfig.practice).toEqual({ language: "config", setup: "{}", starter: "FROM a" });
         await db.query("select public.admin_delete_course_slide($1)", [configId]);
+
+        // …and CRM practices the environment and the checklist.
+        const crmSlide = { ...slide("crm"), practice: { language: "crm", setup: "{}", starter: "# go", solution: "save", expected_output: "[x] saved", max_score: 5 } };
+        const crmId = (await db.query<{ id: string }>("select public.admin_save_course_slide($1::jsonb, true) as id", [JSON.stringify(crmSlide)])).rows[0].id;
+        const savedCrm = (await db.query<{ s: { practice: Record<string, string> } }>("select public.admin_get_course_slide($1) as s", [crmId])).rows[0].s;
+        expect(savedCrm.practice).toEqual({ language: "crm", setup: "{}", starter: "# go" });
+        await db.query("select public.admin_delete_course_slide($1)", [crmId]);
       });
     });
 

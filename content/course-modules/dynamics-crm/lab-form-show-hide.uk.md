@@ -1,0 +1,1 @@
+Вкладка **Billing** (`BILLING_TAB`) потрібна лише для клієнтів. Напишіть `Contoso.Account.showBilling`, приєднану до OnLoad *і* до OnChange стовпця `customertypecode`: показуйте вкладку, коли Relationship Type — **Customer** (3), інакше ховайте.

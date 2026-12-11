@@ -148,7 +148,7 @@ const slideInput = z.object({
   title: loc,
   body: loc,
   questions: z.array(questionInput).max(50),
-  language: z.enum(["csharp", "sql", "git", "config", "javascript", "css", "html"]),
+  language: z.enum(["csharp", "sql", "git", "config", "javascript", "css", "html", "crm"]),
   setup: z.string().max(100_000),
   starter: z.string().max(50_000),
   solution: z.string().max(50_000),
