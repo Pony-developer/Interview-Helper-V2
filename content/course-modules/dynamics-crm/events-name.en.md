@@ -1,0 +1,1 @@
+Nobody wants to type names of registrations. **NameIt** runs before a registration is created and sets `new_name` to `<contact's full name> @ <event's name>`, also when somebody typed a name. A registration without a contact or an event keeps its name.

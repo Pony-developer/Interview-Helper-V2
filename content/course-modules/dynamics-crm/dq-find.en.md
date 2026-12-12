@@ -1,0 +1,1 @@
+Somebody created contacts twice. Find out which emails are used more than once: for every contact email, return the email and the number of contacts that have it. The most common first, and among equals by email. Leave out contacts without an email.

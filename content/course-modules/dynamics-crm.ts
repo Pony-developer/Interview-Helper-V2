@@ -16,6 +16,9 @@ import { emulatorAppModule, emulatorMakerModule } from "./dynamics-crm-modules/e
 import { emulatorAsyncModule } from "./dynamics-crm-modules/emulator-async";
 import { emulatorClientModule } from "./dynamics-crm-modules/emulator-client";
 import { emulatorCodeReadingModule } from "./dynamics-crm-modules/emulator-code-reading";
+import { emulatorDataQualityModule } from "./dynamics-crm-modules/emulator-data-quality";
+import { emulatorErrorsModule } from "./dynamics-crm-modules/emulator-errors";
+import { emulatorEventsProjectModule } from "./dynamics-crm-modules/emulator-events";
 import { emulatorFetchModule } from "./dynamics-crm-modules/emulator-fetch";
 import { emulatorFinalModule } from "./dynamics-crm-modules/emulator-final";
 import { emulatorGymClientModule } from "./dynamics-crm-modules/emulator-gym-client";
@@ -25,9 +28,11 @@ import { emulatorGymPluginsModule } from "./dynamics-crm-modules/emulator-gym-pl
 import { emulatorInterviewModule } from "./dynamics-crm-modules/emulator-interview";
 import { emulatorKatasModule } from "./dynamics-crm-modules/emulator-katas";
 import { emulatorPluginsModule } from "./dynamics-crm-modules/emulator-plugins";
+import { emulatorReproModule } from "./dynamics-crm-modules/emulator-repro";
 import { emulatorSalesProjectModule, emulatorServiceProjectModule } from "./dynamics-crm-modules/emulator-projects";
 import { emulatorSecurityModule } from "./dynamics-crm-modules/emulator-security";
 import { emulatorTicketsModule } from "./dynamics-crm-modules/emulator-tickets";
+import { emulatorTranslateModule } from "./dynamics-crm-modules/emulator-translate";
 import { emulatorWebApiModule } from "./dynamics-crm-modules/emulator-web-api";
 import { executeModule } from "./dynamics-crm-modules/execute";
 import { extensibilityModule } from "./dynamics-crm-modules/extensibility";
@@ -64,6 +69,7 @@ export const dynamicsCrmModules: ModuleDef[] = [
   fetchDrillsModule,
   emulatorFetchModule,
   emulatorGymFetchModule,
+  emulatorTranslateModule,
   pluginFundamentalsModule,
   firstPluginsModule,
   workflowsModule,
@@ -85,14 +91,18 @@ export const dynamicsCrmModules: ModuleDef[] = [
   webApiModule,
   emulatorWebApiModule,
   emulatorGymDataModule,
+  emulatorDataQualityModule,
   sampleAppModule,
   securityModule,
   emulatorSecurityModule,
   diagnosticsModule,
+  emulatorErrorsModule,
   emulatorTicketsModule,
+  emulatorReproModule,
   emulatorKatasModule,
   emulatorSalesProjectModule,
   emulatorServiceProjectModule,
+  emulatorEventsProjectModule,
   emulatorFinalModule,
   interviewModule,
   emulatorInterviewModule,
