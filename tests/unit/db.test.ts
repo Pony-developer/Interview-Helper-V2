@@ -739,6 +739,107 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
       for (const f of flags) expect(f, f.slug).toMatchObject({ has_content: true, lecture: f.slug });
     });
 
+    it("seeds JavaScript interview tasks from the JavaScript course and grades their output", async () => {
+      const rows = (
+        await db.query<{ kind: string; n: number; linked: number; keyed: number }>(
+          `select t.kind, count(*)::int as n, count(t.copied_from_slide_id)::int as linked,
+                  count(coalesce(sol.expected_output, array_to_string(sol.correct_option_ids, ',')))::int as keyed
+             from public.tasks t
+             join public.course_slides s on s.id = t.copied_from_slide_id
+             join public.courses c on c.id = s.course_id and c.slug = 'javascript'
+             join private.task_solutions sol on sol.task_id = t.id
+            where t.published and t.source = 'seed'
+            group by t.kind order by t.kind`,
+        )
+      ).rows;
+      expect(rows.map((r) => r.kind)).toEqual(["quiz", "practice"]);
+      for (const r of rows) {
+        expect(r.n).toBeGreaterThan(100);
+        expect(r.linked).toBe(r.n);
+        expect(r.keyed).toBe(r.n);
+      }
+
+      const task = (
+        await db.query<{ id: string; practice: { runner: string; language: string }; expected: string; files: Record<string, string> }>(
+          `select t.id, t.practice, sol.expected_output as expected, sol.solution_files as files
+             from public.tasks t join private.task_solutions sol on sol.task_id = t.id
+            where t.slug = 'javascript-fizzbuzz'`,
+        )
+      ).rows[0];
+      expect(task.practice).toMatchObject({ runner: "output", language: "javascript" });
+      expect(Object.keys(task.files)).toEqual(["main.js"]);
+
+      const graded = await asUser(USER_B, async () => {
+        const results: { is_correct: boolean; score: number }[] = [];
+        for (const output of ["wrong output", task.expected]) {
+          const iv = await db.query<{ id: string }>(
+            `insert into public.interviews (method, level, budget_seconds) values ('manual', 'junior', 900) returning id`,
+          );
+          const item = await db.query<{ id: string }>(
+            `insert into public.interview_items (interview_id, task_id, position) values ($1, $2, 0) returning id`,
+            [iv.rows[0].id, task.id],
+          );
+          await db.query(`select public.submit_item($1, $2::jsonb)`, [
+            item.rows[0].id,
+            JSON.stringify({ files: { "main.js": "console.log(1)" }, output }),
+          ]);
+          results.push((await db.query<(typeof results)[number]>(`select is_correct, score from public.interview_items where id = $1`, [item.rows[0].id])).rows[0]);
+        }
+        return results;
+      });
+      expect(graded[0]).toMatchObject({ is_correct: false, score: 0 });
+      expect(graded[1]).toMatchObject({ is_correct: true, score: 1 });
+    });
+
+    it("seeds HTML, CSS and Dynamics CRM practices with their checklists and grades the checklist result", async () => {
+      const rows = (
+        await db.query<{ course: string; language: string; n: number; with_setup: number; keyed: number }>(
+          `select c.slug as course, t.practice ->> 'language' as language, count(*)::int as n,
+                  count(t.practice ->> 'setup')::int as with_setup, count(sol.expected_output)::int as keyed
+             from public.tasks t
+             join public.course_slides s on s.id = t.copied_from_slide_id
+             join public.courses c on c.id = s.course_id and c.slug in ('html', 'css', 'dynamics-crm')
+             join private.task_solutions sol on sol.task_id = t.id
+            where t.published and t.source = 'seed' and t.kind = 'practice'
+            group by 1, 2 order by 1, 2`,
+        )
+      ).rows;
+      const checklists = rows.filter((r) => ["html", "css", "crm"].includes(r.language));
+      expect(checklists.map((r) => `${r.course}:${r.language}`)).toEqual(["css:css", "dynamics-crm:crm", "html:html"]);
+      for (const r of checklists) {
+        expect(r.n).toBeGreaterThan(100);
+        expect(r.with_setup).toBe(r.n);
+        expect(r.keyed).toBe(r.n);
+      }
+
+      const task = (
+        await db.query<{ id: string; expected: string; file: string }>(
+          `select t.id, sol.expected_output as expected, (select key from jsonb_object_keys(sol.solution_files) as key limit 1) as file
+             from public.tasks t join private.task_solutions sol on sol.task_id = t.id
+            where t.source = 'seed' and t.practice ->> 'language' = 'css' order by t.slug limit 1`,
+        )
+      ).rows[0];
+      expect(task.file).toBe("style.css");
+      expect(task.expected).toMatch(/^\[x\] /);
+
+      const graded = await asUser(USER_B, async () => {
+        const results: { is_correct: boolean }[] = [];
+        for (const output of [task.expected.replace("[x]", "[ ]"), task.expected]) {
+          const iv = await db.query<{ id: string }>(
+            `insert into public.interviews (method, level, budget_seconds) values ('manual', 'junior', 900) returning id`,
+          );
+          const item = await db.query<{ id: string }>(
+            `insert into public.interview_items (interview_id, task_id, position) values ($1, $2, 0) returning id`,
+            [iv.rows[0].id, task.id],
+          );
+          await db.query(`select public.submit_item($1, $2::jsonb)`, [item.rows[0].id, JSON.stringify({ files: { "style.css": "a {}" }, output })]);
+          results.push((await db.query<(typeof results)[number]>(`select is_correct from public.interview_items where id = $1`, [item.rows[0].id])).rows[0]);
+        }
+        return results;
+      });
+      expect(graded.map((g) => g.is_correct)).toEqual([false, true]);
+    });
+
     it("copies course quiz questions and practices into draft tasks, once, and grades output practices", async () => {
       const skill = (await db.query<{ slug: string }>(`select slug from public.skills order by slug limit 1`)).rows[0].slug;
       const quizSlide = (

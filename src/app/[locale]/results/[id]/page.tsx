@@ -1,5 +1,5 @@
 import { BookOpen, Check, CircleSlash, Clock, HelpCircle, X } from "lucide-react";
-import { isOutputPractice } from "@/lib/playground/frameworks";
+import { isOutputPractice, outputPracticeHighlight } from "@/lib/playground/frameworks";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
@@ -180,7 +180,7 @@ export default async function ResultsPage({ params }: PageProps<"/[locale]/resul
                   const explanation = loc(r?.explanation ?? null, locale);
                   const p = task.practice;
                   const lang = isOutputPractice(p)
-                    ? p.language === "sql" ? "sql" : "csharp"
+                    ? outputPracticeHighlight(p)
                     : p?.framework === "vanilla-js" ? "js" : p?.framework === "react-ts" ? "tsx" : "ts";
                   return (
                     <li key={item.id}>

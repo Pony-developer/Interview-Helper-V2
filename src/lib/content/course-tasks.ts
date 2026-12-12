@@ -2,6 +2,7 @@ import { courses as catalogCourses } from "@content/courses";
 import { courseTaskRules, INTERVIEW_COURSES, type CourseTaskRule, type SkillRef } from "@content/course-tasks";
 import type { LoadedCourse } from "@/lib/content/course-loader";
 import type { Localized } from "@content/course-modules/types";
+import { outputPracticeFile, type OutputPractice } from "@/lib/playground/frameworks";
 
 /**
  * Interview tasks copied from course slides (see content/course-tasks.ts). The shapes match what the
@@ -27,7 +28,7 @@ export type CourseQuizTask = Base & {
 };
 export type CoursePracticeTask = Base & {
   kind: "practice";
-  practice: { runner: "output"; language: "csharp" | "sql"; starter: string; setup?: string };
+  practice: { runner: "output"; language: OutputPractice["language"]; starter: string; setup?: string };
   expectedOutput: string;
   solution: Record<string, string>;
 };
@@ -132,16 +133,16 @@ export function deriveCourseTasks(
         } else if (slide.language === "git") {
           // Interview tasks have no Git simulator: Git practices stay in the course.
           errors.push(`course-tasks: ${key}/${slide.slug} is a Git practice: skip it`);
-        } else if (slide.language === "config" || slide.language === "javascript" || slide.language === "css" || slide.language === "html" || slide.language === "crm") {
-          // Interview tasks have no config, CSS or HTML checker, CRM emulator or JavaScript console runner either, so these always stay in the course.
+        } else if (slide.language === "config") {
+          // Interview tasks have no checker for DevOps files, so these always stay in the course.
           continue;
         } else {
-          const file = slide.language === "sql" ? "query.sql" : "Program.cs";
+          const file = outputPracticeFile(slide.language, slide.setup);
           const hasBody = slide.body.en.trim() && slide.body.uk.trim();
           tasks.push({
             ...common,
             kind: "practice",
-            slug: `${courseSlug}-${slide.slug}`.slice(0, MAX_SLUG).replace(/-+$/, ""),
+            slug: override?.slug ?? `${courseSlug}-${slide.slug}`.slice(0, MAX_SLUG).replace(/-+$/, ""),
             question: null,
             estSeconds: PRACTICE_SECONDS[complexity],
             title: { en: stripKind(slide.title.en), uk: stripKind(slide.title.uk) },
@@ -150,7 +151,7 @@ export function deriveCourseTasks(
               runner: "output",
               language: slide.language,
               starter: slide.starter,
-              ...(slide.language === "sql" && slide.setup ? { setup: slide.setup } : {}),
+              ...(slide.language !== "csharp" && slide.language !== "javascript" && slide.setup ? { setup: slide.setup } : {}),
             },
             expectedOutput: slide.expectedOutput,
             solution: { [file]: slide.solution },

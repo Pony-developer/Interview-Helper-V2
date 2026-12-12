@@ -118,15 +118,42 @@ export type PracticePayload = {
 
 /**
  * A practice graded by its output instead of tests (copied from a course practice slide):
- * C# runs on Wandbox through our server, SQL runs in the browser on PGlite after `setup`.
+ * C# runs on Wandbox through our server, SQL runs in the browser on PGlite after `setup`, and JavaScript
+ * runs in a Web Worker in the browser (src/lib/runner/js.ts). CSS, HTML and CRM practices are checked in
+ * the browser by a checklist (src/lib/css-check, html-check, crm-sim); their "output" is the checklist result.
  */
 export type OutputPractice = {
   runner: "output";
-  language: "csharp" | "sql";
+  language: "csharp" | "sql" | "javascript" | "css" | "html" | "crm";
   starter: string;
-  /** SQL only: the script that creates the practice database. */
+  /**
+   * SQL: the script that creates the practice database. CSS: the page's HTML and the checklist (JSON).
+   * HTML: the checklist (JSON). CRM: the emulator's environment and the checklist (JSON).
+   */
   setup?: string;
 };
+
+/** Practices graded by a checklist that runs in the browser, shown with the course's own practice screen. */
+export const CHECKLIST_LANGUAGES = ["css", "html", "crm"] as const;
+export const isChecklistPractice = (p: OutputPractice) => (CHECKLIST_LANGUAGES as readonly string[]).includes(p.language);
+
+/** The answer file of a CRM practice, by the emulator mode in its setup. */
+export const CRM_ANSWER_FILES = {
+  app: "commands.txt",
+  webapi: "requests.http",
+  fetch: "query.xml",
+  form: "form.js",
+  plugin: "plugins.js",
+} as const;
+
+function crmMode(setup: string | undefined): keyof typeof CRM_ANSWER_FILES {
+  try {
+    const mode = JSON.parse(setup ?? "{}").mode;
+    return mode in CRM_ANSWER_FILES ? mode : "app";
+  } catch {
+    return "app";
+  }
+}
 
 /** Any practice payload stored in tasks.practice. */
 export type TaskPractice = PracticePayload | OutputPractice;
@@ -134,8 +161,32 @@ export type TaskPractice = PracticePayload | OutputPractice;
 export const isOutputPractice = (p: TaskPractice | null | undefined): p is OutputPractice =>
   !!p && (p as OutputPractice).runner === "output";
 
-/** File name an output practice's code is saved under (answers and solutions). */
-export const outputPracticeFile = (language: OutputPractice["language"]) => (language === "sql" ? "query.sql" : "Program.cs");
+/** File name an output practice's code is saved under (answers and solutions). CRM needs the setup for its mode. */
+export function outputPracticeFile(language: OutputPractice["language"], setup?: string) {
+  switch (language) {
+    case "sql":
+      return "query.sql";
+    case "javascript":
+      return "main.js";
+    case "css":
+      return "style.css";
+    case "html":
+      return "index.html";
+    case "crm":
+      return CRM_ANSWER_FILES[crmMode(setup)];
+    default:
+      return "Program.cs";
+  }
+}
+
+/** The highlighter language for an output practice's code. */
+export function outputPracticeHighlight(p: OutputPractice) {
+  if (p.language === "crm") {
+    const mode = crmMode(p.setup);
+    return mode === "form" || mode === "plugin" ? "js" : mode === "fetch" ? "xml" : "text";
+  }
+  return { csharp: "csharp", sql: "sql", javascript: "js", css: "css", html: "html" }[p.language];
+}
 
 function relativeFromEntry(entry: string, target: string) {
   const depth = entry.split("/").length - 2; // "/src/main.ts" → 1, "/index.ts" → 0

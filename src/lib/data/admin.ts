@@ -252,7 +252,7 @@ export async function getTaskState(slug: string): Promise<{ state: TaskFormState
     state.starter = p.starter;
     state.setup = p.setup ?? "";
     state.expectedOutput = t.expected_output ?? "";
-    state.outputSolution = t.solution?.[outputPracticeFile(p.language)] ?? "";
+    state.outputSolution = t.solution?.[outputPracticeFile(p.language, p.setup)] ?? "";
   } else if (t.kind === "practice" && t.practice) {
     const p = t.practice as PracticePayload;
     const visible = p.visibleFiles?.length ? p.visibleFiles : Object.keys(p.files);

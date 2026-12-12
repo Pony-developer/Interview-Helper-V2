@@ -269,7 +269,7 @@ function SlideRow({
           <Icon aria-hidden className="h-4 w-4 shrink-0 text-gold-600" />
           <span className="truncate font-medium">{s.title}</span>
           <span className="shrink-0 rounded-full bg-paper-2 px-2 py-0.5 text-xs text-ink-muted">
-            {s.language === "sql" ? "PostgreSQL practice" : "C# practice"}
+            {{ sql: "PostgreSQL practice", javascript: "JavaScript practice", css: "CSS practice", html: "HTML practice", crm: "CRM emulator practice", csharp: "C# practice" }[s.language ?? "csharp"]}
           </span>
         </label>
         {s.importedAs ? <ImportedTag slug={s.importedAs} /> : null}

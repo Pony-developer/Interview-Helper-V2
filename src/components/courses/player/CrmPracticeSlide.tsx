@@ -2,7 +2,7 @@
 
 import { Check, CheckCircle2, Circle, FileCode2, MonitorSmartphone, Play, RotateCcw, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
 import { submitBrowserPracticeAction, type PracticeOutcome } from "@/app/actions/course";
 import { CodeEditor } from "@/components/admin/CodeEditor";
 import { CrmWorkbench } from "@/components/crm/CrmWorkbench";
@@ -10,8 +10,9 @@ import { useCrm } from "@/components/crm/useCrm";
 import { Link, useRouter } from "@/i18n/navigation";
 import { parseCrmSpec, splitCommands, type CrmRun, type CrmSpec } from "@/lib/crm-sim";
 import { checkCrmInBrowser, type CrmFailure, type CrmStart } from "@/lib/crm-sim/client";
+import { CRM_ANSWER_FILES } from "@/lib/playground/frameworks";
 import { CertificateEarned } from "./CertificateMeter";
-import { inlineCode, readDraft, writeDraft } from "./CssPracticeSlide";
+import { inlineCode, readDraft, writeDraft, type InterviewMode } from "./CssPracticeSlide";
 
 /**
  * A CRM practice: the learner works in the Dynamics CRM emulator (src/lib/crm-sim) by clicking, by typing
@@ -28,15 +29,20 @@ type Props = {
   /** Signed-in learners get their score saved; anyone can practise. */
   signedIn: boolean;
   signInNote: ReactNode;
+  /**
+   * Interview mode (src/components/interview/ChecklistGround.tsx): nothing is scored here. The interview
+   * runs the check through `handleRef` and submits the result itself; the draft lives under `storageKey`.
+   */
+  interview?: InterviewMode;
 };
 
 const noop = () => () => {};
 const LANGUAGES: Record<CrmSpec["mode"], { file: string; language: string }> = {
-  app: { file: "commands.txt", language: "shell" },
-  webapi: { file: "requests.http", language: "shell" },
-  fetch: { file: "query.xml", language: "html" },
-  form: { file: "form.js", language: "javascript" },
-  plugin: { file: "plugins.js", language: "javascript" },
+  app: { file: CRM_ANSWER_FILES.app, language: "shell" },
+  webapi: { file: CRM_ANSWER_FILES.webapi, language: "shell" },
+  fetch: { file: CRM_ANSWER_FILES.fetch, language: "html" },
+  form: { file: CRM_ANSWER_FILES.form, language: "javascript" },
+  plugin: { file: CRM_ANSWER_FILES.plugin, language: "javascript" },
 };
 
 /** Mounts on the client only: the work so far comes from a draft in localStorage. */
@@ -57,12 +63,12 @@ function startOf(spec: CrmSpec, code: string): CrmStart {
   return { spec: environment, commands: splitCommands(code) };
 }
 
-function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote }: Props & { spec: CrmSpec }) {
+function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote, interview }: Props & { spec: CrmSpec }) {
   const t = useTranslations("crm.practice");
   const locale = useLocale() === "uk" ? "uk" : "en";
   const router = useRouter();
   const inApp = spec.mode === "app";
-  const [code, setCode] = useState(() => readDraft(slideId) ?? savedCode ?? starter);
+  const [code, setCode] = useState(() => readDraft(slideId, interview) ?? savedCode ?? starter);
   // A saved answer isn't run on arrival when it's code: a broken script shouldn't greet the learner.
   const [initial] = useState<CrmStart>(() => (inApp ? startOf(spec, code) : startOf(spec, "")));
   const crm = useCrm(initial);
@@ -78,12 +84,12 @@ function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
   const answer = inApp && mode === "app" ? (clicked ?? "") : code;
 
   useEffect(() => {
-    if (clicked !== null && mode === "app") writeDraft(slideId, clicked === splitCommands(starter).join("\n") ? null : clicked);
-  }, [slideId, clicked, starter, mode]);
+    if (clicked !== null && mode === "app") writeDraft(slideId, clicked === splitCommands(starter).join("\n") ? null : clicked, interview);
+  }, [slideId, clicked, starter, mode, interview]);
 
   function change(next: string) {
     setCode(next);
-    writeDraft(slideId, next === starter ? null : next);
+    writeDraft(slideId, next === starter ? null : next, interview);
   }
 
   function forget() {
@@ -104,13 +110,34 @@ function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
     if (inApp) setMode("app");
   }
 
+  async function evaluate() {
+    const result = await checkCrmInBrowser(spec, answer);
+    setRun(result);
+    return result;
+  }
+
+  useImperativeHandle(
+    interview?.handleRef,
+    () => ({
+      run: async () => {
+        if (!inApp || mode === "script") tryOut();
+        const result = await evaluate();
+        if (typeof result === "string") return { status: "unavailable", message: t(`failure.${result}`) };
+        return result.ok
+          ? { status: "ran", output: result.output, shown: result.output, error: null, label: null }
+          : { status: "ran", output: null, shown: "", error: t("broken", { error: result.error }), label: "runtimeError" };
+      },
+      getFiles: () => ({ [file]: answer }),
+    }),
+  );
+
   function check() {
-    if (pending) return;
+    if (pending || interview?.disabled) return;
     if (!inApp || mode === "script") tryOut();
     startTransition(async () => {
       setFailure(false);
-      const result = await checkCrmInBrowser(spec, answer);
-      setRun(result);
+      const result = await evaluate();
+      if (interview) return;
       const output = typeof result === "object" && result.ok ? result.output : null;
       const res = await submitBrowserPracticeAction(slideId, answer, output);
       if (!res.ok) {
@@ -208,16 +235,21 @@ function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
 
         <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p className="text-xs leading-relaxed text-forest-200">
-            {t("poweredBy")}{" "}
-            <Link href="/crm-playground" className="font-semibold text-gold-300 underline-offset-2 hover:underline">
-              {t("playground")}
-            </Link>
+            {t("poweredBy")}
+            {interview ? null : (
+              <>
+                {" "}
+                <Link href="/crm-playground" className="font-semibold text-gold-300 underline-offset-2 hover:underline">
+                  {t("playground")}
+                </Link>
+              </>
+            )}
             {signedIn ? null : <> {signInNote}</>}
           </p>
           <button
             type="button"
             onClick={check}
-            disabled={pending}
+            disabled={pending || interview?.disabled}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCircle2 aria-hidden className="h-4 w-4" />

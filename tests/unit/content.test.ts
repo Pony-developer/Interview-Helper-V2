@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadContent } from "@/lib/content/loader";
 import { normalizeSkillNames } from "@/lib/skills/normalize";
 import { CORE_SKILL_SLUGS, skills } from "@content/skills";
-import { DOTNET_SKILLS } from "@content/course-tasks";
+import { PRACTICE_SKILLS } from "@content/course-tasks";
 import { loadCourseModules } from "@/lib/content/course-loader";
 import { deriveCourseTasks } from "@/lib/content/course-tasks";
 import { matchSkills } from "@/lib/skills/matcher";
@@ -31,13 +31,38 @@ describe("interview tasks from courses", () => {
     expect(tasks.length).toBeGreaterThan(500);
   });
 
-  it("tags C# practices only with .NET skills, and SQL practices with sql", () => {
-    const dotnet = new Set<string>(DOTNET_SKILLS);
+  it("tags every practice only with skills of its own language (PRACTICE_SKILLS)", () => {
     for (const t of tasks) {
       if (t.kind !== "practice") continue;
-      const allowed = t.practice.language === "csharp" ? dotnet : new Set([...dotnet, "sql"]);
+      const allowed = new Set(PRACTICE_SKILLS[t.practice.language]);
       for (const s of slugsOf(t.skills)) expect(allowed.has(s), `${t.slug}: ${s}`).toBe(true);
     }
+  });
+
+  it("copies the JavaScript course: its quizzes and runnable practices, saved as main.js", () => {
+    const fromJs = tasks.filter((t) => t.course === "javascript");
+    const practices = fromJs.filter((t) => t.kind === "practice");
+    expect(fromJs.filter((t) => t.kind === "quiz").length).toBeGreaterThan(300);
+    expect(practices.length).toBeGreaterThan(100);
+    for (const t of practices) {
+      expect(t.practice.language, t.slug).toBe("javascript");
+      expect(Object.keys(t.solution), t.slug).toEqual(["main.js"]);
+      expect(t.expectedOutput.trim(), t.slug).not.toBe("");
+    }
+  });
+
+  it("copies the HTML, CSS and Dynamics CRM courses with their checklists", () => {
+    for (const [course, language] of [["html", "html"], ["css", "css"], ["dynamics-crm", "crm"]] as const) {
+      const practices = tasks.flatMap((t) => (t.course === course && t.kind === "practice" && t.practice.language === language ? [t] : []));
+      expect(practices.length, course).toBeGreaterThan(100);
+      expect(tasks.filter((t) => t.course === course && t.kind === "quiz").length, course).toBeGreaterThan(200);
+      for (const t of practices) {
+        expect(t.practice.setup, t.slug).toBeTruthy();
+        expect(t.expectedOutput, t.slug).toMatch(/^\[x\] /);
+      }
+    }
+    const fetch = tasks.find((t) => t.slug.startsWith("dynamics-crm-") && t.kind === "practice" && t.practice.language === "crm" && t.practice.setup?.includes('"fetch"'));
+    expect(Object.keys(fetch?.kind === "practice" ? fetch.solution : {})).toEqual(["query.xml"]);
   });
 
   it("gives every core skill some exercises", async () => {

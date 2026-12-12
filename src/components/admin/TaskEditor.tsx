@@ -7,7 +7,7 @@ import { deleteTaskAction, saveTaskAction, setTaskPublishedAction } from "@/app/
 import { useRouter } from "@/i18n/navigation";
 import type { AdminTaskDef } from "@/lib/content/schema";
 import { PRACTICE_TEMPLATES } from "@/lib/admin/templates";
-import { countTests, FRAMEWORK_CONFIG, FRAMEWORKS, type Framework, type PracticePayload } from "@/lib/playground/frameworks";
+import { countTests, FRAMEWORK_CONFIG, FRAMEWORKS, outputPracticeFile, type Framework, type PracticePayload } from "@/lib/playground/frameworks";
 import {
   btn,
   callAction,
@@ -59,9 +59,9 @@ export type TaskFormState = {
   activeFile: string;
   tests: string;
   dependencies: string;
-  // practice graded by program output (C# / PostgreSQL)
+  // practice graded by output (C# / PostgreSQL / JavaScript) or by a checklist (CSS / HTML / CRM)
   runner: "tests" | "output";
-  language: "csharp" | "sql";
+  language: "csharp" | "sql" | "javascript" | "css" | "html" | "crm";
   starter: string;
   setup: string;
   expectedOutput: string;
@@ -109,7 +109,7 @@ function toTaskDef(s: TaskFormState): AdminTaskDef {
       runner: "output",
       language: s.language,
       starter: s.starter,
-      setup: s.language === "sql" && s.setup.trim() ? s.setup : undefined,
+      setup: s.language !== "csharp" && s.language !== "javascript" && s.setup.trim() ? s.setup : undefined,
       expectedOutput: s.expectedOutput,
       solution: s.outputSolution.trim() ? s.outputSolution : undefined,
     };
@@ -757,20 +757,28 @@ function OutputPracticeFields({ s, set }: { s: TaskFormState; set: SetFn }) {
   return (
     <Section
       title="Coding task (graded by output)"
-      description="The candidate's program passes when its output matches the expected output (trailing spaces and blank lines are ignored). C# runs on Wandbox; PostgreSQL runs in the browser."
+      description="The candidate's program passes when its output matches the expected output (trailing spaces and blank lines are ignored). C# runs on Wandbox; PostgreSQL and JavaScript run in the browser. CSS, HTML and CRM practices pass when the checklist result matches."
     >
       <Field label="Language" htmlFor="language" className="max-w-xs">
         <select id="language" value={s.language} onChange={(e) => set("language", e.target.value as TaskFormState["language"])} className={inputCls}>
           <option value="csharp">C#</option>
           <option value="sql">PostgreSQL</option>
+          <option value="javascript">JavaScript</option>
+          <option value="css">CSS (checklist)</option>
+          <option value="html">HTML (checklist)</option>
+          <option value="crm">Dynamics CRM emulator (checklist)</option>
         </select>
       </Field>
       {sql ? (
         <Field label="Database setup (SQL)" hint="Creates and fills the practice database before every run. Candidates can read it.">
           <CodeArea ariaLabel="Database setup" value={s.setup} onChange={(v) => set("setup", v)} rows={10} language="sql" />
         </Field>
+      ) : s.language === "css" || s.language === "html" || s.language === "crm" ? (
+        <Field label="Checklist (JSON)" hint="As in the course slide: the checks, plus the page's HTML (CSS) or the emulator's environment (CRM). Candidates see the labels.">
+          <CodeArea ariaLabel="Checklist" value={s.setup} onChange={(v) => set("setup", v)} rows={10} language="json" />
+        </Field>
       ) : null}
-      <Field label="Starter code" hint={sql ? "query.sql" : "Program.cs"}>
+      <Field label="Starter code" hint={outputPracticeFile(s.language, s.setup)}>
         <CodeArea ariaLabel="Starter code" value={s.starter} onChange={(v) => set("starter", v)} rows={14} language={s.language} />
       </Field>
       <Field label="Expected output" htmlFor="expected-output">

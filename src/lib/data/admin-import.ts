@@ -1,6 +1,9 @@
 import "server-only";
 
 import type { Json } from "@/lib/supabase/database.types";
+import type { OutputPractice } from "@/lib/playground/frameworks";
+
+const OUTPUT_LANGUAGES = new Set(["sql", "javascript", "css", "html", "crm"]);
 import { createClient } from "@/lib/supabase/server";
 
 /** Course content offered for copying into tasks. Callers must run `requireAdmin()` first. */
@@ -11,7 +14,7 @@ export type ImportSlide = {
   slug: string;
   kind: "quiz" | "practice";
   title: string;
-  language: "csharp" | "sql" | null;
+  language: OutputPractice["language"] | null;
   questions: ImportQuestion[];
   /** Practice slides: the task it was already copied to. */
   importedAs: string | null;
@@ -65,8 +68,8 @@ export async function loadImportCatalog(): Promise<ImportCourse[]> {
         id: m.id,
         title: en(m.title),
         slides: slides.data
-          // Git, config, JavaScript, CSS and HTML practices are graded in the browser by the course player; interview tasks do not support them.
-          .filter((s) => s.module_id === m.id && !(s.kind === "practice" && ["git", "config", "javascript", "css", "html", "crm"].includes((s.practice as { language?: string } | null)?.language ?? "")))
+          // Git and config practices are graded by the course player only; interview tasks do not support them.
+          .filter((s) => s.module_id === m.id && !(s.kind === "practice" && ["git", "config"].includes((s.practice as { language?: string } | null)?.language ?? "")))
           .map((s): ImportSlide => {
             const quiz = s.quiz as RawQuiz;
             const practice = s.practice as { language?: string } | null;
@@ -75,7 +78,12 @@ export async function loadImportCatalog(): Promise<ImportCourse[]> {
               slug: s.slug,
               kind: s.kind as "quiz" | "practice",
               title: en(s.title) || s.slug,
-              language: s.kind === "practice" ? (practice?.language === "sql" ? "sql" : "csharp") : null,
+              language:
+                s.kind === "practice"
+                  ? OUTPUT_LANGUAGES.has(practice?.language ?? "")
+                    ? (practice!.language as OutputPractice["language"])
+                    : "csharp"
+                  : null,
               questions: (quiz?.questions ?? []).map((q) => ({
                 id: q.id,
                 prompt: plain(en(q.prompt)),

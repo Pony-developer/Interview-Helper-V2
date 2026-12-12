@@ -12,7 +12,7 @@ import { AssayMark } from "@/components/brand/Logo";
 import type { CodingGroundHandle } from "@/components/playground/CodingGround";
 import { PillArrow, pillClasses } from "@/components/ui/PillLink";
 import { Link, useRouter } from "@/i18n/navigation";
-import { isOutputPractice, type TaskPractice } from "@/lib/playground/frameworks";
+import { isChecklistPractice, isOutputPractice, type TaskPractice } from "@/lib/playground/frameworks";
 import type { TestRunState } from "@/lib/playground/types";
 import { InterviewTimer } from "./InterviewTimer";
 import type { OutputGroundHandle } from "./OutputGround";
@@ -25,6 +25,11 @@ const CodingGround = dynamic(() => import("@/components/playground/CodingGround"
 });
 
 const OutputGround = dynamic(() => import("./OutputGround").then((m) => m.OutputGround), {
+  ssr: false,
+  loading: () => <div className="h-[min(50vh,460px)] animate-pulse rounded-2xl bg-forest-900" />,
+});
+
+const ChecklistGround = dynamic(() => import("./ChecklistGround").then((m) => m.ChecklistGround), {
   ssr: false,
   loading: () => <div className="h-[min(50vh,460px)] animate-pulse rounded-2xl bg-forest-900" />,
 });
@@ -151,7 +156,7 @@ export function InterviewRunner({
       return advance("answered");
     }
 
-    // Output practice (C# / SQL): run the code once more and submit what it printed.
+    // Output practice (C#, SQL, JavaScript, or a CSS/HTML/CRM checklist): run it once more and submit the result.
     if (isOutputPractice(step.practice)) {
       setPhase("testing");
       const run = await outputRef.current!.run();
@@ -313,7 +318,16 @@ export function InterviewRunner({
                 labelId={headingId}
               />
             ) : null}
-            {isOutputPractice(step.practice) ? (
+            {isOutputPractice(step.practice) && isChecklistPractice(step.practice) ? (
+              <ChecklistGround
+                key={step.itemId}
+                ref={outputRef}
+                itemId={step.itemId}
+                practice={step.practice}
+                storageKey={`assay:draft:${step.itemId}`}
+                disabled={busy}
+              />
+            ) : isOutputPractice(step.practice) ? (
               <OutputGround
                 key={step.itemId}
                 ref={outputRef}

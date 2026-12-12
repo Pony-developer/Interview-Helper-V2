@@ -6,17 +6,23 @@
  * course on every seed). Each module of a listed course needs a rule, so new modules are never
  * silently left out: map it, or `skip` it.
  *
- * Tagging policy (enforced by tests/unit/content.test.ts): a C# practice is tagged only with .NET
- * skills, so a frontend candidate who picks "recursion" never gets a C# program to write. Quizzes may
+ * Tagging policy (enforced by tests/unit/content.test.ts through PRACTICE_SKILLS): a practice carries
+ * only skills of its own language, so a frontend candidate who picks "recursion" never gets a C# program,
+ * and a .NET candidate never gets a JavaScript program or a CSS layout. dynamics-crm is allowed with every
+ * language: a Dynamics developer writes plug-ins in C#, queries, form scripts, web resources and works in
+ * the app itself (the CRM emulator). Quizzes may
  * also carry a shared, language-neutral skill (sql, system-design, design-patterns…) when the module is
- * about that concept rather than C# syntax. SQL practices run in the browser (PGlite) and use `sql`.
+ * about that concept rather than the language. SQL practices run in the browser (PGlite) and use `sql`;
+ * JavaScript practices run in the browser too (a Web Worker), and CSS, HTML and CRM practices are checked
+ * in the browser by their checklist.
  * Config practices (Dockerfiles, YAML…) are never copied: the interview has no checker for them.
  */
 import type { QuizDef } from "@/lib/content/schema";
 
 export type SkillRef = QuizDef["skills"][number];
 type Complexity = 1 | 2 | 3 | 4 | 5;
-type SlideOverride = { skills?: SkillRef[]; complexity?: Complexity } | "skip";
+/** `slug` replaces the task slug of a practice, when `<course>-<slide>` is already taken by an authored task. */
+type SlideOverride = { skills?: SkillRef[]; complexity?: Complexity; slug?: string } | "skip";
 
 export type CourseTaskRule = {
   course: string;
@@ -34,8 +40,28 @@ export type CourseTaskRule = {
 /** Skills that C# practices may carry. */
 export const DOTNET_SKILLS = ["csharp", "dotnet", "aspnet-core", "linq", "dotnet-async"] as const;
 
+/** Skills that JavaScript practices may carry. */
+export const JS_SKILLS = [
+  "javascript", "typescript", "nodejs", "dom-events", "browser-apis", "dynamics-crm",
+  "async-javascript", "event-loop", "type-coercion", "closures-scope", "es-modules", "arrays-strings", "regex",
+  "this-prototypes", "js-values-grammar", "iterators-generators", "js-metaprogramming", "modern-js-syntax",
+  "js-classes", "js-collections", "js-engine-performance", "promise-internals", "error-handling",
+  "scope-strict-mode", "async-cancellation", "unicode-strings", "immutability-copying", "dates-time",
+  "json-serialization", "module-pattern", "event-emitters",
+] as const;
+
+/** The skills a practice may carry, by its language (see the tagging policy above). */
+export const PRACTICE_SKILLS: Record<"csharp" | "sql" | "javascript" | "css" | "html" | "crm", readonly string[]> = {
+  csharp: [...DOTNET_SKILLS, "dynamics-crm"],
+  sql: [...DOTNET_SKILLS, "sql", "dynamics-crm"],
+  javascript: JS_SKILLS,
+  html: ["html", "web-accessibility", "seo", "web-performance", "web-security", "i18n", "dom-events", "web-components", "pwa", "dynamics-crm"],
+  css: ["css", "responsive-design", "animations", "sass", "tailwind", "bootstrap", "web-accessibility", "web-performance", "i18n", "html", "dom-events", "dynamics-crm"],
+  crm: ["dynamics-crm", "javascript", "http-rest"],
+};
+
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "dotnet-interview", "design-patterns", "devops"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -44,6 +70,12 @@ function rules(course: string, list: [module: string, complexity: Complexity, sk
 }
 
 const CS = ["csharp"];
+const JS = ["javascript"];
+const H = ["html"];
+const C = ["css"];
+const D = ["dynamics-crm"];
+const DCS = ["dynamics-crm", w("csharp")];
+const DJS = ["dynamics-crm", w("javascript")];
 
 export const courseTaskRules: CourseTaskRule[] = [
   // ── C# (from scratch) ────────────────────────────────────────────────────
@@ -181,6 +213,7 @@ export const courseTaskRules: CourseTaskRule[] = [
     ["dockerfiles", 3, ["docker"]],
     ["compose-registries", 2, ["docker"]],
     ["kubernetes-basics", 2, ["kubernetes"]],
+    ["kubernetes-hands-on", 2, ["kubernetes"], { quizSkills: ["kubernetes", w("networking"), w("linux")] }],
     ["kubernetes-apps", 3, ["kubernetes"]],
     ["kubernetes-platform", 4, ["kubernetes", w("helm"), w("argo-cd")], { slides: { "gitops-rollback": "skip" } }],
     ["kubernetes-advanced", 4, ["kubernetes"]],
@@ -202,5 +235,261 @@ export const courseTaskRules: CourseTaskRule[] = [
     ["devops-system-design", 4, ["system-design"]],
     ["mock-interviews", 3, ["ci-cd", w("docker"), w("kubernetes")], { slides: { "mock-junior": { complexity: 1 }, "mock-senior": { skills: ["system-design", w("kubernetes"), w("monitoring")], complexity: 4 } } }],
     ["devops-interview", 3, ["ci-cd", w("docker"), w("kubernetes")]],
+  ]),
+
+  // ── JavaScript (practices run in the browser; quizzes may carry shared skills) ─
+  ...rules("javascript", [
+    ["getting-started", 1, JS],
+    ["types-operators", 1, ["type-coercion", w("javascript")]],
+    ["control-flow", 1, JS],
+    ["functions", 1, ["javascript", w("closures-scope")]],
+    ["strings", 2, ["arrays-strings", w("unicode-strings")]],
+    ["arrays", 1, ["arrays-strings"]],
+    ["objects", 2, ["immutability-copying", w("javascript")]],
+    ["collections-json-dates", 2, ["js-collections", w("json-serialization"), w("dates-time")]],
+    ["i18n-intl", 2, ["javascript", w("unicode-strings")], { quizSkills: ["i18n", w("javascript")] }],
+    ["practice-gym-one", 2, ["javascript", w("arrays-strings")]],
+    ["scope-closures", 2, ["closures-scope"]],
+    ["this-binding", 3, ["this-prototypes"]],
+    ["prototypes", 3, ["this-prototypes"]],
+    ["classes", 2, ["js-classes"]],
+    ["errors", 2, ["error-handling"]],
+    ["bug-hunt", 2, ["javascript", w("error-handling")]],
+    ["event-loop", 3, ["event-loop"]],
+    ["promises", 3, ["async-javascript", w("promise-internals")]],
+    ["async-await", 3, ["async-javascript", w("async-cancellation")]],
+    ["iterators-generators", 3, ["iterators-generators"]],
+    ["async-gym", 4, ["async-javascript", w("async-cancellation")]],
+    ["es-modules", 3, ["es-modules"]],
+    ["functional-js", 3, ["javascript", w("closures-scope")], { quizSkills: ["functional-programming", w("javascript")] }],
+    ["metaprogramming", 4, ["js-metaprogramming"]],
+    ["regular-expressions", 3, ["regex"]],
+    ["text-gym", 3, ["arrays-strings", w("regex"), w("unicode-strings")]],
+    ["memory-performance", 3, ["js-engine-performance"], { quizSkills: ["js-engine-performance", w("web-performance")] }],
+    ["binary-data", 3, ["javascript", w("unicode-strings")]],
+    ["dom", 2, ["dom-events"]],
+    ["browser-events", 2, ["dom-events"]],
+    ["accessibility", 3, ["dom-events"], { quizSkills: ["web-accessibility", w("dom-events")] }],
+    ["network-storage", 3, ["browser-apis", w("async-javascript")], { quizSkills: ["browser-apis", w("http-rest")] }],
+    ["web-apps", 3, ["browser-apis"], { quizSkills: ["browser-apis", w("web-components")] }],
+    ["graphics", 3, JS, { quizSkills: ["canvas-webgl", w("javascript")] }],
+    ["security-testing", 3, ["javascript", w("immutability-copying")], { quizSkills: ["web-security", w("unit-testing")] }],
+    ["nodejs", 3, ["nodejs"]],
+    ["typescript-bridge", 3, ["typescript", w("javascript")]],
+    ["clean-code", 2, JS, { quizSkills: ["clean-code", w("javascript")] }],
+    ["testing-gym", 3, JS, { quizSkills: ["unit-testing", w("javascript")] }],
+    ["auth-security", 4, ["javascript", w("json-serialization")], { quizSkills: ["auth", w("jwt"), w("web-security")] }],
+    ["modern-javascript", 2, ["modern-js-syntax"]],
+    ["js-patterns", 3, ["javascript", w("module-pattern")], { quizSkills: ["design-patterns", w("javascript")] }],
+    ["state-streams", 4, ["event-emitters", w("javascript")]],
+    ["frontend-architecture", 4, ["javascript", w("module-pattern")], { quizSkills: ["system-design", w("javascript")] }],
+    ["js-algorithms", 3, ["arrays-strings", w("javascript")], { quizSkills: ["algorithms", w("data-structures")] }],
+    ["practice-gym-two", 4, ["javascript", w("arrays-strings")]],
+    ["deep-dive", 4, ["promise-internals", w("type-coercion")], { quizSkills: ["type-coercion", w("js-engine-performance"), w("promise-internals")] }],
+    ["dynamics-form-scripts", 3, ["dynamics-crm", w("javascript"), w("async-javascript")]],
+    [
+      "js-interview",
+      3,
+      JS,
+      { slides: { "mock-junior": { complexity: 1 }, "mock-middle": { complexity: 3 }, "mock-senior": { complexity: 4 } } },
+    ],
+    [
+      "tricky-output",
+      3,
+      JS,
+      {
+        slides: {
+          "output-types": { skills: ["type-coercion", w("javascript")] },
+          "output-scope": { skills: ["closures-scope", w("javascript")] },
+          "output-objects": { skills: ["this-prototypes", w("javascript")] },
+          "output-async": { skills: ["event-loop", w("async-javascript")], complexity: 4 },
+        },
+      },
+    ],
+    ["cheat-sheets", 2, JS, { skip: true }],
+    [
+      "mock-interviews-two",
+      3,
+      JS,
+      { slides: { "mock-junior-two": { complexity: 1 }, "mock-middle-two": { complexity: 3 }, "mock-senior-two": { complexity: 4 } } },
+    ],
+    ["final-projects", 4, JS, { slides: { "final-quiz": { complexity: 3 } } }],
+  ]),
+
+  // ── HTML (practices are checked in the browser by their checklist) ───────
+  ...rules("html", [
+    ["html-first-steps", 1, H],
+    ["html-document", 1, H],
+    ["html-text", 1, H],
+    ["html-lists", 1, H],
+    ["html-links", 1, H],
+    ["html-images", 1, H, { slides: { "srcset-sizes": { slug: "html-srcset-sizes-practice" } } }],
+    ["html-media", 2, H],
+    ["html-tables", 2, H],
+    ["html-semantics", 2, H],
+    ["html-forms", 2, H],
+    ["html-inputs", 2, H],
+    ["html-choices", 2, H],
+    ["html-validation", 2, H],
+    ["html-accessibility", 2, ["html", w("web-accessibility")], { quizSkills: ["web-accessibility", w("html")] }],
+    ["html-aria", 3, ["html", w("web-accessibility")], { quizSkills: ["web-accessibility", w("html")] }],
+    ["html-interactive", 3, H],
+    ["html-templates", 3, ["html", w("web-components")]],
+    ["html-seo", 2, ["html", w("seo")], { quizSkills: ["seo", w("html")] }],
+    ["html-performance", 3, ["html", w("web-performance")], { quizSkills: ["web-performance", w("html")] }],
+    ["html-security", 3, ["html", w("web-security")], { quizSkills: ["web-security", w("html")] }],
+    ["html-i18n", 2, ["html", w("i18n")], { quizSkills: ["i18n", w("html")] }],
+    ["html-svg-math", 3, H],
+    ["html-and-javascript", 3, ["html", w("dom-events")]],
+    ["html-emails-markup", 3, H],
+    ["html-for-dynamics", 3, ["html", w("dynamics-crm")]],
+    ["html-clean-code", 2, H],
+    ["html-and-web", 2, H, { quizSkills: ["html", w("http-rest")] }],
+    ["html-content-model", 3, H],
+    ["html-forms-advanced", 3, H],
+    ["html-modern", 3, H],
+    ["html-frameworks", 3, H],
+    ["html-web-app", 3, ["html", w("pwa")]],
+    ["html-components-gym", 2, H],
+    ["html-forms-gym", 2, H],
+    ["html-tables-gym", 2, H],
+    ["html-bug-hunt", 2, H],
+    ["html-bug-hunt-two", 3, H],
+    ["html-one-minute", 1, H],
+    ["html-a11y-gym", 3, ["html", w("web-accessibility")], { quizSkills: ["web-accessibility", w("html")] }],
+    ["html-dynamics-gym", 3, ["html", w("dynamics-crm")]],
+    ["html-head-gym", 2, ["html", w("seo")]],
+    ["html-svg-gym", 3, H],
+    ["html-wireframes", 2, H],
+    ["html-pages-gym", 3, H],
+    ["html-bug-hunt-three", 3, H],
+    ["html-from-brief", 3, H],
+    ["html-marathon", 2, H],
+    [
+      "html-marathon-two",
+      3,
+      H,
+      {
+        slides: {
+          "marathon-a11y-two": { skills: ["web-accessibility", w("html")] },
+          "marathon-speed-security": { skills: ["web-performance", w("web-security"), w("html")] },
+        },
+      },
+    ],
+    ["html-interview", 3, H],
+    ["html-cheat-sheets", 2, H, { skip: true }],
+    ["html-final", 4, H, { slides: { "html-final-quiz": { complexity: 3 } } }],
+  ]),
+
+  // ── CSS (practices are checked in the browser by their checklist) ────────
+  ...rules("css", [
+    ["first-steps", 1, C],
+    ["selectors", 1, C],
+    ["cascade", 2, C],
+    ["values-units", 1, C],
+    ["box-model", 1, C],
+    ["typography", 1, C],
+    ["backgrounds-borders", 1, C],
+    ["display-flow", 2, C],
+    ["flexbox", 2, C],
+    ["grid", 2, C],
+    ["positioning", 2, C],
+    ["responsive", 2, ["css", w("responsive-design")], { quizSkills: ["responsive-design", w("css")] }],
+    ["states-forms", 2, C],
+    ["transforms-transitions", 2, ["css", w("animations")]],
+    ["animations", 3, ["css", w("animations")], { quizSkills: ["animations", w("css")] }],
+    ["custom-properties", 3, C],
+    ["modern-css", 3, C],
+    ["visual-effects", 2, C],
+    ["tables-a11y-print", 3, ["css", w("web-accessibility")]],
+    ["css-architecture", 3, C],
+    ["performance-debugging", 3, ["css", w("web-performance")], { quizSkills: ["web-performance", w("css")] }],
+    ["html-for-css", 2, ["css", w("html")]],
+    ["css-and-javascript", 3, ["css", w("dom-events")]],
+    ["design-basics", 2, C],
+    ["svg-css", 3, C],
+    ["frameworks-css", 3, ["css", w("tailwind"), w("bootstrap")]],
+    ["sass-tooling", 3, ["css", w("sass")], { quizSkills: ["sass", w("css")] }],
+    ["html-emails", 3, C],
+    ["color-deep", 3, C],
+    ["typography-deep", 3, C],
+    ["i18n-writing", 3, ["css", w("i18n")]],
+    ["anchors-popovers", 4, C],
+    ["scrolling", 3, C],
+    ["a11y-deep", 3, ["css", w("web-accessibility")], { quizSkills: ["web-accessibility", w("css")] }],
+    ["grid-deep", 4, C],
+    ["css-for-dynamics", 3, ["css", w("dynamics-crm")]],
+    ["components-gym", 3, C],
+    ["layout-gym", 3, ["css", w("responsive-design")]],
+    ["css-bug-hunt", 2, C],
+    ["selectors-gym", 2, C],
+    ["interface-gym", 3, C],
+    ["css-art", 3, C],
+    ["dynamics-gym", 3, ["css", w("dynamics-crm")]],
+    ["css-bug-hunt-two", 3, C],
+    ["css-marathon", 3, C],
+    ["clone-gym", 3, C],
+    ["css-battles", 4, C],
+    ["css-marathon-two", 3, C],
+    ["css-interview", 3, C, { slides: { "interview-quiz-1": { complexity: 1 }, "interview-quiz-2": { complexity: 3 }, "interview-quiz-3": { complexity: 4 } } }],
+    ["css-cheat-sheets", 2, C, { skip: true }],
+    ["css-final", 4, C, { slides: { "final-exam": { complexity: 3 } } }],
+  ]),
+
+  // ── Dynamics CRM (C# on Wandbox, SQL in the browser, and the CRM emulator with a checklist) ─
+  ...rules("dynamics-crm", [
+    ["crm-platform", 2, DCS],
+    ["crm-first-steps", 1, DCS],
+    ["crm-emulator-app", 1, D],
+    ["crm-emulator-maker", 2, D],
+    ["crm-solutions", 2, D],
+    ["crm-csharp-basics", 2, ["csharp", w("dynamics-crm")], { quizSkills: DCS }],
+    ["crm-sdk", 3, DCS],
+    ["crm-fetch-drills", 2, ["dynamics-crm", w("sql")]],
+    ["crm-emulator-fetch", 2, D],
+    ["crm-emulator-gym-fetch", 3, D],
+    ["crm-emulator-translate", 3, ["dynamics-crm", w("http-rest")]],
+    ["crm-plugins", 3, DCS],
+    ["crm-first-plugins", 3, DCS],
+    ["crm-workflows", 3, DCS],
+    ["crm-execute", 3, DCS],
+    ["crm-plugin-quality", 4, DCS],
+    ["crm-emulator-plugins", 3, DJS],
+    ["crm-emulator-gym-plugins", 4, DJS],
+    ["crm-emulator-async", 4, DJS],
+    ["crm-extensibility", 3, DCS],
+    ["crm-power-automate", 3, DCS],
+    ["crm-data-migration", 3, DCS],
+    ["crm-js-basics", 2, DJS],
+    ["crm-client", 3, DJS],
+    ["crm-client-advanced", 3, DJS],
+    ["crm-client-best-practices", 3, DJS],
+    ["crm-emulator-client", 3, DJS],
+    ["crm-emulator-gym-client", 3, DJS],
+    ["crm-web-resources", 3, ["dynamics-crm", w("javascript"), w("html")]],
+    ["crm-web-api", 3, D, { quizSkills: ["dynamics-crm", w("http-rest")] }],
+    ["crm-emulator-web-api", 3, ["dynamics-crm", w("http-rest")]],
+    ["crm-emulator-gym-data", 3, ["dynamics-crm", w("http-rest")]],
+    ["crm-emulator-data-quality", 3, D],
+    ["crm-sample-app", 3, D, { skip: true }],
+    ["crm-security", 3, DCS],
+    ["crm-emulator-security", 3, D],
+    ["crm-diagnostics", 3, DCS],
+    ["crm-emulator-errors", 3, D],
+    ["crm-emulator-tickets", 4, DJS],
+    ["crm-emulator-repro", 3, D],
+    ["crm-emulator-katas", 3, D],
+    ["crm-emulator-sales-project", 4, D],
+    ["crm-emulator-service-project", 4, D],
+    ["crm-emulator-events-project", 4, D],
+    ["crm-emulator-final", 4, D],
+    ["crm-interview", 3, D],
+    ["crm-emulator-interview", 3, D, { slides: { "live-junior-quiz": { complexity: 2 }, "live-senior-quiz": { complexity: 4 } } }],
+    [
+      "crm-emulator-code-reading",
+      3,
+      D,
+      { slides: { "read-plugins": { skills: DCS }, "read-scripts": { skills: DJS } } },
+    ],
   ]),
 ];

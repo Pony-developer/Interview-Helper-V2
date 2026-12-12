@@ -8,7 +8,7 @@ import { localizedPath } from "@/lib/seo";
 import { localTasks } from "../_lib/local-content";
 import { DevRunner } from "./DevRunner";
 
-/** Development-only interview preview built from local content (?tasks=slug,slug). */
+/** Development-only interview preview built from local content (?tasks=slug,slug), including tasks copied from courses. */
 export default async function DevInterviewPage({ params, searchParams }: PageProps<"/[locale]/dev/interview">) {
   if (process.env.NODE_ENV === "production") notFound();
   const locale = toLocale((await params).locale);
@@ -32,13 +32,13 @@ export default async function DevInterviewPage({ params, searchParams }: PagePro
       prompt: <Markdown>{loc(task.prompt, locale)}</Markdown>,
       code:
         task.kind === "quiz" && task.code ? (
-          <div className="code-block" dangerouslySetInnerHTML={{ __html: await highlight(task.code, task.codeLanguage) }} />
+          <div className="code-block" dangerouslySetInnerHTML={{ __html: await highlight(task.code, task.codeLanguage ?? "ts") }} />
         ) : undefined,
       quiz:
         task.kind === "quiz"
           ? {
-              mode: task.mode,
-              options: task.options.map((o) => ({
+              mode: task.mode ?? "single",
+              options: (task.options ?? []).map((o) => ({
                 id: o.id,
                 content: <Markdown className="prose-assay [&>*+*]:mt-2">{loc(o.text, locale)}</Markdown>,
               })),

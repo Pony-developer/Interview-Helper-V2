@@ -2,13 +2,13 @@
 
 import { Check, CheckCircle2, Circle, RotateCcw, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
 import { submitBrowserPracticeAction, type PracticeOutcome } from "@/app/actions/course";
 import { CodeEditor } from "@/components/admin/CodeEditor";
 import { useRouter } from "@/i18n/navigation";
 import { htmlPreview, parseHtmlSpec, runHtmlChecks, type HtmlRun, type HtmlSpec } from "@/lib/html-check";
 import { CertificateEarned } from "./CertificateMeter";
-import { inlineCode, readDraft, SIZES, writeDraft } from "./CssPracticeSlide";
+import { inlineCode, readDraft, SIZES, writeDraft, type InterviewMode } from "./CssPracticeSlide";
 
 /**
  * An HTML practice: the learner writes markup, sees the page it makes, and a checklist says which
@@ -25,6 +25,11 @@ type Props = {
   /** Signed-in learners get their score saved; anyone can practise. */
   signedIn: boolean;
   signInNote: ReactNode;
+  /**
+   * Interview mode (src/components/interview/ChecklistGround.tsx): nothing is scored here. The interview
+   * runs the check through `handleRef` and submits the result itself; the draft lives under `storageKey`.
+   */
+  interview?: InterviewMode;
 };
 
 const noop = () => () => {};
@@ -39,11 +44,11 @@ export function HtmlPracticeSlide(props: Props) {
   return <HtmlPractice {...props} spec={spec} />;
 }
 
-function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote }: Props & { spec: HtmlSpec }) {
+function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote, interview }: Props & { spec: HtmlSpec }) {
   const t = useTranslations("course.html");
   const locale = useLocale() === "uk" ? "uk" : "en";
   const router = useRouter();
-  const [code, setCode] = useState(() => readDraft(slideId) ?? savedCode ?? starter);
+  const [code, setCode] = useState(() => readDraft(slideId, interview) ?? savedCode ?? starter);
   const [run, setRun] = useState<HtmlRun | null>(null);
   const [outcome, setOutcome] = useState<PracticeOutcome | null>(null);
   const [failure, setFailure] = useState(false);
@@ -51,7 +56,7 @@ function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, s
 
   function change(next: string) {
     setCode(next);
-    writeDraft(slideId, next === starter ? null : next);
+    writeDraft(slideId, next === starter ? null : next, interview);
   }
 
   function reset() {
@@ -61,12 +66,31 @@ function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, s
     setFailure(false);
   }
 
+  function evaluate() {
+    const result = runHtmlChecks(spec, code);
+    setRun(result);
+    return result;
+  }
+
+  useImperativeHandle(
+    interview?.handleRef,
+    () => ({
+      run: async () => {
+        const result = evaluate();
+        return result.ok
+          ? { status: "ran", output: result.output, shown: result.output, error: null, label: null }
+          : { status: "ran", output: null, shown: "", error: t(`problems.${result.problem.code}`, result.problem), label: "runtimeError" };
+      },
+      getFiles: () => ({ "index.html": code }),
+    }),
+  );
+
   function check() {
-    if (pending) return;
+    if (pending || interview?.disabled) return;
     startTransition(async () => {
       setFailure(false);
-      const result = runHtmlChecks(spec, code);
-      setRun(result);
+      const result = evaluate();
+      if (interview) return;
       const res = await submitBrowserPracticeAction(slideId, code, result.ok ? result.output : null);
       if (!res.ok) {
         setFailure(true);
@@ -121,7 +145,7 @@ function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, s
           <button
             type="button"
             onClick={check}
-            disabled={pending}
+            disabled={pending || interview?.disabled}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCircle2 aria-hidden className="h-4 w-4" />

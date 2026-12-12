@@ -1,6 +1,8 @@
+import { accessibilityModule } from "./javascript-modules/accessibility";
 import { arraysModule } from "./javascript-modules/arrays";
 import { asyncAwaitModule } from "./javascript-modules/async-await";
 import { asyncGymModule } from "./javascript-modules/async-gym";
+import { authSecurityModule } from "./javascript-modules/auth-security";
 import { binaryDataModule } from "./javascript-modules/binary-data";
 import { browserEventsModule } from "./javascript-modules/browser-events";
 import { bugHuntModule } from "./javascript-modules/bug-hunt";
@@ -11,13 +13,16 @@ import { collectionsJsonDatesModule } from "./javascript-modules/collections-jso
 import { controlFlowModule } from "./javascript-modules/control-flow";
 import { deepDiveModule } from "./javascript-modules/deep-dive";
 import { domModule } from "./javascript-modules/dom";
+import { dynamicsFormScriptsModule } from "./javascript-modules/dynamics-form-scripts";
 import { errorsModule } from "./javascript-modules/errors";
 import { esModulesModule } from "./javascript-modules/es-modules";
 import { eventLoopModule } from "./javascript-modules/event-loop";
 import { finalProjectsModule } from "./javascript-modules/final-projects";
+import { frontendArchitectureModule } from "./javascript-modules/frontend-architecture";
 import { functionalJsModule } from "./javascript-modules/functional-js";
 import { functionsModule } from "./javascript-modules/functions";
 import { gettingStartedModule } from "./javascript-modules/getting-started";
+import { graphicsModule } from "./javascript-modules/graphics";
 import { i18nIntlModule } from "./javascript-modules/i18n-intl";
 import { iteratorsGeneratorsModule } from "./javascript-modules/iterators-generators";
 import { jsAlgorithmsModule } from "./javascript-modules/js-algorithms";
@@ -25,6 +30,7 @@ import { jsInterviewModule } from "./javascript-modules/js-interview";
 import { jsPatternsModule } from "./javascript-modules/js-patterns";
 import { memoryPerformanceModule } from "./javascript-modules/memory-performance";
 import { metaprogrammingModule } from "./javascript-modules/metaprogramming";
+import { mockInterviewsTwoModule } from "./javascript-modules/mock-interviews-two";
 import { modernJavascriptModule } from "./javascript-modules/modern-javascript";
 import { networkStorageModule } from "./javascript-modules/network-storage";
 import { nodejsModule } from "./javascript-modules/nodejs";
@@ -38,6 +44,8 @@ import { scopeClosuresModule } from "./javascript-modules/scope-closures";
 import { securityTestingModule } from "./javascript-modules/security-testing";
 import { stateStreamsModule } from "./javascript-modules/state-streams";
 import { stringsModule } from "./javascript-modules/strings";
+import { testingGymModule } from "./javascript-modules/testing-gym";
+import { textGymModule } from "./javascript-modules/text-gym";
 import { thisBindingModule } from "./javascript-modules/this-binding";
 import { trickyOutputModule } from "./javascript-modules/tricky-output";
 import { typesOperatorsModule } from "./javascript-modules/types-operators";
@@ -77,24 +85,32 @@ export const javascriptModules: ModuleDef[] = [
   functionalJsModule,
   metaprogrammingModule,
   regularExpressionsModule,
+  textGymModule,
   memoryPerformanceModule,
   binaryDataModule,
   domModule,
   browserEventsModule,
+  accessibilityModule,
   networkStorageModule,
   webAppsModule,
+  graphicsModule,
   securityTestingModule,
   nodejsModule,
   typescriptBridgeModule,
   cleanCodeModule,
+  testingGymModule,
+  authSecurityModule,
   modernJavascriptModule,
   jsPatternsModule,
   stateStreamsModule,
+  frontendArchitectureModule,
   jsAlgorithmsModule,
   practiceGymTwoModule,
   deepDiveModule,
+  dynamicsFormScriptsModule,
   jsInterviewModule,
   trickyOutputModule,
   cheatSheetsModule,
+  mockInterviewsTwoModule,
   finalProjectsModule,
 ];

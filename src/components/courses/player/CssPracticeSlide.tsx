@@ -2,27 +2,32 @@
 
 import { Check, CheckCircle2, Circle, Code2, RotateCcw, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { submitBrowserPracticeAction, type PracticeOutcome } from "@/app/actions/course";
 import { CodeEditor } from "@/components/admin/CodeEditor";
+import type { OutputGroundHandle } from "@/components/interview/OutputGround";
 import { useRouter } from "@/i18n/navigation";
 import { cssPage, parseCssSpec, runCssChecks, setPageCss, type CssRun, type CssSpec } from "@/lib/css-check";
 import { CertificateEarned } from "./CertificateMeter";
 
-const draftKey = (slideId: string) => `assay:course-draft:${slideId}`;
+/** Where the draft of a practice is kept: the course's key, or the interview's own one. */
+export const draftKey = (slideId: string, interview?: InterviewMode) => interview?.storageKey ?? `assay:course-draft:${slideId}`;
 
-export function readDraft(slideId: string) {
+/** An interview step that uses a course practice screen (see `interview` in the props). */
+export type InterviewMode = { handleRef?: Ref<OutputGroundHandle>; storageKey: string; disabled?: boolean };
+
+export function readDraft(slideId: string, interview?: InterviewMode) {
   try {
-    return window.localStorage.getItem(draftKey(slideId));
+    return window.localStorage.getItem(draftKey(slideId, interview));
   } catch {
     return null;
   }
 }
 
-export function writeDraft(slideId: string, code: string | null) {
+export function writeDraft(slideId: string, code: string | null, interview?: InterviewMode) {
   try {
-    if (code === null) window.localStorage.removeItem(draftKey(slideId));
-    else window.localStorage.setItem(draftKey(slideId), code);
+    if (code === null) window.localStorage.removeItem(draftKey(slideId, interview));
+    else window.localStorage.setItem(draftKey(slideId, interview), code);
   } catch {
     /* storage unavailable: the draft just isn't kept */
   }
@@ -43,6 +48,11 @@ type Props = {
   /** Signed-in learners get their score saved; anyone can practise. */
   signedIn: boolean;
   signInNote: ReactNode;
+  /**
+   * Interview mode (src/components/interview/ChecklistGround.tsx): nothing is scored here. The interview
+   * runs the check through `handleRef` and submits the result itself; the draft lives under `storageKey`.
+   */
+  interview?: InterviewMode;
 };
 
 const noop = () => () => {};
@@ -57,11 +67,11 @@ export function CssPracticeSlide(props: Props) {
   return <CssPractice {...props} spec={spec} />;
 }
 
-function CssPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote }: Props & { spec: CssSpec }) {
+function CssPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, signInNote, interview }: Props & { spec: CssSpec }) {
   const t = useTranslations("course.css");
   const locale = useLocale() === "uk" ? "uk" : "en";
   const router = useRouter();
-  const [code, setCode] = useState(() => readDraft(slideId) ?? savedCode ?? starter);
+  const [code, setCode] = useState(() => readDraft(slideId, interview) ?? savedCode ?? starter);
   const [run, setRun] = useState<CssRun | null>(null);
   const [outcome, setOutcome] = useState<PracticeOutcome | null>(null);
   const [failure, setFailure] = useState(false);
@@ -69,7 +79,7 @@ function CssPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
 
   function change(next: string) {
     setCode(next);
-    writeDraft(slideId, next === starter ? null : next);
+    writeDraft(slideId, next === starter ? null : next, interview);
   }
 
   function reset() {
@@ -79,12 +89,31 @@ function CssPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
     setFailure(false);
   }
 
+  async function evaluate() {
+    const result = await runCssChecks(spec, code);
+    setRun(result);
+    return result;
+  }
+
+  useImperativeHandle(
+    interview?.handleRef,
+    () => ({
+      run: async () => {
+        const result = await evaluate();
+        return result.ok
+          ? { status: "ran", output: result.output, shown: result.output, error: null, label: null }
+          : { status: "ran", output: null, shown: "", error: t(result.error), label: "runtimeError" };
+      },
+      getFiles: () => ({ "style.css": code }),
+    }),
+  );
+
   function check() {
-    if (pending) return;
+    if (pending || interview?.disabled) return;
     startTransition(async () => {
       setFailure(false);
-      const result = await runCssChecks(spec, code);
-      setRun(result);
+      const result = await evaluate();
+      if (interview) return;
       const res = await submitBrowserPracticeAction(slideId, code, result.ok ? result.output : null);
       if (!res.ok) {
         setFailure(true);
@@ -150,7 +179,7 @@ function CssPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
           <button
             type="button"
             onClick={check}
-            disabled={pending}
+            disabled={pending || interview?.disabled}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCircle2 aria-hidden className="h-4 w-4" />

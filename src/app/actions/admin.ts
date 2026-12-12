@@ -6,6 +6,9 @@ import { formatIssues, taskIssues } from "@/lib/admin/validate";
 import { isAdmin } from "@/lib/auth/roles";
 import { adminTaskDef, localized, skillDef } from "@/lib/content/schema";
 import { countTests, outputPracticeFile, type PracticePayload } from "@/lib/playground/frameworks";
+
+/** Output practices that keep a setup: the SQL database script, or the checklist of CSS, HTML and CRM practices. */
+const SETUP_LANGUAGES = new Set(["sql", "css", "html", "crm"]);
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -156,9 +159,9 @@ async function saveOutputPractice(t: OutputPracticeTask, create: boolean, publis
     published,
     lecture: t.lecture ?? null,
     skills: t.skills.map((s) => (typeof s === "string" ? { slug: s, weight: 1 } : s)),
-    practice: { runner: "output", language: t.language, starter: t.starter, setup: t.language === "sql" ? t.setup || undefined : undefined },
+    practice: { runner: "output", language: t.language, starter: t.starter, setup: SETUP_LANGUAGES.has(t.language) ? t.setup || undefined : undefined },
     expected_output: t.expectedOutput,
-    solution: t.solution?.trim() ? { [outputPracticeFile(t.language)]: t.solution } : null,
+    solution: t.solution?.trim() ? { [outputPracticeFile(t.language, t.setup)]: t.solution } : null,
   };
   const supabase = await createClient();
   const { error } = await supabase.rpc("admin_save_task", {

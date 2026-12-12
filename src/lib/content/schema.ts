@@ -86,13 +86,13 @@ export const practiceDef = taskBase.extend({
 
 export const taskDef = z.discriminatedUnion("kind", [quizDef, practiceDef]);
 
-/** Admin-only: a practice graded by its program output (C# or PostgreSQL), usually copied from a course. */
+/** Admin-only: a practice graded by its output (C#, PostgreSQL, JavaScript, or a CSS/HTML/CRM checklist), usually copied from a course. */
 export const outputPracticeDef = taskBase.extend({
   kind: z.literal("practice"),
   runner: z.literal("output"),
-  language: z.enum(["csharp", "sql"]),
+  language: z.enum(["csharp", "sql", "javascript", "css", "html", "crm"]),
   starter: z.string(),
-  /** SQL only: the script that creates the practice database. */
+  /** SQL: the script that creates the practice database. CSS, HTML, CRM: the checklist (JSON). */
   setup: z.string().optional(),
   expectedOutput: z.string().min(1, "the expected output is required"),
   /** Reference solution shown on the results page. */

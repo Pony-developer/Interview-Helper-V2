@@ -10,6 +10,7 @@ import { foundationsModule } from "./devops-modules/foundations";
 import { dataServicesModule, k8sAdvancedModule } from "./devops-modules/k8s-advanced-data";
 import { k8sAppsModule } from "./devops-modules/k8s-apps";
 import { k8sBasicsModule } from "./devops-modules/k8s-basics";
+import { k8sHandsOnModule } from "./devops-modules/k8s-hands-on";
 import { k8sPlatformModule } from "./devops-modules/k8s-platform";
 import { linuxModule } from "./devops-modules/linux";
 import { mockInterviewsModule } from "./devops-modules/mock-interviews";
@@ -36,6 +37,7 @@ export const devopsModules: ModuleDef[] = [
   dockerfilesModule,
   composeModule,
   k8sBasicsModule,
+  k8sHandsOnModule,
   k8sAppsModule,
   k8sPlatformModule,
   k8sAdvancedModule,
