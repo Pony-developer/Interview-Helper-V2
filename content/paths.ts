@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -42,6 +42,10 @@ export const paths: PathContent[] = [
       {
         en: "Explain what happens under the hood: garbage collection and disposal, thread safety, reflection, serialization and HttpClient usage in integrations",
         uk: "Пояснювати, що відбувається під капотом: збирання сміття та звільнення ресурсів, потокобезпечність, рефлексію, серіалізацію та використання HttpClient в інтеграціях",
+      },
+      {
+        en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task: hashing, two pointers, sliding windows, trees, graphs, heaps and dynamic programming",
+        uk: "Обирати правильні структуру даних і алгоритм, називати їхню складність Big O та розв'язувати алгоритмічну задачу на співбесіді: хешування, два вказівники, ковзні вікна, дерева, графи, купи й динамічне програмування",
       },
       {
         en: "Recognize and apply the classic design patterns, and explain in plain words why a plug-in or integration is built the way it is",
@@ -107,6 +111,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "algorithms",
+        why: {
+          en: "With C# in hand, learn to choose the right data structure and algorithm. Interviews for every level include an algorithmic task, and the same knowledge decides whether a plug-in that loops over thousands of records, a data migration or a duplicate-detection job runs in seconds or hits the two-minute sandbox limit. Focus on complexity, hashing, sorting and searching, trees and graphs first; the dynamic programming and advanced structures modules can wait until you prepare for the interview.",
+          uk: "Коли C# уже в руках, навчіться обирати правильні структуру даних і алгоритм. Співбесіди на будь-який рівень мають алгоритмічну задачу, а ці самі знання вирішують, чи плагін, що перебирає тисячі записів, міграція даних чи пошук дублікатів відпрацює за секунди, чи впреться у двохвилинний ліміт пісочниці. Спершу зосередьтеся на складності, хешуванні, сортуванні й пошуку, деревах і графах; модулі про динамічне програмування та просунуті структури можна лишити до підготовки до співбесіди.",
+        },
+      },
+      {
         course: "design-patterns",
         why: {
           en: "With the language in hand, learn how to shape code. Plug-ins are a pipeline of handlers, Execute takes request objects, services come from factories: knowing the patterns behind them makes plug-ins testable and the interview questions on architecture easy.",
@@ -130,8 +141,8 @@ export const paths: PathContent[] = [
       {
         course: "javascript",
         why: {
-          en: "Everything a user clicks on a form runs JavaScript: form scripts, ribbon commands, web resources and PCF controls. Learn the language before its Client API: functions and callbacks, this, promises and async/await, events, modules and error handling. The modules on algorithms and interview drills can wait until the end of the path.",
-          uk: "Усе, що користувач натискає на формі, виконує JavaScript: скрипти форм, команди стрічки, веб-ресурси та PCF-контроли. Опануйте мову раніше за її Client API: функції та колбеки, this, проміси й async/await, події, модулі та обробку помилок. Модулі про алгоритми та підготовку до співбесід можна лишити на кінець шляху.",
+          en: "Everything a user clicks on a form runs JavaScript: form scripts, ribbon commands, web resources and PCF controls. Learn the language before its Client API: functions and callbacks, this, promises and async/await, events, modules and error handling. Its algorithms module revisits the Algorithms and Data Structures course in JavaScript, and the interview drills can wait until the end of the path.",
+          uk: "Усе, що користувач натискає на формі, виконує JavaScript: скрипти форм, команди стрічки, веб-ресурси та PCF-контроли. Опануйте мову раніше за її Client API: функції та колбеки, this, проміси й async/await, події, модулі та обробку помилок. Його модуль про алгоритми повторює курс «Алгоритми та структури даних» на JavaScript, а підготовку до співбесід можна лишити на кінець шляху.",
         },
       },
       {

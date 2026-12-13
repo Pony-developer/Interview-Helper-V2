@@ -1,4 +1,5 @@
 import { advancedCsharpModules } from "./advanced-csharp";
+import { algorithmsModules } from "./algorithms";
 import { csharpModules } from "./csharp";
 import { cssModules } from "./css";
 import { databasesModules } from "./databases";
@@ -17,6 +18,7 @@ export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
 /** Modules per course slug. A course without an entry has no published modules yet. */
 export const courseModules: Record<string, ModuleDef[]> = {
   "advanced-csharp": advancedCsharpModules,
+  algorithms: algorithmsModules,
   csharp: csharpModules,
   css: cssModules,
   databases: databasesModules,

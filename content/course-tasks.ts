@@ -61,7 +61,7 @@ export const PRACTICE_SKILLS: Record<"csharp" | "sql" | "javascript" | "css" | "
 };
 
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -202,6 +202,31 @@ export const courseTaskRules: CourseTaskRule[] = [
     ["behavioral-more", 3, CS, { quizSkills: ["design-patterns", w("csharp")] }],
     ["in-practice", 3, CS, { quizSkills: ["design-patterns", w("csharp")] }],
     ["dynamics", 3, CS, { quizSkills: ["dynamics-crm", w("design-patterns")] }],
+  ]),
+
+  // ── Algorithms and data structures (C# practices; quizzes carry the CS-fundamentals skill) ─
+  ...rules("algorithms", [
+    ["complexity", 2, CS, { quizSkills: ["big-o", w("algorithms")] }],
+    ["arrays-strings", 2, CS, { quizSkills: ["algorithms", w("data-structures")] }],
+    ["hashing", 2, CS, { quizSkills: ["data-structures", w("algorithms")] }],
+    ["linked-lists", 2, CS, { quizSkills: ["data-structures"] }],
+    ["stacks-queues", 2, CS, { quizSkills: ["data-structures"] }],
+    ["recursion", 3, CS, { quizSkills: ["recursion"] }],
+    ["backtracking", 3, CS, { quizSkills: ["recursion", w("algorithms")] }],
+    ["sorting", 3, CS, { quizSkills: ["sorting-algorithms"] }],
+    ["binary-search", 3, CS, { quizSkills: ["searching-algorithms"] }],
+    ["trees", 3, CS, { quizSkills: ["data-structures", w("recursion")] }],
+    ["bst", 3, CS, { quizSkills: ["data-structures", w("searching-algorithms")] }],
+    ["heaps", 3, CS, { quizSkills: ["data-structures", w("algorithms")] }],
+    ["graphs", 3, CS, { quizSkills: ["graphs"] }],
+    ["weighted-graphs", 4, CS, { quizSkills: ["graphs"] }],
+    ["advanced-structures", 4, CS, { quizSkills: ["data-structures"] }],
+    ["greedy", 3, CS, { quizSkills: ["algorithms"] }],
+    ["dp-basics", 3, CS, { quizSkills: ["dynamic-programming"] }],
+    ["dp-advanced", 4, CS, { quizSkills: ["dynamic-programming"] }],
+    ["string-algorithms", 4, CS, { quizSkills: ["algorithms", w("searching-algorithms")] }],
+    ["bits-math", 3, CS, { quizSkills: ["algorithms"] }],
+    ["interview", 3, CS, { quizSkills: ["algorithms", w("data-structures")] }],
   ]),
 
   // ── DevOps (quizzes and SQL practices; config practices stay in the course) ─

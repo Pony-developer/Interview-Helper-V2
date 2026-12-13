@@ -51,6 +51,29 @@ export const courses: CourseContent[] = [
     ],
   },
   {
+    slug: "algorithms",
+    title: { en: "Algorithms and Data Structures", uk: "Алгоритми та структури даних" },
+    summary: {
+      en: "Everything the algorithmic part of a developer interview tests, organised around the patterns behind the problems: Big O, arrays and strings, hashing, linked lists, stacks and queues, recursion and backtracking, sorting and binary search, trees, heaps, graphs and shortest paths, union-find, tries, Fenwick and segment trees, greedy algorithms, dynamic programming, string algorithms, bits and maths, and a final module with a step-by-step method, cheat sheets and mock interviews. 21 modules with lectures, a quiz in each and 63 C# practices that run in the browser.",
+      uk: "Усе, що перевіряє алгоритмічна частина співбесіди розробника, впорядковане довкола патернів, що стоять за задачами: Big O, масиви та рядки, хешування, зв'язні списки, стеки й черги, рекурсія та перебір із поверненням, сортування й бінарний пошук, дерева, купи, графи й найкоротші шляхи, union-find, префіксні дерева, дерева Фенвіка й відрізків, жадібні алгоритми, динамічне програмування, алгоритми на рядках, біти й математика, а наприкінці модуль із покроковим методом, шпаргалками та пробними співбесідами. 21 модуль з лекціями, квізом у кожному та 63 практиками на C#, що запускаються в браузері.",
+    },
+    topics: [
+      { en: "Complexity: Big O, Omega and Theta, analysing loops and recursion, amortized cost, reading the constraints", uk: "Складність: Big O, Omega і Theta, аналіз циклів і рекурсії, амортизована вартість, читання обмежень" },
+      { en: "Arrays and strings: two pointers, sliding windows, prefix sums and difference arrays", uk: "Масиви та рядки: два вказівники, ковзні вікна, префіксні суми та масиви різниць" },
+      { en: "Hash tables: how they work, Equals and GetHashCode, the hashing patterns", uk: "Хеш-таблиці: як вони працюють, Equals і GetHashCode, патерни хешування" },
+      { en: "Linked lists, stacks, queues, deques, monotonic stacks and an LRU cache", uk: "Зв'язні списки, стеки, черги, деки, монотонні стеки та LRU-кеш" },
+      { en: "Recursion, divide and conquer, backtracking", uk: "Рекурсія, «розділяй і володарюй», перебір із поверненням" },
+      { en: "Sorting from insertion sort to introsort, counting and radix sort; binary search and search on the answer", uk: "Сортування від вставок до introsort, підрахунком і порозрядне; бінарний пошук і пошук за відповіддю" },
+      { en: "Binary trees, binary search trees, balanced trees and SortedSet, heaps and priority queues", uk: "Бінарні дерева, дерева пошуку, збалансовані дерева та SortedSet, купи й черги з пріоритетом" },
+      { en: "Graphs: BFS, DFS, topological sort, Dijkstra, Bellman–Ford, union-find, minimum spanning trees", uk: "Графи: BFS, DFS, топологічне сортування, Дейкстра, Беллман–Форд, union-find, мінімальні кістякові дерева" },
+      { en: "Tries, Fenwick trees, segment trees, Bloom filters and other structures to know by name", uk: "Префіксні дерева, дерева Фенвіка й відрізків, фільтри Блума та інші структури, які варто знати" },
+      { en: "Greedy algorithms and intervals", uk: "Жадібні алгоритми та інтервали" },
+      { en: "Dynamic programming: 1D, grids, two strings, knapsacks, trees, intervals and bitmasks", uk: "Динамічне програмування: одновимірне, сітки, два рядки, рюкзаки, дерева, інтервали й бітові маски" },
+      { en: "String algorithms (KMP, rolling hashes), bit manipulation and maths for interviews", uk: "Алгоритми на рядках (KMP, ковзні хеші), бітові операції та математика для співбесід" },
+      { en: "The interview: a step-by-step method, the pattern map, complexity and .NET collection cheat sheets, mock interviews", uk: "Співбесіда: покроковий метод, карта патернів, шпаргалки зі складності та колекцій .NET, пробні співбесіди" },
+    ],
+  },
+  {
     slug: "html",
     title: { en: "HTML", uk: "HTML" },
     summary: {
