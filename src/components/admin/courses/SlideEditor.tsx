@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { CRM_STARTER, CSHARP_STARTER, CSS_STARTER, emptyLoc, GIT_STARTER, HTML_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
 import { parseSpec, runConfigChecks } from "@/lib/config-check";
 import { parseCssSpec, runCssChecks } from "@/lib/css-check";
+import { passingEnglishOutput, readEnglishSpec } from "@/lib/english";
 import { parseHtmlSpec, runHtmlChecks } from "@/lib/html-check";
 import { parseCrmSpec } from "@/lib/crm-sim";
 import { checkCrmInBrowser } from "@/lib/crm-sim/client";
@@ -170,6 +171,20 @@ export function SlideEditor({
   async function runSolution() {
     setRunning(true);
     setRunNote(null);
+    if (s.language === "english") {
+      setRunning(false);
+      let input: unknown;
+      try {
+        input = JSON.parse(s.setup);
+      } catch (e) {
+        return setRunNote({ tone: "error", text: `The exercise isn't valid JSON: ${e instanceof Error ? e.message : String(e)}` });
+      }
+      const { spec, errors } = readEnglishSpec(input);
+      if (!spec) return setRunNote({ tone: "error", text: `The exercise can't be used:\n${errors.join("\n")}` });
+      const output = passingEnglishOutput(spec);
+      set("expectedOutput", output);
+      return setRunNote({ tone: "ok", text: `Expected result filled in: ${output.split("\n").length} graded items in ${spec.sections.length} section(s).` });
+    }
     if (s.language === "git") {
       const run = runGitPractice(s.setup, s.solution);
       setRunning(false);
@@ -355,7 +370,7 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "english" ? "English exercise" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
@@ -365,6 +380,8 @@ ${result.error}` });
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
+              : s.language === "english"
+              ? "An English exercise in one or more sections, each in a playground (gap fill, word bank, matching, dialogue, dictation, writing…). The learner's browser checks every item; the practice passes when all of them are right. The format is described in src/lib/english/spec.ts."
               : s.language === "html"
               ? "The learner writes markup and sees the page. Their browser parses it and checks what it contains (nothing is executed); a check passes when all of its rules do."
               : s.language === "css"
@@ -381,7 +398,7 @@ ${result.error}` });
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
                 const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER || code === CRM_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : CSHARP_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : language === "english" ? "" : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -399,11 +416,12 @@ ${result.error}` });
               <option value="css">CSS (rendered in the browser)</option>
               <option value="html">HTML (checklist in the browser)</option>
               <option value="crm">Dynamics CRM (emulator in the browser)</option>
+              <option value="english">English exercise (playgrounds in the browser)</option>
             </select>
           </Field>
           {s.language !== "csharp" && s.language !== "javascript" ? (
             <Field
-              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : "Setup script"}
+              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : s.language === "english" ? "Exercise (JSON)" : "Setup script"}
               htmlFor="slide-setup"
               hint={
                 s.language === "config"
@@ -412,6 +430,8 @@ ${result.error}` });
                   ? "checks only; the rules are described in src/lib/html-check. Learners see the labels."
                   : s.language === "css"
                   ? "html (the page) and checks; the rules are described in src/lib/css-check. Learners see the HTML and the labels."
+                  : s.language === "english"
+                  ? "sections: [{ kind, instructions, … }]; the playgrounds and their fields are described in src/lib/english/spec.ts. Learners' browsers read it, answers included."
                   : s.language === "crm"
                   ? "mode, seed (commands), plugins, script, demo and checks; the rules are described in src/lib/crm-sim/checks.ts. Learners see the labels."
                   : s.language === "git"
@@ -419,18 +439,22 @@ ${result.error}` });
                   : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
               }
             >
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" || s.language === "english" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
+          {s.language === "english" ? null : (
+          <>
           <Field label="Starter code" htmlFor="slide-starter">
             <CodeArea id="slide-starter" ariaLabel="Starter code" language={codeLanguage} value={s.starter} onChange={(v) => set("starter", v)} rows={14} />
           </Field>
           <Field label="Reference solution" htmlFor="slide-solution" hint="Never shown to learners.">
             <CodeArea id="slide-solution" ariaLabel="Reference solution" language={codeLanguage} value={s.solution} onChange={(v) => set("solution", v)} rows={14} />
           </Field>
+          </>
+          )}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
+            <button type="button" onClick={runSolution} disabled={running || !(s.language === "english" ? s.setup : s.solution).trim()} className={btn.secondary}>
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : s.language === "english" ? "Fill expected output from the exercise" : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>

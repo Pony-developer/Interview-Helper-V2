@@ -6,6 +6,7 @@ import type { AdminResult } from "@/app/actions/admin";
 import type { CourseFormState, SlideFormState } from "@/lib/admin/course-forms";
 import { formatIssues } from "@/lib/admin/validate";
 import { isAdmin } from "@/lib/auth/roles";
+import { readEnglishSpec } from "@/lib/english";
 import { runCSharp, type RunResult } from "@/lib/runner/csharp";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
@@ -148,7 +149,7 @@ const slideInput = z.object({
   title: loc,
   body: loc,
   questions: z.array(questionInput).max(50),
-  language: z.enum(["csharp", "sql", "git", "config", "javascript", "css", "html", "crm"]),
+  language: z.enum(["csharp", "sql", "git", "config", "javascript", "css", "html", "crm", "english"]),
   setup: z.string().max(100_000),
   starter: z.string().max(50_000),
   solution: z.string().max(50_000),
@@ -178,7 +179,15 @@ function slideIssues(s: z.infer<typeof slideInput>): string[] {
     });
   }
   if (s.kind === "practice") {
-    if (!s.starter.trim()) errors.push("starter code is empty");
+    if (s.language === "english") {
+      let input: unknown = null;
+      try {
+        input = JSON.parse(s.setup);
+      } catch {
+        errors.push("exercise: the setup isn't valid JSON");
+      }
+      if (input !== null) errors.push(...readEnglishSpec(input).errors.map((e) => `exercise: ${e}`));
+    } else if (!s.starter.trim()) errors.push("starter code is empty");
     if (!s.expectedOutput.trim()) errors.push("expected output is empty: run the solution to fill it in");
     if (s.maxScore < 1) errors.push("max score must be at least 1");
   }

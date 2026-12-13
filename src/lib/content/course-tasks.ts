@@ -133,8 +133,8 @@ export function deriveCourseTasks(
         } else if (slide.language === "git") {
           // Interview tasks have no Git simulator: Git practices stay in the course.
           errors.push(`course-tasks: ${key}/${slide.slug} is a Git practice: skip it`);
-        } else if (slide.language === "config") {
-          // Interview tasks have no checker for DevOps files, so these always stay in the course.
+        } else if (slide.language === "config" || slide.language === "english") {
+          // Interview tasks have no checker for DevOps files or English exercises, so these always stay in the course.
           continue;
         } else {
           const file = outputPracticeFile(slide.language, slide.setup);

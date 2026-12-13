@@ -9,6 +9,7 @@ import { MarkViewed } from "@/components/courses/player/MarkViewed";
 import { ConfigPracticeSlide } from "@/components/courses/player/ConfigPracticeSlide";
 import { CssPracticeSlide } from "@/components/courses/player/CssPracticeSlide";
 import { CrmPracticeSlide } from "@/components/courses/player/CrmPracticeSlide";
+import { EnglishPracticeSlide } from "@/components/courses/player/EnglishPracticeSlide";
 import { HtmlPracticeSlide } from "@/components/courses/player/HtmlPracticeSlide";
 import { GitPracticeSlide } from "@/components/courses/player/GitPracticeSlide";
 import { PracticeSlide } from "@/components/courses/player/PracticeSlide";
@@ -183,6 +184,16 @@ export default async function CourseSlidePage({ params }: Params) {
               slideId={slide.id}
               setup={slide.practice.setup}
               starter={slide.practice.starter}
+              savedCode={mine?.lastCode ?? null}
+              maxScore={slide.maxScore}
+              signedIn={progress.signedIn}
+              signInNote={signInNote}
+            />
+          ) : slide.kind === "practice" && slide.practice?.language === "english" ? (
+            <EnglishPracticeSlide
+              key={slide.id}
+              slideId={slide.id}
+              setup={slide.practice.setup}
               savedCode={mine?.lastCode ?? null}
               maxScore={slide.maxScore}
               signedIn={progress.signedIn}
