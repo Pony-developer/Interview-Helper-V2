@@ -3,6 +3,8 @@
  * Used only when Supabase isn't configured (local development without a database).
  * Keep both in sync.
  */
+import { englishIntermediateCourse } from "./course-modules/english-modules/plan";
+
 export type CourseContent = {
   slug: string;
   title: { en: string; uk: string };
@@ -335,4 +337,5 @@ export const courses: CourseContent[] = [
       { en: "Senior practices: HATEOAS, loose coupling, expression trees, Stack<T> internals, a job queue in SQL, distributed locks with fencing, a circuit breaker, sagas and an event-fed read model", uk: "Практики Senior: HATEOAS, слабке зчеплення, дерева виразів, Stack<T> зсередини, черга задач у SQL, розподілені блокування з fencing, circuit breaker, саги й read-модель на подіях" },
     ],
   },
+  englishIntermediateCourse,
 ];

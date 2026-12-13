@@ -3,7 +3,7 @@
  * compares the output ("[x] section.item" per graded item) with the expected one, like other checklist
  * practices.
  */
-import { containsWord, countWords, matchesAny, normalizeText } from "./normalize";
+import { keyWordProblem, matchesAny, normalizeText } from "./normalize";
 import { gapsOf, itemIds, type EnglishSpec, type Gap, type Section } from "./spec";
 
 /**
@@ -36,13 +36,6 @@ export function tilesText(words: readonly string[], order: unknown): string {
 export function insertAt(sentence: string, word: string, position: number): string {
   const words = sentence.split(/\s+/);
   return [...words.slice(0, position), word, ...words.slice(position)].join(" ");
-}
-
-/** Whether a "two to five words" answer has the key word and the right length. */
-export function keyWordProblem(value: string, keyword: string, min = 2, max = 5): "keyword" | "short" | "long" | null {
-  if (!containsWord(value, keyword)) return "keyword";
-  const n = countWords(value);
-  return n < min ? "short" : n > max ? "long" : null;
 }
 
 export function writingStats(section: Extract<Section, { kind: "writing" }>, text: string) {

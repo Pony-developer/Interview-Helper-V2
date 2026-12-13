@@ -46,7 +46,8 @@ export type AdminCourseStructure = {
     slug: string;
     title: Loc;
     source: Source;
-    slides: { id: string; slug: string; kind: SlideKind; title: string; maxScore: number; source: Source }[];
+    /** `language`: the practice language, for practice slides. */
+    slides: { id: string; slug: string; kind: SlideKind; title: string; maxScore: number; source: Source; language: SlideFormState["language"] | null }[];
   }[];
 };
 
@@ -92,7 +93,14 @@ export const CRM_STARTER = `# Work in the emulator, or write commands here one p
 export const JS_STARTER = `// Write your code here
 `;
 
-export function newSlideState(kind: SlideKind, course: string, moduleId: string): SlideFormState {
+/** The practice language most of a course's practices use: a new practice starts with it. */
+export function usualLanguage(data: AdminCourseStructure): SlideFormState["language"] {
+  const counts = new Map<SlideFormState["language"], number>();
+  for (const m of data.modules) for (const s of m.slides) if (s.language) counts.set(s.language, (counts.get(s.language) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "csharp";
+}
+
+export function newSlideState(kind: SlideKind, course: string, moduleId: string, language: SlideFormState["language"] = "csharp"): SlideFormState {
   return {
     id: null,
     course,
@@ -102,10 +110,10 @@ export function newSlideState(kind: SlideKind, course: string, moduleId: string)
     title: emptyLoc(),
     body: emptyLoc(),
     questions: kind === "quiz" ? [newQuestion(1)] : [],
-    language: "csharp",
+    language,
     setup: "",
-    starter: kind === "practice" ? CSHARP_STARTER : "",
-    solution: kind === "practice" ? CSHARP_STARTER : "",
+    starter: kind === "practice" && language === "csharp" ? CSHARP_STARTER : "",
+    solution: kind === "practice" && language === "csharp" ? CSHARP_STARTER : "",
     expectedOutput: "",
     maxScore: kind === "practice" ? 5 : 0,
   };

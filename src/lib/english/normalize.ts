@@ -125,8 +125,16 @@ export function countWords(s: string): number {
 
 /** Whether the text uses the word (or phrase) on its own, not inside another word. */
 export function containsWord(text: string, word: string): boolean {
-  const t = ` ${normalizeText(text)} `;
-  return t.includes(` ${normalizeText(word)} `);
+  const w = ` ${normalizeText(word)} `;
+  // "haven't" contains "have", "I'd" contains "would": contractions are read in full as well.
+  return [normalizeText(text), ...readings(text)].some((t) => ` ${t} `.includes(w));
+}
+
+/** Whether a "two to five words" answer has the key word and the right length. */
+export function keyWordProblem(value: string, keyword: string, min = 2, max = 5): "keyword" | "short" | "long" | null {
+  if (!containsWord(value, keyword)) return "keyword";
+  const n = countWords(value);
+  return n < min ? "short" : n > max ? "long" : null;
 }
 
 /** A stable shuffle, so a word bank or a set of tiles keeps its order between visits. */

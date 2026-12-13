@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { SlideEditor } from "@/components/admin/courses/SlideEditor";
 import { PageTitle } from "@/components/admin/PageTitle";
-import { newSlideState, type SlideKind } from "@/lib/admin/course-forms";
+import { newSlideState, usualLanguage, type SlideKind } from "@/lib/admin/course-forms";
 import { requireAdmin } from "@/lib/auth/roles";
 import { getAdminCourse } from "@/lib/data/admin-courses";
 
@@ -24,7 +24,7 @@ export default async function NewSlide({ params, searchParams }: PageProps<"/[lo
   return (
     <>
       <PageTitle title={`New ${kind}`} back={{ href: `/admin/courses/${course}`, label: data.course.title.en || course }} />
-      <SlideEditor initial={newSlideState(kind, course, moduleId)} modules={modules} />
+      <SlideEditor initial={newSlideState(kind, course, moduleId, usualLanguage(data))} modules={modules} />
     </>
   );
 }

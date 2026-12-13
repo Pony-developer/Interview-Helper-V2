@@ -12,12 +12,10 @@ import type { Localized } from "../types";
  * more freely in speaking (dialogue) and writing, and finally checked (quiz). The exercises themselves are
  * written for this course; the book only shaped the syllabus and the kinds of exercise.
  *
- * Filling a module in: write each slide's Markdown (content/course-modules/english-intermediate/<slug>.<en|uk>.md)
- * and, for a practice, its exercise with `englishPractice` (./shared.ts); a quiz gets its questions. Then list the
- * finished modules in content/course-modules/english-intermediate.ts, register that in ./index.ts and add
- * `englishIntermediateCourse` to content/courses.ts. The course isn't in the catalogue until then: a seeded course
- * is published, and an empty one would only say "no modules yet". Meanwhile the plan is shown at
- * /dev/english/course and checked by plan.test.ts.
+ * The modules are built from this plan (./shared.ts → planned), one file per unit or two, and listed in
+ * content/course-modules/english-intermediate.ts. Slide texts live in
+ * content/course-modules/english-intermediate/<slug>.<en|uk>.md. The plan is also shown at /dev/english/course
+ * and checked by plan.test.ts.
  */
 
 export type PlannedSlide =
@@ -36,16 +34,17 @@ export type PlannedModule = {
   slides: PlannedSlide[];
 };
 
-const L = (en: string, uk: string): Localized => ({ en, uk });
-const lecture = (slug: string, en: string, uk: string, covers: string[]): PlannedSlide => ({ kind: "lecture", slug, title: L(en, uk), covers });
-const practice = (slug: string, en: string, uk: string, playgrounds: EnglishKind[], focus: string): PlannedSlide => ({
+/** Plan helpers, shared with the other English course plans. */
+export const L = (en: string, uk: string): Localized => ({ en, uk });
+export const lecture = (slug: string, en: string, uk: string, covers: string[]): PlannedSlide => ({ kind: "lecture", slug, title: L(en, uk), covers });
+export const practice = (slug: string, en: string, uk: string, playgrounds: EnglishKind[], focus: string): PlannedSlide => ({
   kind: "practice",
   slug,
   title: L(en, uk),
   playgrounds,
   focus,
 });
-const quiz = (slug: string, en: string, uk: string, focus: string): PlannedSlide => ({ kind: "quiz", slug, title: L(en, uk), focus });
+export const quiz = (slug: string, en: string, uk: string, focus: string): PlannedSlide => ({ kind: "quiz", slug, title: L(en, uk), focus });
 
 /**
  * The end of every unit: the unit's word work (prepositions and a group of phrasal verbs), "in other words"

@@ -27,6 +27,7 @@
  *   [[know/*have known]]                  pick-word: the options, the right one marked with "*"
  */
 import { z } from "zod";
+import { keyWordProblem } from "./normalize";
 
 const text = z.string().min(1);
 /** Instructions may be given once (English) or in both interface languages. */
@@ -245,10 +246,26 @@ function withIds<T extends { id?: string }>(list: T[]): (T & { id: string })[] {
   return list.map((x, i) => ({ ...x, id: x.id ?? String(i + 1) }));
 }
 
+const NUMBERED: Record<string, string> = { sections: "section", items: "item", pairs: "pair", turns: "turn", groups: "group", checks: "check", rows: "row", options: "option", answers: "answer" };
+
+/** "sections.3.items.0.positions" → "section 4, item 1, positions": positions count from 1, as editors see them. */
+function readablePath(path: PropertyKey[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < path.length; i++) {
+    const key = String(path[i]);
+    const next = path[i + 1];
+    if (NUMBERED[key] && typeof next === "number") {
+      out.push(`${NUMBERED[key]} ${next + 1}`);
+      i++;
+    } else out.push(key);
+  }
+  return out.join(", ") || "exercise";
+}
+
 /** Reads, validates and normalises an exercise. `errors` explain what is wrong when `spec` is null. */
 export function readEnglishSpec(input: unknown): { spec: EnglishSpec | null; errors: string[] } {
   const parsed = englishSpecSchema.safeParse(input);
-  if (!parsed.success) return { spec: null, errors: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) };
+  if (!parsed.success) return { spec: null, errors: parsed.error.issues.map((i) => `${readablePath(i.path)}: ${i.message}`) };
   const errors: string[] = [];
   const sectionIds = new Set<string>();
   const sections = parsed.data.sections.map((raw, si): Section => {
@@ -316,9 +333,12 @@ export function readEnglishSpec(input: unknown): { spec: EnglishSpec | null; err
     if (section.kind === "rewrite")
       for (const it of section.items) if (it.lead && it.lead.split("___").length !== 2) errors.push(`${where}/${it.id}: the lead needs exactly one ___`);
     if (section.kind === "key-word")
-      for (const it of section.items) {
-        if (!it.answers.every((a) => a.toLowerCase().includes(it.keyword.toLowerCase()))) errors.push(`${where}/${it.id}: every answer must include the key word`);
-      }
+      for (const it of section.items)
+        for (const a of it.answers) {
+          const problem = keyWordProblem(a, it.keyword, it.min, it.max);
+          if (problem)
+            errors.push(`${where}/${it.id}: the answer "${a}" ${problem === "keyword" ? "doesn't include the key word" : `is too ${problem} (${it.min ?? 2}–${it.max ?? 5} words)`}`);
+        }
     const ids = itemIds(section);
     if (new Set(ids).size !== ids.length) errors.push(`${where}: duplicate item ids`);
     return section;

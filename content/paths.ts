@@ -180,6 +180,13 @@ export const paths: PathContent[] = [
           uk: "Розробник Dynamics відповідає й за клієнтську частину: скрипти форм, веб-ресурси та PCF-контроли. Цей етап готує до frontend-питань співбесіди.",
         },
       },
+      {
+        course: "english-intermediate",
+        why: {
+          en: "Dynamics projects run in English: requirements, user stories, code reviews, stand-ups with clients and, often, the interview itself. This course gives you the B1–B2 grammar to write clear tickets and emails and to explain your work out loud, with exercises you can repeat and dialogues you answer by speaking.",
+          uk: "Проєкти Dynamics ведуться англійською: вимоги, user stories, code review, стендапи з клієнтами і часто сама співбесіда. Цей курс дає граматику рівня B1–B2, щоб писати зрозумілі задачі й листи та пояснювати свою роботу вголос, із вправами, які можна повторювати, і діалогами, у яких ви відповідаєте голосом.",
+        },
+      },
     ],
     practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "css", "git", "ci-cd"],
   },

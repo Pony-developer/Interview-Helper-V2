@@ -41,6 +41,9 @@ export async function listAdminCourses(): Promise<AdminCourseRow[]> {
   }));
 }
 
+const LANGUAGES = new Set<SlideFormState["language"]>(["csharp", "sql", "git", "config", "javascript", "css", "html", "crm", "english"]);
+const toLanguage = (v: unknown): SlideFormState["language"] => (LANGUAGES.has(v as SlideFormState["language"]) ? (v as SlideFormState["language"]) : "csharp");
+
 export async function getAdminCourse(slug: string): Promise<AdminCourseStructure | null> {
   const supabase = await createClient();
   const { data: c, error } = await supabase
@@ -53,7 +56,7 @@ export async function getAdminCourse(slug: string): Promise<AdminCourseStructure
 
   const [modules, slides] = await Promise.all([
     supabase.from("course_modules").select("id, slug, title, source, sort_order").eq("course_id", c.id).order("sort_order"),
-    supabase.from("course_slides").select("id, slug, kind, title, max_score, source, module_id, sort_order").eq("course_id", c.id).order("sort_order"),
+    supabase.from("course_slides").select("id, slug, kind, title, max_score, source, module_id, sort_order, language:practice->>language").eq("course_id", c.id).order("sort_order"),
   ]);
   if (modules.error) throw modules.error;
   if (slides.error) throw slides.error;
@@ -77,7 +80,7 @@ export async function getAdminCourse(slug: string): Promise<AdminCourseStructure
       source: m.source,
       slides: slides.data
         .filter((s) => s.module_id === m.id)
-        .map((s) => ({ id: s.id, slug: s.slug, kind: s.kind, title: toLoc(s.title).en || s.slug, maxScore: s.max_score, source: s.source })),
+        .map((s) => ({ id: s.id, slug: s.slug, kind: s.kind, title: toLoc(s.title).en || s.slug, maxScore: s.max_score, source: s.source, language: s.kind === "practice" ? toLanguage(s.language) : null })),
     })),
   };
 }

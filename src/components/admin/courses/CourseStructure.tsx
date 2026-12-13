@@ -168,6 +168,7 @@ export function CourseStructure({ data }: { data: AdminCourseStructure }) {
                       </Link>
                       <span className="ml-2 font-mono text-xs text-ink-soft">{s.slug}</span>
                     </div>
+                    {s.language ? <span className="rounded-full bg-paper-2 px-2 py-0.5 font-mono text-[0.7rem] text-ink-muted">{s.language}</span> : null}
                     {s.maxScore > 0 ? <span className="font-mono text-xs text-ink-soft">{s.maxScore} pt</span> : null}
                     <SourceBadge source={s.source} />
                     <div className="flex items-center gap-1">

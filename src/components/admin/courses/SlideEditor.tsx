@@ -1,19 +1,19 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ExternalLink, Play, Plus, Trash2, X } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { adminRunCSharpAction, deleteSlideAction, saveSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
 import { CRM_STARTER, CSHARP_STARTER, CSS_STARTER, emptyLoc, GIT_STARTER, HTML_STARTER, JS_STARTER, newQuestion, SQL_STARTER, type QuestionForm, type SlideFormState, type Source } from "@/lib/admin/course-forms";
 import { parseSpec, runConfigChecks } from "@/lib/config-check";
 import { parseCssSpec, runCssChecks } from "@/lib/css-check";
-import { passingEnglishOutput, readEnglishSpec } from "@/lib/english";
 import { parseHtmlSpec, runHtmlChecks } from "@/lib/html-check";
 import { parseCrmSpec } from "@/lib/crm-sim";
 import { checkCrmInBrowser } from "@/lib/crm-sim/client";
 import { runGitPractice } from "@/lib/git-sim";
 import { runJsInBrowser } from "@/lib/runner/js-client";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
+import { EnglishExerciseEditor } from "../english/EnglishExerciseEditor";
 import { btn, callAction, CodeArea, Field, inputCls, LocalizedField, monoCls, SaveBar, Section, SourceBadge, type SaveStatus } from "../fields";
 
 const LETTERS = "abcdefghij";
@@ -149,6 +149,8 @@ export function SlideEditor({
   const [runNote, setRunNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [running, setRunning] = useState(false);
   const set = <K extends keyof SlideFormState>(key: K, value: SlideFormState[K]) => setS((prev) => ({ ...prev, [key]: value }));
+  const setEnglishSetup = useCallback((setup: string) => setS((prev) => ({ ...prev, setup })), []);
+  const setEnglishExpected = useCallback((expectedOutput: string) => setS((prev) => ({ ...prev, expectedOutput })), []);
   const backHref = `/admin/courses/${s.course}`;
 
   async function save() {
@@ -171,20 +173,6 @@ export function SlideEditor({
   async function runSolution() {
     setRunning(true);
     setRunNote(null);
-    if (s.language === "english") {
-      setRunning(false);
-      let input: unknown;
-      try {
-        input = JSON.parse(s.setup);
-      } catch (e) {
-        return setRunNote({ tone: "error", text: `The exercise isn't valid JSON: ${e instanceof Error ? e.message : String(e)}` });
-      }
-      const { spec, errors } = readEnglishSpec(input);
-      if (!spec) return setRunNote({ tone: "error", text: `The exercise can't be used:\n${errors.join("\n")}` });
-      const output = passingEnglishOutput(spec);
-      set("expectedOutput", output);
-      return setRunNote({ tone: "ok", text: `Expected result filled in: ${output.split("\n").length} graded items in ${spec.sections.length} section(s).` });
-    }
     if (s.language === "git") {
       const run = runGitPractice(s.setup, s.solution);
       setRunning(false);
@@ -381,7 +369,7 @@ ${result.error}` });
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
               : s.language === "english"
-              ? "An English exercise in one or more sections, each in a playground (gap fill, word bank, matching, dialogue, dictation, writing…). The learner's browser checks every item; the practice passes when all of them are right. The format is described in src/lib/english/spec.ts."
+              ? "An English exercise in one or more sections, each in a playground (gap fill, word bank, matching, dialogue, dictation, writing…). The learner's browser checks every item; the practice passes when all of them are right. The expected result is worked out from the exercise as you edit it."
               : s.language === "html"
               ? "The learner writes markup and sees the page. Their browser parses it and checks what it contains (nothing is executed); a check passes when all of its rules do."
               : s.language === "css"
@@ -419,9 +407,11 @@ ${result.error}` });
               <option value="english">English exercise (playgrounds in the browser)</option>
             </select>
           </Field>
-          {s.language !== "csharp" && s.language !== "javascript" ? (
+          {s.language === "english" ? (
+            <EnglishExerciseEditor setup={s.setup} onChange={setEnglishSetup} onExpected={setEnglishExpected} />
+          ) : s.language !== "csharp" && s.language !== "javascript" ? (
             <Field
-              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : s.language === "english" ? "Exercise (JSON)" : "Setup script"}
+              label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
               hint={
                 s.language === "config"
@@ -430,8 +420,6 @@ ${result.error}` });
                   ? "checks only; the rules are described in src/lib/html-check. Learners see the labels."
                   : s.language === "css"
                   ? "html (the page) and checks; the rules are described in src/lib/css-check. Learners see the HTML and the labels."
-                  : s.language === "english"
-                  ? "sections: [{ kind, instructions, … }]; the playgrounds and their fields are described in src/lib/english/spec.ts. Learners' browsers read it, answers included."
                   : s.language === "crm"
                   ? "mode, seed (commands), plugins, script, demo and checks; the rules are described in src/lib/crm-sim/checks.ts. Learners see the labels."
                   : s.language === "git"
@@ -439,7 +427,7 @@ ${result.error}` });
                   : "CREATE TABLE and INSERT statements for the practice database. Learners can read it above the editor."
               }
             >
-              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" || s.language === "english" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
+              <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
           {s.language === "english" ? null : (
@@ -452,15 +440,18 @@ ${result.error}` });
           </Field>
           </>
           )}
+          {s.language === "english" ? null : (
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={runSolution} disabled={running || !(s.language === "english" ? s.setup : s.solution).trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : s.language === "english" ? "Fill expected output from the exercise" : "Run solution and fill expected output"}
+            <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>
             ) : null}
           </div>
-          <div className="grid gap-5 sm:grid-cols-[1fr_10rem]">
+          )}
+          <div className={`grid gap-5 ${s.language === "english" ? "sm:grid-cols-[10rem]" : "sm:grid-cols-[1fr_10rem]"}`}>
+            {s.language === "english" ? null : (
             <Field label="Expected output" htmlFor="slide-expected" hint="Never shown to learners. Put it in the task statement if they should see it.">
               <textarea
                 id="slide-expected"
@@ -470,6 +461,7 @@ ${result.error}` });
                 className={`${monoCls} resize-y`}
               />
             </Field>
+            )}
             <Field label="Points" htmlFor="slide-score">
               <input
                 id="slide-score"

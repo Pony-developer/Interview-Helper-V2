@@ -57,3 +57,21 @@ describe("englishPractice", () => {
     expect(() => englishPractice({ slug: "bad", title: { en: "x", uk: "x" }, exercise: { sections: [] } })).toThrow(/english practice bad/);
   });
 });
+
+describe("the built course", () => {
+  it("has every planned module, in the planned order", async () => {
+    const { englishIntermediateModules } = await import("../english-intermediate");
+    expect(englishIntermediateModules.map((m) => m.slug)).toEqual(englishIntermediatePlan.map((m) => m.slug));
+    for (const m of englishIntermediateModules) {
+      const plan = englishIntermediatePlan.find((p) => p.slug === m.slug)!;
+      expect(new Set(m.slides.map((s) => s.slug)), m.slug).toEqual(new Set(plan.slides.map((s) => s.slug)));
+    }
+  });
+
+  it("is in the catalogue and on the path", async () => {
+    const { courses } = await import("../../courses");
+    const { paths } = await import("../../paths");
+    expect(courses.map((c) => c.slug)).toContain("english-intermediate");
+    expect(paths.flatMap((p) => p.steps.map((s) => s.course))).toContain("english-intermediate");
+  });
+});

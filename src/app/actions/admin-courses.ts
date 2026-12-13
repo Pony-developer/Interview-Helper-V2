@@ -6,7 +6,7 @@ import type { AdminResult } from "@/app/actions/admin";
 import type { CourseFormState, SlideFormState } from "@/lib/admin/course-forms";
 import { formatIssues } from "@/lib/admin/validate";
 import { isAdmin } from "@/lib/auth/roles";
-import { readEnglishSpec } from "@/lib/english";
+import { passingEnglishOutput, readEnglishSpec } from "@/lib/english";
 import { runCSharp, type RunResult } from "@/lib/runner/csharp";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
@@ -188,7 +188,7 @@ function slideIssues(s: z.infer<typeof slideInput>): string[] {
       }
       if (input !== null) errors.push(...readEnglishSpec(input).errors.map((e) => `exercise: ${e}`));
     } else if (!s.starter.trim()) errors.push("starter code is empty");
-    if (!s.expectedOutput.trim()) errors.push("expected output is empty: run the solution to fill it in");
+    if (s.language !== "english" && !s.expectedOutput.trim()) errors.push("expected output is empty: run the solution to fill it in");
     if (s.maxScore < 1) errors.push("max score must be at least 1");
   }
   return errors;
@@ -201,6 +201,8 @@ export async function saveSlideAction(input: SlideFormState): Promise<AdminResul
   const s = parsed.data;
   const issues = slideIssues(s);
   if (issues.length) return { ok: false, errors: issues };
+  // An English exercise's expected result follows from the exercise itself; the browser's copy isn't trusted.
+  const expectedOutput = s.kind === "practice" && s.language === "english" ? passingEnglishOutput(readEnglishSpec(JSON.parse(s.setup)).spec!) : s.expectedOutput;
 
   const payload = {
     id: s.id,
@@ -218,7 +220,7 @@ export async function saveSlideAction(input: SlideFormState): Promise<AdminResul
             ...(s.language !== "csharp" && s.setup.trim() ? { setup: s.setup } : {}),
             starter: s.starter,
             solution: s.solution,
-            expected_output: s.expectedOutput,
+            expected_output: expectedOutput,
             max_score: s.maxScore,
           }
         : null,

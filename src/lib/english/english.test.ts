@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { checkEnglish, keyWordProblem, passingEnglishOutput } from "./check";
+import { checkEnglish, passingEnglishOutput } from "./check";
 import { englishDemo } from "./demo";
-import { countWords, matchesAny, wordDiff } from "./normalize";
+import { countWords, keyWordProblem, matchesAny, wordDiff } from "./normalize";
 import { ENGLISH_KINDS, parseGaps, readEnglishSpec } from "./spec";
 
 describe("matchesAny", () => {
@@ -100,5 +100,12 @@ describe("validation", () => {
     expect(spec).toBeNull();
     expect(errors[0]).toMatch(/answer is not one of the options/);
     expect(readEnglishSpec({ sections: [{ kind: "cloze", instructions: "x", text: "no gaps" }] }).errors[0]).toMatch(/no gaps/);
+  });
+});
+
+describe("key words in contractions", () => {
+  it("finds have in haven't and would in I'd", () => {
+    expect(keyWordProblem("haven't gone out", "have")).toBeNull();
+    expect(keyWordProblem("I'd rather walk", "would")).toBeNull();
   });
 });

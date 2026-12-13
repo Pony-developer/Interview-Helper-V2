@@ -7,6 +7,7 @@ import { designPatternsModules } from "./design-patterns";
 import { devopsModules } from "./devops";
 import { dotnetInterviewModules } from "./dotnet-interview";
 import { dynamicsCrmModules } from "./dynamics-crm";
+import { englishIntermediateModules } from "./english-intermediate";
 import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
 import { htmlModules } from "./html";
@@ -26,6 +27,7 @@ export const courseModules: Record<string, ModuleDef[]> = {
   devops: devopsModules,
   "dotnet-interview": dotnetInterviewModules,
   "dynamics-crm": dynamicsCrmModules,
+  "english-intermediate": englishIntermediateModules,
   "frontend-interview": frontendInterviewModules,
   git: gitModules,
   html: htmlModules,
