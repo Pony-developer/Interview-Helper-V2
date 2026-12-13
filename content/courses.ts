@@ -4,6 +4,7 @@
  * Keep both in sync.
  */
 import { englishIntermediateCourse } from "./course-modules/english-modules/plan";
+import { englishUpperCourse } from "./course-modules/english-upper-modules/plan";
 
 export type CourseContent = {
   slug: string;
@@ -338,4 +339,5 @@ export const courses: CourseContent[] = [
     ],
   },
   englishIntermediateCourse,
+  englishUpperCourse,
 ];

@@ -4,6 +4,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { englishIntermediateCourse, englishIntermediatePlan, type PlannedSlide } from "@content/course-modules/english-modules/plan";
+import { englishUpperCourse, englishUpperPlan } from "@content/course-modules/english-upper-modules/plan";
 
 const ICONS = { lecture: FileText, practice: Dumbbell, quiz: CircleHelp } as const;
 
@@ -40,23 +41,27 @@ function Slide({ slide, locale }: { slide: PlannedSlide; locale: "en" | "uk" }) 
 }
 
 /** Development-only view of the planned English course: modules, slides and the playgrounds each practice uses. */
-export default async function DevEnglishCoursePage({ params }: PageProps<"/[locale]/dev/english/course">) {
+export default async function DevEnglishCoursePage({ params, searchParams }: PageProps<"/[locale]/dev/english/course">) {
   if (process.env.NODE_ENV === "production") notFound();
   const locale = (await params).locale === "uk" ? "uk" : "en";
-  const slides = englishIntermediatePlan.flatMap((m) => m.slides);
+  // ?course=upper shows the upper-intermediate plan.
+  const upper = (await searchParams).course === "upper";
+  const englishIntermediateCourseShown = upper ? englishUpperCourse : englishIntermediateCourse;
+  const planShown = upper ? englishUpperPlan : englishIntermediatePlan;
+  const slides = planShown.flatMap((m) => m.slides);
   const count = (k: PlannedSlide["kind"]) => slides.filter((s) => s.kind === k).length;
   return (
     <>
       <SiteHeader />
       <main id="main" className="on-light">
-        <PageHero eyebrow="Dev preview · course plan" title={englishIntermediateCourse.title[locale]} intro={englishIntermediateCourse.summary[locale]} />
+        <PageHero eyebrow="Dev preview · course plan" title={englishIntermediateCourseShown.title[locale]} intro={englishIntermediateCourseShown.summary[locale]} />
         <div className="mx-auto max-w-4xl space-y-6 px-5 py-14 sm:px-8">
           <p className="text-sm text-ink-muted">
-            {englishIntermediatePlan.length} modules · {count("lecture")} lectures · {count("practice")} practices · {count("quiz")} quizzes. Nothing is written yet;
+            {planShown.length} modules · {count("lecture")} lectures · {count("practice")} practices · {count("quiz")} quizzes. Nothing is written yet;
             this is the structure only. <Link href="/dev/english" className="font-semibold text-forest-700 underline">Try the playgrounds</Link>.
           </p>
           <ol className="space-y-5">
-            {englishIntermediatePlan.map((m, i) => (
+            {planShown.map((m, i) => (
               <li key={m.slug} className="rounded-3xl bg-white px-6 py-5 shadow-card ring-1 ring-paper-3">
                 <header className="mb-2">
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-700">

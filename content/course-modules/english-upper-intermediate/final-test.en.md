@@ -1,0 +1,1 @@
+The final test covers all twelve units: tenses, verb patterns, comparisons, word formation, modals, the passive, reported speech, inversion, conditionals, clauses, quantifiers and questions. There are no hints. You can retake it as many times as you like.

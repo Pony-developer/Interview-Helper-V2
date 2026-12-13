@@ -313,6 +313,8 @@ export function readEnglishSpec(input: unknown): { spec: EnglishSpec | null; err
           } catch {
             errors.push(`${where}/${c.id}: bad pattern`);
           }
+          // "\b" written in a JS string without escaping becomes a backspace and never matches.
+          if (/[\x00-\x08\x0b-\x1f]/.test(c.pattern)) errors.push(`${where}/${c.id}: the pattern contains a control character (escape its backslashes)`);
         }
         break;
       default:

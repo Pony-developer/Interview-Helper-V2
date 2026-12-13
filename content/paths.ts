@@ -187,6 +187,13 @@ export const paths: PathContent[] = [
           uk: "Проєкти Dynamics ведуться англійською: вимоги, user stories, code review, стендапи з клієнтами і часто сама співбесіда. Цей курс дає граматику рівня B1–B2, щоб писати зрозумілі задачі й листи та пояснювати свою роботу вголос, із вправами, які можна повторювати, і діалогами, у яких ви відповідаєте голосом.",
         },
       },
+      {
+        course: "english-upper-intermediate",
+        why: {
+          en: "Then go further: upper-intermediate grammar lets you write precise specifications and incident reports, disagree politely in code reviews, report what a client asked for, and handle the formal English of contracts, solution documentation and senior-level interviews.",
+          uk: "Далі — глибше: граматика рівня upper-intermediate дає змогу писати точні специфікації та звіти про інциденти, ввічливо не погоджуватися в code review, передавати, що просив клієнт, і впоратися з офіційною англійською договорів, документації рішень та співбесід на senior-позиції.",
+        },
+      },
     ],
     practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "css", "git", "ci-cd"],
   },
