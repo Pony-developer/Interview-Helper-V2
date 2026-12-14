@@ -14,12 +14,14 @@ import { reactTopicsModule } from "./frontend-interview-modules/react-router-red
 import { seniorModule } from "./frontend-interview-modules/senior";
 import { systemDesignModule } from "./frontend-interview-modules/system-design";
 import { tailwindModule } from "./frontend-interview-modules/tailwind";
+import { typescriptQuestionsModule } from "./frontend-interview-modules/typescript-questions";
 import { vueModule } from "./frontend-interview-modules/vue";
 import type { ModuleDef } from "./types";
 
 /**
  * The "Frontend Interview Preparation" course: typical frontend interview questions by level
- * (Junior, Middle, Senior), additional questions from another list, and quizzes on them.
+ * (Junior, Middle, Senior), additional questions from another list, topic modules (JavaScript, TypeScript,
+ * CSS, HTML, frameworks…), and quizzes on them.
  * Lecture texts live in content/course-modules/frontend-interview/<slide>.<en|uk>.md.
  */
-export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule];
+export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, typescriptQuestionsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule];

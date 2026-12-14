@@ -1,5 +1,5 @@
 /**
- * Runs every JavaScript practice of the courses with the runner learners use in the browser and checks that
+ * Runs every JavaScript and TypeScript practice of the courses with the runner learners use in the browser and checks that
  *   - the reference solution prints exactly `expectedOutput`, without errors, and
  *   - the starter code does NOT (otherwise the task is already solved).
  *
@@ -12,6 +12,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { courseModules } from "@content/course-modules";
 import { runJs } from "@/lib/runner/js";
+import { transpileTs } from "@/lib/runner/ts";
 
 const normalize = (s: string) =>
   s
@@ -53,11 +54,18 @@ async function main() {
   let checked = 0;
   for (const [course, modules] of Object.entries(courseModules)) {
     for (const slide of modules.flatMap((m) => m.slides)) {
-      if (slide.kind !== "practice" || slide.language !== "javascript") continue;
+      if (slide.kind !== "practice" || (slide.language !== "javascript" && slide.language !== "typescript")) continue;
       const label = `${course}/${slide.slug}`;
       checked++;
+      const ts = slide.language === "typescript";
+      // TypeScript is compiled the way the learner's browser compiles it (src/lib/runner/js-worker.ts).
+      const run = async (code: string) => {
+        if (!ts) return runJs(code, onUnhandledRejection);
+        const compiled = await transpileTs(code);
+        return compiled.ok ? runJs(compiled.code, onUnhandledRejection) : ({ status: "syntax-error", message: compiled.message } as const);
+      };
 
-      const solved = await runJs(slide.solution, onUnhandledRejection);
+      const solved = await run(slide.solution);
       if (solved.status !== "ok" || solved.error) {
         failures++;
         console.error(`✗ ${label}: the solution fails\n${JSON.stringify(solved, null, 2)}`);
@@ -73,7 +81,7 @@ async function main() {
         console.log(`✎ ${label}: expected output written`);
       }
 
-      const starter = await runJs(slide.starter, onUnhandledRejection);
+      const starter = await run(slide.starter);
       if (starter.status === "ok" && !starter.error && normalize(starter.output) === normalize(solved.output)) {
         failures++;
         console.error(`✗ ${label}: the starter code already passes`);
@@ -82,7 +90,7 @@ async function main() {
       for (const key of Object.keys(Object.prototype)) delete (Object.prototype as Record<string, unknown>)[key];
     }
   }
-  console.log(`${checked} JavaScript practices checked, ${failures} failed.`);
+  console.log(`${checked} JavaScript and TypeScript practices checked, ${failures} failed.`);
   process.exit(failures ? 1 : 0);
 }
 

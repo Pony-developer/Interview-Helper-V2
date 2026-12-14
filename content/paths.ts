@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, and the TypeScript that PCF controls and typed form scripts are written in, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, а також TypeScript, яким пишуть PCF-контроли й типізовані скрипти форм, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -66,6 +66,10 @@ export const paths: PathContent[] = [
       {
         en: "Write the client side in modern JavaScript: async form scripts, Web API calls, events and error handling that don't freeze or break the form",
         uk: "Писати клієнтську частину сучасним JavaScript: асинхронні скрипти форм, виклики Web API, події та обробку помилок, які не заморожують і не ламають форму",
+      },
+      {
+        en: "Write PCF controls and form scripts in strict TypeScript: typed Xrm calls, discriminated unions, generics and validation of data at the borders",
+        uk: "Писати PCF-контроли та скрипти форм на строгому TypeScript: типізовані виклики Xrm, розмічені об'єднання, узагальнення та перевірка даних на межах",
       },
       {
         en: "Mark up web resources, portal pages and forms in semantic, accessible and safe HTML that works from the keyboard and on any screen",
@@ -153,6 +157,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "typescript",
+        why: {
+          en: "Then add types to the JavaScript you've learned. PCF controls are TypeScript projects from the first `pac pcf init`, and many teams write form scripts and web resources in TypeScript with the Xrm typings, so that a misspelled column name or a missing null check is caught before the solution is imported. Focus on the type system, narrowing, generics and the module on TypeScript in Dynamics 365; mapped and conditional types can wait until you meet them in library code.",
+          uk: "Далі додайте типи до вивченого JavaScript. PCF-контроли — це проєкти на TypeScript від першого `pac pcf init`, а багато команд пишуть скрипти форм і веб-ресурси на TypeScript із типами Xrm, щоб хибна назва стовпця чи пропущена перевірка на null виявлялися ще до імпорту рішення. Зосередьтеся на системі типів, звуженні, узагальненнях і модулі про TypeScript у Dynamics 365; відображені й умовні типи можна лишити до зустрічі з ними в коді бібліотек.",
+        },
+      },
+      {
         course: "dynamics-crm",
         why: {
           en: "Now the platform itself: Dataverse tables, solutions and ALM, the SDK, plug-ins in the event pipeline, Custom APIs, integrations, form scripts and the security model. This is where the C#, patterns, SQL and JavaScript from the earlier stages turn into Dynamics 365 work.",
@@ -195,6 +206,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "css", "git", "ci-cd"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "typescript", "css", "git", "ci-cd"],
   },
 ];

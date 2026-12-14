@@ -13,6 +13,7 @@ import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
 import { htmlModules } from "./html";
 import { javascriptModules } from "./javascript";
+import { typescriptModules } from "./typescript";
 import type { ModuleDef } from "./types";
 
 export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
@@ -34,4 +35,5 @@ export const courseModules: Record<string, ModuleDef[]> = {
   git: gitModules,
   html: htmlModules,
   javascript: javascriptModules,
+  typescript: typescriptModules,
 };

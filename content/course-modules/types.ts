@@ -26,12 +26,13 @@ export type SlideDef =
        * "csharp" runs on Wandbox; "sql" runs on PostgreSQL (PGlite) in the learner's browser; "git" runs on the
        * Git simulator (src/lib/git-sim) in the browser and is graded by the final repository snapshot; "config"
        * is a DevOps file (Dockerfile, YAML, Terraform…) graded in the browser by a checklist (src/lib/config-check);
-       * "javascript" runs in a Web Worker in the browser (src/lib/runner/js.ts); "css" styles a page that the
+       * "javascript" runs in a Web Worker in the browser (src/lib/runner/js.ts); "typescript" runs there too, after
+       * its types are erased (src/lib/runner/ts.ts), and is graded by its output, not by a type check; "css" styles a page that the
        * browser renders and checks (src/lib/css-check); "html" is markup that the browser parses and checks
        * (src/lib/html-check); "crm" is work in the Dynamics CRM emulator (src/lib/crm-sim), graded by a checklist;
        * "english" is a language exercise played in the browser (src/lib/english): gap fills, matching, dialogues…
        */
-      language: "csharp" | "sql" | "git" | "config" | "javascript" | "css" | "html" | "crm" | "english";
+      language: "csharp" | "sql" | "git" | "config" | "javascript" | "typescript" | "css" | "html" | "crm" | "english";
       /**
        * SQL: creates the tables and data the task works on. Git: shell and git commands that build the starting
        * repository. Shown to the learner, run before their code. Config: the checklist as JSON (ConfigSpec).

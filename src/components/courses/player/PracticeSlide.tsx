@@ -37,7 +37,7 @@ function writeDraft(slideId: string, code: string | null) {
  */
 type BrowserFailure = "sqlTimeout" | "sqlLoad" | "jsTimeout" | "jsLoad" | "tooLarge";
 
-const FILE_NAME = { csharp: "Program.cs", sql: "query.sql", javascript: "main.js" };
+const FILE_NAME = { csharp: "Program.cs", sql: "query.sql", javascript: "main.js", typescript: "main.ts" };
 
 export function PracticeSlide({
   slideId,
@@ -50,7 +50,7 @@ export function PracticeSlide({
   signInNote,
 }: {
   slideId: string;
-  language?: "csharp" | "sql" | "javascript";
+  language?: "csharp" | "sql" | "javascript" | "typescript";
   /** SQL only: the script that creates the practice database. */
   setup?: string;
   starter: string;
@@ -70,7 +70,8 @@ export function PracticeSlide({
   const [pending, startTransition] = useTransition();
   const [browserFailure, setBrowserFailure] = useState<BrowserFailure | null>(null);
   const sql = language === "sql";
-  const js = language === "javascript";
+  // TypeScript runs in the same worker as JavaScript, once its types are erased.
+  const js = language === "javascript" || language === "typescript";
   // SQL and JavaScript run locally, so anyone can run them; only saving the score needs an account.
   const runnable = sql || js || canRun;
 
@@ -107,7 +108,7 @@ export function PracticeSlide({
   }
 
   async function runJs(): Promise<RunResponse | null> {
-    const result = await runJsInBrowser(code);
+    const result = await runJsInBrowser(code, { typescript: language === "typescript" });
     if (result.status === "unavailable") {
       setBrowserFailure(result.reason === "timeout" ? "jsTimeout" : result.reason === "load" ? "jsLoad" : "tooLarge");
       return null;

@@ -1,11 +1,25 @@
 /// <reference lib="webworker" />
-/** Runs one JavaScript practice in a worker: no DOM or page storage, and the page can kill a runaway loop. */
+/** Runs one JavaScript or TypeScript practice in a worker: no DOM or page storage, and the page can kill a runaway loop. */
 import { runJs, type JsRunResult } from "./js";
 
-export type JsWorkerMessage = { type: "ready" } | { type: "result"; result: JsRunResult };
+/** "started" is sent once the program begins to run (after a TypeScript program has been compiled). */
+export type JsWorkerMessage = { type: "ready" } | { type: "started" } | { type: "result"; result: JsRunResult };
+export type JsWorkerRequest = { code: string; typescript: boolean };
 
-self.onmessage = async (event: MessageEvent<string>) => {
-  const result = await runJs(event.data, (listener) => {
+self.onmessage = async (event: MessageEvent<JsWorkerRequest>) => {
+  let code = event.data.code;
+  if (event.data.typescript) {
+    // Loaded on demand: the compiler is large, and JavaScript practices don't need it.
+    const { transpileTs } = await import("./ts");
+    const compiled = await transpileTs(code);
+    if (!compiled.ok) {
+      self.postMessage({ type: "result", result: { status: "syntax-error", message: compiled.message } } satisfies JsWorkerMessage);
+      return;
+    }
+    code = compiled.code;
+  }
+  self.postMessage({ type: "started" } satisfies JsWorkerMessage);
+  const result = await runJs(code, (listener) => {
     const onReject = (e: PromiseRejectionEvent) => {
       e.preventDefault();
       listener(e.reason);

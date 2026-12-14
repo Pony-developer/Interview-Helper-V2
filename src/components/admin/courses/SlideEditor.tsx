@@ -262,8 +262,8 @@ ${result.error}` });
       set("expectedOutput", result.output);
       return setRunNote({ tone: "ok", text: "Expected output filled in from the solution." });
     }
-    if (s.language === "javascript") {
-      const result = await runJsInBrowser(s.solution);
+    if (s.language === "javascript" || s.language === "typescript") {
+      const result = await runJsInBrowser(s.solution, { typescript: s.language === "typescript" });
       setRunning(false);
       if (result.status === "unavailable") return setRunNote({ tone: "error", text: `The solution couldn't run (${result.reason}).` });
       if (result.status === "syntax-error") return setRunNote({ tone: "error", text: result.message });
@@ -358,7 +358,7 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "english" ? "English exercise" : s.language === "javascript" ? "JavaScript practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "english" ? "English exercise" : s.language === "javascript" ? "JavaScript practice" : s.language === "typescript" ? "TypeScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
@@ -376,6 +376,8 @@ ${result.error}` });
               ? "The learner styles the HTML from the checklist and sees it live. Their browser renders the page and checks computed styles and positions; a check passes when all of its rules do."
               : s.language === "javascript"
               ? "Runs in a Web Worker in the learner's browser (no DOM or network; top-level await works). A run passes when console.log prints exactly the expected output."
+              : s.language === "typescript"
+              ? "Compiled to JavaScript in the learner's browser (types are erased, not checked), then run like a JavaScript practice. A run passes when console.log prints exactly the expected output."
               : "Learners start from the starter code. A run passes when the program prints exactly the expected output (trailing spaces and blank lines are ignored)."
           }
         >
@@ -386,7 +388,7 @@ ${result.error}` });
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
                 const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER || code === CRM_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : language === "english" ? "" : CSHARP_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" || language === "typescript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : language === "english" ? "" : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -401,6 +403,7 @@ ${result.error}` });
               <option value="git">Git (simulator in the browser)</option>
               <option value="config">Config file (checklist in the browser)</option>
               <option value="javascript">JavaScript (in the browser)</option>
+              <option value="typescript">TypeScript (in the browser)</option>
               <option value="css">CSS (rendered in the browser)</option>
               <option value="html">HTML (checklist in the browser)</option>
               <option value="crm">Dynamics CRM (emulator in the browser)</option>
@@ -409,7 +412,7 @@ ${result.error}` });
           </Field>
           {s.language === "english" ? (
             <EnglishExerciseEditor setup={s.setup} onChange={setEnglishSetup} onExpected={setEnglishExpected} />
-          ) : s.language !== "csharp" && s.language !== "javascript" ? (
+          ) : s.language !== "csharp" && s.language !== "javascript" && s.language !== "typescript" ? (
             <Field
               label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : "Setup script"}
               htmlFor="slide-setup"
@@ -443,7 +446,7 @@ ${result.error}` });
           {s.language === "english" ? null : (
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
-              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
+              <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" || s.language === "typescript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
             </button>
             {runNote ? (
               <pre className={`whitespace-pre-wrap font-sans text-sm ${runNote.tone === "ok" ? "text-success" : "text-danger"}`}>{runNote.text}</pre>

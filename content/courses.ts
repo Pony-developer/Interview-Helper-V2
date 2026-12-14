@@ -154,6 +154,29 @@ export const courses: CourseContent[] = [
     ],
   },
   {
+    slug: "typescript",
+    title: { en: "TypeScript", uk: "TypeScript" },
+    summary: {
+      en: "TypeScript for developers who already know JavaScript: the type system from the first annotation to generics, mapped and conditional types, then safety at run time, tsconfig and tooling, and TypeScript in Dynamics 365 form scripts and PCF controls. 13 modules with lectures, a quiz in each and TypeScript practices that are compiled and run right in your browser.",
+      uk: "TypeScript для розробників, які вже знають JavaScript: система типів від першої анотації до узагальнень, відображених і умовних типів, далі безпека під час виконання, tsconfig та інструменти, а також TypeScript у скриптах форм Dynamics 365 і PCF-контролах. 13 модулів з лекціями, квізом у кожному та практиками на TypeScript, які компілюються й виконуються просто у вашому браузері.",
+    },
+    topics: [
+      { en: "How TypeScript runs: the compiler, type erasure, tsconfig and strict mode", uk: "Як виконується TypeScript: компілятор, стирання типів, tsconfig і strict-режим" },
+      { en: "Basic types, inference, literal types, unknown, never and null safety", uk: "Базові типи, виведення типів, літеральні типи, unknown, never і безпека від null" },
+      { en: "Typing functions, overloads, object types, interfaces and structural typing", uk: "Типізація функцій, перевантаження, типи об'єктів, інтерфейси та структурна типізація" },
+      { en: "Unions, narrowing, discriminated unions and exhaustive checks", uk: "Об'єднання, звуження, розмічені об'єднання та перевірка вичерпності" },
+      { en: "Classes: access modifiers, abstract classes, implements and private fields", uk: "Класи: модифікатори доступу, абстрактні класи, implements і приватні поля" },
+      { en: "Generics, constraints, keyof, typeof and indexed access types", uk: "Узагальнення, обмеження, keyof, typeof та індексовані типи доступу" },
+      { en: "Mapped, conditional and template literal types, infer and the utility types", uk: "Відображені, умовні та шаблонні літеральні типи, infer і службові типи" },
+      { en: "Enums, modules, declaration files and @types", uk: "Enum, модулі, файли оголошень і @types" },
+      { en: "Typing async code and errors: Promise<T>, unknown in catch, Result types", uk: "Типізація асинхронного коду та помилок: Promise<T>, unknown у catch, типи Result" },
+      { en: "Safety at run time: type guards, assertion functions, validation, satisfies and branded types", uk: "Безпека під час виконання: type guards, assertion-функції, валідація, satisfies і брендовані типи" },
+      { en: "tsconfig in depth, strict flags, linting and build tools", uk: "tsconfig у деталях, strict-прапорці, лінтинг та інструменти збирання" },
+      { en: "TypeScript in Dynamics 365: typed form scripts with @types/xrm and PCF controls", uk: "TypeScript у Dynamics 365: типізовані скрипти форм із @types/xrm і PCF-контроли" },
+      { en: "The TypeScript interview: typical questions and tricky cases", uk: "Співбесіда з TypeScript: типові питання та підступні випадки" },
+    ],
+  },
+  {
     slug: "databases",
     title: { en: "Databases", uk: "Бази даних" },
     summary: {
@@ -304,6 +327,7 @@ export const courses: CourseContent[] = [
       { en: "Senior level: teamwork, estimation, mentoring, CSS architecture at scale, React internals, testing strategy, system architecture, security", uk: "Рівень Senior: робота в команді, оцінювання, менторство, CSS-архітектура великих проєктів, React зсередини, стратегія тестування, архітектура систем, безпека" },
       { en: "Additional questions: HTML, CSS and JavaScript basics, Angular, AngularJS, Vue and React", uk: "Додаткові питання: основи HTML, CSS і JavaScript, Angular, AngularJS, Vue та React" },
       { en: "JavaScript questions: tricky expressions, this, strings, arrays and objects", uk: "Питання з JavaScript: підступні вирази, this, рядки, масиви та об'єкти" },
+      { en: "TypeScript questions: structural typing, never and void, as const, satisfies, narrowing, discriminated unions, generics with keyof, utility, mapped, conditional and template literal types, typing React, validating API data, branded types, tsconfig and the toolchain, TypeScript in Dynamics 365", uk: "Питання з TypeScript: структурна типізація, never і void, as const, satisfies, звуження, розмічені об'єднання, узагальнення з keyof, службові, відображені, умовні та шаблонні літеральні типи, типізація React, перевірка даних з API, брендовані типи, tsconfig та інструменти, TypeScript у Dynamics 365" },
       { en: "CSS questions: backgrounds, borders, gradients, transforms, counters, attribute selectors", uk: "Питання з CSS: фони, рамки, градієнти, трансформації, лічильники, селектори атрибутів" },
       { en: "HTML questions: forms, media, metadata, script loading, accessibility attributes", uk: "Питання з HTML: форми, медіа, метадані, завантаження скриптів, атрибути доступності" },
       { en: "React questions: state updates, lists and keys, refs, React Router v6, Redux and Redux Toolkit", uk: "Питання з React: оновлення стану, списки й ключі, ref-и, React Router v6, Redux і Redux Toolkit" },
