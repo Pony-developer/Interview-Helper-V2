@@ -208,4 +208,373 @@ export const paths: PathContent[] = [
     ],
     practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "typescript", "css", "git", "ci-cd"],
   },
+  {
+    slug: "frontend-developer",
+    title: { en: "Frontend Developer", uk: "Frontend-розробник" },
+    summary: {
+      en: "The route to a frontend developer role: Git, the way every team shares code, then the three layers of the web in the order the browser reads them: HTML for structure and accessibility, CSS for layout and themes, JavaScript for behaviour and the browser APIs, then TypeScript, which almost every modern frontend codebase is written in, then the algorithms and design patterns that interviews test and that keep a growing interface maintainable, and finally the frontend interview itself and the English you'll use at work.",
+      uk: "Шлях до ролі frontend-розробника: Git, яким кожна команда ділиться кодом, далі три шари вебу в тому порядку, в якому їх читає браузер: HTML для структури й доступності, CSS для розкладок і тем, JavaScript для поведінки та API браузера, далі TypeScript, яким написана майже кожна сучасна frontend-кодова база, далі алгоритми й патерни проєктування, які перевіряють на співбесідах і завдяки яким інтерфейс, що росте, лишається підтримуваним, і насамкінець сама frontend-співбесіда та англійська, якою ви користуватиметеся на роботі.",
+    },
+    outcomes: [
+      {
+        en: "Mark up pages and components in semantic, accessible HTML: landmarks, forms with validation and error messages, ARIA only where native elements fall short",
+        uk: "Розмічати сторінки й компоненти семантичним, доступним HTML: орієнтири, форми з валідацією та повідомленнями про помилки, ARIA лише там, де нативних елементів не вистачає",
+      },
+      {
+        en: "Build responsive layouts with Flexbox, Grid and container queries, and keep styles maintainable with variables, layers and dark themes",
+        uk: "Будувати адаптивні розкладки на Flexbox, Grid і container queries та тримати стилі підтримуваними завдяки змінним, шарам і темним темам",
+      },
+      {
+        en: "Explain how JavaScript runs: scope and closures, this, prototypes, the event loop, promises and async/await",
+        uk: "Пояснювати, як виконується JavaScript: область видимості й замикання, this, прототипи, цикл подій, проміси та async/await",
+      },
+      {
+        en: "Work with the browser: the DOM and events, forms, fetch, storage, workers, routing and offline work",
+        uk: "Працювати з браузером: DOM і події, форми, fetch, сховища, воркери, маршрутизація та робота офлайн",
+      },
+      {
+        en: "Write strict TypeScript: narrowing, discriminated unions, generics and validation of the data that comes from an API",
+        uk: "Писати строгий TypeScript: звуження, розмічені об'єднання, узагальнення та перевірка даних, що приходять з API",
+      },
+      {
+        en: "Keep pages fast and safe: Core Web Vitals, image loading, XSS and Content Security Policy",
+        uk: "Тримати сторінки швидкими й безпечними: Core Web Vitals, завантаження зображень, XSS і Content Security Policy",
+      },
+      {
+        en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
+        uk: "Обирати правильні структуру даних і алгоритм, називати їхню складність Big O та розв'язувати алгоритмічну задачу на співбесіді",
+      },
+      {
+        en: "Structure a growing interface with the classic patterns: Observer, Strategy, Command, Facade and Adapter",
+        uk: "Структурувати інтерфейс, що росте, класичними патернами: Observer, Strategy, Command, Facade і Adapter",
+      },
+      {
+        en: "Work in Git like a team member: branches, pull requests, rebase, merge conflicts and undoing mistakes",
+        uk: "Працювати в Git як учасник команди: гілки, pull request, rebase, конфлікти злиття та скасування помилок",
+      },
+      {
+        en: "Answer Junior, Middle and Senior frontend questions out loud, in English as well",
+        uk: "Відповідати на frontend-питання рівнів Junior, Middle і Senior вголос, зокрема англійською",
+      },
+    ],
+    steps: [
+      {
+        course: "git",
+        why: {
+          en: "Start with the tool every team uses from day one: commits, branches, pull requests, merge conflicts and undoing mistakes are part of every task. Focus on everyday work and team workflows such as GitHub flow and trunk-based development; the module on Git for Dynamics 365 can be skipped.",
+          uk: "Почніть з інструмента, яким кожна команда користується з першого дня: коміти, гілки, pull request, конфлікти злиття та скасування помилок — частина кожної задачі. Зосередьтеся на щоденній роботі та командних процесах на кшталт GitHub flow і trunk-based development; модуль про Git для Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "html",
+        why: {
+          en: "Every interface starts as markup, and frameworks still render HTML in the end. Learn semantic structure, forms and accessibility well: they decide whether a page works from the keyboard and with a screen reader, and interviewers ask about them more and more. The security and fast-loading modules pay off later; skip the Dynamics 365 module.",
+          uk: "Кожен інтерфейс починається з розмітки, і фреймворки зрештою теж рендерять HTML. Добре опануйте семантичну структуру, форми та доступність: саме від них залежить, чи працює сторінка з клавіатури та з екранним читачем, і на співбесідах про це питають дедалі частіше. Модулі про безпеку та швидке завантаження знадобляться згодом; модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "css",
+        why: {
+          en: "Then make the markup look right on any screen. The cascade and specificity, the box model, Flexbox and Grid are what interviewers check first; responsive design, container queries, variables and themes are what the daily work is made of. Tailwind, Sass and the in-depth modules can follow once the basics feel natural; skip the Dynamics 365 module.",
+          uk: "Далі зробіть так, щоб розмітка мала правильний вигляд на будь-якому екрані. Каскад і специфічність, блокова модель, Flexbox і Grid — те, що перевіряють на співбесіді першим; адаптивний дизайн, container queries, змінні й теми — те, з чого складається щоденна робота. Tailwind, Sass і поглиблені модулі можна взяти, коли основи стануть звичними; модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "javascript",
+        why: {
+          en: "Now the behaviour. This is the longest stage and the most important one: closures, this, prototypes, the event loop and async/await come up at every frontend interview, and the browser modules (DOM, events, fetch, storage, workers) are your everyday tools. The frontend architecture and testing modules lead on to the framework you'll use at work.",
+          uk: "Тепер поведінка. Це найдовший і найважливіший етап: замикання, this, прототипи, цикл подій і async/await трапляються на кожній frontend-співбесіді, а модулі про браузер (DOM, події, fetch, сховища, воркери) — ваші щоденні інструменти. Модулі про frontend-архітектуру та тестування ведуть до фреймворку, з яким ви працюватимете.",
+        },
+      },
+      {
+        course: "typescript",
+        why: {
+          en: "Almost every React, Angular and Vue codebase today is TypeScript. Add types to the JavaScript you know: narrowing, discriminated unions and generics catch whole classes of bugs before the browser does, and the run-time safety module shows how to trust data from an API. Skip the Dynamics 365 module.",
+          uk: "Майже кожна кодова база на React, Angular чи Vue сьогодні написана на TypeScript. Додайте типи до JavaScript, який уже знаєте: звуження, розмічені об'єднання й узагальнення ловлять цілі класи помилок ще до браузера, а модуль про безпеку під час виконання показує, як довіряти даним з API. Модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "algorithms",
+        why: {
+          en: "Most frontend interviews include an algorithmic task, and the same thinking keeps a long list, a search box or a tree of comments fast. Focus on complexity, arrays and strings, hash tables, sorting and searching, trees and graphs; dynamic programming can wait until you prepare for the interview. The course is written in C#, so pair it with the algorithms module of the JavaScript course.",
+          uk: "Більшість frontend-співбесід мають алгоритмічну задачу, і те саме мислення тримає швидкими довгий список, рядок пошуку чи дерево коментарів. Зосередьтеся на складності, масивах і рядках, хеш-таблицях, сортуванні й пошуку, деревах і графах; динамічне програмування можна лишити до підготовки до співбесіди. Курс написано на C#, тож поєднуйте його з модулем про алгоритми з курсу JavaScript.",
+        },
+      },
+      {
+        course: "design-patterns",
+        why: {
+          en: "A growing interface needs structure. Observer is behind every event and store, Strategy and Command behind configurable UI, Facade and Adapter behind API clients. Take the first five modules, which don't depend on the language; the .NET and Dynamics 365 modules belong to other paths.",
+          uk: "Інтерфейсу, що росте, потрібна структура. Observer стоїть за кожною подією та стором, Strategy й Command — за інтерфейсом, який можна налаштовувати, Facade й Adapter — за клієнтами API. Пройдіть перші п'ять модулів, які не залежать від мови; модулі про .NET і Dynamics 365 стосуються інших шляхів.",
+        },
+      },
+      {
+        course: "frontend-interview",
+        why: {
+          en: "Bring it all together before the interview: questions on HTML, CSS, JavaScript, TypeScript, browser APIs, frameworks, performance and networking for Junior, Middle and Senior roles, with the tricky expressions interviewers like to ask. It turns what you learned into confident spoken answers.",
+          uk: "Зберіть усе разом перед співбесідою: питання про HTML, CSS, JavaScript, TypeScript, API браузера, фреймворки, продуктивність і мережу для рівнів Junior, Middle і Senior разом із каверзними виразами, які люблять давати на співбесідах. Це перетворює вивчене на впевнені відповіді вголос.",
+        },
+      },
+      {
+        course: "english-intermediate",
+        why: {
+          en: "Frontend work runs in English: tickets, design specs, pull request reviews, documentation and, often, the interview itself. This course gives you the B1–B2 grammar to write clear comments and messages and to explain your decisions out loud.",
+          uk: "Frontend-робота ведеться англійською: задачі, специфікації дизайну, review pull request, документація і часто сама співбесіда. Цей курс дає граматику рівня B1–B2, щоб писати зрозумілі коментарі й повідомлення та пояснювати свої рішення вголос.",
+        },
+      },
+      {
+        course: "english-upper-intermediate",
+        why: {
+          en: "Then go further: upper-intermediate grammar lets you write precise bug reports and proposals, disagree politely in code reviews, and handle the English of senior-level interviews.",
+          uk: "Далі — глибше: граматика рівня upper-intermediate дає змогу писати точні звіти про помилки та пропозиції, ввічливо не погоджуватися в code review і впоратися з англійською співбесід на senior-позиції.",
+        },
+      },
+    ],
+    practiceSkills: ["html", "css", "javascript", "typescript", "react", "browser-apis", "web-accessibility", "web-performance", "git"],
+  },
+  {
+    slug: "backend-csharp-developer",
+    title: { en: "Backend C# Developer", uk: "Backend-розробник на C#" },
+    summary: {
+      en: "The route to a .NET backend developer role: Git, the way every team shares and ships code, then C# from the first program to ASP.NET Core, then the depth below it: the CLR, memory, threads, async and reflection, then the algorithms and data structures that every interview tests, the design patterns behind clean services, and the relational databases almost every backend keeps its data in, then DevOps: the containers, pipelines and cloud your services run on, and finally the .NET interview and the English you'll use at work.",
+      uk: "Шлях до ролі backend-розробника на .NET: Git, яким кожна команда ділиться кодом і випускає його, далі C# від першої програми до ASP.NET Core, далі глибина під ним: CLR, пам'ять, потоки, async і рефлексія, далі алгоритми та структури даних, які перевіряють на кожній співбесіді, патерни проєктування, на яких тримаються чисті сервіси, і реляційні бази даних, у яких майже кожен backend зберігає дані, далі DevOps: контейнери, конвеєри та хмара, у яких працюють ваші сервіси, і насамкінець .NET-співбесіда та англійська, якою ви користуватиметеся на роботі.",
+    },
+    outcomes: [
+      {
+        en: "Write clean, tested C#: OOP, generics, LINQ, records, pattern matching and nullable reference types",
+        uk: "Писати чистий, покритий тестами C#: ООП, узагальнення, LINQ, record, зіставлення зі зразком і nullable-типи посилань",
+      },
+      {
+        en: "Build web APIs in ASP.NET Core with dependency injection, and test them with xUnit",
+        uk: "Створювати web API на ASP.NET Core з dependency injection і тестувати їх за допомогою xUnit",
+      },
+      {
+        en: "Explain what happens under the hood: the CLR, the stack and the heap, garbage collection, disposal and the thread pool",
+        uk: "Пояснювати, що відбувається під капотом: CLR, стек і купа, збирання сміття, звільнення ресурсів і пул потоків",
+      },
+      {
+        en: "Write correct concurrent code: tasks, async/await, locking and parallel programming without deadlocks or race conditions",
+        uk: "Писати коректний конкурентний код: задачі, async/await, блокування та паралельне програмування без дедлоків і гонок",
+      },
+      {
+        en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
+        uk: "Обирати правильні структуру даних і алгоритм, називати їхню складність Big O та розв'язувати алгоритмічну задачу на співбесіді",
+      },
+      {
+        en: "Structure services with the classic patterns and their .NET forms: DI, Repository, Unit of Work, decorators and strategies",
+        uk: "Структурувати сервіси класичними патернами та їхніми формами в .NET: DI, Repository, Unit of Work, декоратори й стратегії",
+      },
+      {
+        en: "Design schemas, write and tune SQL with joins, CTEs, window functions and indexes, and explain transactions and isolation levels",
+        uk: "Проєктувати схеми, писати й оптимізувати SQL із з'єднаннями, CTE, віконними функціями та індексами, пояснювати транзакції та рівні ізоляції",
+      },
+      {
+        en: "Ship services in containers through CI/CD pipelines, and keep them observable and secure in the cloud",
+        uk: "Постачати сервіси в контейнерах через конвеєри CI/CD, стежити за ними та захищати їх у хмарі",
+      },
+      {
+        en: "Work in Git like a team member: branches, pull requests, rebase, releases and hotfixes",
+        uk: "Працювати в Git як учасник команди: гілки, pull request, rebase, релізи й hotfix",
+      },
+      {
+        en: "Answer Junior, Middle and Senior .NET questions out loud, in English as well",
+        uk: "Відповідати на .NET-питання рівнів Junior, Middle і Senior вголос, зокрема англійською",
+      },
+    ],
+    steps: [
+      {
+        course: "git",
+        why: {
+          en: "Start with the tool every team uses from day one: commits, branches, pull requests, merge conflicts and undoing mistakes are part of every task, and Git Flow is how many .NET teams ship versioned releases and hotfixes. The module on Git for Dynamics 365 can be skipped.",
+          uk: "Почніть з інструмента, яким кожна команда користується з першого дня: коміти, гілки, pull request, конфлікти злиття та скасування помилок — частина кожної задачі, а Git Flow — те, як багато .NET-команд випускають версійні релізи та hotfix. Модуль про Git для Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "csharp",
+        why: {
+          en: "The core of the path. Go from types and loops through OOP, generics, LINQ and modern C# to the runtime, async/await and ASP.NET Core with dependency injection and xUnit tests. Every module has coding practice; do it, because interviews for backend roles almost always include live C#.",
+          uk: "Серцевина шляху. Пройдіть від типів і циклів через ООП, узагальнення, LINQ і сучасний C# до середовища виконання, async/await та ASP.NET Core з dependency injection і тестами на xUnit. У кожному модулі є практика з коду; виконуйте її, адже співбесіди на backend-ролі майже завжди містять живе кодування на C#.",
+        },
+      },
+      {
+        course: "advanced-csharp",
+        why: {
+          en: "Then go below everyday C#. Middle and Senior interviews ask how the garbage collector, the thread pool and async/await really work, and production bugs come from exactly there: a leaked connection, a deadlock, a slow serializer. Take the modules on disposal and garbage collection, threads and locking, and streams and networking first; reflection, code generation and Span<T> can follow.",
+          uk: "Далі опустіться нижче повсякденного C#. На співбесідах рівня Middle і Senior питають, як насправді працюють збирач сміття, пул потоків і async/await, і саме звідти беруться помилки в продакшні: з'єднання, що витікає, дедлок, повільний серіалізатор. Спершу пройдіть модулі про звільнення ресурсів і збирання сміття, потоки та блокування, потоки даних і мережу; рефлексію, генерацію коду та Span<T> можна взяти пізніше.",
+        },
+      },
+      {
+        course: "algorithms",
+        why: {
+          en: "Every backend interview has an algorithmic task, and this course is written in C# with .NET collections throughout. The same knowledge decides whether an endpoint that groups a million rows answers in milliseconds or times out. Focus on complexity, hashing, sorting and searching, trees, heaps and graphs; dynamic programming can wait until interview preparation.",
+          uk: "Кожна backend-співбесіда має алгоритмічну задачу, а цей курс написано на C# із колекціями .NET від початку до кінця. Ці самі знання вирішують, чи ендпоінт, що групує мільйон рядків, відповість за мілісекунди, чи впаде з тайм-аутом. Зосередьтеся на складності, хешуванні, сортуванні й пошуку, деревах, купах і графах; динамічне програмування можна лишити до підготовки до співбесіди.",
+        },
+      },
+      {
+        course: "design-patterns",
+        why: {
+          en: "With the language in hand, learn how to shape a service. Dependency injection, Repository and Unit of Work, decorators around handlers, factories and strategies are everywhere in ASP.NET Core code, and architecture questions come up at every Middle interview. Take the first six modules, ending with patterns in real .NET projects; the Dynamics 365 module belongs to another path.",
+          uk: "Коли мова вже в руках, навчіться будувати сервіс. Dependency injection, Repository і Unit of Work, декоратори навколо обробників, фабрики й стратегії трапляються в коді ASP.NET Core на кожному кроці, а питання про архітектуру є на кожній співбесіді рівня Middle. Пройдіть перші шість модулів, аж до патернів у реальних .NET-проєктах; модуль про Dynamics 365 стосується іншого шляху.",
+        },
+      },
+      {
+        course: "databases",
+        why: {
+          en: "Almost every backend keeps its data in a relational database, and EF Core only hides the SQL until something gets slow. Learn joins, CTEs and window functions, schema design, indexes with EXPLAIN, and transactions with isolation levels; the NoSQL module shows when MongoDB is the better fit.",
+          uk: "Майже кожен backend зберігає дані в реляційній базі, а EF Core ховає SQL лише доти, доки щось не почне гальмувати. Опануйте з'єднання, CTE й віконні функції, проєктування схеми, індекси з EXPLAIN і транзакції з рівнями ізоляції; модуль про NoSQL покаже, коли кращим вибором буде MongoDB.",
+        },
+      },
+      {
+        course: "devops",
+        why: {
+          en: "Then get your services to production. Start with Docker, Dockerfiles and CI/CD pipelines: that's how most teams build, test and deploy a .NET service. Kubernetes, the cloud, observability and the system design module matter most for Middle and Senior interviews; the Dynamics 365 module can be skipped.",
+          uk: "Далі доставте свої сервіси в продакшн. Почніть із Docker, Dockerfile і конвеєрів CI/CD: саме так більшість команд збирає, тестує й розгортає .NET-сервіс. Kubernetes, хмара, спостережуваність і модуль про проєктування систем найважливіші для співбесід рівня Middle і Senior; модуль про Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "dotnet-interview",
+        why: {
+          en: "Before the interview, check yourself end to end: the typical Junior, Middle and Senior questions on the CLR, memory, async, collections, ASP.NET Core, EF Core, databases and distributed systems, with model answers, quizzes and the coding tasks interviewers actually give.",
+          uk: "Перед співбесідою перевірте себе від початку до кінця: типові питання рівнів Junior, Middle і Senior про CLR, пам'ять, async, колекції, ASP.NET Core, EF Core, бази даних і розподілені системи зі зразковими відповідями, квізами та задачами з коду, які справді дають на співбесідах.",
+        },
+      },
+      {
+        course: "english-intermediate",
+        why: {
+          en: "Backend work runs in English: tickets, API documentation, pull request reviews, incident reports and, often, the interview itself. This course gives you the B1–B2 grammar to write clear comments and messages and to explain your decisions out loud.",
+          uk: "Backend-робота ведеться англійською: задачі, документація API, review pull request, звіти про інциденти і часто сама співбесіда. Цей курс дає граматику рівня B1–B2, щоб писати зрозумілі коментарі й повідомлення та пояснювати свої рішення вголос.",
+        },
+      },
+      {
+        course: "english-upper-intermediate",
+        why: {
+          en: "Then go further: upper-intermediate grammar lets you write precise specifications and incident reports, disagree politely in code reviews, and handle the English of senior-level interviews.",
+          uk: "Далі — глибше: граматика рівня upper-intermediate дає змогу писати точні специфікації та звіти про інциденти, ввічливо не погоджуватися в code review і впоратися з англійською співбесід на senior-позиції.",
+        },
+      },
+    ],
+    practiceSkills: ["csharp", "dotnet", "aspnet-core", "dotnet-async", "entity-framework", "sql", "design-patterns", "docker", "git", "ci-cd"],
+  },
+  {
+    slug: "backend-js-developer",
+    title: { en: "Backend JS Developer", uk: "Backend-розробник на JS" },
+    summary: {
+      en: "The route to a Node.js backend developer role: Git, the way every team shares and ships code, then JavaScript in depth, above all the event loop, promises and async/await that every Node.js service runs on, then TypeScript, which most Node.js codebases are written in today, then the algorithms and data structures that interviews test, the design patterns behind clean services, and the SQL and NoSQL databases your services keep their data in, then DevOps: containers, pipelines and the cloud, and finally the interview questions on JavaScript, TypeScript, HTTP and APIs, and the English you'll use at work.",
+      uk: "Шлях до ролі backend-розробника на Node.js: Git, яким кожна команда ділиться кодом і випускає його, далі глибокий JavaScript, передусім цикл подій, проміси та async/await, на яких працює кожен сервіс на Node.js, далі TypeScript, яким сьогодні написана більшість кодових баз на Node.js, далі алгоритми та структури даних, які перевіряють на співбесідах, патерни проєктування, на яких тримаються чисті сервіси, і SQL- та NoSQL-бази, у яких ваші сервіси зберігають дані, далі DevOps: контейнери, конвеєри та хмара, і насамкінець питання співбесіди про JavaScript, TypeScript, HTTP та API, а також англійська, якою ви користуватиметеся на роботі.",
+    },
+    outcomes: [
+      {
+        en: "Explain how JavaScript runs on the server: the event loop, promises, async/await, cancellation, and error handling that doesn't crash the process",
+        uk: "Пояснювати, як JavaScript виконується на сервері: цикл подій, проміси, async/await, скасування та обробка помилок, яка не валить процес",
+      },
+      {
+        en: "Write modular, tested JavaScript: closures, classes, modules, generators and the habits of clean code",
+        uk: "Писати модульний, покритий тестами JavaScript: замикання, класи, модулі, генератори та звички чистого коду",
+      },
+      {
+        en: "Write strict TypeScript for services: typed async code and errors, discriminated unions, generics and validation of incoming requests",
+        uk: "Писати строгий TypeScript для сервісів: типізований асинхронний код і помилки, розмічені об'єднання, узагальнення та перевірка вхідних запитів",
+      },
+      {
+        en: "Explain how HTTP APIs work: REST, CORS, WebSocket, authentication and GraphQL",
+        uk: "Пояснювати, як працюють HTTP API: REST, CORS, WebSocket, автентифікація та GraphQL",
+      },
+      {
+        en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
+        uk: "Обирати правильні структуру даних і алгоритм, називати їхню складність Big O та розв'язувати алгоритмічну задачу на співбесіді",
+      },
+      {
+        en: "Structure services with the classic patterns: dependency injection, middleware chains, observers, facades and adapters",
+        uk: "Структурувати сервіси класичними патернами: dependency injection, ланцюжки middleware, спостерігачі, фасади й адаптери",
+      },
+      {
+        en: "Design schemas, write and tune SQL, choose between a relational database and MongoDB, and explain transactions and isolation levels",
+        uk: "Проєктувати схеми, писати й оптимізувати SQL, обирати між реляційною базою та MongoDB, пояснювати транзакції та рівні ізоляції",
+      },
+      {
+        en: "Ship services in containers through CI/CD pipelines, and keep them observable and secure in the cloud",
+        uk: "Постачати сервіси в контейнерах через конвеєри CI/CD, стежити за ними та захищати їх у хмарі",
+      },
+      {
+        en: "Work in Git like a team member: branches, pull requests, rebase, releases and hotfixes",
+        uk: "Працювати в Git як учасник команди: гілки, pull request, rebase, релізи й hotfix",
+      },
+      {
+        en: "Answer interview questions on JavaScript, TypeScript, HTTP and algorithms out loud, in English as well",
+        uk: "Відповідати на питання співбесіди про JavaScript, TypeScript, HTTP та алгоритми вголос, зокрема англійською",
+      },
+    ],
+    steps: [
+      {
+        course: "git",
+        why: {
+          en: "Start with the tool every team uses from day one: commits, branches, pull requests, merge conflicts and undoing mistakes are part of every task. Focus on everyday work and team workflows such as GitHub flow and trunk-based development; the module on Git for Dynamics 365 can be skipped.",
+          uk: "Почніть з інструмента, яким кожна команда користується з першого дня: коміти, гілки, pull request, конфлікти злиття та скасування помилок — частина кожної задачі. Зосередьтеся на щоденній роботі та командних процесах на кшталт GitHub flow і trunk-based development; модуль про Git для Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "javascript",
+        why: {
+          en: "The core of the path. Node.js is JavaScript outside the browser, so learn the language itself in depth: closures, this, prototypes and classes, and above all the event loop, promises, async/await and cancellation, which decide whether a service handles thousands of requests or blocks on one. The module on JavaScript on the server with Node.js, the testing modules and the practice gyms on async code and tests matter most; the DOM and browser modules can be skimmed.",
+          uk: "Серцевина шляху. Node.js — це JavaScript поза браузером, тож вивчіть саму мову глибоко: замикання, this, прототипи й класи, а передусім цикл подій, проміси, async/await і скасування, від яких залежить, чи сервіс обробить тисячі запитів, чи заблокується на одному. Найважливіші — модуль про JavaScript на сервері з Node.js, модулі про тестування та тренажери з асинхронного коду й тестів; модулі про DOM і браузер можна переглянути побіжно.",
+        },
+      },
+      {
+        course: "typescript",
+        why: {
+          en: "Most Node.js codebases are TypeScript today, from Express apps to NestJS. Focus on narrowing, discriminated unions and generics, the module on typing async code and errors, and the run-time safety module: a service has to validate every request body it receives, because types are gone at run time. Skip the Dynamics 365 module.",
+          uk: "Більшість кодових баз на Node.js сьогодні написані на TypeScript, від застосунків на Express до NestJS. Зосередьтеся на звуженні, розмічених об'єднаннях і узагальненнях, модулі про типізацію асинхронного коду та помилок і модулі про безпеку під час виконання: сервіс мусить перевіряти кожне тіло запиту, бо під час виконання типів уже немає. Модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "algorithms",
+        why: {
+          en: "Backend interviews include an algorithmic task, and the same knowledge decides whether an endpoint that merges or groups large lists blocks the event loop. Focus on complexity, hashing, sorting and searching, trees, heaps and graphs. The course is written in C#, so pair it with the algorithms module and gyms of the JavaScript course.",
+          uk: "Backend-співбесіди містять алгоритмічну задачу, і ці самі знання вирішують, чи ендпоінт, що об'єднує або групує великі списки, заблокує цикл подій. Зосередьтеся на складності, хешуванні, сортуванні й пошуку, деревах, купах і графах. Курс написано на C#, тож поєднуйте його з модулем про алгоритми та тренажерами з курсу JavaScript.",
+        },
+      },
+      {
+        course: "design-patterns",
+        why: {
+          en: "With the language in hand, learn how to shape a service: middleware is a chain of responsibility, event emitters are Observer, API clients are facades and adapters, and NestJS is built on dependency injection. Take the first five modules, which don't depend on the language, and the module on patterns in real projects for DI, Repository and Unit of Work: it shows them in .NET, but Node.js frameworks use the same ideas. Skip the Dynamics 365 module.",
+          uk: "Коли мова вже в руках, навчіться будувати сервіс: middleware — це ланцюжок обов'язків, емітери подій — Observer, клієнти API — фасади й адаптери, а NestJS побудовано на dependency injection. Пройдіть перші п'ять модулів, які не залежать від мови, і модуль про патерни в реальних проєктах заради DI, Repository та Unit of Work: він показує їх на .NET, але фреймворки Node.js використовують ті самі ідеї. Модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "databases",
+        why: {
+          en: "Your services keep their data in PostgreSQL, MySQL or MongoDB, and an ORM only hides the queries until something gets slow. Learn joins, CTEs and window functions, schema design, indexes with EXPLAIN and transactions; the last module compares SQL with MongoDB, which is common in Node.js projects.",
+          uk: "Ваші сервіси зберігають дані в PostgreSQL, MySQL чи MongoDB, а ORM ховає запити лише доти, доки щось не почне гальмувати. Опануйте з'єднання, CTE й віконні функції, проєктування схеми, індекси з EXPLAIN і транзакції; останній модуль порівнює SQL із MongoDB, яку часто використовують у проєктах на Node.js.",
+        },
+      },
+      {
+        course: "devops",
+        why: {
+          en: "Then get your services to production. Start with Docker, multi-stage Dockerfiles and CI/CD pipelines in GitHub Actions; caches, queues and observability come next. Kubernetes, the cloud and the system design module matter most for Middle and Senior interviews; the Dynamics 365 module can be skipped.",
+          uk: "Далі доставте свої сервіси в продакшн. Почніть із Docker, багатоетапних Dockerfile і конвеєрів CI/CD у GitHub Actions; далі кеші, черги та спостережуваність. Kubernetes, хмара й модуль про проєктування систем найважливіші для співбесід рівня Middle і Senior; модуль про Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "frontend-interview",
+        why: {
+          en: "There's no separate Node.js interview course yet, and this one covers most of what a backend JavaScript interview asks: the JavaScript and TypeScript questions with their tricky expressions, the section on networking and the backend (HTTP, REST, CORS, WebSocket, authentication, GraphQL), algorithms, Git and testing. Skip the HTML, CSS and framework sections.",
+          uk: "Окремого курсу з підготовки до співбесіди на Node.js поки немає, а цей охоплює більшість того, що питають на backend-співбесіді з JavaScript: питання про JavaScript і TypeScript із каверзними виразами, розділ про мережу та backend (HTTP, REST, CORS, WebSocket, автентифікація, GraphQL), алгоритми, Git і тестування. Розділи про HTML, CSS і фреймворки пропустіть.",
+        },
+      },
+      {
+        course: "english-intermediate",
+        why: {
+          en: "Backend work runs in English: tickets, API documentation, pull request reviews, incident reports and, often, the interview itself. This course gives you the B1–B2 grammar to write clear comments and messages and to explain your decisions out loud.",
+          uk: "Backend-робота ведеться англійською: задачі, документація API, review pull request, звіти про інциденти і часто сама співбесіда. Цей курс дає граматику рівня B1–B2, щоб писати зрозумілі коментарі й повідомлення та пояснювати свої рішення вголос.",
+        },
+      },
+      {
+        course: "english-upper-intermediate",
+        why: {
+          en: "Then go further: upper-intermediate grammar lets you write precise specifications and incident reports, disagree politely in code reviews, and handle the English of senior-level interviews.",
+          uk: "Далі — глибше: граматика рівня upper-intermediate дає змогу писати точні специфікації та звіти про інциденти, ввічливо не погоджуватися в code review і впоратися з англійською співбесід на senior-позиції.",
+        },
+      },
+    ],
+    practiceSkills: ["javascript", "typescript", "nodejs", "async-javascript", "event-loop", "express", "nestjs", "sql", "postgresql", "mongodb", "docker", "git"],
+  },
 ];
