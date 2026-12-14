@@ -30,9 +30,9 @@ export default async function CoursesPage({ params }: PageProps<"/[locale]/cours
       <SiteHeader />
       <main id="main" tabIndex={-1} className="on-light focus:outline-none">
         <PageHero title={t("title")} intro={t("intro")} />
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-8">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {courses.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-paper-3 p-8 text-ink-muted lg:col-span-2">{t("empty")}</p>
+            <p className="col-span-full rounded-2xl border border-dashed border-paper-3 p-8 text-ink-muted">{t("empty")}</p>
           ) : (
             courses.map((course, index) => (
               <CourseCard
