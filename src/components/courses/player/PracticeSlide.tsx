@@ -1,6 +1,6 @@
 "use client";
 
-import { Database, Play, RotateCcw, TerminalSquare } from "lucide-react";
+import { Database, Play, RotateCcw, TerminalSquare, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type KeyboardEvent, type ReactNode } from "react";
 import { runPracticeAction, submitBrowserPracticeAction, type RunResponse } from "@/app/actions/course";
@@ -197,7 +197,7 @@ export function PracticeSlide({
             disabled={!runnable || pending}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Play aria-hidden className="h-4 w-4 fill-current" />
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Play aria-hidden className="h-4 w-4 fill-current" />}
             {pending ? t(sql ? "sqlRunning" : js ? "jsRunning" : "running") : t("run")}
             <kbd className="hidden rounded border border-forest-950/20 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold sm:inline">{t("shortcut")}</kbd>
           </button>

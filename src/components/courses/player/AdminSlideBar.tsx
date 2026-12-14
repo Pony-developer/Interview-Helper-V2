@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Settings2, ShieldCheck, Trash2 } from "lucide-react";
+import { Pencil, Settings2, ShieldCheck, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { deleteSlideAction } from "@/app/actions/admin-courses";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -57,7 +57,7 @@ export function AdminSlideBar({
         <Settings2 aria-hidden className="h-3.5 w-3.5" /> Edit course
       </Link>
       <button type="button" onClick={remove} disabled={busy} className={`${pill} ml-auto border border-danger/30 bg-white text-danger hover:bg-danger-soft`}>
-        <Trash2 aria-hidden className="h-3.5 w-3.5" /> {busy ? "Deleting…" : "Delete slide"}
+        {busy ? <Loader2 aria-hidden className="h-3.5 w-3.5 animate-spin" /> : <Trash2 aria-hidden className="h-3.5 w-3.5" />} {busy ? "Deleting…" : "Delete slide"}
       </button>
       {error ? (
         <p role="alert" className="w-full px-1 text-xs font-semibold text-danger">

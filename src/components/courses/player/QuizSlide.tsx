@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, RotateCcw, X } from "lucide-react";
+import { Check, Loader2, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { submitQuizAction, type QuizOutcome } from "@/app/actions/course";
@@ -133,6 +133,7 @@ export function QuizSlide({
             disabled={pending}
             className="inline-flex items-center justify-center rounded-full bg-gold-500 px-7 py-3 font-bold text-forest-950 shadow-lift transition hover:bg-gold-400 disabled:opacity-60"
           >
+            {pending ? <Loader2 aria-hidden className="mr-2 h-4 w-4 animate-spin" /> : null}
             {t("check")}
           </button>
         )}

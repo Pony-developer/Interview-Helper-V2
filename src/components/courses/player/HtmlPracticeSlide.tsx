@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckCircle2, Circle, RotateCcw, X } from "lucide-react";
+import { Check, CheckCircle2, Circle, RotateCcw, X, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useImperativeHandle, useState, useSyncExternalStore, useTransition, type KeyboardEvent, type ReactNode } from "react";
 import { submitBrowserPracticeAction, type PracticeOutcome } from "@/app/actions/course";
@@ -148,7 +148,7 @@ function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, s
             disabled={pending || interview?.disabled}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <CheckCircle2 aria-hidden className="h-4 w-4" />
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <CheckCircle2 aria-hidden className="h-4 w-4" />}
             {pending ? t("checking") : t("check")}
           </button>
         </div>

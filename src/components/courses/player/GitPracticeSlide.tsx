@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, FileCode2, FolderGit2, Play, RotateCcw, TerminalSquare } from "lucide-react";
+import { CheckCircle2, FileCode2, FolderGit2, Play, RotateCcw, TerminalSquare, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import { submitBrowserPracticeAction, type PracticeOutcome } from "@/app/actions/course";
@@ -195,7 +195,7 @@ function GitPractice({
             disabled={pending}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <CheckCircle2 aria-hidden className="h-4 w-4" />
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <CheckCircle2 aria-hidden className="h-4 w-4" />}
             {pending ? t("checking") : t("check")}
           </button>
         </div>

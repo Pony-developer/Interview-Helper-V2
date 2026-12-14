@@ -1,6 +1,6 @@
 "use client";
 
-import { Database, Play, RotateCcw, TerminalSquare } from "lucide-react";
+import { Database, Play, RotateCcw, TerminalSquare, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { runInterviewCodeAction } from "@/app/actions/attempt";
@@ -173,7 +173,7 @@ export function OutputGround({
             disabled={pending || disabled}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-2 text-sm font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Play aria-hidden className="h-4 w-4 fill-current" />
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Play aria-hidden className="h-4 w-4 fill-current" />}
             {pending ? t(sql ? "sqlRunning" : js ? "jsRunning" : "running") : ti("runCode")}
             <kbd className="hidden rounded border border-forest-950/20 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold sm:inline">{t("shortcut")}</kbd>
           </button>

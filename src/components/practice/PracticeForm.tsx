@@ -2,7 +2,7 @@
 
 import "@/lib/react-aria-dev-shim";
 
-import { ClipboardPaste, Link2, ListChecks, Sparkles, type LucideIcon } from "lucide-react";
+import { ClipboardPaste, Link2, ListChecks, Loader2, Sparkles, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { FieldError, Input, Label, Radio, RadioGroup, Text, TextArea, TextField } from "react-aria-components";
@@ -263,7 +263,7 @@ export function PracticeForm({ catalog, withContent, initialSkills, initialMetho
 
       <div className="flex justify-end border-t border-paper-3 pt-8">
         <button type="submit" disabled={pending} className={pillClasses("forest", "px-7 py-4 text-base disabled:opacity-70")}>
-          <PillArrow />
+          {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <PillArrow />}
           <span>{t("start")}</span>
         </button>
       </div>

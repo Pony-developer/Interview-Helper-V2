@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, RotateCcw, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useState, useTransition, type ReactNode } from "react";
 import { checkEnglish, localize, type EnglishAnswers, type EnglishRun, type EnglishSpec, type Section } from "@/lib/english";
@@ -189,7 +189,7 @@ export function EnglishWorkbook({ spec, initial, onChange, onCheck, status, disa
             disabled={pending || disabled}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <CheckCircle2 aria-hidden className="h-4 w-4" />
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <CheckCircle2 aria-hidden className="h-4 w-4" />}
             {pending ? t("checking") : t("check")}
           </button>
         </div>

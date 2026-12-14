@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, ArrowRight } from "lucide-react";
+import { Award, ArrowRight, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { claimCertificateAction } from "@/app/actions/course";
@@ -78,7 +78,7 @@ export function CertificateMeter({ state }: { state: CertificateState }) {
           disabled={pending}
           className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-4 py-2 text-sm font-bold text-forest-950 transition hover:bg-gold-400 disabled:opacity-60"
         >
-          <Award aria-hidden className="h-4 w-4" />
+          {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Award aria-hidden className="h-4 w-4" />}
           {pending ? t("claiming") : t("claim")}
         </button>
       ) : (
