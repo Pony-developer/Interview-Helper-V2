@@ -458,8 +458,8 @@ export const paths: PathContent[] = [
     slug: "backend-js-developer",
     title: { en: "Backend JS Developer", uk: "Backend-розробник на JS" },
     summary: {
-      en: "The route to a Node.js backend developer role: Git, the way every team shares and ships code, then JavaScript in depth, above all the event loop, promises and async/await that every Node.js service runs on, then TypeScript, which most Node.js codebases are written in today, then the algorithms and data structures that interviews test, the design patterns behind clean services, and the SQL and NoSQL databases your services keep their data in, then DevOps: containers, pipelines and the cloud, and finally the interview questions on JavaScript, TypeScript, HTTP and APIs, and the English you'll use at work.",
-      uk: "Шлях до ролі backend-розробника на Node.js: Git, яким кожна команда ділиться кодом і випускає його, далі глибокий JavaScript, передусім цикл подій, проміси та async/await, на яких працює кожен сервіс на Node.js, далі TypeScript, яким сьогодні написана більшість кодових баз на Node.js, далі алгоритми та структури даних, які перевіряють на співбесідах, патерни проєктування, на яких тримаються чисті сервіси, і SQL- та NoSQL-бази, у яких ваші сервіси зберігають дані, далі DevOps: контейнери, конвеєри та хмара, і насамкінець питання співбесіди про JavaScript, TypeScript, HTTP та API, а також англійська, якою ви користуватиметеся на роботі.",
+      en: "The route to a Node.js backend developer role: Git, the way every team shares and ships code, then JavaScript in depth, above all the event loop, promises and async/await that every Node.js service runs on, then TypeScript, which most Node.js codebases are written in today, then the algorithms and data structures that interviews test, the design patterns behind clean services, and the SQL and NoSQL databases your services keep their data in, then NestJS, the framework that puts all of it together into a structured service, then DevOps: containers, pipelines and the cloud, and finally the interview questions on JavaScript, TypeScript, NestJS, HTTP and APIs, and the English you'll use at work.",
+      uk: "Шлях до ролі backend-розробника на Node.js: Git, яким кожна команда ділиться кодом і випускає його, далі глибокий JavaScript, передусім цикл подій, проміси та async/await, на яких працює кожен сервіс на Node.js, далі TypeScript, яким сьогодні написана більшість кодових баз на Node.js, далі алгоритми та структури даних, які перевіряють на співбесідах, патерни проєктування, на яких тримаються чисті сервіси, і SQL- та NoSQL-бази, у яких ваші сервіси зберігають дані, далі NestJS — фреймворк, що збирає все це в структурований сервіс, далі DevOps: контейнери, конвеєри та хмара, і насамкінець питання співбесіди про JavaScript, TypeScript, NestJS, HTTP та API, а також англійська, якою ви користуватиметеся на роботі.",
     },
     outcomes: [
       {
@@ -485,6 +485,10 @@ export const paths: PathContent[] = [
       {
         en: "Structure services with the classic patterns: dependency injection, middleware chains, observers, facades and adapters",
         uk: "Структурувати сервіси класичними патернами: dependency injection, ланцюжки middleware, спостерігачі, фасади й адаптери",
+      },
+      {
+        en: "Build REST APIs with NestJS: modules and dependency injection, DTO validation, guards with JWT and roles, interceptors, exception filters, configuration, and unit and e2e tests",
+        uk: "Створювати REST API на NestJS: модулі та впровадження залежностей, валідація DTO, гарди з JWT і ролями, інтерсептори, фільтри винятків, конфігурація, модульні та e2e-тести",
       },
       {
         en: "Design schemas, write and tune SQL, choose between a relational database and MongoDB, and explain transactions and isolation levels",
@@ -547,6 +551,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "nestjs",
+        why: {
+          en: "Now put it all together in NestJS, the framework many Node.js teams choose for large backends. NestJS gives your TypeScript a structure: modules and dependency injection (the patterns you just learned), validated DTOs, guards for authentication and roles, interceptors, exception filters, configuration, and repositories and transactions on top of the databases from the previous course. Every practice is a real Nest application that answers HTTP requests in your browser, and the last module prepares you for the NestJS questions of a backend interview.",
+          uk: "Тепер зберіть усе разом у NestJS — фреймворку, який багато команд на Node.js обирають для великих backend-сервісів. NestJS дає вашому TypeScript структуру: модулі та впровадження залежностей (патерни, які ви щойно вивчили), перевірені DTO, гарди для автентифікації й ролей, інтерсептори, фільтри винятків, конфігурацію, а також репозиторії й транзакції поверх баз даних із попереднього курсу. Кожна практика — справжній застосунок на Nest, що відповідає на HTTP-запити у вашому браузері, а останній модуль готує до питань про NestJS на backend-співбесіді.",
+        },
+      },
+      {
         course: "devops",
         why: {
           en: "Then get your services to production. Start with Docker, multi-stage Dockerfiles and CI/CD pipelines in GitHub Actions; caches, queues and observability come next. Kubernetes, the cloud and the system design module matter most for Middle and Senior interviews; the Dynamics 365 module can be skipped.",
@@ -556,8 +567,8 @@ export const paths: PathContent[] = [
       {
         course: "frontend-interview",
         why: {
-          en: "There's no separate Node.js interview course yet, and this one covers most of what a backend JavaScript interview asks: the JavaScript and TypeScript questions with their tricky expressions, the section on networking and the backend (HTTP, REST, CORS, WebSocket, authentication, GraphQL), algorithms, Git and testing. Skip the HTML, CSS and framework sections.",
-          uk: "Окремого курсу з підготовки до співбесіди на Node.js поки немає, а цей охоплює більшість того, що питають на backend-співбесіді з JavaScript: питання про JavaScript і TypeScript із каверзними виразами, розділ про мережу та backend (HTTP, REST, CORS, WebSocket, автентифікація, GraphQL), алгоритми, Git і тестування. Розділи про HTML, CSS і фреймворки пропустіть.",
+          en: "The NestJS course ends with its own interview module; this course covers the rest of what a backend JavaScript interview asks: the JavaScript and TypeScript questions with their tricky expressions, the section on networking and the backend (HTTP, REST, CORS, WebSocket, authentication, GraphQL), algorithms, Git and testing. Skip the HTML, CSS and framework sections.",
+          uk: "Курс NestJS завершується власним модулем про співбесіду, а цей охоплює решту того, що питають на backend-співбесіді з JavaScript: питання про JavaScript і TypeScript із каверзними виразами, розділ про мережу та backend (HTTP, REST, CORS, WebSocket, автентифікація, GraphQL), алгоритми, Git і тестування. Розділи про HTML, CSS і фреймворки пропустіть.",
         },
       },
       {

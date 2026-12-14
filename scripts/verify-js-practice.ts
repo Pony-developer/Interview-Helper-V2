@@ -13,6 +13,7 @@ import path from "node:path";
 import { courseModules } from "@content/course-modules";
 import { runJs } from "@/lib/runner/js";
 import { transpileTs } from "@/lib/runner/ts";
+import { createNestRuntime } from "@/lib/nest-sim";
 
 const normalize = (s: string) =>
   s
@@ -62,7 +63,10 @@ async function main() {
       const run = async (code: string) => {
         if (!ts) return runJs(code, onUnhandledRejection);
         const compiled = await transpileTs(code);
-        return compiled.ok ? runJs(compiled.code, onUnhandledRejection) : ({ status: "syntax-error", message: compiled.message } as const);
+        if (!compiled.ok) return { status: "syntax-error", message: compiled.message } as const;
+        // Programs that import "@nestjs/..." run on the NestJS simulator, as in the browser.
+        const extend = compiled.nest ? ({ print }: { print: (...args: unknown[]) => void }) => ({ __nestRequire: createNestRuntime({ print }).require }) : undefined;
+        return runJs(compiled.code, onUnhandledRejection, extend);
       };
 
       const solved = await run(slide.solution);

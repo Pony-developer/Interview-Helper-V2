@@ -28,12 +28,14 @@ const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor as Async
 const describeError = (e: unknown) => (e instanceof Error ? errorText(e) : `Uncaught ${formatLog([e])}`);
 
 /** Network and storage: hidden from practice code, which only needs the language itself. */
-const HIDDEN = ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "indexedDB", "caches", "postMessage", "process", "require"];
+export const HIDDEN = ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "indexedDB", "caches", "postMessage", "process", "require"];
 
 export async function runJs(
   code: string,
   /** Subscribes to unhandled rejections of the environment; returns the unsubscribe function. */
   onUnhandledRejection: (listener: (reason: unknown) => void) => () => void = () => () => {},
+  /** Extra globals for the program, made with its console (the NestJS simulator prints Nest's logs through it). */
+  extend?: (env: { print: (...args: unknown[]) => void }) => Record<string, unknown>,
 ): Promise<JsRunResult> {
   if (code.length > MAX_JS_CODE) return { status: "unavailable", reason: "too-large" };
 
@@ -118,6 +120,7 @@ export async function runJs(
     queueMicrotask: microtask,
   };
   for (const name of HIDDEN) globals[name] = undefined;
+  if (extend) Object.assign(globals, extend({ print }));
 
   let program: (...args: unknown[]) => Promise<unknown>;
   try {

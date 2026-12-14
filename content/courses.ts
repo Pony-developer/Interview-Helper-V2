@@ -177,6 +177,28 @@ export const courses: CourseContent[] = [
     ],
   },
   {
+    slug: "nestjs",
+    title: { en: "NestJS", uk: "NestJS" },
+    summary: {
+      en: "Backend development with NestJS, the TypeScript framework for Node.js: controllers and routing, providers and dependency injection, feature and dynamic modules, the request pipeline of middleware, guards, interceptors, pipes and exception filters, validation, authentication with JWT, configuration, databases with TypeORM and Prisma, testing, microservices and production. 12 modules with lectures, a quiz in each and practices: real one-file Nest applications that start and answer HTTP requests right in your browser.",
+      uk: "Backend-розробка на NestJS, фреймворку TypeScript для Node.js: контролери та маршрутизація, провайдери й впровадження залежностей, функціональні та динамічні модулі, конвеєр запиту з middleware, гардів, інтерсепторів, пайпів і фільтрів винятків, валідація, автентифікація з JWT, конфігурація, бази даних з TypeORM і Prisma, тестування, мікросервіси та продакшн. 12 модулів з лекціями, квізом у кожному та практиками: справжні застосунки на Nest в одному файлі, які запускаються й відповідають на HTTP-запити просто у вашому браузері.",
+    },
+    topics: [
+      { en: "What Nest adds to Express, the CLI, main.ts, modules, controllers and providers", uk: "Що Nest додає до Express, CLI, main.ts, модулі, контролери та провайдери" },
+      { en: "Controllers: routes, parameters, status codes, headers and DTOs", uk: "Контролери: маршрути, параметри, коди статусу, заголовки та DTO" },
+      { en: "Dependency injection: services, custom providers, tokens and injection scopes", uk: "Впровадження залежностей: сервіси, власні провайдери, токени та області видимості" },
+      { en: "Feature, shared, global and dynamic modules: forRoot, forFeature and async options", uk: "Функціональні, спільні, глобальні й динамічні модулі: forRoot, forFeature та асинхронні параметри" },
+      { en: "Pipes and validation with ValidationPipe, class-validator and mapped types", uk: "Пайпи та валідація з ValidationPipe, class-validator і відображеними типами" },
+      { en: "Middleware, guards, roles, custom decorators and authentication with JWT", uk: "Middleware, гарди, ролі, власні декоратори та автентифікація з JWT" },
+      { en: "Interceptors with RxJS, exceptions and exception filters", uk: "Інтерсептори з RxJS, винятки та фільтри винятків" },
+      { en: "The request lifecycle, lifecycle hooks, graceful shutdown and configuration", uk: "Життєвий цикл запиту, хуки життєвого циклу, плавне завершення та конфігурація" },
+      { en: "Databases: TypeORM, Prisma and Mongoose, repositories, transactions and migrations", uk: "Бази даних: TypeORM, Prisma і Mongoose, репозиторії, транзакції та міграції" },
+      { en: "Unit and end-to-end tests with @nestjs/testing and supertest", uk: "Модульні й наскрізні тести з @nestjs/testing і supertest" },
+      { en: "Microservices, queues, WebSockets, GraphQL, OpenAPI and production readiness", uk: "Мікросервіси, черги, WebSocket, GraphQL, OpenAPI і готовність до продакшну" },
+      { en: "The NestJS interview: typical questions and the bugs interviewers love", uk: "Співбесіда з NestJS: типові питання та помилки, які люблять інтерв'юери" },
+    ],
+  },
+  {
     slug: "databases",
     title: { en: "Databases", uk: "Бази даних" },
     summary: {

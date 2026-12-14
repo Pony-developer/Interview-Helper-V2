@@ -4,11 +4,19 @@
  * `tsc --noCheck` or Node's type stripping, a program with a type error still runs, and the practice is
  * graded by what it prints. The compiler is loaded on the first call only, so JavaScript practices never
  * download it. Used by the browser worker (js-worker.ts) and by scripts/verify-js-practice.ts.
+ *
+ * A program that imports "@nestjs/..." (or class-validator, class-transformer, supertest) runs on the NestJS
+ * simulator (src/lib/nest-sim): it is compiled like a Nest project (experimentalDecorators,
+ * emitDecoratorMetadata, no define semantics for fields) and its imports become `__nestRequire(...)` calls,
+ * which the caller must provide (see `nest` in the result).
  */
-export type TsTranspileResult = { ok: true; code: string } | { ok: false; message: string };
+import { rewriteModules, usesNestSim } from "../nest-sim/transform";
+
+export type TsTranspileResult = { ok: true; code: string; nest: boolean } | { ok: false; message: string };
 
 export async function transpileTs(source: string): Promise<TsTranspileResult> {
   const ts = (await import("typescript")).default;
+  const nest = usesNestSim(source);
   const out = ts.transpileModule(source, {
     reportDiagnostics: true,
     compilerOptions: {
@@ -17,7 +25,9 @@ export async function transpileTs(source: string): Promise<TsTranspileResult> {
       module: ts.ModuleKind.ESNext,
       // A practice is the body of an async function (see js.ts), so top-level await must parse.
       moduleDetection: ts.ModuleDetectionKind.Force,
-      useDefineForClassFields: true,
+      useDefineForClassFields: !nest,
+      // Nest reads constructor parameter types from decorator metadata, as in a project made by the Nest CLI.
+      ...(nest ? { experimentalDecorators: true, emitDecoratorMetadata: true } : {}),
     },
   });
   const first = out.diagnostics?.find((d) => d.category === ts.DiagnosticCategory.Error);
@@ -27,5 +37,6 @@ export async function transpileTs(source: string): Promise<TsTranspileResult> {
     return { ok: false, message: where ? `${text} (line ${where.line + 1}, column ${where.character + 1})` : text };
   }
   // Module detection adds an empty export, which isn't valid inside a function body.
-  return { ok: true, code: out.outputText.replace(/^export \{\};\s*$/m, "") };
+  if (nest) return { ok: true, code: rewriteModules(out.outputText), nest };
+  return { ok: true, code: out.outputText.replace(/^export \{\};\s*$/m, ""), nest };
 }

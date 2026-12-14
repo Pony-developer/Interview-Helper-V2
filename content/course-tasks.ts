@@ -61,7 +61,7 @@ export const PRACTICE_SKILLS: Record<"csharp" | "sql" | "javascript" | "css" | "
 };
 
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm", "nestjs"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -459,6 +459,22 @@ export const courseTaskRules: CourseTaskRule[] = [
     ["css-interview", 3, C, { slides: { "interview-quiz-1": { complexity: 1 }, "interview-quiz-2": { complexity: 3 }, "interview-quiz-3": { complexity: 4 } } }],
     ["css-cheat-sheets", 2, C, { skip: true }],
     ["css-final", 4, C, { slides: { "final-exam": { complexity: 3 } } }],
+  ]),
+
+  // NestJS: only the quizzes become interview tasks; its practices are TypeScript on the Nest simulator and stay in the course.
+  ...rules("nestjs", [
+    ["getting-started", 1, ["nestjs", w("nodejs")]],
+    ["controllers", 2, ["nestjs", w("http-rest")]],
+    ["providers", 2, ["nestjs", w("typescript")]],
+    ["modules", 3, ["nestjs"]],
+    ["pipes-validation", 2, ["nestjs", w("typescript")]],
+    ["middleware-guards", 3, ["nestjs", w("auth")]],
+    ["interceptors-filters", 3, ["nestjs", w("rxjs")]],
+    ["lifecycle-config", 3, ["nestjs", w("nodejs")]],
+    ["databases", 3, ["nestjs", w("typeorm"), w("prisma")]],
+    ["testing", 3, ["nestjs", w("unit-testing")]],
+    ["beyond-http", 4, ["nestjs", w("microservices")]],
+    ["nestjs-interview", 4, ["nestjs", w("nodejs")]],
   ]),
 
   // ── Dynamics CRM (C# on Wandbox, SQL in the browser, and the CRM emulator with a checklist) ─

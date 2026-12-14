@@ -38,7 +38,8 @@
     "adminPanel": "Admin panel",
     "contact": "Contact",
     "gitPlayground": "Git playground",
-    "crmPlayground": "CRM playground"
+    "crmPlayground": "CRM playground",
+    "nestPlayground": "NestJS playground"
   },
   "auth": {
     "title": "Sign in to Assay",
@@ -1098,5 +1099,67 @@
     },
     "simulatorNote": "This is a learning emulator, not Dynamics 365: it has a handful of tables, plug-ins are written in JavaScript instead of C#, and names like Contoso are the usual sample data. Everything runs in your browser.",
     "cta": "Learn it step by step in the Dynamics CRM Development course"
+  },
+  "nestPlayground": {
+    "title": "NestJS playground",
+    "metaDescription": "Run a NestJS application in your browser: modules, controllers and providers, dependency injection, validation pipes, guards, interceptors, exception filters and middleware, and send it HTTP requests.",
+    "intro": "Write a NestJS application in one file, start it and send it HTTP requests, all inside your browser. Try dependency injection, DTO validation, guards, interceptors, exception filters and middleware, and watch the console to see the order in which a request goes through them.",
+    "scenario": "Start from",
+    "scenarios": {
+      "basics": "CRUD with validation",
+      "auth": "Guards and roles",
+      "pipeline": "The request lifecycle",
+      "modules": "Modules and scopes"
+    },
+    "scenarioHints": {
+      "basics": "A cats API: a controller, a service and DTOs checked by ValidationPipe. Send the ready-made requests, then try your own body: a negative age, a missing name or an extra field.",
+      "auth": "Two global guards registered with APP_GUARD: one finds the user from the Authorization header, the other checks the roles set with a custom @Roles() decorator. @Public() opens a route to everyone.",
+      "pipeline": "Middleware, an interceptor, a pipe and an exception filter that log what they do. Send a request and read the console from top to bottom: that is the order in which Nest runs them.",
+      "modules": "A global dynamic module made with forRoot(), @nestjs/config with a namespaced configuration, lifecycle hooks and a REQUEST-scoped provider that is created anew for every request. All routes have the api prefix."
+    },
+    "state": {
+      "idle": "stopped",
+      "booting": "starting…",
+      "running": "listening",
+      "failed": "failed"
+    },
+    "editor": "NestJS application code",
+    "reset": "Restore the sample",
+    "runHint": "The application runs in your browser on a simulator of NestJS. Change the code and restart it.",
+    "start": "Start",
+    "starting": "Starting…",
+    "restart": "Restart",
+    "startupLog": "Startup log",
+    "request": "Request",
+    "method": "HTTP method",
+    "url": "Path",
+    "headers": "Headers, one per line",
+    "body": "JSON body",
+    "send": "Send",
+    "sending": "Sending…",
+    "routes": "{count, plural, one {# route} other {# routes}}",
+    "response": "Response",
+    "noResponse": "Send a request to see the response.",
+    "notRunning": "Start the application first.",
+    "emptyBody": "empty body",
+    "responseHeaders": "Response headers",
+    "console": "Console during this request",
+    "consoleEmpty": "nothing was logged",
+    "history": "{count, plural, one {# earlier request} other {# earlier requests}}",
+    "badJson": "The body isn't valid JSON.",
+    "bootTimeout": "The application took too long to start.",
+    "notListening": "The program finished without calling await app.listen(3000), so there is nothing to send requests to.",
+    "requestTimeout": "The request didn't finish in 5 seconds (an endless loop, or a promise that never settles), so the application was stopped. Fix the code and start it again.",
+    "loadFailed": "The playground couldn't start in this browser. Reload the page and try again.",
+    "cheatsheet": "Cheat sheet",
+    "cheats": {
+      "structure": "Structure",
+      "http": "Controllers and HTTP",
+      "pipeline": "The request pipeline",
+      "di": "Providers and DI",
+      "testing": "Testing"
+    },
+    "simulatorNote": "This is a learning simulator, not the real NestJS: it runs one file in your browser and covers @nestjs/common, @nestjs/core, @nestjs/testing, @nestjs/config, @nestjs/mapped-types, class-validator, class-transformer, rxjs and supertest. Requests never leave the page. Databases, microservices, WebSockets and GraphQL are explained in the course.",
+    "cta": "Learn it step by step in the NestJS course"
   }
 }
