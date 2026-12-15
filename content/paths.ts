@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, and the TypeScript that PCF controls and typed form scripts are written in, then the platform itself: plug-ins, solutions, integrations and security, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, а також TypeScript, яким пишуть PCF-контроли й типізовані скрипти форм, далі сама платформа: плагіни, рішення, інтеграції та безпека, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, and the TypeScript that PCF controls and typed form scripts are written in, then the platform itself: plug-ins, solutions, integrations and security, then cybersecurity for Dynamics 365: web attacks, identity, secrets, secure web resources, Power Pages and plug-ins, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, а також TypeScript, яким пишуть PCF-контроли й типізовані скрипти форм, далі сама платформа: плагіни, рішення, інтеграції та безпека, далі кібербезпека для Dynamics 365: вебатаки, ідентичність, секрети, безпечні веб-ресурси, Power Pages і плагіни, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -82,6 +82,10 @@ export const paths: PathContent[] = [
       {
         en: "Build plug-ins and Custom APIs, ship them in managed solutions, and design security roles, teams and integrations",
         uk: "Створювати плагіни та Custom API, постачати їх у керованих рішеннях, проєктувати ролі безпеки, команди та інтеграції",
+      },
+      {
+        en: "Secure a Dynamics 365 solution end to end: threat-model it, stop XSS and injection in web resources, lock down Power Pages permissions, authenticate integrations without secrets in code, write plug-ins that don't escalate privileges, and detect and respond to incidents",
+        uk: "Захищати рішення Dynamics 365 від початку до кінця: моделювати загрози, зупиняти XSS та ін'єкції у веб-ресурсах, обмежувати дозволи Power Pages, автентифікувати інтеграції без секретів у коді, писати плагіни, що не підвищують привілеїв, виявляти інциденти й реагувати на них",
       },
       {
         en: "Work in Git like a team member: branches and pull requests, merge conflicts, rebase and undoing mistakes, and Git Flow releases and hotfixes of versioned Dynamics 365 solutions",
@@ -171,6 +175,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "cybersecurity",
+        why: {
+          en: "You now know how the security model works; this course teaches you to keep a whole solution secure. It looks at Dynamics 365 the way an attacker does: XSS and injection in web resources and Liquid, CSP and other browser defences, Entra ID tokens and application users, secrets in Key Vault instead of code, Power Pages web roles and table permissions, plug-ins and custom APIs that don't escalate privileges, safe webhooks, auditing and incident response. Every practice is a small JavaScript tool for a real Dynamics situation, and the last module prepares you for the security questions of the interview.",
+          uk: "Ви вже знаєте, як працює модель безпеки; цей курс навчить тримати в безпеці все рішення. Він дивиться на Dynamics 365 очима зловмисника: XSS та ін'єкції у веб-ресурсах і Liquid, CSP та інший захист у браузері, токени Entra ID і користувачі застосунків, секрети в Key Vault замість коду, веб-ролі й дозволи таблиць Power Pages, плагіни й custom API, що не підвищують привілеїв, безпечні вебхуки, аудит і реагування на інциденти. Кожна практика — невеликий інструмент на JavaScript для реальної ситуації в Dynamics, а останній модуль готує до питань з безпеки на співбесіді.",
+        },
+      },
+      {
         course: "devops",
         why: {
           en: "Next, get your work to production. Start with CI/CD, Azure Pipelines and the module on DevOps for Dynamics 365: that is how solutions and plug-ins move from DEV to UAT and production without manual steps. Docker, Kubernetes, Terraform and monitoring matter most for the integrations and Azure services around Dynamics 365, and interviewers for Middle and Senior roles ask about them.",
@@ -206,7 +217,7 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "typescript", "css", "git", "ci-cd"],
+    practiceSkills: ["dynamics-crm", "csharp", "sql", "html", "javascript", "typescript", "css", "git", "ci-cd", "web-security"],
   },
   {
     slug: "frontend-developer",

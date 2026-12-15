@@ -2,6 +2,7 @@ import { advancedCsharpModules } from "./advanced-csharp";
 import { algorithmsModules } from "./algorithms";
 import { csharpModules } from "./csharp";
 import { cssModules } from "./css";
+import { cybersecurityModules } from "./cybersecurity";
 import { databasesModules } from "./databases";
 import { designPatternsModules } from "./design-patterns";
 import { devopsModules } from "./devops";
@@ -25,6 +26,7 @@ export const courseModules: Record<string, ModuleDef[]> = {
   algorithms: algorithmsModules,
   csharp: csharpModules,
   css: cssModules,
+  cybersecurity: cybersecurityModules,
   databases: databasesModules,
   "design-patterns": designPatternsModules,
   devops: devopsModules,

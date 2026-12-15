@@ -61,7 +61,7 @@ export const PRACTICE_SKILLS: Record<"csharp" | "sql" | "javascript" | "css" | "
 };
 
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm", "nestjs"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm", "nestjs", "cybersecurity"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -532,5 +532,22 @@ export const courseTaskRules: CourseTaskRule[] = [
       D,
       { slides: { "read-plugins": { skills: DCS }, "read-scripts": { skills: DJS } } },
     ],
+  ]),
+
+  // Cybersecurity for Dynamics 365: quizzes carry the security skills; practices are JavaScript tools, so they carry
+  // only skills a JavaScript practice may have (dynamics-crm first, javascript second).
+  ...rules("cybersecurity", [
+    ["sec-foundations", 2, DJS, { quizSkills: ["web-security", w("auth")] }],
+    ["sec-owasp", 3, DJS, { quizSkills: ["web-security"] }],
+    ["sec-web-attacks", 3, DJS, { quizSkills: ["web-security"] }],
+    ["sec-browser-defenses", 3, DJS, { quizSkills: ["web-security"] }],
+    ["sec-identity", 3, DJS, { quizSkills: ["oauth", w("auth"), w("jwt")] }],
+    ["sec-crypto-secrets", 3, DJS, { quizSkills: ["cryptography", w("azure")] }],
+    ["sec-dynamics-web", 3, DJS, { quizSkills: ["dynamics-crm", w("web-security")] }],
+    ["sec-power-pages", 3, DJS, { quizSkills: ["dynamics-crm", w("auth")] }],
+    ["sec-dataverse", 3, DJS, { quizSkills: ["dynamics-crm", w("auth")] }],
+    ["sec-plugins-integrations", 4, DJS, { quizSkills: ["dynamics-crm", w("web-security")] }],
+    ["sec-operations", 3, DJS, { quizSkills: ["web-security", w("monitoring")] }],
+    ["sec-interview", 3, DJS, { quizSkills: ["dynamics-crm", w("web-security")] }],
   ]),
 ];

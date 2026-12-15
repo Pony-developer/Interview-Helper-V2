@@ -327,6 +327,28 @@ export const courses: CourseContent[] = [
     ],
   },
   {
+    slug: "cybersecurity",
+    title: { en: "Cybersecurity for Dynamics 365", uk: "Кібербезпека для Dynamics 365" },
+    summary: {
+      en: "Application security for Dynamics 365 and Power Platform developers: threat modelling, the OWASP Top 10, XSS, CSRF and clickjacking, CSP, CORS and cookies, OAuth 2.0 and Microsoft Entra ID, cryptography and secrets in Key Vault, the security of form scripts, web resources and PCF controls, Power Pages web roles and table permissions, Dataverse roles and environment governance, secure plug-ins, custom APIs and webhooks, auditing and incident response. 12 modules with lectures, a quiz in each and JavaScript practices that run in your browser.",
+      uk: "Безпека застосунків для розробників Dynamics 365 і Power Platform: моделювання загроз, OWASP Top 10, XSS, CSRF і clickjacking, CSP, CORS і cookie, OAuth 2.0 і Microsoft Entra ID, криптографія та секрети в Key Vault, безпека скриптів форм, веб-ресурсів і PCF-контролів, веб-ролі та дозволи таблиць Power Pages, ролі Dataverse і керування середовищами, безпечні плагіни, custom API і вебхуки, аудит і реагування на інциденти. 12 модулів з лекціями, квізом у кожному та практиками на JavaScript, що працюють у вашому браузері.",
+    },
+    topics: [
+      { en: "Security foundations: CIA, least privilege, defence in depth and threat modelling with STRIDE", uk: "Основи безпеки: CIA, найменші привілеї, ешелонований захист і моделювання загроз за STRIDE" },
+      { en: "The OWASP Top 10 and injection: SQL, OData and FetchXML", uk: "OWASP Top 10 та ін'єкції: SQL, OData і FetchXML" },
+      { en: "Web attacks: XSS, CSRF, clickjacking, open redirects and postMessage", uk: "Вебатаки: XSS, CSRF, clickjacking, відкриті перенаправлення та postMessage" },
+      { en: "Browser defences: Content Security Policy, CORS, cookies and security headers", uk: "Захист у браузері: Content Security Policy, CORS, cookie та заголовки безпеки" },
+      { en: "Identity: OAuth 2.0, OpenID Connect, Entra ID, application users and token validation", uk: "Ідентичність: OAuth 2.0, OpenID Connect, Entra ID, користувачі застосунків і перевірка токенів" },
+      { en: "Cryptography and secrets: hashing, encryption, TLS, Key Vault and environment variables", uk: "Криптографія та секрети: хешування, шифрування, TLS, Key Vault і змінні середовища" },
+      { en: "Dynamics 365 web client: form scripts, web resources, PCF controls and ribbon commands", uk: "Вебклієнт Dynamics 365: скрипти форм, веб-ресурси, PCF-контроли й команди стрічки" },
+      { en: "Power Pages: identity providers, web roles, table permissions, the portal Web API and hardening", uk: "Power Pages: постачальники ідентичності, веб-ролі, дозволи таблиць, Web API порталу та захист" },
+      { en: "Dataverse platform security: least-privilege roles, teams, column security, DLP and environment controls", uk: "Безпека платформи Dataverse: ролі з найменшими привілеями, команди, безпека стовпців, DLP і механізми середовищ" },
+      { en: "Secure plug-ins, custom APIs, webhooks, Service Bus and outbound calls", uk: "Безпечні плагіни, custom API, вебхуки, Service Bus і вихідні виклики" },
+      { en: "Auditing, monitoring with Purview and Sentinel, incident response and vulnerability management", uk: "Аудит, моніторинг із Purview і Sentinel, реагування на інциденти та керування вразливостями" },
+      { en: "The security interview and a review checklist for Dynamics 365 solutions", uk: "Співбесіда з безпеки та чек-лист перевірки рішень Dynamics 365" },
+    ],
+  },
+  {
     slug: "frontend-interview",
     title: { en: "Frontend Interview Preparation", uk: "Підготовка до frontend-співбесіди" },
     summary: {
