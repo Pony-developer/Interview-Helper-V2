@@ -10,6 +10,7 @@ import { dotnetInterviewModules } from "./dotnet-interview";
 import { dynamicsCrmModules } from "./dynamics-crm";
 import { englishIntermediateModules } from "./english-intermediate";
 import { englishUpperModules } from "./english-upper-intermediate";
+import { englishVocabularyModules } from "./english-vocabulary";
 import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
 import { htmlModules } from "./html";
@@ -34,6 +35,7 @@ export const courseModules: Record<string, ModuleDef[]> = {
   "dynamics-crm": dynamicsCrmModules,
   "english-intermediate": englishIntermediateModules,
   "english-upper-intermediate": englishUpperModules,
+  "english-vocabulary": englishVocabularyModules,
   "frontend-interview": frontendInterviewModules,
   git: gitModules,
   html: htmlModules,

@@ -190,6 +190,18 @@ export const courseTaskRules: CourseTaskRule[] = [
       CS,
       { slides: { "custom-linq": { skills: ["linq", w("csharp")], complexity: 5 }, "linq-filter": { skills: ["linq"] } } },
     ],
+    [
+      "extra-questions",
+      3,
+      ["csharp", w("dotnet")],
+      {
+        slides: {
+          "extra-systems-quiz": { skills: ["networking", w("linux"), w("graphql"), w("sql")] },
+          "extra-process-quiz": { skills: ["unit-testing", w("git")] },
+          "extra-infra-tasks-quiz": { skills: ["kubernetes", w("terraform"), w("monitoring"), w("algorithms")] },
+        },
+      },
+    ],
     ["mock-interviews", 3, CS, { quizSkills: ["csharp", w("dotnet")] }],
   ]),
 

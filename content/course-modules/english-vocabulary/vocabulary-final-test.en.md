@@ -1,0 +1,1 @@
+The final test: one word or phrase from every fourth unit of the course, from learning vocabulary to abbreviations. Read each meaning and choose the word that matches it. The unit number tells you where to revise if you get it wrong.

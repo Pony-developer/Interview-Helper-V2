@@ -15,6 +15,7 @@ import {
   middlePlatformExtras,
   middlePracticalExtras,
 } from "./dotnet-interview-modules/middle-extra";
+import { extraQuestionsModule } from "./dotnet-interview-modules/extra-questions";
 import { mockInterviewsModule } from "./dotnet-interview-modules/mock";
 import { seniorModules } from "./dotnet-interview-modules/senior";
 import {
@@ -63,5 +64,6 @@ const withExtras = (m: ModuleDef): ModuleDef => ({ ...m, slides: [...m.slides, .
 
 export const dotnetInterviewModules: ModuleDef[] = [
   ...[...juniorModules, ...middleModules, ...seniorModules].map(withExtras),
+  extraQuestionsModule,
   mockInterviewsModule,
 ];

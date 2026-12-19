@@ -203,6 +203,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "english-vocabulary",
+        why: {
+          en: "Before the grammar, build the words: the everyday and working vocabulary you need to talk to clients and colleagues, from meetings, deadlines and reports to emails, phone calls and small talk, with phrasal verbs, collocations and the difference between formal and informal English. It's the A2–B1 base that the two grammar courses build on.",
+          uk: "Перед граматикою наберіть слів: повсякденна й робоча лексика, потрібна для розмов із клієнтами та колегами, від зустрічей, дедлайнів і звітів до листів, дзвінків і світських бесід, разом із фразовими дієсловами, колокаціями та різницею між офіційною й розмовною англійською. Це база рівня A2–B1, на якій будуються обидва курси граматики.",
+        },
+      },
+      {
         course: "english-intermediate",
         why: {
           en: "Dynamics projects run in English: requirements, user stories, code reviews, stand-ups with clients and, often, the interview itself. This course gives you the B1–B2 grammar to write clear tickets and emails and to explain your work out loud, with exercises you can repeat and dialogues you answer by speaking.",
@@ -326,6 +333,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "english-vocabulary",
+        why: {
+          en: "Before the grammar, build the words: the everyday and working vocabulary of a team, from meetings, deadlines and feedback to emails, chat messages and small talk, with phrasal verbs, collocations and formal and informal English. It's the A2–B1 base that the two grammar courses build on.",
+          uk: "Перед граматикою наберіть слів: повсякденна й робоча лексика команди, від зустрічей, дедлайнів і фідбеку до листів, повідомлень у чатах і світських бесід, разом із фразовими дієсловами, колокаціями, офіційною та розмовною англійською. Це база рівня A2–B1, на якій будуються обидва курси граматики.",
+        },
+      },
+      {
         course: "english-intermediate",
         why: {
           en: "Frontend work runs in English: tickets, design specs, pull request reviews, documentation and, often, the interview itself. This course gives you the B1–B2 grammar to write clear comments and messages and to explain your decisions out loud.",
@@ -446,6 +460,13 @@ export const paths: PathContent[] = [
         why: {
           en: "Before the interview, check yourself end to end: the typical Junior, Middle and Senior questions on the CLR, memory, async, collections, ASP.NET Core, EF Core, databases and distributed systems, with model answers, quizzes and the coding tasks interviewers actually give.",
           uk: "Перед співбесідою перевірте себе від початку до кінця: типові питання рівнів Junior, Middle і Senior про CLR, пам'ять, async, колекції, ASP.NET Core, EF Core, бази даних і розподілені системи зі зразковими відповідями, квізами та задачами з коду, які справді дають на співбесідах.",
+        },
+      },
+      {
+        course: "english-vocabulary",
+        why: {
+          en: "Before the grammar, build the words: the everyday and working vocabulary of a team, from meetings, deadlines and reports to emails, calls and small talk, with phrasal verbs, collocations and formal and informal English. It's the A2–B1 base that the two grammar courses build on.",
+          uk: "Перед граматикою наберіть слів: повсякденна й робоча лексика команди, від зустрічей, дедлайнів і звітів до листів, дзвінків і світських бесід, разом із фразовими дієсловами, колокаціями, офіційною та розмовною англійською. Це база рівня A2–B1, на якій будуються обидва курси граматики.",
         },
       },
       {
@@ -580,6 +601,13 @@ export const paths: PathContent[] = [
         why: {
           en: "The NestJS course ends with its own interview module; this course covers the rest of what a backend JavaScript interview asks: the JavaScript and TypeScript questions with their tricky expressions, the section on networking and the backend (HTTP, REST, CORS, WebSocket, authentication, GraphQL), algorithms, Git and testing. Skip the HTML, CSS and framework sections.",
           uk: "Курс NestJS завершується власним модулем про співбесіду, а цей охоплює решту того, що питають на backend-співбесіді з JavaScript: питання про JavaScript і TypeScript із каверзними виразами, розділ про мережу та backend (HTTP, REST, CORS, WebSocket, автентифікація, GraphQL), алгоритми, Git і тестування. Розділи про HTML, CSS і фреймворки пропустіть.",
+        },
+      },
+      {
+        course: "english-vocabulary",
+        why: {
+          en: "Before the grammar, build the words: the everyday and working vocabulary of a team, from meetings, deadlines and reports to emails, calls and small talk, with phrasal verbs, collocations and formal and informal English. It's the A2–B1 base that the two grammar courses build on.",
+          uk: "Перед граматикою наберіть слів: повсякденна й робоча лексика команди, від зустрічей, дедлайнів і звітів до листів, дзвінків і світських бесід, разом із фразовими дієсловами, колокаціями, офіційною та розмовною англійською. Це база рівня A2–B1, на якій будуються обидва курси граматики.",
         },
       },
       {

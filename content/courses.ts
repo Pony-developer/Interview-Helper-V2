@@ -5,6 +5,7 @@
  */
 import { englishIntermediateCourse } from "./course-modules/english-modules/plan";
 import { englishUpperCourse } from "./course-modules/english-upper-modules/plan";
+import { englishVocabularyCourse } from "./course-modules/english-vocabulary-modules/plan";
 
 export type CourseContent = {
   slug: string;
@@ -410,8 +411,10 @@ export const courses: CourseContent[] = [
       { en: "Junior practices: a folder tree, the call stack, O(n) with hash sets, abstract classes vs interfaces, LEFT JOIN, primes and a Roman calculator", uk: "Практики Junior: дерево папок, стек викликів, O(n) з хеш-множинами, абстрактні класи й інтерфейси, LEFT JOIN, прості числа та римський калькулятор" },
       { en: "Middle practices: an HTTP parser, an idempotent consumer, a response cache, the Dispose pattern, your own hash map, tree balancing, 3NF in SQL and a transactional outbox", uk: "Практики Middle: розбір HTTP, ідемпотентний споживач, кеш відповідей, патерн Dispose, власна хеш-таблиця, балансування дерева, 3НФ в SQL і transactional outbox" },
       { en: "Senior practices: HATEOAS, loose coupling, expression trees, Stack<T> internals, a job queue in SQL, distributed locks with fencing, a circuit breaker, sagas and an event-fed read model", uk: "Практики Senior: HATEOAS, слабке зчеплення, дерева виразів, Stack<T> зсередини, черга задач у SQL, розподілені блокування з fencing, circuit breaker, саги й read-модель на подіях" },
+      { en: "More questions: ref, out and in, struct layout, initialization order, closures, ~ and two's complement, type objects, AppDomains, GC.Collect, processes and threads, zombie processes, IP routing, REST vs GraphQL, PostgreSQL locks, types of testing, test design, Git, SDLC, team conflicts, Kubernetes, Terraform, Prometheus, Rand3 from Rand2 and reversing a linked list", uk: "Більше питань: ref, out і in, розміщення структур, порядок ініціалізації, замикання, ~ і доповняльний код, об'єкти-типи, AppDomain, GC.Collect, процеси й потоки, процеси-зомбі, IP-маршрутизація, REST чи GraphQL, блокування PostgreSQL, види тестування, тест-дизайн, Git, SDLC, конфлікти в команді, Kubernetes, Terraform, Prometheus, Rand3 з Rand2 і розворот зв'язного списку" },
     ],
   },
   englishIntermediateCourse,
   englishUpperCourse,
+  englishVocabularyCourse,
 ];
