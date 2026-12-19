@@ -13,6 +13,7 @@ import { questionsModule } from "./frontend-interview-modules/questions";
 import { reactTopicsModule } from "./frontend-interview-modules/react-router-redux";
 import { seniorModule } from "./frontend-interview-modules/senior";
 import { systemDesignModule } from "./frontend-interview-modules/system-design";
+import { top2027Module } from "./frontend-interview-modules/top-2027";
 import { tailwindModule } from "./frontend-interview-modules/tailwind";
 import { typescriptQuestionsModule } from "./frontend-interview-modules/typescript-questions";
 import { vueModule } from "./frontend-interview-modules/vue";
@@ -24,4 +25,4 @@ import type { ModuleDef } from "./types";
  * CSS, HTML, frameworks…), and quizzes on them.
  * Lecture texts live in content/course-modules/frontend-interview/<slide>.<en|uk>.md.
  */
-export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, typescriptQuestionsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule];
+export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, typescriptQuestionsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule, top2027Module];
