@@ -456,6 +456,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "system-design",
+        why: {
+          en: "Middle and Senior backend interviews almost always include a design round. Learn to turn a vague prompt into requirements and numbers, then choose caches, queues, replication and sharding for a reason: the building blocks behind every ASP.NET Core service at scale. Work through the case studies (payments, booking and the job scheduler are especially close to .NET work) and finish with the interview module and its mock interviews.",
+          uk: "Співбесіди на backend рівня Middle і Senior майже завжди мають раунд з проєктування. Навчіться перетворювати розмиту постановку на вимоги й числа, а потім обирати кеші, черги, реплікацію та шардування з причиною: це будівельні блоки кожного ASP.NET Core-сервісу в масштабі. Пройдіть кейси (платежі, бронювання й планувальник задач особливо близькі до роботи на .NET) і завершіть модулем про співбесіду з пробними співбесідами.",
+        },
+      },
+      {
         course: "dotnet-interview",
         why: {
           en: "Before the interview, check yourself end to end: the typical Junior, Middle and Senior questions on the CLR, memory, async, collections, ASP.NET Core, EF Core, databases and distributed systems, with model answers, quizzes and the coding tasks interviewers actually give.",
@@ -484,7 +491,7 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["csharp", "dotnet", "aspnet-core", "dotnet-async", "entity-framework", "sql", "design-patterns", "docker", "git", "ci-cd"],
+    practiceSkills: ["csharp", "dotnet", "aspnet-core", "dotnet-async", "entity-framework", "sql", "design-patterns", "system-design", "docker", "git", "ci-cd"],
   },
   {
     slug: "backend-js-developer",
@@ -597,6 +604,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "system-design",
+        why: {
+          en: "Middle and Senior backend interviews almost always include a design round. Learn to turn a vague prompt into requirements and numbers, then choose caches, queues, replication and sharding for a reason. The practices are JavaScript, so you build a hash ring, a rate limiter, an LRU cache and an idempotent consumer in the language you already use; the case studies and mock interviews prepare you for the round itself.",
+          uk: "Співбесіди на backend рівня Middle і Senior майже завжди мають раунд з проєктування. Навчіться перетворювати розмиту постановку на вимоги й числа, а потім обирати кеші, черги, реплікацію та шардування з причиною. Практики написано на JavaScript, тож кільце хешування, лімітер частоти, LRU-кеш та ідемпотентного споживача ви будуєте мовою, якою вже користуєтеся; кейси й пробні співбесіди готують до самого раунду.",
+        },
+      },
+      {
         course: "frontend-interview",
         why: {
           en: "The NestJS course ends with its own interview module; this course covers the rest of what a backend JavaScript interview asks: the JavaScript and TypeScript questions with their tricky expressions, the section on networking and the backend (HTTP, REST, CORS, WebSocket, authentication, GraphQL), algorithms, Git and testing. Skip the HTML, CSS and framework sections.",
@@ -625,6 +639,6 @@ export const paths: PathContent[] = [
         },
       },
     ],
-    practiceSkills: ["javascript", "typescript", "nodejs", "async-javascript", "event-loop", "express", "nestjs", "sql", "postgresql", "mongodb", "docker", "git"],
+    practiceSkills: ["javascript", "typescript", "nodejs", "async-javascript", "event-loop", "express", "nestjs", "sql", "postgresql", "mongodb", "system-design", "docker", "git"],
   },
 ];

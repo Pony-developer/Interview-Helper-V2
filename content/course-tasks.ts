@@ -61,7 +61,7 @@ export const PRACTICE_SKILLS: Record<"csharp" | "sql" | "javascript" | "css" | "
 };
 
 /** Courses whose quizzes and practices become interview tasks. */
-export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm", "nestjs", "cybersecurity"] as const;
+export const INTERVIEW_COURSES = ["csharp", "advanced-csharp", "algorithms", "dotnet-interview", "design-patterns", "devops", "javascript", "html", "css", "dynamics-crm", "nestjs", "cybersecurity", "system-design"] as const;
 
 const w = (slug: string, weight = 0.5): SkillRef => ({ slug, weight });
 
@@ -548,6 +548,27 @@ export const courseTaskRules: CourseTaskRule[] = [
 
   // Cybersecurity for Dynamics 365: quizzes carry the security skills; practices are JavaScript tools, so they carry
   // only skills a JavaScript practice may have (dynamics-crm first, javascript second).
+  // ── System Design ────────────────────────────────────────────────────────
+  // Quizzes are language-neutral design questions; the practices are JavaScript programs.
+  ...rules("system-design", [
+    ["sd-foundations", 2, JS, { quizSkills: ["system-design"] }],
+    ["sd-networking-apis", 2, JS, { quizSkills: ["system-design", w("http-rest"), w("rest-api-design")] }],
+    ["sd-scaling", 3, JS, { quizSkills: ["system-design"] }],
+    ["sd-caching", 3, JS, { quizSkills: ["system-design", w("redis"), w("cdn")] }],
+    ["sd-databases", 3, JS, { quizSkills: ["system-design", w("sql"), w("nosql")] }],
+    ["sd-replication-sharding", 3, JS, { quizSkills: ["system-design", w("nosql")] }],
+    ["sd-distributed", 4, JS, { quizSkills: ["system-design"] }],
+    ["sd-messaging", 3, JS, { quizSkills: ["message-queues", w("kafka"), w("system-design")] }],
+    ["sd-architecture", 3, JS, { quizSkills: ["microservices", w("system-design")] }],
+    ["sd-resilience", 3, JS, { quizSkills: ["system-design", w("microservices")] }],
+    ["sd-operations", 3, JS, { quizSkills: ["monitoring", w("system-design"), w("web-security")] }],
+    ["sd-building-blocks", 3, JS, { quizSkills: ["system-design", w("data-structures"), w("elasticsearch")] }],
+    ["sd-cases-classic", 4, JS, { quizSkills: ["system-design"] }],
+    ["sd-cases-data", 4, JS, { quizSkills: ["system-design"] }],
+    ["sd-cases-transactions", 4, JS, { quizSkills: ["system-design"] }],
+    ["sd-interview", 4, JS, { quizSkills: ["system-design"] }],
+  ]),
+
   ...rules("cybersecurity", [
     ["sec-foundations", 2, DJS, { quizSkills: ["web-security", w("auth")] }],
     ["sec-owasp", 3, DJS, { quizSkills: ["web-security"] }],

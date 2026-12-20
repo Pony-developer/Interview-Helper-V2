@@ -16,6 +16,7 @@ import { gitModules } from "./git";
 import { htmlModules } from "./html";
 import { javascriptModules } from "./javascript";
 import { nestjsModules } from "./nestjs";
+import { systemDesignModules } from "./system-design";
 import { typescriptModules } from "./typescript";
 import type { ModuleDef } from "./types";
 
@@ -41,5 +42,6 @@ export const courseModules: Record<string, ModuleDef[]> = {
   html: htmlModules,
   javascript: javascriptModules,
   nestjs: nestjsModules,
+  "system-design": systemDesignModules,
   typescript: typescriptModules,
 };

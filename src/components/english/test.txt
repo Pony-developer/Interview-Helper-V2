@@ -1,0 +1,696 @@
+{
+  "$schema": "https://power-automate-editor.local/flow-editor.json#",
+  "connectionReferences": {
+    "shared_commondataserviceforapps": {
+      "connectionName": "a6662108b1a34ae89afe6bee5c27a74d",
+      "connectionReferenceLogicalName": "brvc_sharedcommondataserviceforapps",
+      "source": "Embedded",
+      "impersonation": {},
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png",
+      "brandColor": "",
+      "tier": "Premium",
+      "apiName": "commondataserviceforapps",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_approvals": {
+      "connectionName": "39145a30a7f64a6a88f87fb0d5e899a5",
+      "connectionReferenceLogicalName": "brvc_sharedapprovals",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+      "displayName": "Standard approvals",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4893/approvals/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "approvals",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_office365": {
+      "connectionName": "aa0bd2eacf5b4ac78da400c8f8b6936d",
+      "connectionReferenceLogicalName": "brvc_sharedoffice365",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "displayName": "Office 365 Outlook",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/2026-12-03/1.2.3989.81/office365/icon.png",
+      "brandColor": "#0078D4",
+      "tier": "Standard",
+      "apiName": "office365",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  },
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      },
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 5
+        },
+        "metadata": {
+          "operationMetadataId": "c5e85487-ab96-4d0e-b75f-9e390b59bbdf"
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "List_RequesterReview_Cases": {
+        "runAfter": {},
+        "metadata": {
+          "operationMetadataId": "d1000007-0001-4000-8000-000000000001"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "host": {
+            "connectionName": "shared_commondataserviceforapps",
+            "operationId": "ListRecords",
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+          },
+          "parameters": {
+            "entityName": "brvc_vendorrequests",
+            "$select": "brvc_vendorrequestid,brvc_trackingcode,brvc_vendorname,brvc_vendoremail,_brvc_requesterid_value,_brvc_vendorprofileid_value,brvc_aireviewopinion,brvc_aiconfidencescore,brvc_notes",
+            "$filter": "brvc_stage eq 100000004"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Process_RequesterReview_Cases": {
+        "foreach": "@outputs('List_RequesterReview_Cases')?['body/value']",
+        "actions": {
+          "Check_Existing_Approval": {
+            "runAfter": {},
+            "metadata": {
+              "operationMetadataId": "d1000007-0001-4000-8000-000000000012"
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "host": {
+                "connectionName": "shared_commondataserviceforapps",
+                "operationId": "ListRecords",
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              },
+              "parameters": {
+                "entityName": "brvc_approvalrecords",
+                "$filter": "_brvc_vendorrequestid_value eq '@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']}' and brvc_approvaltype eq 100000000 and brvc_outcome eq 100000000",
+                "$top": 1
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Condition_Process_Case": {
+            "actions": {
+              "Get_SupplierProfile": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000030"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "GetItem",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "brvc_vendorprofiles",
+                    "recordId": "@{items('Process_RequesterReview_Cases')?['_brvc_vendorprofileid_value']}",
+                    "$select": "brvc_companyname,brvc_tradingname,vobd_taxid,brvc_addressline1,brvc_addressline2,brvc_city,brvc_stateprovince,brvc_postalcode,brvc_country,brvc_phone,brvc_email,brvc_website,brvc_primarycontactname,brvc_primarycontactemail,brvc_primarycontactphone,brvc_notes,brvc_yearestablished,brvc_industry,brvc_paymentterms"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "List_DocSubmissions": {
+                "runAfter": {
+                  "Get_SupplierProfile": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000031"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "brvc_docsubmissions",
+                    "$select": "brvc_filename,brvc_uploadedon,brvc_docsubmissionid",
+                    "$filter": "_brvc_vendorrequestid_value eq '@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']}'",
+                    "$orderby": "brvc_uploadedon asc"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Compose_NotesJson": {
+                "runAfter": {
+                  "Get_SupplierProfile": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000032"
+                },
+                "type": "Compose",
+                "inputs": "@json(coalesce(outputs('Get_SupplierProfile')?['body/brvc_notes'], '{}'))"
+              },
+              "Select_DocStrings": {
+                "runAfter": {
+                  "List_DocSubmissions": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000033"
+                },
+                "type": "Select",
+                "inputs": {
+                  "from": "@outputs('List_DocSubmissions')?['body/value']",
+                  "select": "@{concat('[', item()?['brvc_filename'], ' (', coalesce(formatDateTime(item()?['brvc_uploadedon'], 'yyyy-MM-dd'), 'N/A'), ')](https://org425634ef.crm3.dynamics.com/api/data/v9.2/brvc_docsubmissions(', item()?['brvc_docsubmissionid'], ')/brvc_filecontent/$value)')}"
+                }
+              },
+              "Compose_DocList": {
+                "runAfter": {
+                  "Select_DocStrings": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000034"
+                },
+                "type": "Compose",
+                "inputs": "@if(empty(outputs('Select_DocStrings')?['body']), 'No documents submitted', join(outputs('Select_DocStrings')?['body'], '\n'))"
+              },
+              "Compose_Part1": {
+                "runAfter": {
+                  "Compose_NotesJson": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000035"
+                },
+                "type": "Compose",
+                "inputs": "@concat('**Company Information**\n**Company Name:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_companyname'], 'N/A'), '\n**Trading Name:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_tradingname'], 'N/A'), '\n**Organization Type:** ', coalesce(outputs('Compose_NotesJson')?['orgtype'], 'N/A'), '\n**Tax ID:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_taxid'], 'N/A'), '\n**Address:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_addressline1'], 'N/A'), '\n**City/Province:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_city'], ''), ' ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_stateprovince'], ''), ' ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_postalcode'], ''), '\n**Phone:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_phone'], 'N/A'), '\n**Email:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_email'], 'N/A'), '\n**Website:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_website'], ''), '\n\n**Primary Contact**\n**Name:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_primarycontactname'], 'N/A'), '\n**Email:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_primarycontactemail'], 'N/A'), '\n**Phone:** ', coalesce(outputs('Get_SupplierProfile')?['body/brvc_primarycontactphone'], 'N/A'), '\n**A/R Contact:** ', coalesce(outputs('Compose_NotesJson')?['ar_contact'], 'N/A'))"
+              },
+              "Compose_Part2": {
+                "runAfter": {
+                  "Compose_Part1": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ],
+                  "Compose_BankDetail": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000036"
+                },
+                "type": "Compose",
+                "inputs": "@concat('**Banking and Payment**\n**Payment Method:** ', coalesce(outputs('Compose_BankDetail')?['brvc_paymentmethod'], outputs('Compose_NotesJson')?['payment_method'], 'N/A'), '\n**Currency:** ', coalesce(outputs('Compose_BankDetail')?['brvc_currency'], outputs('Compose_NotesJson')?['account_currency'], 'N/A'), '\n**Bank Name:** ', coalesce(outputs('Compose_BankDetail')?['brvc_bankname'], outputs('Get_SupplierProfile')?['body/brvc_bankname'], 'N/A'), '\n**Account Number:** ', coalesce(outputs('Compose_BankDetail')?['brvc_accountnumber'], outputs('Get_SupplierProfile')?['body/brvc_bankaccountnumber'], 'N/A'), '\n**Routing Number:** ', coalesce(outputs('Compose_BankDetail')?['brvc_abarouting'], outputs('Get_SupplierProfile')?['body/brvc_bankroutingnumber'], 'N/A'), '\n**SWIFT/BIC:** ', coalesce(outputs('Compose_BankDetail')?['brvc_swiftbic'], outputs('Get_SupplierProfile')?['body/brvc_swiftbic'], 'N/A'), '\n**EFT Institution:** ', coalesce(outputs('Compose_BankDetail')?['brvc_financialinstitution'], outputs('Compose_NotesJson')?['eft_institution'], 'N/A'), '\n**Institution Number:** ', coalesce(outputs('Compose_BankDetail')?['brvc_institutionnumber'], outputs('Compose_NotesJson')?['institution_number'], 'N/A'), '\n**Transit/Branch:** ', coalesce(outputs('Compose_BankDetail')?['brvc_transitbranch'], outputs('Compose_NotesJson')?['transit_branch'], 'N/A'), '\n**ABA Routing:** ', coalesce(outputs('Compose_BankDetail')?['brvc_abarouting'], outputs('Compose_NotesJson')?['aba_routing'], 'N/A'), '\n**Beneficiary Address:** ', coalesce(outputs('Compose_BankDetail')?['brvc_beneficiaryaddress'], outputs('Compose_NotesJson')?['beneficiary_address'], 'N/A'), '\n**Intermediary Info:** ', coalesce(outputs('Compose_BankDetail')?['brvc_intermediaryinfo'], outputs('Compose_NotesJson')?['intermediary_info'], 'N/A'), '\n\n**Diversity and Compliance**\n**Indigenous Owned:** ', coalesce(outputs('Compose_NotesJson')?['indigenous_owned'], 'N/A'), '\n**Indigenous JV:** ', coalesce(outputs('Compose_NotesJson')?['indigenous_jv'], 'N/A'), '\n**Indigenous Affiliation:** ', coalesce(outputs('Compose_NotesJson')?['indigenous_affil'], 'N/A'), '\n**Women Owned:** ', coalesce(outputs('Compose_NotesJson')?['women_owned'], 'N/A'), '\n**ISNetworld:** ', coalesce(outputs('Compose_NotesJson')?['isnetworld'], 'N/A'), '\n**WCB Number:** ', coalesce(outputs('Compose_NotesJson')?['wcb_number'], 'N/A'))"
+              },
+              "Compose_Part3": {
+                "runAfter": {
+                  "Compose_DocList": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ],
+                  "Compose_Part2": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000037"
+                },
+                "type": "Compose",
+                "inputs": "@concat('**Submitted Documents**\n', outputs('Compose_DocList'), '\n\n**AI Review Assessment**\n**Opinion:** ', coalesce(items('Process_RequesterReview_Cases')?['brvc_aireviewopinion'], 'Not available'), '\n**Confidence Score:** ', coalesce(string(items('Process_RequesterReview_Cases')?['brvc_aiconfidencescore']), 'N/A'))"
+              },
+              "Compose_Details": {
+                "runAfter": {
+                  "Compose_Part3": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000038"
+                },
+                "type": "Compose",
+                "inputs": "@concat('Supplier Onboarding Review — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'], '\n\nYou are listed as the Requester for this onboarding. Please review the submission below and approve to complete vendor onboarding, or reject to close the case.\n\n', outputs('Compose_Part1'), '\n\n', outputs('Compose_Part2'), '\n\n', outputs('Compose_Part3'), '\n\nOpen in Dynamics 365:\nhttps://org425634ef.crm3.dynamics.com/main.aspx?etn=brvc_vendorrequest&id=', items('Process_RequesterReview_Cases')?['brvc_vendorrequestid'], '&pagetype=entityrecord')"
+              },
+              "Get_Requester": {
+                "runAfter": {
+                  "Compose_Details": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000015"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "systemusers",
+                    "$select": "internalemailaddress,fullname",
+                    "$filter": "systemuserid eq '@{items('Process_RequesterReview_Cases')?['_brvc_requesterid_value']}'",
+                    "$top": 1
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Set_RequesterEmail": {
+                "runAfter": {
+                  "Get_Requester": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000016"
+                },
+                "type": "Compose",
+                "inputs": "@first(outputs('Get_Requester')?['body/value'])?['internalemailaddress']"
+              },
+              "Create_ApprovalStep": {
+                "runAfter": {
+                  "Set_RequesterEmail": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000017"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "brvc_approvalrecords",
+                    "x-ms-odata-metadata-full": true,
+                    "item/brvc_approvaltype": 100000000,
+                    "item/brvc_assignedon": "@utcNow()",
+                    "item/brvc_AssignedToId@odata.bind": "/systemusers(@{items('Process_RequesterReview_Cases')?['_brvc_requesterid_value']})",
+                    "item/brvc_recordname": "@{concat('Requester Approval — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'])}",
+                    "item/brvc_VendorRequestId@odata.bind": "/brvc_vendorrequests(@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']})",
+                    "item/brvc_outcome": 100000000
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Start_and_wait_for_approval": {
+                "runAfter": {
+                  "Create_ApprovalStep": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000018"
+                },
+                "type": "OpenApiConnectionWebhook",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_approvals",
+                    "operationId": "StartAndWaitForAnApproval",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                  },
+                  "parameters": {
+                    "approvalType": "Basic",
+                    "WebhookApprovalCreationInput/title": "@{concat('Supplier Onboarding Review — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'])}",
+                    "WebhookApprovalCreationInput/assignedTo": "@outputs('Set_RequesterEmail')",
+                    "WebhookApprovalCreationInput/details": "@{outputs('Compose_Details')}"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Update_ApprovalStep": {
+                "runAfter": {
+                  "Start_and_wait_for_approval": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000019"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "brvc_approvalrecords",
+                    "recordId": "@outputs('Create_ApprovalStep')?['body/brvc_approvalrecordid']",
+                    "item/brvc_approvalid": "@body('Start_and_wait_for_approval')?['approvalId']",
+                    "item/brvc_comment": "@body('Start_and_wait_for_approval')?['responses'][0]?['comments']",
+                    "item/brvc_completedon": "@utcNow()",
+                    "item/brvc_outcome": "@if(equals(body('Start_and_wait_for_approval')?['outcome'], 'Approve'), 100000001, 100000002)"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Condition_Approved": {
+                "actions": {
+                  "Update_Case_Approved": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "d1000007-0001-4000-8000-000000000021"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "brvc_vendorrequests",
+                        "recordId": "@items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']",
+                        "item/brvc_stage": 100000006,
+                        "item/brvc_status": 100000007,
+                        "item/brvc_laststatusupdate": "@utcNow()",
+                        "item/brvc_requesterapprovalcomment": "@body('Start_and_wait_for_approval')?['responses'][0]?['comments']",
+                        "item/brvc_requesterapprovalon": "@utcNow()",
+                        "item/brvc_requesterapprovaloutcome": 100000001
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Log_Approved_History": {
+                    "runAfter": {
+                      "Update_Case_Approved": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "d1000007-0001-4000-8000-000000000022"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "brvc_statuslogs",
+                        "x-ms-odata-metadata-full": true,
+                        "item/brvc_changedon": "@utcNow()",
+                        "item/brvc_newstage": 100000006,
+                        "item/brvc_newstatus": 100000007,
+                        "item/brvc_transitionlabel": "RequesterReview → Approved",
+                        "item/brvc_VendorRequestId@odata.bind": "/brvc_vendorrequests(@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']})",
+                        "item/brvc_previousstage": 100000004,
+                        "item/brvc_previousstatus": 100000003,
+                        "item/brvc_reason": "@{concat('Requester approved: ', coalesce(body('Start_and_wait_for_approval')?['responses'][0]?['comments'], 'No comment'))}"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Send_Requester_Approved_Notification": {
+                    "runAfter": {
+                      "Log_Approved_History": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "d1000007-0001-4000-8000-000000000023"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_office365",
+                        "operationId": "SendEmailV2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                      },
+                      "parameters": {
+                        "emailMessage/To": "@outputs('Set_RequesterEmail')",
+                        "emailMessage/Subject": "@{concat('Your Approval Submitted — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'])}",
+                        "emailMessage/Body": "<p>Your approval for <b>@{items('Process_RequesterReview_Cases')?['brvc_trackingcode']}</b> — @{items('Process_RequesterReview_Cases')?['brvc_vendorname']} has been recorded.</p><p>The vendor has been approved and final confirmation notifications have been sent.</p>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Call_Flow09_FinalNotification": {
+                    "runAfter": {
+                      "Send_Requester_Approved_Notification": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "d1000007-0001-4000-8000-000000000028"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "d0000001-0001-4000-8000-000000000009"
+                      },
+                      "body": {
+                        "text": "@items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Update_ApprovalStep": [
+                    "Succeeded"
+                  ]
+                },
+                "else": {
+                  "actions": {
+                    "Update_Case_Rejected": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "d1000007-0001-4000-8000-000000000024"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "brvc_vendorrequests",
+                          "recordId": "@items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']",
+                          "item/brvc_stage": 100000007,
+                          "item/brvc_status": 100000008,
+                          "item/brvc_laststatusupdate": "@utcNow()",
+                          "item/brvc_requesterapprovalcomment": "@body('Start_and_wait_for_approval')?['responses'][0]?['comments']",
+                          "item/brvc_requesterapprovalon": "@utcNow()",
+                          "item/brvc_requesterapprovaloutcome": 100000002
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Log_Rejected_History": {
+                      "runAfter": {
+                        "Update_Case_Rejected": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d1000007-0001-4000-8000-000000000025"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "brvc_statuslogs",
+                          "x-ms-odata-metadata-full": true,
+                          "item/brvc_changedon": "@utcNow()",
+                          "item/brvc_newstage": 100000007,
+                          "item/brvc_newstatus": 100000008,
+                          "item/brvc_transitionlabel": "RequesterReview → Rejected",
+                          "item/brvc_VendorRequestId@odata.bind": "/brvc_vendorrequests(@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']})",
+                          "item/brvc_previousstage": 100000004,
+                          "item/brvc_previousstatus": 100000003,
+                          "item/brvc_reason": "@{concat('Requester rejected: ', coalesce(body('Start_and_wait_for_approval')?['responses'][0]?['comments'], 'No comment'))}"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Send_Supplier_Rejected_Email": {
+                      "runAfter": {
+                        "Log_Rejected_History": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d1000007-0001-4000-8000-000000000026"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@items('Process_RequesterReview_Cases')?['brvc_vendoremail']",
+                          "emailMessage/Subject": "@{concat('Supplier Onboarding Update — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'])}",
+                          "emailMessage/Body": "@{concat('<p>Dear Supplier,</p><p>We regret to inform you that your supplier onboarding request <b>', items('Process_RequesterReview_Cases')?['brvc_trackingcode'], '</b> has not been approved at this time.</p><p><b>Reason:</b> ', coalesce(body('Start_and_wait_for_approval')?['responses'][0]?['comments'], 'No reason provided'), '</p><p>If you have questions or wish to resubmit, please contact us.</p><p>Thank you,<br/>CenterraGold Procurement Team</p>')}"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Send_Requester_Rejection_Notification": {
+                      "runAfter": {
+                        "Send_Supplier_Rejected_Email": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d1000007-0001-4000-8000-000000000027"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@outputs('Set_RequesterEmail')",
+                          "emailMessage/Subject": "@{concat('Case Rejected — ', items('Process_RequesterReview_Cases')?['brvc_trackingcode'])}",
+                          "emailMessage/Body": "@{concat('<p>Your rejection for case <b>', items('Process_RequesterReview_Cases')?['brvc_trackingcode'], '</b> — ', items('Process_RequesterReview_Cases')?['brvc_vendorname'], ' has been recorded.</p><p><b>Your comment:</b> ', coalesce(body('Start_and_wait_for_approval')?['responses'][0]?['comments'], 'No comment'), '</p><p>The supplier has been notified. You may reopen the case or request corrections at any time through the Copilot agent.</p><p>CenterraGold Procurement Team</p>')}"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                },
+                "expression": "@equals(body('Start_and_wait_for_approval')?['outcome'], 'Approve')",
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000020"
+                },
+                "type": "If"
+              },
+              "List_BankDetails": {
+                "runAfter": {
+                  "Get_SupplierProfile": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000090"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "brvc_vendorbankdetails",
+                    "$select": "brvc_bankname,brvc_accountnumber,brvc_swiftbic,brvc_abarouting,brvc_financialinstitution,brvc_institutionnumber,brvc_transitbranch,brvc_paymentmethod,brvc_currency,brvc_beneficiaryaddress,brvc_intermediaryinfo,brvc_submittedon",
+                    "$filter": "_brvc_vendorrequestid_value eq '@{items('Process_RequesterReview_Cases')?['brvc_vendorrequestid']}'",
+                    "$orderby": "brvc_submittedon desc",
+                    "$top": 1
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Filter_BankDetails": {
+                "runAfter": {
+                  "List_BankDetails": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000092"
+                },
+                "type": "Query",
+                "inputs": {
+                  "from": "@outputs('List_BankDetails')?['body/value']",
+                  "where": "@equals(item()?['_brvc_vendorrequestid_value'], items('Process_RequesterReview_Cases')?['brvc_vendorrequestid'])"
+                }
+              },
+              "Compose_BankDetail": {
+                "runAfter": {
+                  "Filter_BankDetails": [
+                    "Succeeded",
+                    "Failed",
+                    "Skipped"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d1000007-0001-4000-8000-000000000091"
+                },
+                "type": "Compose",
+                "inputs": "@if(greater(length(body('Filter_BankDetails')), 0), first(body('Filter_BankDetails')), json('{}'))"
+              }
+            },
+            "runAfter": {
+              "Check_Existing_Approval": [
+                "Succeeded"
+              ]
+            },
+            "expression": "@equals(length(outputs('Check_Existing_Approval')?['body/value']), 0)",
+            "metadata": {
+              "operationMetadataId": "d1000007-0001-4000-8000-000000000013"
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {
+          "List_RequesterReview_Cases": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "d1000007-0001-4000-8000-000000000002"
+        },
+        "type": "Foreach"
+      }
+    }
+  }
+}
