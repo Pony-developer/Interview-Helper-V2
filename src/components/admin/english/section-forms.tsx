@@ -12,11 +12,11 @@ import { btn, inputCls, monoCls } from "../fields";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- drafts are edited field by field and validated as a whole */
 export type Draft = Record<string, any>;
-type FormProps = { s: Draft; set: (patch: Draft) => void };
+export type FormProps = { s: Draft; set: (patch: Draft) => void };
 
 // ── Primitives ──────────────────────────────────────────────────────────────
 
-const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-muted";
+export const labelCls = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-muted";
 
 export function TextF({
   label,
@@ -161,7 +161,7 @@ export function ListEditor({
   );
 }
 
-function Row({ children }: { children: ReactNode }) {
+export function Row({ children }: { children: ReactNode }) {
   return <div className="grid gap-3 sm:grid-cols-2">{children}</div>;
 }
 
@@ -311,7 +311,7 @@ function MultipleChoiceF({ s, set }: FormProps) {
   );
 }
 
-function SortF({ s, set }: FormProps) {
+export function SortF({ s, set }: FormProps) {
   const groups: Draft[] = s.groups ?? [];
   return (
     <div className="space-y-4">
@@ -520,7 +520,7 @@ function KeyWordF({ s, set }: FormProps) {
   );
 }
 
-function MatchF({ s, set }: FormProps) {
+export function MatchF({ s, set }: FormProps) {
   return (
     <div className="space-y-4">
       <ListEditor label="Pair" items={s.pairs} min={2} onChange={(pairs) => set({ pairs })} add={() => ({ left: "", right: "" })}>

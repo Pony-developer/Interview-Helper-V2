@@ -41,7 +41,7 @@ export async function listAdminCourses(): Promise<AdminCourseRow[]> {
   }));
 }
 
-const LANGUAGES = new Set<SlideFormState["language"]>(["csharp", "sql", "git", "config", "javascript", "typescript", "css", "html", "crm", "english"]);
+const LANGUAGES = new Set<SlideFormState["language"]>(["csharp", "sql", "git", "config", "javascript", "typescript", "css", "html", "crm", "english", "logic"]);
 const toLanguage = (v: unknown): SlideFormState["language"] => (LANGUAGES.has(v as SlideFormState["language"]) ? (v as SlideFormState["language"]) : "csharp");
 
 export async function getAdminCourse(slug: string): Promise<AdminCourseStructure | null> {
@@ -133,7 +133,7 @@ export async function getAdminSlide(id: string): Promise<{ state: SlideFormState
       title: toLoc(s.title),
       body: toLoc(s.body),
       questions,
-      language: s.practice?.language === "sql" || s.practice?.language === "git" || s.practice?.language === "config" || s.practice?.language === "javascript" || s.practice?.language === "typescript" || s.practice?.language === "css" || s.practice?.language === "html" || s.practice?.language === "crm" || s.practice?.language === "english" ? s.practice.language : "csharp",
+      language: s.practice?.language === "sql" || s.practice?.language === "git" || s.practice?.language === "config" || s.practice?.language === "javascript" || s.practice?.language === "typescript" || s.practice?.language === "css" || s.practice?.language === "html" || s.practice?.language === "crm" || s.practice?.language === "english" || s.practice?.language === "logic" ? s.practice.language : "csharp",
       setup: s.practice?.setup ?? "",
       starter: s.practice?.starter ?? "",
       solution: s.solution ?? "",

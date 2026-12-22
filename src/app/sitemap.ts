@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/git-playground", 0.7),
     entry("/crm-playground", 0.7),
     entry("/nest-playground", 0.7),
+    entry("/logic-playground", 0.7),
     entry("/contact", 0.5),
     ...pathSlugs().map((slug) => entry(`/paths/${slug}`, 0.7)),
     ...lectures.map((l) => entry(`/lectures/${l.slug}`, 0.6, l.updatedAt === new Date(0).toISOString() ? undefined : l.updatedAt)),

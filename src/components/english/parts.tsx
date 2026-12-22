@@ -3,22 +3,12 @@
 import { Check, Mic, Square, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import type { Play } from "@/components/exercise/Workbook";
 import type { EnglishKind, FactCard, Gap, SectionOf } from "@/lib/english";
 import { useListen, useSpeak } from "./speech";
 
 /** What every playground gets from the exercise shell. */
-export type PlayProps<K extends EnglishKind> = {
-  section: SectionOf<K>;
-  /** The learner's answers in this section, by item id. */
-  value: Record<string, unknown>;
-  set: (itemId: string, value: unknown) => void;
-  /** The result of the last check for an item; undefined until checked or after the item changed. */
-  result: (itemId: string) => boolean | undefined;
-  /** Show the key next to wrong answers. */
-  reveal: boolean;
-  /** Nothing can change (interview or while checking). */
-  disabled?: boolean;
-};
+export type PlayProps<K extends EnglishKind> = Play & { section: SectionOf<K> };
 
 export const str = (v: unknown) => (typeof v === "string" ? v : "");
 

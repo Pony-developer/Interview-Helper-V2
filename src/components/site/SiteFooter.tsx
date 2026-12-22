@@ -77,6 +77,11 @@ export async function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className={linkClass} href="/logic-playground">
+                {nav("logicPlayground")}
+              </Link>
+            </li>
+            <li>
               <Link className={linkClass} href="/progress">
                 {nav("progress")}
               </Link>

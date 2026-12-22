@@ -14,6 +14,7 @@ import { runGitPractice } from "@/lib/git-sim";
 import { runJsInBrowser } from "@/lib/runner/js-client";
 import { runSqlInBrowser } from "@/lib/runner/sql-client";
 import { EnglishExerciseEditor } from "../english/EnglishExerciseEditor";
+import { LogicExerciseEditor } from "../logic/LogicExerciseEditor";
 import { btn, callAction, CodeArea, Field, inputCls, LocalizedField, monoCls, SaveBar, Section, SourceBadge, type SaveStatus } from "../fields";
 
 const LETTERS = "abcdefghij";
@@ -149,8 +150,10 @@ export function SlideEditor({
   const [runNote, setRunNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [running, setRunning] = useState(false);
   const set = <K extends keyof SlideFormState>(key: K, value: SlideFormState[K]) => setS((prev) => ({ ...prev, [key]: value }));
-  const setEnglishSetup = useCallback((setup: string) => setS((prev) => ({ ...prev, setup })), []);
-  const setEnglishExpected = useCallback((expectedOutput: string) => setS((prev) => ({ ...prev, expectedOutput })), []);
+  const setExerciseSetup = useCallback((setup: string) => setS((prev) => ({ ...prev, setup })), []);
+  const setExerciseExpected = useCallback((expectedOutput: string) => setS((prev) => ({ ...prev, expectedOutput })), []);
+  /** Exercises have no code, and their expected result is worked out from the exercise. */
+  const isExercise = s.language === "english" || s.language === "logic";
   const backHref = `/admin/courses/${s.course}`;
 
   async function save() {
@@ -358,7 +361,7 @@ ${result.error}` });
 
       {s.kind === "practice" ? (
         <Section
-          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "english" ? "English exercise" : s.language === "javascript" ? "JavaScript practice" : s.language === "typescript" ? "TypeScript practice" : "C# practice"}
+          title={s.language === "sql" ? "PostgreSQL practice" : s.language === "git" ? "Git practice" : s.language === "crm" ? "CRM emulator practice" : s.language === "config" ? "Config file practice" : s.language === "css" ? "CSS practice" : s.language === "html" ? "HTML practice" : s.language === "english" ? "English exercise" : s.language === "logic" ? "Logic exercise" : s.language === "javascript" ? "JavaScript practice" : s.language === "typescript" ? "TypeScript practice" : "C# practice"}
           description={
             s.language === "config"
               ? "The learner writes one file (Dockerfile, YAML, Terraform, nginx, shell). The checklist runs in their browser and nothing is executed; a check passes when every item of the list does."
@@ -368,6 +371,8 @@ ${result.error}` });
               ? "Runs on the Git simulator in the learner's browser: the setup script builds the starting repository, then the learner types commands (the starter is a comment or a few commands). A check passes when the repository snapshot (branches, tags, commits by message and changed files, working tree, files at HEAD) matches the expected one."
               : s.language === "sql"
               ? "Runs in the learner's browser on PostgreSQL (PGlite): the setup script first, then their code. Every statement that returns rows prints a psql-style table; a run passes when the tables match the expected output."
+              : s.language === "logic"
+              ? "A logic exercise in one or more sections, each in a playground (truth table, formula, proof, small world, Venn diagram, logic grid, trace table…). The learner's browser checks every item; the practice passes when all of them are right. Puzzles and proofs are solved as you edit, so an exercise without a solution can't be saved."
               : s.language === "english"
               ? "An English exercise in one or more sections, each in a playground (gap fill, word bank, matching, dialogue, dictation, writing…). The learner's browser checks every item; the practice passes when all of them are right. The expected result is worked out from the exercise as you edit it."
               : s.language === "html"
@@ -388,7 +393,7 @@ ${result.error}` });
               onChange={(e) => {
                 const language = e.target.value as SlideFormState["language"];
                 const blank = (code: string) => !code.trim() || code === CSHARP_STARTER || code === SQL_STARTER || code === GIT_STARTER || code === JS_STARTER || code === CSS_STARTER || code === HTML_STARTER || code === CRM_STARTER;
-                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" || language === "typescript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : language === "english" ? "" : CSHARP_STARTER;
+                const fresh = language === "sql" ? SQL_STARTER : language === "git" ? GIT_STARTER : language === "config" ? "" : language === "javascript" || language === "typescript" ? JS_STARTER : language === "css" ? CSS_STARTER : language === "html" ? HTML_STARTER : language === "crm" ? CRM_STARTER : language === "english" || language === "logic" ? "" : CSHARP_STARTER;
                 setS((prev) => ({
                   ...prev,
                   language,
@@ -408,10 +413,13 @@ ${result.error}` });
               <option value="html">HTML (checklist in the browser)</option>
               <option value="crm">Dynamics CRM (emulator in the browser)</option>
               <option value="english">English exercise (playgrounds in the browser)</option>
+              <option value="logic">Logic exercise (playgrounds in the browser)</option>
             </select>
           </Field>
           {s.language === "english" ? (
-            <EnglishExerciseEditor setup={s.setup} onChange={setEnglishSetup} onExpected={setEnglishExpected} />
+            <EnglishExerciseEditor setup={s.setup} onChange={setExerciseSetup} onExpected={setExerciseExpected} />
+          ) : s.language === "logic" ? (
+            <LogicExerciseEditor setup={s.setup} onChange={setExerciseSetup} onExpected={setExerciseExpected} />
           ) : s.language !== "csharp" && s.language !== "javascript" && s.language !== "typescript" ? (
             <Field
               label={s.language === "config" || s.language === "html" ? "Checklist (JSON)" : s.language === "css" ? "HTML and checklist (JSON)" : s.language === "crm" ? "Environment and checklist (JSON)" : "Setup script"}
@@ -433,7 +441,7 @@ ${result.error}` });
               <CodeArea id="slide-setup" ariaLabel="Setup script" language={s.language === "config" || s.language === "css" || s.language === "html" || s.language === "crm" ? "json" : s.language === "git" ? "shell" : "sql"} value={s.setup} onChange={(v) => set("setup", v)} rows={12} />
             </Field>
           ) : null}
-          {s.language === "english" ? null : (
+          {isExercise ? null : (
           <>
           <Field label="Starter code" htmlFor="slide-starter">
             <CodeArea id="slide-starter" ariaLabel="Starter code" language={codeLanguage} value={s.starter} onChange={(v) => set("starter", v)} rows={14} />
@@ -443,7 +451,7 @@ ${result.error}` });
           </Field>
           </>
           )}
-          {s.language === "english" ? null : (
+          {isExercise ? null : (
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={runSolution} disabled={running || !s.solution.trim()} className={btn.secondary}>
               <Play aria-hidden className="h-4 w-4" /> {running ? (s.language === "sql" ? "Running on PostgreSQL…" : s.language === "git" || s.language === "config" || s.language === "javascript" || s.language === "typescript" ? "Running…" : "Running on Wandbox…") : "Run solution and fill expected output"}
@@ -453,8 +461,8 @@ ${result.error}` });
             ) : null}
           </div>
           )}
-          <div className={`grid gap-5 ${s.language === "english" ? "sm:grid-cols-[10rem]" : "sm:grid-cols-[1fr_10rem]"}`}>
-            {s.language === "english" ? null : (
+          <div className={`grid gap-5 ${isExercise ? "sm:grid-cols-[10rem]" : "sm:grid-cols-[1fr_10rem]"}`}>
+            {isExercise ? null : (
             <Field label="Expected output" htmlFor="slide-expected" hint="Never shown to learners. Put it in the task statement if they should see it.">
               <textarea
                 id="slide-expected"

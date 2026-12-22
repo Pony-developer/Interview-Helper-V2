@@ -1,0 +1,186 @@
+import { lecture, module_, practice, quiz } from "./shared";
+
+export const finalModule = module_("interview-and-final-exam", "The interview and the final exam", [
+  lecture("interview-puzzles", "Classic interview puzzles and their ideas"),
+  lecture("thinking-aloud", "Thinking aloud"),
+  practice("interview-puzzles-practice", "Practice: puzzles in new clothes", [
+    {
+      kind: "answer",
+      instructions: "Find the key idea first, then the number.",
+      items: [
+        { prompt: "26 balls, one is heavier. How many weighings on a balance do you need in the worst case?", answers: ["3"], why: "3² = 9 < 26 ≤ 27 = 3³." },
+        { prompt: "Two identical phones, a building with 36 floors. From which floor does a phone break? How many drops do you need in the worst case?", answers: ["8"], why: "8 + 7 + … + 1 = 36: the first phone jumps 8, 7, 6, … floors." },
+        { prompt: "Four people cross a bridge at night in 1, 3, 6 and 9 minutes. At most two at a time, one torch, the slower one sets the pace. What is the shortest total time in minutes?", answers: ["19"], why: "1 + 3 cross (3), 1 returns (1), 6 + 9 cross (9), 3 returns (3), 1 + 3 cross (3). If 1 accompanies everyone, it takes 20." },
+        { prompt: "50 closed lockers. Person k (1 … 50) changes the state of each k-th locker. How many are open at the end?", answers: ["7"], why: "Only square numbers have an odd number of divisors: 1, 4, 9, 16, 25, 36, 49." },
+        { prompt: "Two trains, 120 km apart, approach each other at 40 and 20 km/h. A drone flies back and forth between them at 90 km/h until they meet. How many kilometres does it fly?", answers: ["180"], unit: "km", why: "They meet after 2 hours." },
+        { prompt: "What is the angle between the hands of a clock at 3:30, in degrees?", answers: ["75"], unit: "degrees", why: "The minute hand is at 180°, the hour hand halfway between 3 and 4: 105°." },
+      ],
+    },
+    {
+      kind: "order",
+      instructions: "How do you go through a coding task in an interview? One step doesn't belong.",
+      items: [
+        {
+          lines: [
+            "Repeat the task in your own words.",
+            "Ask about sizes, edge cases and what's allowed.",
+            "Write down a small example with its result.",
+            "Name the simple solution and its cost.",
+            "Look for repeated work and explain the better idea.",
+            "State the plan and its cost, and ask whether you should write it.",
+            "Write the code and comment on the decisions.",
+            "Go through your example and the edge cases.",
+          ],
+          extra: ["Start typing at once, so that nobody thinks you're stuck."],
+        },
+      ],
+    },
+    {
+      kind: "choice",
+      instructions: "What do you say?",
+      items: [
+        { prompt: "You're asked something you don't know.", options: ["“I'd have to look that up.”", "“I don't know for certain. I'd suspect X, because Y, and I'd check it by Z.”", "Something that sounds technical, so that there's no silence", "“That's never been relevant for me.”"], answer: 1 },
+        { prompt: "You recognise the puzzle from a list on the internet.", options: ["Act as if you were solving it", "Say so, and offer to explain why the solution works", "Give the answer without comment"], answer: 1 },
+        { prompt: "Two ropes burn for 60 minutes each, unevenly. How do you measure 45 minutes?", options: ["Cut one rope into quarters", "Light the first at both ends and the second at one; when the first is gone, light the second at the other end too", "Light both at one end and guess the middle"], answer: 1 },
+      ],
+    },
+  ]),
+  lecture("cheat-sheet", "The whole course on one page"),
+  practice(
+    "final-practice",
+    "Final practice: one tool from every part",
+    [
+      {
+        kind: "formula",
+        instructions: "**Conditions.** Write or simplify.",
+        items: [
+          { prompt: "A refund is possible only if the order was paid and hasn't been refunded yet.", names: { refund: "a refund is possible", paid: "the order was paid", refunded: "it has been refunded" }, answer: "refund -> paid && !refunded", why: "“Only if”: the necessary condition is on the right." },
+          { prompt: "Simplify as far as possible.", start: "!(!active || banned) || (active && !banned && admin)", names: { active: "", banned: "", admin: "" }, answer: "active && !banned", max: 2 },
+          { prompt: "Every critical service has somebody on call.", names: { "critical(x)": "x is a critical service", "oncall(x, y)": "x is on call for y" }, answer: "all s: critical(s) -> some p: oncall(p, s)" },
+        ],
+      },
+      {
+        kind: "proof",
+        instructions: "**Proof.** Deduce who changed the setting.",
+        items: [
+          {
+            prompt: "The setting was changed by the script (S) or by hand (H). If it was the script, there's a log entry (L). If it was by hand, Ira was signed in (I). There's no log entry.",
+            premises: ["S || H", "S -> L", "H -> I", "!L"],
+            goal: "I && !S",
+            solution: [
+              { f: "!S", rule: "mt", refs: [2, 4] },
+              { f: "H", rule: "ds", refs: [1, 5] },
+              { f: "I", rule: "mp", refs: [3, 6] },
+              { f: "I && !S", rule: "conj", refs: [7, 5] },
+            ],
+          },
+        ],
+      },
+      {
+        kind: "world",
+        instructions: "**Quantifiers.** Build the world.",
+        items: [
+          {
+            prompt: "Each server is backed up by some server, but none is backed up by itself, and there isn't one that backs up all the others.",
+            objects: ["alpha", "beta", "gamma"],
+            rels: { backs: "backs up" },
+            statements: [
+              { f: "all x: some y: backs(y, x)", text: "Every server is backed up by some server.", want: true },
+              { f: "some x: backs(x, x)", text: "Some server backs up itself.", want: false },
+              { f: "some y: all x: x != y -> backs(y, x)", text: "One server backs up all the others.", want: false },
+            ],
+            live: true,
+            solution: { backs: ["alpha>beta", "beta>gamma", "gamma>alpha"] },
+          },
+        ],
+      },
+      {
+        kind: "table",
+        instructions: "**Tracing and invariants.** `a = [2, 9, 4, 9, 7]`. Write the values at the moment the condition `i < a.length` is checked.",
+        code: "let i = 0, best = -1;\nwhile (i < a.length) {\n  if (best === -1 || a[i] > a[best]) best = i;\n  i++;\n}",
+        columns: ["i", "best", "in the round before, `best`…"],
+        rows: [
+          ["1", "[[0]]", "{{*changed/stayed}}"],
+          ["2", "[[1]]", "{{*changed/stayed}}"],
+          ["3", "[[1]]", "{{changed/*stayed}}"],
+          ["4", "[[1]]", "{{changed/*stayed}}"],
+          ["5", "[[1]]", "{{changed/*stayed}}"],
+        ],
+        why: "The invariant: `best` is the first position of the largest element in a[0..i). With `>=` in place of `>`, it would be the last.",
+      },
+      {
+        kind: "grid",
+        instructions: "**Deduction.** Five interview rounds: who leads which, and when?",
+        categories: [
+          { id: "round", label: "Round", items: ["1st", "2nd", "3rd", "4th", "5th"] },
+          { id: "who", label: "Interviewer", items: ["Ivy", "Jon", "Kim", "Lars", "Mia"] },
+          { id: "topic", label: "Topic", items: ["puzzle", "SQL", "design", "algorithms", "HR"] },
+        ],
+        clues: [
+          { text: "Kim's round comes directly before Lars's.", rule: "Kim << Lars" },
+          { text: "The design round follows directly after the algorithms round.", rule: "algorithms << design" },
+          { text: "Jon asks the puzzle.", rule: "Jon = puzzle" },
+          { text: "Mia leads the first round.", rule: "Mia = 1st" },
+          { text: "The SQL round takes place at some time before Jon's.", rule: "SQL < Jon" },
+          { text: "The HR talk is the last round.", rule: "HR = 5th" },
+          { text: "Lars has nothing to do with HR.", rule: "Lars != HR" },
+          { text: "Jon's round is earlier than Kim's.", rule: "Jon < Kim" },
+        ],
+      },
+      {
+        kind: "bisect",
+        instructions: "**Searching.** Find the first broken version.",
+        items: [{ prompt: "32 versions, 5 tests.", total: 32, budget: 5, unit: "version", good: "works", bad: "broken" }],
+      },
+      {
+        kind: "table",
+        instructions: "**Evidence.** 1% of payments are fraudulent. The check recognises 95% of the frauds and wrongly suspects 4% of honest payments. Take 10,000 payments.",
+        columns: ["", "fraud", "honest", "total"],
+        rows: [
+          ["payments", "[[100]]", "[[9900]]", "10,000"],
+          ["suspected", "[[95]]", "[[396]]", "[[491]]"],
+        ],
+        why: "Only 95 of 491 suspects, about 19%, are frauds.",
+      },
+      {
+        kind: "choice",
+        instructions: "**Judgement.**",
+        items: [
+          { prompt: "“If the update is faulty, the servers crash. The servers have crashed. So the update is faulty.” What do you do with it?", options: ["Accept it as proved", "Treat it as a hypothesis, and look for an observation that would refute it", "Reject it: the update is fine"], answer: 1 },
+          { prompt: "Which requirement has a gap for whole numbers?", options: ["“up to 5: free; from 6 on: $10”", "“fewer than 5: free; more than 5: $10”", "“at most 5: free; otherwise: $10”"], answer: 1 },
+          { prompt: "An override of a method now also throws an exception for negative numbers, which the original accepted. What's the matter?", options: ["Nothing: more checks are always better", "It demands more than the original and can break callers", "It promises more than the original"], answer: 1 },
+        ],
+      },
+    ],
+    20,
+  ),
+  quiz("final-exam", "Final exam", [
+    ["“You may merge only if the build is green.” Which formula is it?", "green → merge", "*merge → green", "merge ↔ green"],
+    ["What is `!(a && !b)`?", "`!a && b`", "*`!a || b`", "`a || !b`", "`!a || !b`"],
+    ["Which condition is always true?", "`x > 3 && x < 10`", "*`x !== 3 || x !== 10`", "`x === 3 || x === 10`"],
+    ["What is the negation of “if the cache is empty, the query runs”?", "If the cache isn't empty, the query doesn't run", "*The cache is empty, and the query doesn't run", "If the cache is empty, the query doesn't run"],
+    ["A column contains NULLs. Which rows does `WHERE status <> 'done'` return?", "All rows except those with 'done'", "*Rows with a known status other than 'done'", "None"],
+    ["Which argument is valid?", "p → q, q ∴ p", "p ∨ q, p ∴ ¬q", "*p → q, q → r, ¬r ∴ ¬p"],
+    ["An argument is valid, and one of its premises is false. What do you know about the conclusion?", "It's false", "It's true", "*Nothing"],
+    ["What is the negation of “every service has an owner”?", "No service has an owner", "*Some service has no owner", "Some service has an owner"],
+    ["`list.every(isValid)` for an empty list returns…", "*`true`", "`false`", "an error"],
+    ["“There's a key that opens all doors” compared with “for each door there's a key”:", "*The first implies the second", "The second implies the first", "They mean the same"],
+    ["Which relation is suitable for grouping?", "“is similar to”", "*“has the same domain in the email address”", "“is older than”"],
+    ["A function maps 1,000 inputs to 900 possible results. What follows?", "It isn't pure", "*Two inputs give the same result", "Every result occurs"],
+    ["In the inductive step you show…", "*that P(n) implies P(n + 1)", "that P(n) holds for large n", "that P(0) holds"],
+    ["What does a loop invariant together with the end condition give?", "The number of rounds", "*The desired result", "The precondition"],
+    ["What do you name to prove that a loop stops?", "An invariant", "*A whole number that falls in each round and has a lower limit", "The largest input"],
+    ["A replacement for a function may…", "*demand less and promise more", "demand more and promise less", "demand more if it promises more"],
+    ["A decision table has 3 yes/no conditions and one with 4 values. How many combinations are there?", "10", "24", "*32"],
+    ["Which test values belong to the rule “18 to 65, both included”? Choose all.", "*17", "*18", "*65", "*66", "40 is enough"],
+    ["What does an exchange argument prove?", "That an algorithm is fast", "*That the greedy choice can always be part of a best solution", "That a problem has several solutions"],
+    ["How many yes/no questions separate 500 possibilities?", "8", "*9", "500", "22"],
+    ["A says: “B is a knight.” What is certain?", "B is a knight", "*A and B are of the same kind", "A is a knight"],
+    ["Your hypothesis has survived a test that would very probably have refuted a wrong one. What now?", "It's proved", "*It's well supported, and may still be wrong", "The test was useless"],
+    ["An alarm is right in 99% of cases, the event occurs once in 10,000. What is an alarm most likely?", "*A false alarm", "A real event", "Half and half"],
+    ["Which statement is the most probable?", "*The release will be late", "The release will be late because of a security problem", "The release will be late because of a security problem in a library"],
+    ["“We've already spent a year on it.” Which question leads on?", "Who's responsible?", "*What would we choose if we started today?", "How do we make it look better?"],
+    ["What do you do first with a strange line of code whose purpose you don't know?", "Delete it", "*Find out why it's there", "Leave it alone and tell nobody"],
+    ["Which question from this course is worth asking about *every* claim?", "Who said it?", "*For which case would it be false?", "How many people agree?"],
+  ]),
+]);

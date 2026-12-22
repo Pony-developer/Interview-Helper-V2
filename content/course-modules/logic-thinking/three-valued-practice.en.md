@@ -1,0 +1,1 @@
+In SQL a comparison with `NULL` is neither true nor false but **unknown**. To combine unknown with another value, replace it with true and then with false in your head: if the result is the same, that's the answer; if it isn't, the result is unknown.

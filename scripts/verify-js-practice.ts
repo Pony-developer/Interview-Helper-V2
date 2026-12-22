@@ -8,7 +8,7 @@
  *                                                   content/course-modules/javascript-modules and the task texts
  * Everything runs locally; nothing is sent anywhere.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { courseModules } from "@content/course-modules";
 import { runJs } from "@/lib/runner/js";
@@ -45,6 +45,7 @@ function writeExpected(course: string, slug: string, output: string) {
   }
   for (const lang of ["en", "uk"]) {
     const file = path.join(root, course, `${slug}.${lang}.md`);
+    if (!existsSync(file)) continue; // a course taught in English has no Ukrainian texts
     const src = readFileSync(file, "utf8");
     writeFileSync(file, src.replace(/```text\n[\s\S]*?```(?![\s\S]*```text)/, () => `\`\`\`text\n${output.trimEnd()}\n\`\`\``));
   }

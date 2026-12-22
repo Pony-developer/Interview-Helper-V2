@@ -39,7 +39,8 @@
     "contact": "Contact",
     "gitPlayground": "Git playground",
     "crmPlayground": "CRM playground",
-    "nestPlayground": "NestJS playground"
+    "nestPlayground": "NestJS playground",
+    "logicPlayground": "Logic playground"
   },
   "auth": {
     "title": "Sign in to Assay",
@@ -438,6 +439,171 @@
       "saved": "saved",
       "server": "Couldn''t save the result right now. Try again.",
       "broken": "This exercise can''t be shown: its data is broken."
+    },
+    "logic": {
+      "true": "true",
+      "false": "false",
+      "blank": "empty",
+      "holds": "holds",
+      "fails": "doesn''t hold",
+      "item": "Item {n}",
+      "symbols": "Logical symbols",
+      "several": "several answers",
+      "cell": "Row {row}, {column}: {value}",
+      "tableCell": "Row {row}, {column}",
+      "classify": "What kind of formula is it?",
+      "classes": {
+        "tautology": "tautology (always true)",
+        "contradiction": "contradiction (never true)",
+        "contingent": "contingent (depends)"
+      },
+      "formulaOf": "Your formula {n}",
+      "formulaPlaceholder": "for example: a && !b",
+      "atMost": "{max, plural, =0 {no connectives} one {at most # connective} other {at most # connectives}}",
+      "without": "without: {list}",
+      "ops": {
+        "not": "not",
+        "and": "and",
+        "or": "or",
+        "xor": "xor",
+        "imp": "implies",
+        "iff": "iff"
+      },
+      "verdict": {
+        "empty": "Write a formula first.",
+        "long": "It means the right thing, but uses {used} connectives; the limit is {max}.",
+        "banned": "It means the right thing, but the connective “{op}” isn''t allowed here.",
+        "differs": "Not equivalent. For {where} yours is {yours}, but it should be {key}."
+      },
+      "errors": {
+        "empty": "The formula is empty.",
+        "char": "The character “{what}” isn''t part of a formula.",
+        "unexpected": "“{what}” isn''t expected here.",
+        "end": "The formula ends too early.",
+        "unclosed": "A bracket isn''t closed.",
+        "needBool": "“{what}” must be true or false here.",
+        "needNumber": "“{what}” must be a number here.",
+        "mixed": "The two sides can''t be compared: {what}",
+        "unknownName": "The name “{what}” isn''t known here.",
+        "unknownPred": "“{what}” isn''t a property or relation of this world.",
+        "arity": "“{what}” has the wrong number of arguments.",
+        "quantifier": "Write quantifiers as “all x: …” or “some x: …”. They need predicates such as admin(x) and aren''t allowed in propositional formulas.",
+        "tooBig": "The formula is too long or has too many variables."
+      },
+      "rules": {
+        "mp": "Modus ponens",
+        "mt": "Modus tollens",
+        "hs": "Hypothetical syllogism",
+        "ds": "Disjunctive syllogism",
+        "simp": "Simplification",
+        "conj": "Conjunction",
+        "add": "Addition",
+        "cases": "Proof by cases",
+        "cd": "Constructive dilemma",
+        "res": "Resolution",
+        "contra": "Contradiction",
+        "bi": "Biconditional",
+        "dn": "Double negation",
+        "dem": "De Morgan",
+        "cp3": "Contrapositive",
+        "impl": "Implication as “or”",
+        "comm": "Commutativity",
+        "assoc": "Associativity",
+        "dist": "Distributivity",
+        "exp": "Exportation",
+        "idem": "Idempotence",
+        "assume": "Assume",
+        "cp": "Conditional proof",
+        "raa": "Proof by contradiction"
+      },
+      "proof": {
+        "premise": "premise",
+        "goal": "To prove:",
+        "done": "Proved:",
+        "open": "{count, plural, one {# assumption is still open} other {# assumptions are still open}}",
+        "cite": "Use line {n}",
+        "next": "Line {n}: what follows?",
+        "rule": "Choose a rule",
+        "from": "from {lines}",
+        "pick": "click the numbers of the lines used",
+        "add": "Add the line",
+        "undo": "Remove the last line",
+        "solution": "One possible proof",
+        "groups": {
+          "infer": "Rules of inference",
+          "law": "Equivalences (in one place of a line)",
+          "scope": "Subproofs"
+        },
+        "problems": {
+          "parse": "The formula can''t be read.",
+          "rule": "This rule isn''t available here.",
+          "refs": "Click the numbers of the lines this step uses.",
+          "scope": "A line inside a closed subproof can''t be used any more.",
+          "count": "{needs, plural, one {This rule uses # line.} other {This rule uses # lines.}} Click their numbers.",
+          "follow": "This doesn''t follow from those lines by that rule. Compare them with the form of the rule.",
+          "noAssumption": "No assumption is open. Start with “Assume”.",
+          "conclusion": "This rule closes the last assumption. For a conditional proof write “assumption → last line”; for a contradiction write the opposite of the assumption.",
+          "contradiction": "The subproof must first reach a contradiction: ⊥ or A ∧ ¬A on its last line."
+        }
+      },
+      "world": {
+        "mustBe": "must be",
+        "fixed": "fixed"
+      },
+      "venn": {
+        "only": "only {sets}",
+        "outside": "outside all sets",
+        "empty": "nothing is shaded",
+        "regions": "Regions"
+      },
+      "grid": {
+        "yes": "yes",
+        "no": "no",
+        "how": "Click a cell once for ✗, twice for ✓, three times to clear it. Only the ✓ marks are graded."
+      },
+      "order": {
+        "yours": "Your order",
+        "empty": "Click the lines below in the right order.",
+        "up": "Move line {n} up",
+        "down": "Move line {n} down",
+        "remove": "Take line {n} out",
+        "pool": "Lines to use",
+        "extra": "Not every line belongs here."
+      },
+      "bisect": {
+        "left": "{left} of {budget} tests left",
+        "range": "The first bad one is between {lo} and {hi} ({count} candidates).",
+        "report": "Report {unit} {n}",
+        "reported": "Reported: {unit} {n}",
+        "again": "Start again",
+        "spent": "No tests left, and {count} candidates remain. The answers were unlucky, and yours must work even then. Start again."
+      },
+      "probe": {
+        "test": "Test",
+        "range": "whole numbers from {min} to {max}",
+        "results": "Test results",
+        "fits": "fits",
+        "fails": "doesn''t fit",
+        "needNo": "{count, plural, one {Find # more example that does not fit} other {Find # more examples that do not fit}} before you answer.",
+        "choose": "What is the rule?"
+      },
+      "kinds": {
+        "truth-table": "Truth table",
+        "formula": "Formula",
+        "assign": "Find values",
+        "proof": "Proof",
+        "world": "Small world",
+        "venn": "Venn diagram",
+        "grid": "Logic grid",
+        "order": "Put in order",
+        "table": "Table",
+        "answer": "Short answer",
+        "choice": "Choice",
+        "sort": "Sort",
+        "match": "Match",
+        "bisect": "Bisection",
+        "probe": "Hidden rule"
+      }
     }
   },
   "courses": {
@@ -1161,5 +1327,54 @@
     },
     "simulatorNote": "This is a learning simulator, not the real NestJS: it runs one file in your browser and covers @nestjs/common, @nestjs/core, @nestjs/testing, @nestjs/config, @nestjs/mapped-types, class-validator, class-transformer, rxjs and supertest. Requests never leave the page. Databases, microservices, WebSockets and GraphQL are explained in the course.",
     "cta": "Learn it step by step in the NestJS course"
+  },
+  "logicPlayground": {
+    "title": "Logic playground",
+    "metaDescription": "Truth tables, argument checking with counterexamples, step-by-step proofs, quantifiers over small worlds and Venn diagrams for any formula, in your browser.",
+    "intro": "Type a formula the way you write a condition in code and see what it really says: its truth table, whether an argument is valid, a proof checked step by step, quantifiers over a small world, and sets.",
+    "tools": "Logic tools",
+    "tabs": {
+      "table": "Truth tables",
+      "argument": "Is it valid?",
+      "proof": "Proofs",
+      "world": "Quantifiers",
+      "venn": "Sets"
+    },
+    "hints": {
+      "table": "Enter one formula to see its table, or two to find out whether they are equivalent. If they aren''t, you get the values for which they differ.",
+      "argument": "Enter premises and a conclusion. An argument is valid when no case makes all the premises true and the conclusion false; if there is such a case, you will see it.",
+      "proof": "Build a proof line by line. Every step is checked, and a step that doesn''t follow isn''t accepted. Changing the premises or the conclusion starts the proof again.",
+      "world": "Click the facts of a small world and watch which statements are true. New predicates, such as senior(x) or likes(x, y), appear in the world as soon as you use them.",
+      "venn": "Write a set with the same symbols as a condition: && is the intersection, || the union, ! the complement and ^ the symmetric difference."
+    },
+    "try": "Try:",
+    "formula": "Formula",
+    "second": "Compare with",
+    "secondPlaceholder": "a second formula (optional)",
+    "equivalent": "Equivalent: the two formulas agree in every case.",
+    "different": "Not equivalent: they differ for {where}.",
+    "isA": "This formula is a {kind}.",
+    "premise": "Premise {n}",
+    "removePremise": "Remove premise {n}",
+    "addPremise": "Add a premise",
+    "conclusion": "Conclusion",
+    "valid": "Valid: whenever the premises are true, the conclusion is true.",
+    "invalid": "Invalid. Counterexample: {where}.",
+    "noSmallCounterexample": "No counterexample in worlds of up to four objects (fewer when there are many predicates). That is good evidence, but not a proof.",
+    "cantProve": "There is nothing to prove: the conclusion doesn''t follow. Counterexample: {where}.",
+    "objects": "Objects",
+    "statement": "Statement {n}",
+    "addStatement": "Add a statement",
+    "setFormula": "A set of A, B and C",
+    "threeSets": "Three sets",
+    "cheatsheet": "Cheat sheet",
+    "cheats": {
+      "symbols": "Symbols",
+      "laws": "Laws for conditions",
+      "inference": "Valid arguments",
+      "fallacies": "Not valid",
+      "quantifiers": "Quantifiers"
+    },
+    "cta": "Learn it step by step in the logic course"
   }
 }

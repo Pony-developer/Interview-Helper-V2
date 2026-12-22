@@ -15,6 +15,7 @@ import { frontendInterviewModules } from "./frontend-interview";
 import { gitModules } from "./git";
 import { htmlModules } from "./html";
 import { javascriptModules } from "./javascript";
+import { logicModules } from "./logic-thinking";
 import { nestjsModules } from "./nestjs";
 import { systemDesignModules } from "./system-design";
 import { typescriptModules } from "./typescript";
@@ -41,7 +42,11 @@ export const courseModules: Record<string, ModuleDef[]> = {
   git: gitModules,
   html: htmlModules,
   javascript: javascriptModules,
+  "logic-thinking": logicModules,
   nestjs: nestjsModules,
   "system-design": systemDesignModules,
   typescript: typescriptModules,
 };
+
+/** Courses taught in English: their texts exist once, as <slide>.en.md, and are shown in both interface languages. */
+export const ENGLISH_ONLY_COURSES: ReadonlySet<string> = new Set(["logic-thinking"]);

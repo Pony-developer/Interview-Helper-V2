@@ -7,6 +7,7 @@ import type { CourseFormState, SlideFormState } from "@/lib/admin/course-forms";
 import { formatIssues } from "@/lib/admin/validate";
 import { isAdmin } from "@/lib/auth/roles";
 import { passingEnglishOutput, readEnglishSpec } from "@/lib/english";
+import { passingLogicOutput, readLogicSpec } from "@/lib/logic";
 import { runCSharp, type RunResult } from "@/lib/runner/csharp";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
@@ -149,7 +150,7 @@ const slideInput = z.object({
   title: loc,
   body: loc,
   questions: z.array(questionInput).max(50),
-  language: z.enum(["csharp", "sql", "git", "config", "javascript", "typescript", "css", "html", "crm", "english"]),
+  language: z.enum(["csharp", "sql", "git", "config", "javascript", "typescript", "css", "html", "crm", "english", "logic"]),
   setup: z.string().max(100_000),
   starter: z.string().max(50_000),
   solution: z.string().max(50_000),
@@ -179,16 +180,16 @@ function slideIssues(s: z.infer<typeof slideInput>): string[] {
     });
   }
   if (s.kind === "practice") {
-    if (s.language === "english") {
+    if (s.language === "english" || s.language === "logic") {
       let input: unknown = null;
       try {
         input = JSON.parse(s.setup);
       } catch {
         errors.push("exercise: the setup isn't valid JSON");
       }
-      if (input !== null) errors.push(...readEnglishSpec(input).errors.map((e) => `exercise: ${e}`));
+      if (input !== null) errors.push(...(s.language === "logic" ? readLogicSpec(input) : readEnglishSpec(input)).errors.map((e) => `exercise: ${e}`));
     } else if (!s.starter.trim()) errors.push("starter code is empty");
-    if (s.language !== "english" && !s.expectedOutput.trim()) errors.push("expected output is empty: run the solution to fill it in");
+    if (s.language !== "english" && s.language !== "logic" && !s.expectedOutput.trim()) errors.push("expected output is empty: run the solution to fill it in");
     if (s.maxScore < 1) errors.push("max score must be at least 1");
   }
   return errors;
@@ -201,8 +202,15 @@ export async function saveSlideAction(input: SlideFormState): Promise<AdminResul
   const s = parsed.data;
   const issues = slideIssues(s);
   if (issues.length) return { ok: false, errors: issues };
-  // An English exercise's expected result follows from the exercise itself; the browser's copy isn't trusted.
-  const expectedOutput = s.kind === "practice" && s.language === "english" ? passingEnglishOutput(readEnglishSpec(JSON.parse(s.setup)).spec!) : s.expectedOutput;
+  // The expected result of an English or logic exercise follows from the exercise itself; the browser's copy isn't trusted.
+  const expectedOutput =
+    s.kind !== "practice"
+      ? s.expectedOutput
+      : s.language === "english"
+        ? passingEnglishOutput(readEnglishSpec(JSON.parse(s.setup)).spec!)
+        : s.language === "logic"
+          ? passingLogicOutput(readLogicSpec(JSON.parse(s.setup)).spec!)
+          : s.expectedOutput;
 
   const payload = {
     id: s.id,

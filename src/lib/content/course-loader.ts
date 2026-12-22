@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { courseModules, type Localized, type ModuleDef, type SlideDef } from "@content/course-modules";
+import { courseModules, ENGLISH_ONLY_COURSES, type Localized, type ModuleDef, type SlideDef } from "@content/course-modules";
 
 const DIR = path.join(process.cwd(), "content", "course-modules");
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -22,7 +22,7 @@ function maxScoreOf(slide: SlideDef) {
 
 /**
  * Loads every authored course with its Markdown bodies and validates the structure:
- * unique slugs per course, both languages present, quiz answers that point at real options.
+ * unique slugs per course, both languages present (one for ENGLISH_ONLY_COURSES), quiz answers that point at real options.
  */
 export function loadCourseModules(): { courses: LoadedCourse[]; errors: string[] } {
   const errors: string[] = [];
@@ -43,7 +43,8 @@ export function loadCourseModules(): { courses: LoadedCourse[]; errors: string[]
           if (!slide.title.en || !slide.title.uk) errors.push(`${where}: title needs en and uk`);
 
           const en = readBody(course, slide.slug, "en");
-          const uk = readBody(course, slide.slug, "uk");
+          // A course written in English shows the same text on the Ukrainian site.
+          const uk = ENGLISH_ONLY_COURSES.has(course) ? en : readBody(course, slide.slug, "uk");
           if (slide.kind !== "quiz" && (!en || !uk)) errors.push(`${where}: missing ${slide.slug}.en.md or ${slide.slug}.uk.md`);
 
           if (slide.kind === "quiz") {
