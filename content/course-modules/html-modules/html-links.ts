@@ -142,11 +142,12 @@ export const htmlLinksModule: ModuleDef = {
         L("Why doesn't `<a href=\"google.com\">` work?", "Чому не працює `<a href=\"google.com\">`?"),
         [
           L("Google forbids links", "Google забороняє посилання"),
-          L("Without `https://` it's a path to a file in the current folder", "Без `https://` це шлях до файлу в поточній теці"),
+          L("`https://` is missing", "Бракує `https://`"),
           L("`target` is missing", "Бракує `target`"),
           L("`www` is required", "Обов'язково `www`"),
         ],
         "b",
+        L("Without `https://` it's a path to a file in the current folder", "Без `https://` це шлях до файлу в поточній теці"),
       ),
       q(
         "3",
@@ -174,12 +175,13 @@ export const htmlLinksModule: ModuleDef = {
         "5",
         L("What does `rel=\"noopener\"` protect from?", "Від чого захищає `rel=\"noopener\"`?"),
         [
-          L("The opened page gets access to yours through `window.opener`", "Відкрита сторінка дістане доступ до вашої через `window.opener`"),
+          L("Access through `window.opener`", "Від `window.opener`"),
           L("Being indexed by search engines", "Індексації пошуковиками"),
           L("Two identical tabs", "Двох однакових вкладок"),
           L("Viruses on the other site", "Вірусів на іншому сайті"),
         ],
         "a",
+        L("The opened page gets access to yours through `window.opener`", "Відкрита сторінка дістане доступ до вашої через `window.opener`"),
       ),
       q(
         "6",
@@ -208,11 +210,12 @@ export const htmlLinksModule: ModuleDef = {
         L("Why is an `<a>` without `href` bad?", "Чим поганий `<a>` без `href`?"),
         [
           L("It's always blue", "Він завжди синій"),
-          L("You can't reach it with Tab, and it isn't announced as a link", "До нього не дістатися через Tab, і його не оголошують посиланням"),
+          L("Tab doesn't reach it", "Tab до нього не веде"),
           L("It breaks the page", "Він ламає сторінку"),
           L("It leads to the main page", "Він веде на головну"),
         ],
         "b",
+        L("You can't reach it with Tab, and it isn't announced as a link", "До нього не дістатися через Tab, і його не оголошують посиланням"),
       ),
     ]),
   ],

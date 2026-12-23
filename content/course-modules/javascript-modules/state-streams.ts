@@ -286,12 +286,13 @@ console.log(frozen > 0, late === frozen);
         "guard",
         L("What is a guard in a state machine?", "Що таке guard у скінченному автоматі?"),
         [
-          L("A condition that permits or forbids a move", "Умова, що дозволяє чи забороняє перехід"),
+          L("A condition of a move", "Умова переходу"),
           L("A list of all events", "Список усіх подій"),
           L("Protection from XSS", "Захист від XSS"),
           L("The initial state", "Початковий стан"),
         ],
         "a",
+        L("A condition that permits or forbids a move", "Умова, що дозволяє чи забороняє перехід"),
       ),
       q(
         "obs-promise",
@@ -299,10 +300,11 @@ console.log(frozen > 0, late === frozen);
         [
           L("It works only in Angular", "Він працює лише в Angular"),
           L("It is always synchronous", "Він завжди синхронний"),
-          L("It may give many values, is lazy and can be unsubscribed from", "Може дати багато значень, лінивий, і від нього можна відписатися"),
+          L("It may give many values", "Може дати багато значень"),
           L("It can't report errors", "Він не може повідомити про помилку"),
         ],
         "c",
+        L("It may give many values, is lazy and can be unsubscribed from", "Може дати багато значень, лінивий, і від нього можна відписатися"),
       ),
       q(
         "switchmap",
@@ -330,12 +332,13 @@ console.log(frozen > 0, late === frozen);
         "cold",
         L("What does a \"cold\" observable do?", "Що робить «холодний» Observable?"),
         [
-          L("Starts from the beginning for each subscriber", "Починається спочатку для кожного підписника"),
+          L("Starts anew for everyone", "Стартує для кожного"),
           L("Never completes", "Ніколи не завершується"),
           L("Works without subscribers", "Працює без підписників"),
           L("Delivers values slowly", "Повільно віддає значення"),
         ],
         "a",
+        L("Starts from the beginning for each subscriber", "Починається спочатку для кожного підписника"),
       ),
     ]),
   ],

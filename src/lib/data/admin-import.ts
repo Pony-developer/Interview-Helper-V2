@@ -4,6 +4,7 @@ import type { Json } from "@/lib/supabase/database.types";
 import type { OutputPractice } from "@/lib/playground/frameworks";
 
 const OUTPUT_LANGUAGES = new Set(["sql", "javascript", "css", "html", "crm"]);
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 
 /** Course content offered for copying into tasks. Callers must run `requireAdmin()` first. */
@@ -43,31 +44,41 @@ export async function loadImportCatalog(): Promise<ImportCourse[]> {
   const supabase = await createClient();
   const [courses, modules, slides, copied] = await Promise.all([
     supabase.from("courses").select("id, slug, title, published").order("sort_order"),
-    supabase.from("course_modules").select("id, course_id, title, sort_order").order("sort_order"),
-    supabase
-      .from("course_slides")
-      .select("id, module_id, slug, kind, title, quiz, practice, sort_order")
-      .in("kind", ["quiz", "practice"])
-      .order("sort_order"),
-    supabase.from("tasks").select("slug, copied_from_slide_id, copied_from_question").not("copied_from_slide_id", "is", null),
+    fetchAll((from, to) =>
+      supabase.from("course_modules").select("id, course_id, title, sort_order").order("sort_order").order("id").range(from, to),
+    ),
+    fetchAll((from, to) =>
+      supabase
+        .from("course_slides")
+        .select("id, module_id, slug, kind, title, quiz, practice, sort_order")
+        .in("kind", ["quiz", "practice"])
+        .order("sort_order")
+        .order("id")
+        .range(from, to),
+    ),
+    fetchAll((from, to) =>
+      supabase
+        .from("tasks")
+        .select("slug, copied_from_slide_id, copied_from_question")
+        .not("copied_from_slide_id", "is", null)
+        .order("id")
+        .range(from, to),
+    ),
   ]);
   if (courses.error) throw courses.error;
-  if (modules.error) throw modules.error;
-  if (slides.error) throw slides.error;
-  if (copied.error) throw copied.error;
 
-  const importedAs = new Map((copied.data ?? []).map((t) => [`${t.copied_from_slide_id}/${t.copied_from_question ?? ""}`, t.slug]));
+  const importedAs = new Map(copied.map((t) => [`${t.copied_from_slide_id}/${t.copied_from_question ?? ""}`, t.slug]));
 
   return courses.data.map((c) => ({
     slug: c.slug,
     title: en(c.title) || c.slug,
     published: c.published,
-    modules: modules.data
+    modules: modules
       .filter((m) => m.course_id === c.id)
       .map((m) => ({
         id: m.id,
         title: en(m.title),
-        slides: slides.data
+        slides: slides
           // Git and config practices are graded by the course player only; interview tasks do not support them.
           .filter((s) => s.module_id === m.id && !(s.kind === "practice" && ["git", "config", "english", "logic"].includes((s.practice as { language?: string } | null)?.language ?? "")))
           .map((s): ImportSlide => {

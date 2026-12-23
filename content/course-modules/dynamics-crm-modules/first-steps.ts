@@ -181,11 +181,12 @@ export const firstStepsModule: ModuleDef = {
             uk: "Користувач «деактивує» акаунт. Що стається з рядком?",
           },
           options: [
-            { id: "a", text: { en: "It stays in the table with statecode = 1 (Inactive) and disappears from active views", uk: "Він лишається в таблиці зі statecode = 1 (Inactive) і зникає з подань активних записів" } },
+            { id: "a", text: { en: "It stays in the table with statecode = 1", uk: "Він лишається в таблиці зі statecode = 1" } },
             { id: "b", text: { en: "It is deleted", uk: "Його видаляють" } },
             { id: "c", text: { en: "It moves to an archive table", uk: "Його переносять в архівну таблицю" } },
           ],
           correct: ["a"],
+          note: { en: "It stays in the table with statecode = 1 (Inactive) and disappears from active views", uk: "Він лишається в таблиці зі statecode = 1 (Inactive) і зникає з подань активних записів" },
         },
         {
           id: "save-order",
@@ -195,11 +196,12 @@ export const firstStepsModule: ModuleDef = {
             uk: "Що виконується першим, коли користувач зберігає форму?",
           },
           options: [
-            { id: "a", text: { en: "The form's OnSave scripts in the browser, then the request goes to the server", uk: "Скрипти OnSave форми в браузері, потім запит іде на сервер" } },
+            { id: "a", text: { en: "The form's OnSave scripts", uk: "Скрипти OnSave форми" } },
             { id: "b", text: { en: "Asynchronous plug-ins", uk: "Асинхронні плагіни" } },
             { id: "c", text: { en: "Cloud flows", uk: "Хмарні потоки" } },
           ],
           correct: ["a"],
+          note: { en: "The form's OnSave scripts in the browser, then the request goes to the server", uk: "Скрипти OnSave форми в браузері, потім запит іде на сервер" },
         },
         {
           id: "sync-async",

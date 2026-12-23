@@ -194,11 +194,12 @@ export const htmlInteractiveModule: ModuleDef = {
         L("What does `inert` do?", "Що робить `inert`?"),
         [
           L("Stops scripts", "Зупиняє скрипти"),
-          L("Makes the block unavailable for the mouse, keyboard and reader", "Робить блок недоступним для миші, клавіатури й читача"),
+          L("Makes it inactive", "Робить неактивним"),
           L("Freezes animations", "Заморожує анімації"),
           L("Hides it", "Ховає його"),
         ],
         "b",
+        L("Makes the block unavailable for the mouse, keyboard and reader", "Робить блок недоступним для миші, клавіатури й читача"),
       ),
       q(
         "7",
@@ -206,10 +207,11 @@ export const htmlInteractiveModule: ModuleDef = {
         [
           L("It slows the page down", "Вона сповільнює сторінку"),
           L("It's obsolete", "Вона застаріла"),
-          L("It isn't seen on phones and from the keyboard", "Її не видно на телефоні та з клавіатури"),
+          L("Phones don't show it", "Її не видно на телефоні"),
           L("It can't have spaces", "У ній не може бути пробілів"),
         ],
         "c",
+        L("It isn't seen on phones and from the keyboard", "Її не видно на телефоні та з клавіатури"),
       ),
     ]),
   ],

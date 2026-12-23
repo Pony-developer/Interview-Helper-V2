@@ -289,9 +289,10 @@ Tags: space, Mars
           L("Nothing, it's a good section", "Нічого, це добрий розділ"),
           L("It must have an id", "Він мусить мати id"),
           L("A section can't contain images", "Розділ не може містити зображень"),
-          L("It's just a wrapper without a heading: `<div>` is needed", "Це просто обгортка без заголовка: потрібен `<div>`"),
+          L("A wrapper needs no `<section>`", "Це просто обгортка без заголовка"),
         ],
         "d",
+        L("It's just a wrapper without a heading: `<div>` is needed", "Це просто обгортка без заголовка: потрібен `<div>`"),
       ),
       q(
         "5",

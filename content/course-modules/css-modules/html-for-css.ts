@@ -86,11 +86,12 @@ summary:focus-visible { outline: 2px solid teal; }
         L("A section heading looks too big. What do you do?", "Заголовок розділу завеликий. Що робите?"),
         [
           L("Replace it with `<b>`", "Замінюю на `<b>`"),
-          L("Keep `h2` and change its size in CSS", "Лишаю `h2` і змінюю розмір у CSS"),
+          L("Resize `h2` in CSS", "Змінюю розмір у CSS"),
           L("Add `<small>`", "Додаю `<small>`"),
           L("Replace it with `h5`", "Замінюю на `h5`"),
         ],
         "b",
+        L("Keep `h2` and change its size in CSS", "Лишаю `h2` і змінюю розмір у CSS"),
       ),
       q(
         "details",

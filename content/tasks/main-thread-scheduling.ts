@@ -469,8 +469,8 @@ export default defineTasks([
     ],
     "a",
     [
-      "In the first loop, each write (`style.height`) invalidates layout, and the next read (`offsetWidth`) forces the browser to compute it again synchronously: N layouts instead of one. Reading everything first and then writing everything (the second option) needs at most one layout. Pure writes, like adding classes or setting transforms, are batched by the browser until the next frame.",
-      "У першому циклі кожен запис (`style.height`) робить розмітку недійсною, а наступне читання (`offsetWidth`) змушує браузер знову синхронно її обчислити: N перерахунків замість одного. Спершу прочитати все, а потім усе записати (другий варіант) потребує щонайбільше одного перерахунку. Самі лише записи, як-от додавання класів чи встановлення трансформацій, браузер групує до наступного кадру.",
+      "In the loop that sets `el.style.height` from `el.offsetWidth`, each write (`style.height`) invalidates layout, and the next read (`offsetWidth`) forces the browser to compute it again synchronously: N layouts instead of one. Reading everything first and then writing everything needs at most one layout. Pure writes, like adding classes or setting transforms, are batched by the browser until the next frame.",
+      "У циклі, що задає `el.style.height` з `el.offsetWidth`, кожен запис (`style.height`) робить розмітку недійсною, а наступне читання (`offsetWidth`) змушує браузер знову синхронно її обчислити: N перерахунків замість одного. Спершу прочитати все, а потім усе записати потребує щонайбільше одного перерахунку. Самі лише записи, як-от додавання класів чи встановлення трансформацій, браузер групує до наступного кадру.",
     ],
   ),
   quiz(

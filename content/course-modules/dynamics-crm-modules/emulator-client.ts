@@ -297,10 +297,10 @@ Contoso.Contact = {
     }),
     quiz("emulator-client-quiz", L("Form scripts in action check", "Перевірка: скрипти форм у дії"), [
       q("on-load-too", L("The Billing tab must depend on Relationship Type. Why is the same function registered both for OnLoad and for OnChange?", "Вкладка Billing має залежати від Relationship Type. Чому ту саму функцію реєструють і на OnLoad, і на OnChange?"), [
-        L("OnChange doesn't run when the form opens, so the first state needs OnLoad", "OnChange не спрацьовує при відкритті форми, тож початковий стан потребує OnLoad"),
+        L("OnChange doesn't run when the form opens", "OnChange не спрацьовує при відкритті форми"),
         L("OnChange only works after OnLoad has registered it", "OnChange працює, лише якщо його зареєстрував OnLoad"),
         L("To make the script run faster", "Щоб скрипт працював швидше"),
-      ], "a"),
+      ], "a", L("OnChange doesn't run when the form opens, so the first state needs OnLoad", "OnChange не спрацьовує при відкритті форми, тож початковий стан потребує OnLoad")),
       q("lookup-value", L("`getValue()` of the empty lookup `parentcustomerid` returns…", "`getValue()` порожнього lookup-поля `parentcustomerid` повертає…"), [
         L("an empty array `[]`", "порожній масив `[]`"),
         L("`null`", "`null`"),
@@ -309,8 +309,8 @@ Contoso.Contact = {
       q("await-onsave", L("OnSave starts `await Xrm.WebApi.retrieveRecord(…)` and calls `preventDefault()` after it. Why is the record saved anyway?", "OnSave робить `await Xrm.WebApi.retrieveRecord(…)` і після нього викликає `preventDefault()`. Чому запис усе одно зберігається?"), [
         L("`preventDefault()` only works in OnLoad", "`preventDefault()` працює лише в OnLoad"),
         L("The Web API is slower than the form", "Web API повільніший за форму"),
-        L("By the time the answer comes, the handler has already returned and the save is on its way", "Коли приходить відповідь, обробник уже завершився, і збереження триває"),
-      ], "c"),
+        L("The handler returned before the answer came", "Обробник завершився до приходу відповіді"),
+      ], "c", L("By the time the answer comes, the handler has already returned and the save is on its way", "Коли приходить відповідь, обробник уже завершився, і збереження триває")),
       q("null-control", L("`formContext.getControl(\"creditlimit\")` returns null on a form. What is the likely reason?", "`formContext.getControl(\"creditlimit\")` повертає null. Яка ймовірна причина?"), [
         L("The column is empty", "Стовпець порожній"),
         L("The column isn't on this form", "Стовпця немає на цій формі"),
@@ -323,14 +323,14 @@ Contoso.Contact = {
       ], "a"),
       q("set-value-change", L("A script calls `setValue` on a column that has an OnChange handler. What happens?", "Скрипт викликає `setValue` для стовпця з обробником OnChange. Що станеться?"), [
         L("The handler runs", "Обробник виконається"),
-        L("The handler doesn't run, unless the script also calls `fireOnChange()`", "Обробник не виконається, якщо скрипт не викличе ще й `fireOnChange()`"),
+        L("The handler doesn't run", "Обробник не запускається"),
         L("An error: setValue isn't allowed there", "Помилка: setValue там заборонено"),
-      ], "b"),
+      ], "b", L("The handler doesn't run, unless the script also calls `fireOnChange()`", "Обробник не виконається, якщо скрипт не викличе ще й `fireOnChange()`")),
       q("server-truth", L("A form script refuses a credit limit above 100 000. Is the rule safe?", "Скрипт форми відхиляє кредитний ліміт понад 100 000. Чи надійне це правило?"), [
         L("Yes: nobody can save without the form", "Так: без форми ніхто не збереже"),
-        L("No: the Web API, imports and flows don't run form scripts, so a plug-in must repeat the rule", "Ні: Web API, імпорт і потоки не виконують скриптів форм, тож правило має повторити плагін"),
+        L("No", "Ні"),
         L("Yes, if the script is in a managed solution", "Так, якщо скрипт у керованому рішенні"),
-      ], "b"),
+      ], "b", L("No: the Web API, imports and flows don't run form scripts, so a plug-in must repeat the rule", "Ні: Web API, імпорт і потоки не виконують скриптів форм, тож правило має повторити плагін")),
     ]),
   ],
 };

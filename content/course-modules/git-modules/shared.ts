@@ -7,8 +7,8 @@ export const START = "# Type the commands in the terminal, or write them here on
 
 const LETTERS = "abcdefgh";
 
-/** A quiz question; `correct` lists option letters (a, b, c…). One letter makes it single choice. */
-export function q(id: string, prompt: Localized, options: Localized[], correct: string | string[]): QuizQuestionDef {
+/** A quiz question; `correct` lists option letters (a, b, c…). One letter makes it single choice. `note` is the full answer shown after grading. */
+export function q(id: string, prompt: Localized, options: Localized[], correct: string | string[], note?: Localized): QuizQuestionDef {
   const answers = Array.isArray(correct) ? correct : [correct];
   return {
     id,
@@ -16,6 +16,7 @@ export function q(id: string, prompt: Localized, options: Localized[], correct: 
     prompt,
     options: options.map((text, i) => ({ id: LETTERS[i], text })),
     correct: answers,
+    ...(note ? { note } : {}),
   };
 }
 

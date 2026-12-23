@@ -72,8 +72,9 @@ export const complexityModule: ModuleDef = {
           "What is the time complexity?\n\n```csharp\nfor (int i = 0; i < n; i++)\n    for (int j = i + 1; j < n; j++)\n        Check(a[i], a[j]);\n```",
           "Яка часова складність?\n\n```csharp\nfor (int i = 0; i < n; i++)\n    for (int j = i + 1; j < n; j++)\n        Check(a[i], a[j]);\n```",
         ),
-        [L("O(n)", "O(n)"), L("O(n log n)", "O(n log n)"), L("O(n²): the body runs n(n−1)/2 times", "O(n²): тіло виконується n(n−1)/2 разів"), L("O(2ⁿ)", "O(2ⁿ)")],
+        [L("O(n)", "O(n)"), L("O(n log n)", "O(n log n)"), L("O(n²)", "O(n²)"), L("O(2ⁿ)", "O(2ⁿ)")],
         "c",
+        L("O(n²): the body runs n(n−1)/2 times", "O(n²): тіло виконується n(n−1)/2 разів"),
       ),
       q(
         "halving",
@@ -98,14 +99,15 @@ export const complexityModule: ModuleDef = {
         ),
         [
           L("O(n) every time, because copying is O(n)", "O(n) щоразу, бо копіювання коштує O(n)"),
-          L(
-            "O(1) amortized: n adds copy fewer than 2n elements in total, so the average per add is constant, though a single add can be O(n)",
-            "O(1) амортизовано: n додавань разом копіюють менше ніж 2n елементів, тож у середньому на одне додавання це константа, хоча окреме додавання може коштувати O(n)",
-          ),
+          L("O(1) amortized", "O(1) амортизовано"),
           L("O(log n), because the capacity doubles", "O(log n), бо місткість подвоюється"),
           L("O(1) always, copying is free in .NET", "Завжди O(1), копіювання в .NET безкоштовне"),
         ],
         "b",
+        L(
+            "O(1) amortized: n adds copy fewer than 2n elements in total, so the average per add is constant, though a single add can be O(n)",
+            "O(1) амортизовано: n додавань разом копіюють менше ніж 2n елементів, тож у середньому на одне додавання це константа, хоча окреме додавання може коштувати O(n)",
+          ),
       ),
       q(
         "space-recursion",
@@ -115,11 +117,12 @@ export const complexityModule: ModuleDef = {
         ),
         [
           L("O(1): it creates no arrays", "O(1): вона не створює масивів"),
-          L("O(n): every call waits on the call stack until the deeper one returns", "O(n): кожен виклик чекає на стеку викликів, доки не повернеться глибший"),
+          L("O(n)", "O(n)"),
           L("O(log n)", "O(log n)"),
           L("O(n²)", "O(n²)"),
         ],
         "b",
+        L("O(n): every call waits on the call stack until the deeper one returns", "O(n): кожен виклик чекає на стеку викликів, доки не повернеться глибший"),
       ),
       q(
         "constraints",
@@ -129,11 +132,12 @@ export const complexityModule: ModuleDef = {
         ),
         [
           L("O(n²) is fine, it's only 4·10¹⁰ operations", "O(n²) підійде, це лише 4·10¹⁰ операцій"),
-          L("O(n log n) or O(n): about 3.5 million or 200 thousand steps", "O(n log n) або O(n): близько 3,5 мільйона чи 200 тисяч кроків"),
+          L("O(n log n) or O(n)", "O(n log n) або O(n)"),
           L("O(2ⁿ)", "O(2ⁿ)"),
           L("Only O(1) will pass", "Пройде лише O(1)"),
         ],
         "b",
+        L("O(n log n) or O(n): about 3.5 million or 200 thousand steps", "O(n log n) або O(n): близько 3,5 мільйона чи 200 тисяч кроків"),
       ),
       q(
         "theta",

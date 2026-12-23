@@ -453,11 +453,12 @@ try {
         L("A click listener on `.item` elements doesn't work for items added later. Why?", "Обробник кліку на елементах `.item` не працює для доданих згодом. Чому?"),
         [
           L("New elements don't fire events", "Нові елементи не породжують подій"),
-          L("The listener was set on the elements that existed then; use delegation", "Обробник поставлено на тодішні елементи; потрібне делегування"),
+          L("Only old elements have it", "Його мають лише тодішні елементи"),
           L("`addEventListener` works once", "`addEventListener` спрацьовує один раз"),
           L("`defer` is needed", "Потрібен `defer`"),
         ],
         "b",
+        L("The listener was set on the elements that existed then; use delegation", "Обробник поставлено на тодішні елементи; потрібне делегування"),
       ),
     ]),
     quiz("mock-senior", L("Quiz: Mock interview: Senior", "Квіз: Пробна співбесіда: Senior"), [
@@ -476,23 +477,25 @@ try {
         "render-block",
         L("A list of 50 000 rows freezes the page while it is being processed. What helps?", "Список із 50 000 рядків заморожує сторінку під час обробки. Що допоможе?"),
         [
-          L("Split the work into tasks with pauses or move it into a Web Worker, and render only visible rows", "Поділити роботу на завдання з паузами або винести у Web Worker, а показувати лише видимі рядки"),
+          L("Do it in parts or in a Web Worker", "Ділити роботу або взяти Web Worker"),
           L("Wrap it in `async` with no `await`", "Загорнути в `async` без `await`"),
           L("Replace `for` with `forEach`", "Замінити `for` на `forEach`"),
           L("Wrap it in `Promise.resolve().then(...)`", "Загорнути в `Promise.resolve().then(...)`"),
         ],
         "a",
+        L("Split the work into tasks with pauses or move it into a Web Worker, and render only visible rows", "Поділити роботу на завдання з паузами або винести у Web Worker, а показувати лише видимі рядки"),
       ),
       q(
         "race",
         L("Two `async` functions read a shared variable, wait, and write. One thread. Can data be lost?", "Дві `async`-функції читають спільну змінну, чекають і записують. Потік один. Чи можуть дані загубитися?"),
         [
           L("No: there is only one thread", "Ні: потік лише один"),
-          L("Yes: other code runs between the read and the write, during `await`", "Так: між читанням і записом, під час `await`, виконується інший код"),
+          L("Yes", "Так"),
           L("Only in a Web Worker", "Лише у Web Worker"),
           L("Only without strict mode", "Лише без строгого режиму"),
         ],
         "b",
+        L("Yes: other code runs between the read and the write, during `await`", "Так: між читанням і записом, під час `await`, виконується інший код"),
       ),
       q(
         "proxy-react",
@@ -510,11 +513,12 @@ try {
         L("`a.js` and `b.js` import each other, and one reads the other's `const` at the top level. What happens?", "`a.js` і `b.js` імпортують один одного, і один читає `const` іншого на верхньому рівні. Що станеться?"),
         [
           L("The bundler always fixes it", "Збирач завжди це виправить"),
-          L("Possibly a ReferenceError: the variable is still in the TDZ", "Можлива ReferenceError: змінна ще в TDZ"),
+          L("Possibly a ReferenceError", "Можлива ReferenceError"),
           L("Endless loading", "Нескінченне завантаження"),
           L("`null`", "`null`"),
         ],
         "b",
+        L("Possibly a ReferenceError: the variable is still in the TDZ", "Можлива ReferenceError: змінна ще в TDZ"),
       ),
       q(
         "leak-closure",
@@ -522,10 +526,11 @@ try {
         [
           L("Use of `const`", "Використання `const`"),
           L("The number of CSS classes", "Кількість CSS-класів"),
-          L("Listeners and timers that aren't removed on closing", "Обробники й таймери, які не знято під час закриття"),
+          L("Listeners and timers left", "Забуті обробники"),
           L("The size of pictures", "Розмір картинок"),
         ],
         "c",
+        L("Listeners and timers that aren't removed on closing", "Обробники й таймери, які не знято під час закриття"),
       ),
       q(
         "treeshake-fail",
@@ -542,12 +547,13 @@ try {
         "abort-effect",
         L("A component loads data by `id`; `id` changes quickly. How do you make sure that the last one is shown?", "Компонент завантажує дані за `id`, який швидко змінюється. Як гарантувати показ останнього?"),
         [
-          L("Abort or ignore the previous request when `id` changes", "Скасувати або ігнорувати попередній запит, коли `id` змінюється"),
+          L("Abort the old request", "Скасувати старий запит"),
           L("Increase the timeout", "Збільшити тайм-аут"),
           L("Add `debounce` only", "Лише додати `debounce`"),
           L("Use `Promise.race`", "Узяти `Promise.race`"),
         ],
         "a",
+        L("Abort or ignore the previous request when `id` changes", "Скасувати або ігнорувати попередній запит, коли `id` змінюється"),
       ),
       q(
         "species",
@@ -556,9 +562,10 @@ try {
           L("The sort is unstable", "Сортування нестабільне"),
           L("`sort` sorts in descending order", "`sort` сортує за спаданням"),
           L("The array has holes", "У масиві є дірки"),
-          L("Without a comparator elements are compared as strings", "Без функції порівняння елементи порівнюються як рядки"),
+          L("Elements are compared as strings", "Порівнюються рядки"),
         ],
         "d",
+        L("Without a comparator elements are compared as strings", "Без функції порівняння елементи порівнюються як рядки"),
       ),
       q(
         "backoff",
@@ -566,10 +573,11 @@ try {
         [
           L("So that the browser doesn't cache the answer", "Щоб браузер не кешував відповідь"),
           L("To make the code harder to guess", "Щоб код було важче вгадати"),
-          L("So that thousands of clients don't hit the recovering server at the same moment", "Щоб тисячі клієнтів не вдарили по серверу, що відновлюється, одночасно"),
+          L("So that clients don't all retry together", "Щоб клієнти не йшли одночасно"),
           L("For security of passwords", "Для безпеки паролів"),
         ],
         "c",
+        L("So that thousands of clients don't hit the recovering server at the same moment", "Щоб тисячі клієнтів не вдарили по серверу, що відновлюється, одночасно"),
       ),
     ]),
   ],

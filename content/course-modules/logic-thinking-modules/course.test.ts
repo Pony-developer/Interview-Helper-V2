@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkLogic, LOGIC_KINDS, readLogicSpec, solveLogic } from "@/lib/logic";
 import { courses } from "../../courses";
+import { paths } from "../../paths";
 import { logicModules } from "../logic-thinking";
 
 const DIR = path.join(process.cwd(), "content", "course-modules", "logic-thinking");
@@ -16,6 +17,13 @@ describe("the course Logic and Thinking for Programmers", () => {
     expect(course.summary.en).toContain(`${logicModules.length} modules with ${count("lecture")} short lectures`);
     expect(course.summary.en).toContain(`${count("practice")} practices`);
     expect(course.summary.uk).toContain(`${logicModules.length} модулів із ${count("lecture")} короткими лекціями`);
+  });
+
+  it("comes right before Algorithms on every path", () => {
+    for (const p of paths) {
+      const steps = p.steps.map((s) => s.course);
+      expect(steps.indexOf("logic-thinking"), p.slug).toBe(steps.indexOf("algorithms") - 1);
+    }
   });
 
   it("has unique slugs, and lectures, practices and a quiz in every module", () => {

@@ -7,7 +7,9 @@ import { PGlite } from "@electric-sql/pglite";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { courseModules } from "@content/course-modules";
 import { databasesModules } from "@content/course-modules/databases";
+import { courses as courseCatalog } from "@content/courses";
 
 const USER_A = "00000000-0000-4000-8000-00000000000a";
 const USER_B = "00000000-0000-4000-8000-00000000000b";
@@ -79,19 +81,28 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
     });
   });
 
-  it("publishes the C#, JavaScript, Databases and Dynamics CRM courses and hides drafts from anonymous users", async () => {
-    await db.exec(`insert into public.courses (slug, title, summary, published) values ('draft-course', '{"en":"Draft"}', '{"en":"Draft"}', false)`);
+  it("publishes every authored course and hides drafts, with their modules and slides, from visitors", async () => {
+    await db.exec(`insert into public.courses (slug, title, summary, published) values ('draft-course', '{"en":"Draft"}', '{"en":"Draft"}', false);
+      insert into public.course_modules (course_id, slug, title) select id, 'draft-module', '{"en":"Draft"}' from public.courses where slug = 'draft-course';
+      insert into public.course_slides (course_id, module_id, slug, kind, title) select course_id, id, 'draft-slide', 'lecture', '{"en":"Draft"}' from public.course_modules where slug = 'draft-module';`);
+    const drafts = async () =>
+      (await db.query<{ n: number }>(`select (select count(*) from public.course_modules where slug = 'draft-module')::int
+        + (select count(*) from public.course_slides where slug = 'draft-slide')::int as n`)).rows[0].n;
     try {
       await asUser(null, async () => {
         const { rows } = await db.query<{ slug: string; topics: unknown[] }>(
           "select slug, topics from public.courses order by sort_order",
         );
-        expect(rows.map((r) => r.slug)).toEqual(["csharp", "javascript", "databases", "dynamics-crm"]);
+        expect(rows.map((r) => r.slug).sort()).toEqual(courseCatalog.map((c) => c.slug).sort());
         expect(rows.every((r) => Array.isArray(r.topics) && r.topics.length > 0)).toBe(true);
         await expect(db.query("insert into public.courses (slug, title, summary) values ('x', '{}', '{}')")).rejects.toThrow();
+        expect(await drafts()).toBe(0);
       });
+      await asUser(USER_B, async () => expect(await drafts()).toBe(0));
+      await db.exec(`update public.profiles set role = 'admin' where id = '${USER_A}'`);
+      await asUser(USER_A, async () => expect(await drafts()).toBe(2));
     } finally {
-      await db.exec(`delete from public.courses where slug = 'draft-course'`);
+      await db.exec(`update public.profiles set role = 'user' where id = '${USER_A}'; delete from public.courses where slug = 'draft-course';`);
     }
   });
 
@@ -104,32 +115,10 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         const modules = await db.query<{ slug: string }>(
           "select m.slug from public.course_modules m join public.courses c on c.id = m.course_id where c.slug = 'csharp' order by m.sort_order",
         );
-        expect(modules.rows.map((r) => r.slug)).toEqual([
-          "first-steps",
-          "errors",
-          "branching",
-          "loops",
-          "arrays",
-          "collections-strings-files",
-          "testing",
-          "complexity",
-          "recursion",
-          "searching-sorting",
-          "oop-basics",
-          "inheritance",
-          "encapsulation",
-          "abstraction",
-          "polymorphism",
-          "structs",
-          "stacks-queues-generics",
-          "yield-return",
-          "lists-and-dictionaries",
-          "delegates",
-          "linq",
-          "events",
-          "multithreading",
-          "async-tasks",
-        ]);
+        // The seed is generated from content/, so the authored course is what the database should hold.
+        const authored = courseModules.csharp.map((m) => m.slug);
+        expect(authored).toContain("first-steps");
+        expect(modules.rows.map((r) => r.slug)).toEqual(authored);
         const quiz = await db.query<{ quiz: { questions: Record<string, unknown>[] } }>(
           "select quiz from public.course_slides where slug = 'terminology'",
         );
@@ -463,7 +452,7 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         [seedTask],
       );
       expect(links.rows[0].n).toBeGreaterThan(0);
-    });
+    }, 30_000); // Runs the whole seed again: 3 s or more.
 
     describe("courses", () => {
       const course = {
@@ -559,6 +548,33 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         expect(left.rows[0].n).toBe(0);
       });
 
+      it("reveals quiz notes only with the graded result and drops the note of an edited question", async () => {
+        const id = (await db.query<{ id: string }>(`select s.id from public.course_slides s join public.courses c on c.id = s.course_id where c.slug = 'design-patterns' and s.slug = 'intro-quiz'`)).rows[0].id;
+        const notes = async () => (await db.query<{ r: { notes: Record<string, { en: string; uk: string }> } }>(`select public.course_submit_quiz($1, '{}'::jsonb) as r`, [id])).rows[0].r.notes;
+
+        await asUser(null, async () => {
+          const open = (await db.query<{ quiz: { questions: object[] } }>(`select quiz from public.course_slides where id = $1`, [id])).rows[0].quiz.questions;
+          expect(open.some((q) => "note" in q || "correct" in q)).toBe(false);
+          expect((await notes()).what.en).toMatch(/not ready-made code/);
+        });
+
+        const before = await asUser(USER_A, notes);
+        const kept = Object.keys(before).filter((q) => q !== "what");
+        expect(kept.length).toBeGreaterThan(1);
+        await asUser(USER_A, async () => {
+          type Slide = { quiz: { questions: { id: string; prompt: unknown; correct?: string[] }[] }; quiz_answers: Record<string, string[]> };
+          const s = (await db.query<{ s: Slide }>(`select public.admin_get_course_slide($1) as s`, [id])).rows[0].s;
+          const questions = s.quiz.questions.map((q) => ({
+            ...q,
+            correct: q.id === kept[0] ? ["d"] : s.quiz_answers[q.id],
+            ...(q.id === "what" ? { prompt: L("Rewritten") } : {}),
+          }));
+          expect(s.quiz_answers[kept[0]]).not.toEqual(["d"]);
+          await db.query(`select public.admin_save_course_slide($1::jsonb, false)`, [JSON.stringify({ ...s, quiz: { questions } })]);
+          expect(Object.keys(await notes()).sort()).toEqual(kept.slice(1).sort());
+        });
+      });
+
       it("keeps admin course edits when the seed runs again", async () => {
         await asUser(USER_A, async () => {
           const lecture = (await db.query<{ id: string }>(`select id from public.course_slides where slug = 'hello-world'`)).rows[0].id;
@@ -579,7 +595,7 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
           ["extra-notes", "Extra", "admin"],
           ["hello-world", "Edited hello", "admin"],
         ]);
-      });
+      }, 30_000); // Runs the whole seed again: 3 s or more.
     });
 
     it("lets admins save SQL practices with a setup script and rejects unknown languages", async () => {
@@ -690,6 +706,40 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
       expect(publicView).toMatchObject({ score_percent: 100, course_slug: "cert-course", course_title: { en: "Cert course" } });
       await asUser(null, async () => {
         await expect(db.query(`select public.course_claim_certificate($1)`, [ids.course])).rejects.toThrow(/permission denied/);
+      });
+    });
+
+    it("lets an admin take a certificate at any score, on request only, and raises it later", async () => {
+      type Cert = { id: string; new: boolean } | null;
+      const course = (await db.query<{ id: string }>(`select id from public.courses where slug = 'cert-course'`)).rows[0].id;
+      const slide = async (slug: string) => (await db.query<{ id: string }>(`select id from public.course_slides where course_id = $1 and slug = $2`, [course, slug])).rows[0].id;
+      const [quiz, practice] = [await slide("cert-quiz"), await slide("cert-practice")];
+      const claim = async () => (await db.query<{ r: { percent: number | null; certificate: Cert } }>(`select public.course_claim_certificate($1) as r`, [course])).rows[0].r;
+      const stored = async () => (await db.query<{ id: string; score_percent: number }>(`select id, score_percent from public.course_certificates`)).rows;
+
+      await asUser(USER_A, async () => {
+        // A submission below 90% doesn't issue one by itself, even to an admin.
+        const wrong = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_quiz($1, '{"q1":["b"]}') as r`, [quiz])).rows[0].r;
+        expect(wrong.certificate).toBeNull();
+
+        const first = await claim();
+        expect(first).toMatchObject({ percent: 0, certificate: { new: true } });
+        const id = first.certificate!.id;
+        expect(await stored()).toEqual([{ id, score_percent: 0 }]);
+        expect((await claim()).certificate).toEqual({ id, new: false });
+
+        // The same certificate follows the score up and becomes a regular one at 90%.
+        const right = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_quiz($1, '{"q1":["a"]}') as r`, [quiz])).rows[0].r;
+        expect(right.certificate).toEqual({ id, new: false });
+        expect(await stored()).toEqual([{ id, score_percent: 9 }]);
+        const passed = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_practice($1, 'code', 'ok') as r`, [practice])).rows[0].r;
+        expect(passed.certificate).toEqual({ id, new: true });
+        expect(await stored()).toEqual([{ id, score_percent: 100 }]);
+        expect((await claim()).certificate).toEqual({ id, new: false });
+
+        // Nothing to certify in an unknown course.
+        const unknown = await db.query<{ r: unknown }>(`select public.course_claim_certificate('00000000-0000-4000-8000-0000000000ff') as r`);
+        expect(unknown.rows[0].r).toEqual({ percent: null, certificate: null });
       });
     });
 

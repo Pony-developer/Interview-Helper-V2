@@ -112,11 +112,12 @@ console.log(EVENTS.map(handlerName));
         L("What does `as const` do to `const roles = [\"admin\", \"user\"] as const`?", "Що робить `as const` з `const roles = [\"admin\", \"user\"] as const`?"),
         [
           L("Freezes the array at run time", "Заморожує масив під час виконання"),
-          L("Gives it the type `readonly [\"admin\", \"user\"]`", "Дає йому тип `readonly [\"admin\", \"user\"]`"),
+          L("Makes it a readonly tuple", "Робить його readonly-кортежем"),
           L("Converts it into an enum", "Перетворює його на enum"),
           L("Nothing: it's already `const`", "Нічого: він уже `const`"),
         ],
         "b",
+        L("Gives it the type `readonly [\"admin\", \"user\"]`", "Дає йому тип `readonly [\"admin\", \"user\"]`"),
       ),
       q(
         "indexed-number",
@@ -133,12 +134,13 @@ console.log(EVENTS.map(handlerName));
         "mapped",
         L("What is `{ [K in keyof T]?: T[K] }`?", "Що таке `{ [K in keyof T]?: T[K] }`?"),
         [
-          L("`T` with every property optional, like `Partial<T>`", "`T` з усіма необов'язковими властивостями, як `Partial<T>`"),
+          L("The same as `Partial<T>`", "Те саме, що `Partial<T>`"),
           L("An array of the keys of `T`", "Масив ключів `T`"),
           L("`T` with every property readonly", "`T` з усіма readonly-властивостями"),
           L("An error", "Помилка"),
         ],
         "a",
+        L("`T` with every property optional, like `Partial<T>`", "`T` з усіма необов'язковими властивостями, як `Partial<T>`"),
       ),
       q(
         "minus-modifier",

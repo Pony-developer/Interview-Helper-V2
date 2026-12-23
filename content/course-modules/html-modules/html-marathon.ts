@@ -145,22 +145,24 @@ export const htmlMarathonModule: ModuleDef = {
         L("How many paragraphs will be in the DOM?\n\n```html\n<p>One <div>Two</div> Three</p>\n```", "Скільки абзаців буде в DOM?\n\n```html\n<p>One <div>Two</div> Three</p>\n```"),
         [
           L("Three", "Три"),
-          L("Two: the second one is empty", "Два: другий порожній"),
+          L("Two", "Два"),
           L("None", "Жодного"),
           L("One", "Один"),
         ],
         "b",
+        L("Two: the second one is empty", "Два: другий порожній"),
       ),
       q(
         "2",
         L("What will be in the field?\n\n```html\n<textarea>  <b>Hi</b></textarea>\n```", "Що буде в полі?\n\n```html\n<textarea>  <b>Hi</b></textarea>\n```"),
         [
-          L("The text `  <b>Hi</b>` with tags", "Текст `  <b>Hi</b>` із тегами"),
+          L("` <b>Hi</b>`", "` <b>Hi</b>`"),
           L("A bold “Hi”", "Жирне «Hi»"),
           L("Nothing", "Нічого"),
           L("`Hi`", "`Hi`"),
         ],
         "a",
+        L("The text `  <b>Hi</b>` with tags", "Текст `  <b>Hi</b>` із тегами"),
       ),
       q(
         "3",
@@ -178,11 +180,12 @@ export const htmlMarathonModule: ModuleDef = {
         L("What will be visible?\n\n```html\n<details>\n  <p>Hello</p>\n</details>\n```", "Що буде видно?\n\n```html\n<details>\n  <p>Hello</p>\n</details>\n```"),
         [
           L("An error", "Помилку"),
-          L("The word “Details” (in the browser's language) with a triangle", "Слово «Деталі» (мовою браузера) із трикутником"),
+          L("“Details”", "«Деталі»"),
           L("Nothing", "Нічого"),
           L("`Hello`", "`Hello`"),
         ],
         "b",
+        L("The word “Details” (in the browser's language) with a triangle", "Слово «Деталі» (мовою браузера) із трикутником"),
       ),
       q(
         "5",
@@ -246,9 +249,10 @@ export const htmlMarathonModule: ModuleDef = {
           L("An error", "Помилку"),
           L("Nothing", "Нічого"),
           L("The text `<my-widget>`", "Текст `<my-widget>`"),
-          L("`Loading…`, until a script describes the element", "`Loading…`, доки скрипт не опише елемент"),
+          L("The text `Loading…`", "Текст `Loading…`"),
         ],
         "d",
+        L("`Loading…`, until a script describes the element", "`Loading…`, доки скрипт не опише елемент"),
       ),
     ]),
     quiz("marathon-attributes", L("Quiz: Attributes", "Квіз: Атрибути"), [
@@ -398,9 +402,10 @@ export const htmlMarathonModule: ModuleDef = {
         L("“`<section>` is the same as `<div>`, only newer.”", "«`<section>` — те саме, що `<div>`, лише новіше.»"),
         [
           L("True", "Правда"),
-          L("False: a section is a chapter with a heading", "Ні: section — розділ із заголовком"),
+          L("False", "Ні"),
         ],
         "b",
+        L("False: a section is a chapter with a heading", "Ні: section — розділ із заголовком"),
       ),
       q(
         "4",
@@ -416,27 +421,30 @@ export const htmlMarathonModule: ModuleDef = {
         L("“`required` protects the server from empty values.”", "«`required` захищає сервер від порожніх значень.»"),
         [
           L("True", "Правда"),
-          L("False: it's easy to bypass", "Ні: його легко обійти"),
+          L("False", "Ні"),
         ],
         "b",
+        L("False: it's easy to bypass", "Ні: його легко обійти"),
       ),
       q(
         "6",
         L("“`<img>` without `alt` and with `alt=\"\"` is the same.”", "«`<img>` без `alt` і з `alt=\"\"` — те саме.»"),
         [
-          L("False: without `alt` the file name will be read", "Ні: без `alt` озвучать назву файлу"),
+          L("False", "Ні"),
           L("True", "Правда"),
         ],
         "a",
+        L("False: without `alt` the file name will be read", "Ні: без `alt` озвучать назву файлу"),
       ),
       q(
         "7",
         L("“`<br>` needs an end tag.”", "«`<br>` потрібен закривний тег.»"),
         [
-          L("False: it's a void element", "Ні: це порожній елемент"),
+          L("False", "Ні"),
           L("True", "Правда"),
         ],
         "a",
+        L("False: it's a void element", "Ні: це порожній елемент"),
       ),
       q(
         "8",
@@ -469,19 +477,21 @@ export const htmlMarathonModule: ModuleDef = {
         "11",
         L("“`<b>` and `<i>` are removed from the standard.”", "«`<b>` та `<i>` вилучено зі стандарту.»"),
         [
-          L("False: they've got new meanings", "Ні: вони дістали нові значення"),
+          L("False", "Ні"),
           L("True", "Правда"),
         ],
         "a",
+        L("False: they've got new meanings", "Ні: вони дістали нові значення"),
       ),
       q(
         "12",
         L("“`type=\"module\"` scripts need `defer`.”", "«Скриптам `type=\"module\"` потрібен `defer`.»"),
         [
           L("True", "Правда"),
-          L("False: they're deferred by themselves", "Ні: вони відкладені самі"),
+          L("False", "Ні"),
         ],
         "b",
+        L("False: they're deferred by themselves", "Ні: вони відкладені самі"),
       ),
     ]),
   ],

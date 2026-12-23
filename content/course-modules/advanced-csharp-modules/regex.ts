@@ -104,11 +104,12 @@ export const regexModule: ModuleDef = {
         ["Why does `Regex.IsMatch(input, @\"\\d{4}\")` accept \"abc12345xyz\" when you wanted exactly four digits?", "Чому `Regex.IsMatch(input, @\"\\d{4}\")` приймає \"abc12345xyz\", коли хотіли рівно чотири цифри?"],
         [
           ["`\\d` matches letters", "`\\d` збігається з літерами"],
-          ["IsMatch searches for the pattern anywhere; anchor it as `^\\d{4}$` (or `\\A...\\z`) to match the whole input", "IsMatch шукає патерн будь-де; закріпіть його як `^\\d{4}$` (або `\\A...\\z`), щоб збігався весь вхід"],
+          ["It searches anywhere in the input", "Він шукає будь-де в рядку"],
           ["`{4}` means \"at least 4\"", "`{4}` означає «щонайменше 4»"],
           ["It's a .NET bug", "Це помилка .NET"],
         ],
         "b",
+        ["IsMatch searches for the pattern anywhere; anchor it as `^\\d{4}$` (or `\\A...\\z`) to match the whole input", "IsMatch шукає патерн будь-де; закріпіть його як `^\\d{4}$` (або `\\A...\\z`), щоб збігався весь вхід"],
       ),
       question(
         "lazy",
@@ -116,21 +117,23 @@ export const regexModule: ModuleDef = {
         [
           ["The same thing", "Те саме"],
           ["`.*` matches nothing", "`.*` нічого не збігає"],
-          ["Greedy `.*` takes the whole string up to the last `</b>`; lazy `.*?` stops at the first `</b>`", "Жадібний `.*` бере весь рядок до останнього `</b>`; лінивий `.*?` зупиняється на першому `</b>`"],
+          ["All of it versus only `<b>one</b>`", "Усе проти лише `<b>one</b>`"],
           ["`.*?` is invalid", "`.*?` невалідний"],
         ],
         "c",
+        ["Greedy `.*` takes the whole string up to the last `</b>`; lazy `.*?` stops at the first `</b>`", "Жадібний `.*` бере весь рядок до останнього `</b>`; лінивий `.*?` зупиняється на першому `</b>`"],
       ),
       question(
         "verbatim",
         ["Why are regex patterns usually written as verbatim strings `@\"...\"`?", "Чому патерни регулярних виразів зазвичай пишуть дослівними рядками `@\"...\"`?"],
         [
           ["Verbatim strings are faster", "Дослівні рядки швидші"],
-          ["So backslashes reach the regex engine as written; otherwise `\\d` must be typed `\\\\d`", "Щоб зворотні скісні доходили до рушія регулярних виразів як написано; інакше `\\d` довелося б писати `\\\\d`"],
+          ["So that `\\d` isn't typed as `\\\\d`", "Щоб не писати `\\\\d` замість `\\d`"],
           ["Regex requires them", "Regex цього вимагає"],
           ["To enable multiline mode", "Щоб увімкнути багаторядковий режим"],
         ],
         "b",
+        ["So backslashes reach the regex engine as written; otherwise `\\d` must be typed `\\\\d`", "Щоб зворотні скісні доходили до рушія регулярних виразів як написано; інакше `\\d` довелося б писати `\\\\d`"],
       ),
       question(
         "named-groups",
@@ -150,20 +153,22 @@ export const regexModule: ModuleDef = {
           ["Exactly 8 digits", "Рівно 8 цифр"],
           ["A string starting with a digit and a capital letter", "Рядок, що починається з цифри й великої літери"],
           ["It doesn't compile", "Не компілюється"],
-          ["At least 8 characters containing at least one digit and one uppercase letter (lookaheads check without consuming)", "Щонайменше 8 символів, серед яких хоча б одна цифра й одна велика літера (lookahead перевіряють, не поглинаючи)"],
+          ["8 or more characters with a digit and a capital letter", "Від 8 символів, серед них цифра й велика літера"],
         ],
         "d",
+        ["At least 8 characters containing at least one digit and one uppercase letter (lookaheads check without consuming)", "Щонайменше 8 символів, серед яких хоча б одна цифра й одна велика літера (lookahead перевіряють, не поглинаючи)"],
       ),
       question(
         "redos",
         ["What is ReDoS and how do you defend against it?", "Що таке ReDoS і як від нього захиститися?"],
         [
           ["A regex that's too long; split it", "Задовгий регулярний вираз; розбити його"],
-          ["Catastrophic backtracking on crafted input (e.g. nested quantifiers like `(a+)+$`) that burns CPU; use a match timeout, avoid ambiguous nested quantifiers, or use RegexOptions.NonBacktracking (.NET 7)", "Катастрофічний бектрекінг на спеціально підібраному вході (наприклад, вкладені квантифікатори на кшталт `(a+)+$`), що спалює CPU; використовуйте тайм-аут збігу, уникайте неоднозначних вкладених квантифікаторів або RegexOptions.NonBacktracking (.NET 7)"],
+          ["Catastrophic backtracking; use a timeout", "Катастрофічний бектрекінг; задайте тайм-аут"],
           ["A denial of the regex license", "Відмова в ліцензії на регулярні вирази"],
           ["Too many Regex objects; use static methods", "Забагато об'єктів Regex; використовуйте статичні методи"],
         ],
         "b",
+        ["Catastrophic backtracking on crafted input (e.g. nested quantifiers like `(a+)+$`) that burns CPU; use a match timeout, avoid ambiguous nested quantifiers, or use RegexOptions.NonBacktracking (.NET 7)", "Катастрофічний бектрекінг на спеціально підібраному вході (наприклад, вкладені квантифікатори на кшталт `(a+)+$`), що спалює CPU; використовуйте тайм-аут збігу, уникайте неоднозначних вкладених квантифікаторів або RegexOptions.NonBacktracking (.NET 7)"],
       ),
       question(
         "compiled",
@@ -182,10 +187,11 @@ export const regexModule: ModuleDef = {
         [
           ["Three times, including inside \"concatenate\"", "Тричі, зокрема всередині \"concatenate\""],
           ["Once", "Один раз"],
-          ["Twice: only the whole words \"cat\" (\\b is the boundary between a word character and a non-word character)", "Двічі: лише цілі слова \"cat\" (\\b — межа між символом слова й не-символом слова)"],
+          ["Only the two whole words \"cat\"", "Лише два цілі слова \"cat\""],
           ["Never", "Ніколи"],
         ],
         "c",
+        ["Twice: only the whole words \"cat\" (\\b is the boundary between a word character and a non-word character)", "Двічі: лише цілі слова \"cat\" (\\b — межа між символом слова й не-символом слова)"],
       ),
     ]),
     practice("log-regex-practice", "Parse log lines with named groups", "Розбір рядків логу з іменованими групами", {

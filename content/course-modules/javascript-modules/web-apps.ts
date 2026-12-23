@@ -236,10 +236,11 @@ console.log(eased(200), eased(166));
         [
           L("Loads the page `/cart`", "Завантажує сторінку `/cart`"),
           L("Fires `popstate`", "Породжує `popstate`"),
-          L("Changes the address without reloading the page", "Змінює адресу без перезавантаження сторінки"),
+          L("Changes only the address", "Змінює лише адресу"),
           L("Opens a new tab", "Відкриває нову вкладку"),
         ],
         "c",
+        L("Changes the address without reloading the page", "Змінює адресу без перезавантаження сторінки"),
       ),
       q(
         "refresh-404",
@@ -248,9 +249,10 @@ console.log(eased(200), eased(166));
           L("A service worker", "Service worker"),
           L("CORS", "CORS"),
           L("Cookies", "Cookies"),
-          L("The server should return `index.html` for any address", "Сервер має віддавати `index.html` на будь-яку адресу"),
+          L("Serving `index.html`", "Віддачу `index.html`"),
         ],
         "d",
+        L("The server should return `index.html` for any address", "Сервер має віддавати `index.html` на будь-яку адресу"),
       ),
       q(
         "search-params",
@@ -289,12 +291,13 @@ console.log(eased(200), eased(166));
         "frames-time",
         L("Why should an animation be computed from time and not from the number of frames?", "Чому анімацію рахують від часу, а не від кількості кадрів?"),
         [
-          L("Screens have different refresh rates, and frames get skipped", "Екрани мають різну частоту, а кадри інколи пропускаються"),
+          L("Frame rates differ", "Частота кадрів різна"),
           L("It saves memory", "Це економить пам'ять"),
           L("Time is always an integer", "Час завжди цілий"),
           L("Frames can't be counted", "Кадри неможливо порахувати"),
         ],
         "a",
+        L("Screens have different refresh rates, and frames get skipped", "Екрани мають різну частоту, а кадри інколи пропускаються"),
       ),
       q(
         "swr",

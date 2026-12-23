@@ -36,26 +36,28 @@ export const top2027ReactQuiz: SlideDef = {
         ["A ref resets on every render", "Ref скидається під час кожного рендеру"],
         ["`useRef` works only for DOM elements", "`useRef` працює лише для DOM-елементів"],
         ["They are the same, but `useRef` is faster", "Вони однакові, але `useRef` швидший"],
-        [
+        ["Changing a ref doesn't re-render", "Зміна ref не викликає рендеру"],
+      ],
+      "d",
+      [
           "Both keep a value between renders, but changing `ref.current` doesn't re-render the component; use state for what the UI shows, and a ref for DOM nodes, timer ids and other values the render doesn't read",
           "Обидва зберігають значення між рендерами, але зміна `ref.current` не спричиняє перерендеру; стан — для того, що показує UI, а ref — для DOM-вузлів, id таймерів та інших значень, яких рендер не читає",
         ],
-      ],
-      "d",
     ),
     question(
       "react-compiler",
       ["What does the React Compiler do?", "Що робить React Compiler?"],
       [
-        [
-          "At build time it memoizes components and values automatically, so most manual `useMemo`, `useCallback` and `memo` become unnecessary; it relies on the code following the Rules of React and skips components that break them",
-          "Під час збирання автоматично мемоїзує компоненти й значення, тож більшість ручних `useMemo`, `useCallback` і `memo` стають непотрібними; він покладається на те, що код дотримується правил React, і пропускає компоненти, які їх порушують",
-        ],
+        ["At build time it memoizes components and values automatically", "Під час збирання автоматично мемоїзує компоненти й значення"],
         ["It turns class components into function components", "Перетворює класові компоненти на функціональні"],
         ["It compiles React to WebAssembly", "Компілює React у WebAssembly"],
         ["It replaces the virtual DOM with direct DOM updates", "Замінює віртуальний DOM прямими оновленнями DOM"],
       ],
       "a",
+      [
+          "At build time it memoizes components and values automatically, so most manual `useMemo`, `useCallback` and `memo` become unnecessary; it relies on the code following the Rules of React and skips components that break them",
+          "Під час збирання автоматично мемоїзує компоненти й значення, тож більшість ручних `useMemo`, `useCallback` і `memo` стають непотрібними; він покладається на те, що код дотримується правил React, і пропускає компоненти, які їх порушують",
+        ],
     ),
     question(
       "debounced-search",
@@ -73,14 +75,15 @@ export const top2027ReactQuiz: SlideDef = {
       ["The user switches tabs quickly, and each tab loads its own data. How do you avoid wasted requests and wrong data on screen?", "Користувач швидко перемикає вкладки, і кожна вкладка вантажить свої дані. Як уникнути зайвих запитів і чужих даних на екрані?"],
       [
         ["Disable the tabs until the request finishes", "Блокувати вкладки, доки запит не завершиться"],
-        [
-          "Abort the previous tab's request in the effect cleanup (`AbortController`), cache results per tab key so returning to a tab doesn't refetch, or let a library such as TanStack Query do both",
-          "Скасовувати запит попередньої вкладки в cleanup ефекту (`AbortController`), кешувати результати за ключем вкладки, щоб повернення на неї не робило новий запит, або доручити обидва завдання бібліотеці на кшталт TanStack Query",
-        ],
+        ["Abort the previous tab's request in the effect cleanup", "Скасовувати запит попередньої вкладки в cleanup ефекту"],
         ["Load the data for all tabs on every switch", "Вантажити дані всіх вкладок під час кожного перемикання"],
         ["Add `setTimeout(fetch, 1000)` so requests finish in order", "Додати `setTimeout(fetch, 1000)`, щоб запити завершувалися по порядку"],
       ],
       "b",
+      [
+          "Abort the previous tab's request in the effect cleanup (`AbortController`), cache results per tab key so returning to a tab doesn't refetch, or let a library such as TanStack Query do both",
+          "Скасовувати запит попередньої вкладки в cleanup ефекту (`AbortController`), кешувати результати за ключем вкладки, щоб повернення на неї не робило новий запит, або доручити обидва завдання бібліотеці на кшталт TanStack Query",
+        ],
     ),
   ],
 };
@@ -119,13 +122,14 @@ export const top2027NextRoutingQuiz: SlideDef = {
       [
         ["Any URL of the site", "Будь-яку URL сайту"],
         ["Only `/docs`", "Лише `/docs`"],
-        [
-          "`/docs/a` and `/docs/a/b/c`, with `slug` as `['a', 'b', 'c']`, but not `/docs` itself; the optional `[[...slug]]` also matches `/docs`; in current Next.js `params` is a promise that you `await`",
-          "`/docs/a` і `/docs/a/b/c`, де `slug` — `['a', 'b', 'c']`, але не сам `/docs`; необов'язковий `[[...slug]]` збігається й із `/docs`; у сучасному Next.js `params` — це проміс, який треба `await`",
-        ],
+        ["`/docs/a` and `/docs/a/b/c`", "`/docs/a` і `/docs/a/b/c`"],
         ["Only `/docs/[...slug]` literally", "Лише буквально `/docs/[...slug]`"],
       ],
       "c",
+      [
+          "`/docs/a` and `/docs/a/b/c`, with `slug` as `['a', 'b', 'c']`, but not `/docs` itself; the optional `[[...slug]]` also matches `/docs`; in current Next.js `params` is a promise that you `await`",
+          "`/docs/a` і `/docs/a/b/c`, де `slug` — `['a', 'b', 'c']`, але не сам `/docs`; необов'язковий `[[...slug]]` збігається й із `/docs`; у сучасному Next.js `params` — це проміс, який треба `await`",
+        ],
     ),
     question(
       "route-groups",
@@ -134,9 +138,10 @@ export const top2027NextRoutingQuiz: SlideDef = {
         ["They make the route private", "Вони роблять маршрут приватним"],
         ["They create the URL `/(marketing)/about`", "Вони створюють URL `/(marketing)/about`"],
         ["They group API endpoints", "Вони групують API-ендпоінти"],
-        ["The folder in parentheses is left out of the URL (the page is `/about`), so you can organize routes and give a group its own layout", "Тека в дужках не потрапляє в URL (сторінка — `/about`), тож можна впорядкувати маршрути й дати групі власний layout"],
+        ["The folder in parentheses is left out of the URL", "Тека в дужках не потрапляє в URL"],
       ],
       "d",
+      ["The folder in parentheses is left out of the URL (the page is `/about`), so you can organize routes and give a group its own layout", "Тека в дужках не потрапляє в URL (сторінка — `/about`), тож можна впорядкувати маршрути й дати групі власний layout"],
     ),
     question(
       "layout-vs-template",
@@ -145,12 +150,13 @@ export const top2027NextRoutingQuiz: SlideDef = {
         ["A template is rendered only on the client", "Template рендериться лише на клієнті"],
         ["A layout can't contain other components", "Layout не може містити інші компоненти"],
         ["There is no difference", "Різниці немає"],
-        [
+        ["A template gets a new instance on navigation", "Template отримує новий екземпляр при навігації"],
+      ],
+      "d",
+      [
           "A layout persists across navigation between its child pages and keeps its state; a template gets a new instance on every navigation, so its state resets and its effects run again",
           "Layout зберігається під час навігації між дочірніми сторінками й тримає свій стан; template отримує новий екземпляр під час кожної навігації, тож його стан скидається, а ефекти запускаються знову",
         ],
-      ],
-      "d",
     ),
     question(
       "loading-error",
@@ -179,14 +185,15 @@ export const top2027NextRoutingQuiz: SlideDef = {
       ["What are Route Handlers?", "Що таке Route Handlers?"],
       [
         ["React components that render routes", "React-компоненти, що рендерять маршрути"],
-        [
-          "Files `route.ts` that export functions named after HTTP methods (`GET`, `POST`…) taking a Web `Request` and returning a `Response`: endpoints for webhooks, other clients and anything that isn't a page",
-          "Файли `route.ts`, що експортують функції з назвами HTTP-методів (`GET`, `POST`…), які приймають Web `Request` і повертають `Response`: ендпоінти для вебхуків, інших клієнтів і всього, що не є сторінкою",
-        ],
+        ["HTTP endpoints exported from `route.ts`", "HTTP-ендпоінти, експортовані з `route.ts`"],
         ["Client-side hooks for navigation", "Клієнтські хуки для навігації"],
         ["Config entries in `next.config.ts`", "Записи конфігурації в `next.config.ts`"],
       ],
       "b",
+      [
+          "Files `route.ts` that export functions named after HTTP methods (`GET`, `POST`…) taking a Web `Request` and returning a `Response`: endpoints for webhooks, other clients and anything that isn't a page",
+          "Файли `route.ts`, що експортують функції з назвами HTTP-методів (`GET`, `POST`…), які приймають Web `Request` і повертають `Response`: ендпоінти для вебхуків, інших клієнтів і всього, що не є сторінкою",
+        ],
     ),
     question(
       "proxy",
@@ -224,56 +231,60 @@ export const top2027NextRenderingQuiz: SlideDef = {
       ["What does `'use server'` do?", "Що робить `'use server'`?"],
       [
         ["It marks a component as a Server Component", "Позначає компонент як Server Component"],
-        [
-          "It marks an async function (or every export of a file) as a Server Function: the client can call it, and the call becomes a network request to the server",
-          "Позначає асинхронну функцію (або всі експорти файлу) як Server Function: клієнт може її викликати, і виклик стає мережевим запитом до сервера",
-        ],
+        ["It lets the client call an async server function", "Дозволяє клієнту викликати асинхронну серверну функцію"],
         ["It hides the file from the bundle without any other effect", "Ховає файл від бандла без жодного іншого ефекту"],
         ["It runs the function at build time", "Запускає функцію під час збирання"],
       ],
       "b",
+      [
+          "It marks an async function (or every export of a file) as a Server Function: the client can call it, and the call becomes a network request to the server",
+          "Позначає асинхронну функцію (або всі експорти файлу) як Server Function: клієнт може її викликати, і виклик стає мережевим запитом до сервера",
+        ],
     ),
     question(
       "hooks-in-server-components",
       ["Can a Server Component call `useState` or `useEffect`?", "Чи може Server Component викликати `useState` чи `useEffect`?"],
       [
-        [
-          "No: a Server Component renders once per request with no state, effects or event handlers; it loads data with `await`, and the interactive part moves into a Client Component",
-          "Ні: Server Component рендериться один раз на запит, без стану, ефектів і обробників подій; дані він завантажує через `await`, а інтерактивна частина переходить у Client Component",
-        ],
+        ["No, it has no state or effects", "Ні, він не має стану й ефектів"],
         ["Yes, if the component is `async`", "Так, якщо компонент `async`"],
         ["Yes, all hooks work the same on the server", "Так, усі хуки працюють на сервері так само"],
         ["Only `useEffect`", "Лише `useEffect`"],
       ],
       "a",
+      [
+          "No: a Server Component renders once per request with no state, effects or event handlers; it loads data with `await`, and the interactive part moves into a Client Component",
+          "Ні: Server Component рендериться один раз на запит, без стану, ефектів і обробників подій; дані він завантажує через `await`, а інтерактивна частина переходить у Client Component",
+        ],
     ),
     question(
       "pass-functions",
       ["A Server Component renders `<Button onClick={() => save()} />`, where `Button` is a Client Component. What happens?", "Server Component рендерить `<Button onClick={() => save()} />`, де `Button` — Client Component. Що станеться?"],
       [
         ["It works like in a normal React app", "Усе працює, як у звичайному React-застосунку"],
-        [
-          "It fails: props passed to Client Components must be serializable, and a plain function isn't; pass a Server Function (`'use server'`) or move the handler into the Client Component",
-          "Буде помилка: пропси, що передаються в Client Components, мають бути серіалізовними, а звичайна функція такою не є; передайте Server Function (`'use server'`) або перенесіть обробник у Client Component",
-        ],
+        ["It fails: a function can't be serialized", "Буде помилка: функцію не можна серіалізувати"],
         ["The function runs on the server when the button is clicked", "Функція виконується на сервері, коли клацають кнопку"],
         ["Next.js silently drops the prop", "Next.js мовчки відкидає пропс"],
       ],
       "b",
+      [
+          "It fails: props passed to Client Components must be serializable, and a plain function isn't; pass a Server Function (`'use server'`) or move the handler into the Client Component",
+          "Буде помилка: пропси, що передаються в Client Components, мають бути серіалізовними, а звичайна функція такою не є; передайте Server Function (`'use server'`) або перенесіть обробник у Client Component",
+        ],
     ),
     question(
       "server-client-composition",
       ["How can a Client Component show a Server Component inside it?", "Як Client Component може показати всередині Server Component?"],
       [
         ["It is impossible", "Це неможливо"],
-        [
-          "A Server Component parent passes it as `children` or another prop: `<Modal><Cart /></Modal>`; the server renders `Cart`, and the client `Modal` places the result",
-          "Батьківський Server Component передає його як `children` чи інший пропс: `<Modal><Cart /></Modal>`; сервер рендерить `Cart`, а клієнтський `Modal` розміщує результат",
-        ],
+        ["By receiving it as `children` from the server", "Отримавши його як `children` із сервера"],
         ["By calling it as a function in `useEffect`", "Викликавши його як функцію в `useEffect`"],
         ["By importing the Server Component directly", "Імпортувавши Server Component напряму"],
       ],
       "b",
+      [
+          "A Server Component parent passes it as `children` or another prop: `<Modal><Cart /></Modal>`; the server renders `Cart`, and the client `Modal` places the result",
+          "Батьківський Server Component передає його як `children` чи інший пропс: `<Modal><Cart /></Modal>`; сервер рендерить `Cart`, а клієнтський `Modal` розміщує результат",
+        ],
     ),
     question(
       "streaming",
@@ -281,27 +292,29 @@ export const top2027NextRenderingQuiz: SlideDef = {
       [
         ["Rendering the page in the browser only", "Рендеринг сторінки лише в браузері"],
         ["Video playback support", "Підтримка відтворення відео"],
-        [
-          "The server sends the page in chunks: the shell and `<Suspense>` fallbacks arrive first, and each slow part streams in when its data is ready, so one slow query doesn't block the whole page",
-          "Сервер надсилає сторінку частинами: спершу оболонка й fallback-и `<Suspense>`, а кожна повільна частина надходить, щойно її дані готові, тож один повільний запит не блокує всю сторінку",
-        ],
+        ["The server sends the page in chunks", "Сервер надсилає сторінку частинами"],
         ["Sending all data over WebSocket", "Надсилання всіх даних через WebSocket"],
       ],
       "c",
+      [
+          "The server sends the page in chunks: the shell and `<Suspense>` fallbacks arrive first, and each slow part streams in when its data is ready, so one slow query doesn't block the whole page",
+          "Сервер надсилає сторінку частинами: спершу оболонка й fallback-и `<Suspense>`, а кожна повільна частина надходить, щойно її дані готові, тож один повільний запит не блокує всю сторінку",
+        ],
     ),
     question(
       "ppr",
       ["What is Partial Prerendering (PPR)?", "Що таке Partial Prerendering (PPR)?"],
       [
-        [
-          "One route combines a static shell, prerendered and served instantly, with dynamic parts inside `<Suspense>` that stream in at request time; in Next.js 16 it comes with Cache Components",
-          "Один маршрут поєднує статичну оболонку, яку пререндерять і віддають миттєво, з динамічними частинами всередині `<Suspense>`, що надходять стримінгом під час запиту; у Next.js 16 це частина Cache Components",
-        ],
+        ["A static shell with dynamic parts streamed in", "Статична оболонка з динамічними частинами в потоці"],
         ["Prerendering only the pages users visit most", "Пререндеринг лише найпопулярніших сторінок"],
         ["Hydrating only part of the page", "Гідратація лише частини сторінки"],
         ["Rendering only half of the components", "Рендеринг лише половини компонентів"],
       ],
       "a",
+      [
+          "One route combines a static shell, prerendered and served instantly, with dynamic parts inside `<Suspense>` that stream in at request time; in Next.js 16 it comes with Cache Components",
+          "Один маршрут поєднує статичну оболонку, яку пререндерять і віддають миттєво, з динамічними частинами всередині `<Suspense>`, що надходять стримінгом під час запиту; у Next.js 16 це частина Cache Components",
+        ],
     ),
     question(
       "server-fetch",
@@ -351,13 +364,14 @@ export const top2027NextCachingQuiz: SlideDef = {
       [
         ["`revalidatePath` deletes the page file", "`revalidatePath` видаляє файл сторінки"],
         ["They are aliases", "Це синоніми"],
-        [
-          "`revalidatePath('/blog')` invalidates the cached data of one route; `revalidateTag('posts', 'max')` invalidates every entry tagged `posts` on every route that uses it, serving stale content while fresh data loads; `updateTag` in a Server Action expires it immediately",
-          "`revalidatePath('/blog')` інвалідує кешовані дані одного маршруту; `revalidateTag('posts', 'max')` інвалідує всі записи з тегом `posts` на всіх маршрутах, що їх використовують, віддаючи застарілий вміст, поки вантажаться свіжі дані; `updateTag` у Server Action робить запис простроченим негайно",
-        ],
+        ["One works by route, the other by tag", "Перший працює за маршрутом, другий — за тегом"],
         ["`revalidateTag` works only in the browser", "`revalidateTag` працює лише в браузері"],
       ],
       "c",
+      [
+          "`revalidatePath('/blog')` invalidates the cached data of one route; `revalidateTag('posts', 'max')` invalidates every entry tagged `posts` on every route that uses it, serving stale content while fresh data loads; `updateTag` in a Server Action expires it immediately",
+          "`revalidatePath('/blog')` інвалідує кешовані дані одного маршруту; `revalidateTag('posts', 'max')` інвалідує всі записи з тегом `posts` на всіх маршрутах, що їх використовують, віддаючи застарілий вміст, поки вантажаться свіжі дані; `updateTag` у Server Action робить запис простроченим негайно",
+        ],
     ),
     question(
       "prefetching",
@@ -366,12 +380,13 @@ export const top2027NextCachingQuiz: SlideDef = {
         ["Prefetching works only with `<a>` tags", "Prefetching працює лише з тегами `<a>`"],
         ["It happens only after the user clicks", "Воно відбувається лише після кліку користувача"],
         ["Next.js downloads the whole site on the first visit", "Next.js завантажує весь сайт під час першого візиту"],
-        [
+        ["`<Link>` loads a route when it becomes visible", "`<Link>` завантажує маршрут, коли стає видимим"],
+      ],
+      "d",
+      [
           "In production, `<Link>` loads a route in the background when the link enters the viewport (or on hover, depending on settings), so the click feels instant; `router.prefetch()` does it from code",
           "У продакшені `<Link>` вантажить маршрут у фоні, коли посилання з'являється у viewport (або під час наведення, залежно від налаштувань), тож клік здається миттєвим; `router.prefetch()` робить це з коду",
         ],
-      ],
-      "d",
     ),
     question(
       "next-image",
@@ -409,14 +424,15 @@ export const top2027NextActionsQuiz: SlideDef = {
       ["How are Server Functions and Server Actions related?", "Як пов'язані Server Functions і Server Actions?"],
       [
         ["They are unrelated features", "Це не пов'язані між собою можливості"],
-        [
-          "A Server Function is any async function marked `'use server'` that the client can call; a Server Action is a Server Function used for a mutation, such as a form `action`, typically followed by revalidation or a redirect",
-          "Server Function — будь-яка асинхронна функція з `'use server'`, яку може викликати клієнт; Server Action — це Server Function, що використовується для мутації, як-от `action` форми, після якої зазвичай ідуть ревалідація чи перенаправлення",
-        ],
+        ["A Server Action is a Server Function used for a mutation", "Server Action — це Server Function для мутації"],
         ["Server Actions run in the browser, Server Functions on the server", "Server Actions виконуються в браузері, а Server Functions — на сервері"],
         ["Server Functions can only read data, never change it", "Server Functions можуть лише читати дані, але не змінювати їх"],
       ],
       "b",
+      [
+          "A Server Function is any async function marked `'use server'` that the client can call; a Server Action is a Server Function used for a mutation, such as a form `action`, typically followed by revalidation or a redirect",
+          "Server Function — будь-яка асинхронна функція з `'use server'`, яку може викликати клієнт; Server Action — це Server Function, що використовується для мутації, як-от `action` форми, після якої зазвичай ідуть ревалідація чи перенаправлення",
+        ],
     ),
     question(
       "actions-vs-route-handlers",
@@ -446,13 +462,14 @@ export const top2027NextActionsQuiz: SlideDef = {
       [
         ["Show raw database error messages to the user", "Показувати користувачу сирі повідомлення про помилки бази даних"],
         ["Trust the client: the form already has `required` attributes", "Довіряти клієнту: форма вже має атрибути `required`"],
-        [
-          "Validate the input on the server with a schema (for example Zod), return expected errors as a value and show them with `useActionState`, and let unexpected errors throw to the nearest error boundary",
-          "Перевіряти вхідні дані на сервері схемою (наприклад, Zod), повертати очікувані помилки як значення й показувати їх через `useActionState`, а неочікувані помилки кидати до найближчої межі помилок",
-        ],
+        ["Validate the input on the server with a schema", "Перевіряти вхідні дані на сервері схемою"],
         ["Wrap the whole action in `try/catch` and return `null` on any error", "Обгорнути всю дію в `try/catch` і повертати `null` за будь-якої помилки"],
       ],
       "c",
+      [
+          "Validate the input on the server with a schema (for example Zod), return expected errors as a value and show them with `useActionState`, and let unexpected errors throw to the nearest error boundary",
+          "Перевіряти вхідні дані на сервері схемою (наприклад, Zod), повертати очікувані помилки як значення й показувати їх через `useActionState`, а неочікувані помилки кидати до найближчої межі помилок",
+        ],
     ),
     question(
       "secure-actions",
@@ -469,15 +486,16 @@ export const top2027NextActionsQuiz: SlideDef = {
       "next-auth",
       ["Which approach to authentication and authorization in Next.js is sound?", "Який підхід до автентифікації та авторизації в Next.js правильний?"],
       [
-        [
-          "Keep the session in an `HttpOnly`, `Secure` cookie (with a library such as Auth.js or Better Auth), use Proxy only for optimistic redirects, and verify the session and permissions in a data access layer used by Server Components, Server Actions and Route Handlers",
-          "Тримати сесію в cookie з `HttpOnly` і `Secure` (за допомогою бібліотеки на кшталт Auth.js чи Better Auth), використовувати Proxy лише для оптимістичних перенаправлень, а сесію й права перевіряти в шарі доступу до даних, яким користуються Server Components, Server Actions і Route Handlers",
-        ],
+        ["Keep the session in an `HttpOnly`, `Secure` cookie", "Тримати сесію в cookie з `HttpOnly` і `Secure`"],
         ["Check permissions only in the layout, because layouts wrap every page", "Перевіряти права лише в layout, бо layout-и обгортають кожну сторінку"],
         ["Hide protected links on the client and skip server checks", "Ховати захищені посилання на клієнті й пропускати перевірки на сервері"],
         ["Store the session in `localStorage` and check it in Proxy only", "Зберігати сесію в `localStorage` і перевіряти її лише в Proxy"],
       ],
       "a",
+      [
+          "Keep the session in an `HttpOnly`, `Secure` cookie (with a library such as Auth.js or Better Auth), use Proxy only for optimistic redirects, and verify the session and permissions in a data access layer used by Server Components, Server Actions and Route Handlers",
+          "Тримати сесію в cookie з `HttpOnly` і `Secure` (за допомогою бібліотеки на кшталт Auth.js чи Better Auth), використовувати Proxy лише для оптимістичних перенаправлень, а сесію й права перевіряти в шарі доступу до даних, яким користуються Server Components, Server Actions і Route Handlers",
+        ],
     ),
     question(
       "cookies-headers",

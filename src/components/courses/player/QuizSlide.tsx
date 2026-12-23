@@ -1,12 +1,13 @@
 "use client";
 
 import { Check, Loader2, RotateCcw, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { submitQuizAction, type QuizOutcome } from "@/app/actions/course";
 import { QuizStep } from "@/components/interview/QuizStep";
 import { useRouter } from "@/i18n/navigation";
 import { CertificateEarned } from "./CertificateMeter";
+import { InlineCode } from "./InlineCode";
 
 export type QuizQuestionVM = { id: string; mode: "single" | "multi"; prompt: ReactNode; options: { id: string; content: ReactNode }[] };
 
@@ -23,6 +24,7 @@ export function QuizSlide({
   signInNote: ReactNode;
 }) {
   const t = useTranslations("course.quiz");
+  const locale = useLocale() === "uk" ? "uk" : "en";
   const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [outcome, setOutcome] = useState<QuizOutcome | null>(null);
@@ -58,6 +60,7 @@ export function QuizSlide({
       {questions.map((q, i) => {
         const verdict = outcome ? outcome.results[q.id] : undefined;
         const correct = outcome?.correct?.[q.id];
+        const note = outcome?.notes?.[q.id]?.[locale];
         return (
           <section
             key={q.id}
@@ -96,6 +99,14 @@ export function QuizSlide({
                 review={correct ? { correct } : undefined}
               />
             </div>
+            {note ? (
+              <div className="mt-5 rounded-2xl bg-forest-50 p-5">
+                <p className="text-sm font-bold text-forest-700">{t("note")}</p>
+                <p className="mt-1 leading-relaxed text-ink">
+                  <InlineCode text={note} />
+                </p>
+              </div>
+            ) : null}
           </section>
         );
       })}

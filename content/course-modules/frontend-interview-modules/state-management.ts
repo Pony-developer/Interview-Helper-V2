@@ -12,28 +12,30 @@ export const reduxAtScaleQuiz: SlideDef = {
       ["How do you structure a Redux store for an app with several domains (user, product, cart)?", "Як структурувати Redux store для застосунку з кількома доменами (користувач, товари, кошик)?"],
       [
         ["One huge reducer in `store.ts` that handles every action of every domain", "Один величезний редʼюсер у `store.ts`, що обробляє кожен action кожного домену"],
-        [
-          "Feature folders (`features/cart/cartSlice.ts`, `cartSelectors.ts`, …), one `createSlice` per domain owning its reducer, actions and selectors, combined in `configureStore({ reducer: { user, product, cart } })`; other features use a slice only through its exported actions and selectors",
-          "Теки за функціональністю (`features/cart/cartSlice.ts`, `cartSelectors.ts`, …), один `createSlice` на домен, що володіє своїм редʼюсером, actions і селекторами, зібрані в `configureStore({ reducer: { user, product, cart } })`; інші частини застосунку користуються slice лише через його експортовані actions і селектори",
-        ],
+        ["Feature folders", "Теки за функціональністю"],
         ["Global folders `actions/`, `reducers/` and `constants/` with one file per action type", "Глобальні теки `actions/`, `reducers/` і `constants/` з одним файлом на кожен тип action"],
         ["A separate store for every component", "Окремий store для кожного компонента"],
       ],
       "b",
+      [
+          "Feature folders (`features/cart/cartSlice.ts`, `cartSelectors.ts`, …), one `createSlice` per domain owning its reducer, actions and selectors, combined in `configureStore({ reducer: { user, product, cart } })`; other features use a slice only through its exported actions and selectors",
+          "Теки за функціональністю (`features/cart/cartSlice.ts`, `cartSelectors.ts`, …), один `createSlice` на домен, що володіє своїм редʼюсером, actions і селекторами, зібрані в `configureStore({ reducer: { user, product, cart } })`; інші частини застосунку користуються slice лише через його експортовані actions і селектори",
+        ],
     ),
     question(
       "thunk-vs-saga",
       ["When is Redux-Saga worth it over thunks?", "Коли Redux-Saga варта того порівняно з thunk-ами?"],
       [
-        [
-          "For complex async workflows: cancellation (`takeLatest`), races and timeouts, debouncing, retries with backoff, long-running listeners; for plain request/response, `createAsyncThunk` (or RTK Query) is simpler, and RTK's listener middleware covers many reactive cases without generators",
-          "Для складних асинхронних сценаріїв: скасування (`takeLatest`), перегони й тайм-аути, debounce, повтори з backoff, довготривалі слухачі; для простого «запит — відповідь» простіший `createAsyncThunk` (чи RTK Query), а listener middleware з RTK покриває багато реактивних випадків без генераторів",
-        ],
+        ["For complex async workflows", "Для складних асинхронних сценаріїв"],
         ["Always: thunks are deprecated", "Завжди: thunk-и застарілі"],
         ["Only for synchronous actions", "Лише для синхронних actions"],
         ["When the app has no API calls", "Коли в застосунку немає викликів API"],
       ],
       "a",
+      [
+          "For complex async workflows: cancellation (`takeLatest`), races and timeouts, debouncing, retries with backoff, long-running listeners; for plain request/response, `createAsyncThunk` (or RTK Query) is simpler, and RTK's listener middleware covers many reactive cases without generators",
+          "Для складних асинхронних сценаріїв: скасування (`takeLatest`), перегони й тайм-аути, debounce, повтори з backoff, довготривалі слухачі; для простого «запит — відповідь» простіший `createAsyncThunk` (чи RTK Query), а listener middleware з RTK покриває багато реактивних випадків без генераторів",
+        ],
     ),
     question(
       "useselector-rerenders",
@@ -53,12 +55,13 @@ export const reduxAtScaleQuiz: SlideDef = {
         ["Call the validation API from inside the reducer", "Викликати API валідації просто з редʼюсера"],
         ["Store the current step only in a component's local variable", "Зберігати поточний крок лише в локальній змінній компонента"],
         ["Write it as one long `switch` and test it manually", "Написати його одним довгим `switch` і тестувати вручну"],
-        [
+        ["Model it as a state machine with explicit steps and allowed transitions", "Змоделювати його як скінченний автомат із явними кроками й дозволеними переходами"],
+      ],
+      "d",
+      [
           "Model it as a state machine with explicit steps and allowed transitions (ignoring invalid ones), move logic into small pure helpers, keep async validation in thunks that dispatch results, and unit-test each transition",
           "Змоделювати його як скінченний автомат із явними кроками й дозволеними переходами (недозволені ігнорувати), винести логіку в невеликі чисті допоміжні функції, асинхронну валідацію тримати в thunk-ах, що надсилають результати, і покрити модульними тестами кожен перехід",
         ],
-      ],
-      "d",
     ),
     question(
       "unexpected-state",
@@ -77,27 +80,29 @@ export const reduxAtScaleQuiz: SlideDef = {
       [
         ["Annotate every action creator by hand with `any`", "Вручну позначати кожен action creator як `any`"],
         ["Redux can't be typed", "Redux неможливо типізувати"],
-        [
-          "Infer `type RootState = ReturnType<typeof store.getState>` and `type AppDispatch = typeof store.dispatch`, define typed hooks once (`useAppSelector = useSelector.withTypes<RootState>()`, `useAppDispatch`), and let `createSlice` and `createAsyncThunk` infer action types from the `PayloadAction<T>` and return types",
-          "Вивести `type RootState = ReturnType<typeof store.getState>` і `type AppDispatch = typeof store.dispatch`, один раз оголосити типізовані хуки (`useAppSelector = useSelector.withTypes<RootState>()`, `useAppDispatch`) і дати `createSlice` та `createAsyncThunk` вивести типи actions з `PayloadAction<T>` і типів результатів",
-        ],
+        ["Infer `RootState` and `AppDispatch` from the store", "Вивести `RootState` і `AppDispatch` зі сховища"],
         ["Write a separate interface for every action type string", "Писати окремий інтерфейс для кожного рядка типу action"],
       ],
       "c",
+      [
+          "Infer `type RootState = ReturnType<typeof store.getState>` and `type AppDispatch = typeof store.dispatch`, define typed hooks once (`useAppSelector = useSelector.withTypes<RootState>()`, `useAppDispatch`), and let `createSlice` and `createAsyncThunk` infer action types from the `PayloadAction<T>` and return types",
+          "Вивести `type RootState = ReturnType<typeof store.getState>` і `type AppDispatch = typeof store.dispatch`, один раз оголосити типізовані хуки (`useAppSelector = useSelector.withTypes<RootState>()`, `useAppDispatch`) і дати `createSlice` та `createAsyncThunk` вивести типи actions з `PayloadAction<T>` і типів результатів",
+        ],
     ),
     question(
       "custom-middleware",
       ["How do you write custom Redux middleware, for example for analytics?", "Як написати власний middleware для Redux, наприклад для аналітики?"],
       [
-        [
-          "A function `store => next => action => { … return next(action); }` that reacts to the actions it cares about (by type or a `meta.analytics` field), sends or batches events, and always passes the action on with `next`; register it with `configureStore({ middleware: (getDefault) => getDefault().concat(analytics) })`",
-          "Функція `store => next => action => { … return next(action); }`, що реагує на потрібні їй actions (за типом чи полем `meta.analytics`), надсилає чи групує події й завжди передає action далі через `next`; реєструється через `configureStore({ middleware: (getDefault) => getDefault().concat(analytics) })`",
-        ],
+        ["A function `store => next => action` that calls `next`", "Функція `store => next => action`, що викликає `next`"],
         ["Add the analytics calls inside each reducer", "Додати виклики аналітики всередину кожного редʼюсера"],
         ["Override `store.dispatch` in each component", "Перевизначати `store.dispatch` у кожному компоненті"],
         ["A middleware must not call `next`", "Middleware не має викликати `next`"],
       ],
       "a",
+      [
+          "A function `store => next => action => { … return next(action); }` that reacts to the actions it cares about (by type or a `meta.analytics` field), sends or batches events, and always passes the action on with `next`; register it with `configureStore({ middleware: (getDefault) => getDefault().concat(analytics) })`",
+          "Функція `store => next => action => { … return next(action); }`, що реагує на потрібні їй actions (за типом чи полем `meta.analytics`), надсилає чи групує події й завжди передає action далі через `next`; реєструється через `configureStore({ middleware: (getDefault) => getDefault().concat(analytics) })`",
+        ],
     ),
     question(
       "redux-persist",
@@ -115,14 +120,15 @@ export const reduxAtScaleQuiz: SlideDef = {
       ["How do you migrate a legacy Redux codebase to modern Redux Toolkit?", "Як перевести старий Redux-код на сучасний Redux Toolkit?"],
       [
         ["Rewrite the whole store in one big pull request", "Переписати весь store в одному великому pull request"],
-        [
-          "Incrementally: switch `createStore` to `configureStore` (old reducers keep working), then convert one feature at a time to `createSlice`, replace hand-written async action creators with `createAsyncThunk` or RTK Query, and keep tests green after each step",
-          "Поступово: замінити `createStore` на `configureStore` (старі редʼюсери продовжують працювати), потім переводити по одній функціональності на `createSlice`, замінювати написані вручну асинхронні action creators на `createAsyncThunk` чи RTK Query й тримати тести зеленими після кожного кроку",
-        ],
+        ["Step by step, starting with `configureStore`", "Поступово, починаючи з `configureStore`"],
         ["Delete Redux and store everything in Context", "Видалити Redux і зберігати все в Context"],
         ["Freeze the old code forever and write new features without state", "Назавжди заморозити старий код і писати нові функції без стану"],
       ],
       "b",
+      [
+          "Incrementally: switch `createStore` to `configureStore` (old reducers keep working), then convert one feature at a time to `createSlice`, replace hand-written async action creators with `createAsyncThunk` or RTK Query, and keep tests green after each step",
+          "Поступово: замінити `createStore` на `configureStore` (старі редʼюсери продовжують працювати), потім переводити по одній функціональності на `createSlice`, замінювати написані вручну асинхронні action creators на `createAsyncThunk` чи RTK Query й тримати тести зеленими після кожного кроку",
+        ],
     ),
   ],
 };
@@ -140,40 +146,43 @@ export const zustandQuiz: SlideDef = {
         ["Put all state in one component with `useState` and pass it down", "Тримати весь стан в одному компоненті через `useState` і передавати вниз"],
         ["Zustand supports only one value per app", "Zustand підтримує лише одне значення на застосунок"],
         ["Read the whole store in every component with `useStore()`", "Читати весь store у кожному компоненті через `useStore()`"],
-        [
+        ["Small stores per feature, colocated with it", "Невеликі сховища для кожної функціональності поруч із її кодом"],
+      ],
+      "d",
+      [
           "Small stores per feature, colocated with it (or one store built from slice creators), and components that select only what they need, such as `useCartStore(s => s.items)`, or several fields with `useShallow`",
           "Невеликі сховища для кожної функціональності поруч із її кодом (чи одне сховище, зібране з функцій-slices), а компоненти вибирають лише потрібне, як-от `useCartStore(s => s.items)`, або кілька полів через `useShallow`",
         ],
-      ],
-      "d",
     ),
     question(
       "zustand-async",
       ["How do you handle async work in Zustand?", "Як працювати з асинхронним кодом у Zustand?"],
       [
         ["Zustand needs a thunk or saga middleware for async code", "Zustand потребує middleware на кшталт thunk чи saga для асинхронного коду"],
-        [
-          "Write an async action in the store, such as `fetchUser: async (id) => { set({ loading: true }); const user = await api.getUser(id); set({ user, loading: false }); }`, with error handling; components just call it, and for server data a query library is often a better fit",
-          "Написати асинхронну дію в store, як-от `fetchUser: async (id) => { set({ loading: true }); const user = await api.getUser(id); set({ user, loading: false }); }`, з обробкою помилок; компоненти просто її викликають, а для серверних даних часто краще пасує бібліотека запитів",
-        ],
+        ["Write an async action that calls `set` when it's done", "Написати асинхронну дію, що наприкінці викликає `set`"],
         ["Async code must stay in `useEffect` inside components", "Асинхронний код мусить лишатися в `useEffect` усередині компонентів"],
         ["Zustand stores can't be updated after an `await`", "Сховища Zustand не можна оновлювати після `await`"],
       ],
       "b",
+      [
+          "Write an async action in the store, such as `fetchUser: async (id) => { set({ loading: true }); const user = await api.getUser(id); set({ user, loading: false }); }`, with error handling; components just call it, and for server data a query library is often a better fit",
+          "Написати асинхронну дію в store, як-от `fetchUser: async (id) => { set({ loading: true }); const user = await api.getUser(id); set({ user, loading: false }); }`, з обробкою помилок; компоненти просто її викликають, а для серверних даних часто краще пасує бібліотека запитів",
+        ],
     ),
     question(
       "zustand-typescript",
       ["How do you type a Zustand store in TypeScript?", "Як типізувати сховище Zustand у TypeScript?"],
       [
-        [
-          "Describe state and actions in one type and use the curried form `create<BearState>()((set) => ({ … }))`, which keeps inference working with middleware such as `persist` or `devtools`",
-          "Описати стан і дії одним типом і використати каррійовану форму `create<BearState>()((set) => ({ … }))`, яка зберігає виведення типів із middleware на кшталт `persist` чи `devtools`",
-        ],
+        ["Use the curried form `create<BearState>()(…)`", "Узяти каровану форму `create<BearState>()(…)`"],
         ["Zustand stores are always `any`", "Сховища Zustand завжди мають тип `any`"],
         ["Declare a separate type for each `set` call", "Оголошувати окремий тип для кожного виклику `set`"],
         ["Types are only possible with Redux Toolkit", "Типи можливі лише з Redux Toolkit"],
       ],
       "a",
+      [
+          "Describe state and actions in one type and use the curried form `create<BearState>()((set) => ({ … }))`, which keeps inference working with middleware such as `persist` or `devtools`",
+          "Описати стан і дії одним типом і використати каррійовану форму `create<BearState>()((set) => ({ … }))`, яка зберігає виведення типів із middleware на кшталт `persist` чи `devtools`",
+        ],
     ),
     question(
       "zustand-persist",
@@ -192,13 +201,14 @@ export const zustandQuiz: SlideDef = {
       [
         ["In Zustand you change state by assigning to it directly: `state.count++`", "У Zustand стан змінюють прямим присвоєнням: `state.count++`"],
         ["Zustand deep-merges every update automatically", "Zustand автоматично глибоко зливає кожне оновлення"],
-        [
-          "Both rely on immutable updates: Zustand's `set` replaces state by shallow-merging a new object (`set(s => ({ count: s.count + 1 }))`), so nested objects must be copied, unless you add its `immer` middleware; the real difference is ceremony — Redux adds actions, reducers and strict conventions, Zustand is plain functions",
-          "Обидва покладаються на незмінні оновлення: `set` у Zustand замінює стан, неглибоко зливаючи новий об'єкт (`set(s => ({ count: s.count + 1 }))`), тож вкладені об'єкти треба копіювати, якщо не додати middleware `immer`; справжня різниця — в обрядовості: Redux додає actions, редʼюсери й суворі правила, а Zustand — це звичайні функції",
-        ],
+        ["Both update immutably; Zustand's `set` merges shallowly", "Обидва оновлюють імутабельно; `set` у Zustand зливає поверхнево"],
         ["Zustand doesn't trigger re-renders", "Zustand не викликає перерендерів"],
       ],
       "c",
+      [
+          "Both rely on immutable updates: Zustand's `set` replaces state by shallow-merging a new object (`set(s => ({ count: s.count + 1 }))`), so nested objects must be copied, unless you add its `immer` middleware; the real difference is ceremony — Redux adds actions, reducers and strict conventions, Zustand is plain functions",
+          "Обидва покладаються на незмінні оновлення: `set` у Zustand замінює стан, неглибоко зливаючи новий об'єкт (`set(s => ({ count: s.count + 1 }))`), тож вкладені об'єкти треба копіювати, якщо не додати middleware `immer`; справжня різниця — в обрядовості: Redux додає actions, редʼюсери й суворі правила, а Zustand — це звичайні функції",
+        ],
     ),
     question(
       "testing-zustand",
@@ -207,12 +217,13 @@ export const zustandQuiz: SlideDef = {
         ["Through `redux-mock-store`", "Через `redux-mock-store`"],
         ["They can only be tested through end-to-end tests", "Їх можна тестувати лише end-to-end тестами"],
         ["Let state leak between tests; it doesn't matter", "Дозволити стану переходити між тестами; це неважливо"],
-        [
+        ["Call actions and assert on `getState()`", "Викликати дії й перевіряти `getState()`"],
+      ],
+      "d",
+      [
           "Call actions directly with `useStore.getState().addItem(…)` and assert on `getState()`, reset the store before each test (for example `useStore.setState(initialState, true)`), and test components with Testing Library against the real store, mocking only the API",
           "Викликати дії напряму через `useStore.getState().addItem(…)` і перевіряти `getState()`, скидати store перед кожним тестом (наприклад, `useStore.setState(initialState, true)`), а компоненти тестувати через Testing Library зі справжнім store, мокаючи лише API",
         ],
-      ],
-      "d",
     ),
   ],
 };

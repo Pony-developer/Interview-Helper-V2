@@ -159,11 +159,12 @@ export const animationsModule: ModuleDef = {
         L("What does `animation-delay: -1s` do for a 2s animation?", "Що робить `animation-delay: -1s` для анімації на 2s?"),
         [
           L("Delays it by 1s", "Затримує на 1s"),
-          L("Starts it at once, from the middle", "Починає одразу, з середини"),
+          L("Starts it halfway", "Починає з середини"),
           L("It's an error", "Це помилка"),
           L("Plays it backwards", "Програє її назад"),
         ],
         "b",
+        L("Starts it at once, from the middle", "Починає одразу, з середини"),
       ),
       q(
         "vs",
@@ -193,10 +194,11 @@ export const animationsModule: ModuleDef = {
         [
           L("For slow computers", "Для слабких комп'ютерів"),
           L("For old browsers", "Для старих браузерів"),
-          L("For people who feel unwell because of movement", "Для людей, яким від руху зле"),
+          L("For motion sickness", "Для тих, кому від руху зле"),
           L("For saving battery", "Для економії заряду"),
         ],
         "c",
+        L("For people who feel unwell because of movement", "Для людей, яким від руху зле"),
       ),
       q(
         "steps",

@@ -197,12 +197,13 @@ console.log({}.isAdmin, {}.hacked, Object.keys(result));
         "pollution",
         L("Why is the key `__proto__` in foreign JSON dangerous?", "Чим небезпечний ключ `__proto__` у чужому JSON?"),
         [
-          L("A careless merge may change the prototype of all objects", "Необережне злиття може змінити прототип усіх об'єктів"),
+          L("It may change all objects", "Може змінити всі об'єкти"),
           L("`JSON.parse` throws an error on it", "`JSON.parse` кидає на ньому помилку"),
           L("It deletes the object", "Він видаляє об'єкт"),
           L("It slows the program down", "Він сповільнює програму"),
         ],
         "a",
+        L("A careless merge may change the prototype of all objects", "Необережне злиття може змінити прототип усіх об'єктів"),
       ),
       q(
         "tobe",
@@ -221,10 +222,11 @@ console.log({}.isAdmin, {}.hacked, Object.keys(result));
         [
           L("Asynchronous code can't be tested", "Асинхронний код не можна тестувати"),
           L("The tests run in the wrong order", "Тести виконуються не в тому порядку"),
-          L("`await` is missing, and the test ends before the check", "Бракує `await`, і тест завершується до перевірки"),
+          L("`await` is missing", "Бракує `await`"),
           L("`expect` doesn't work with promises", "`expect` не працює з промісами"),
         ],
         "c",
+        L("`await` is missing, and the test ends before the check", "Бракує `await`, і тест завершується до перевірки"),
       ),
       q(
         "polyfill",
@@ -243,10 +245,11 @@ console.log({}.isAdmin, {}.hacked, Object.keys(result));
         [
           L("Yes, in a `const`", "Так, у `const`"),
           L("Yes, in `localStorage`", "Так, у `localStorage`"),
-          L("No: all code sent to a browser is visible to the user", "Ні: увесь код, надісланий браузеру, видно користувачеві"),
+          L("No", "Ні"),
           L("Yes, if the code is minified", "Так, якщо код мініфіковано"),
         ],
         "c",
+        L("No: all code sent to a browser is visible to the user", "Ні: увесь код, надісланий браузеру, видно користувачеві"),
       ),
     ]),
   ],

@@ -56,7 +56,7 @@ describe("safeNextPath", () => {
     expect(safeNextPath("/uk/practice?skills=react")).toBe("/uk/practice?skills=react");
     expect(safeNextPath("/interview/abc#x")).toBe("/interview/abc#x");
   });
-  it.each(["https://evil.com", "//evil.com", "/\\evil.com", "\\\\evil.com", "evil.com", "/%0d%0aSet-Cookie:x", "javascript:alert(1)"])(
+  it.each(["https://evil.com", "//evil.com", "/\\evil.com", "/.//evil.com", "/x/..//evil.com", "/%2e//evil.com", "\\\\evil.com", "evil.com", "/%0d%0aSet-Cookie:x", "javascript:alert(1)"])(
     "rejects %s",
     (value) => {
       const out = safeNextPath(value, "/practice");

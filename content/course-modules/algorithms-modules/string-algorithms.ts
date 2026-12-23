@@ -97,75 +97,81 @@ export const stringAlgorithmsModule: ModuleDef = {
       q(
         "naive",
         L("What is the worst case of the naive substring search for a pattern of length m in a text of length n?", "Який найгірший випадок наївного пошуку підрядка довжини m у тексті довжини n?"),
-        [L("O(n + m)", "O(n + m)"), L("O(n · m): e.g. text \"aaaa…a\" and pattern \"aa…ab\"", "O(n · m): наприклад, текст «aaaa…a» і шаблон «aa…ab»"), L("O(log n)", "O(log n)"), L("O(n²) regardless of m", "O(n²) незалежно від m")],
+        [L("O(n + m)", "O(n + m)"), L("O(n · m)", "O(n · m)"), L("O(log n)", "O(log n)"), L("O(n²) regardless of m", "O(n²) незалежно від m")],
         "b",
+        L("O(n · m): e.g. text \"aaaa…a\" and pattern \"aa…ab\"", "O(n · m): наприклад, текст «aaaa…a» і шаблон «aa…ab»"),
       ),
       q(
         "kmp-idea",
         L("What lets KMP avoid re-checking characters of the text?", "Що дає KMP змогу не перевіряти символи тексту повторно?"),
         [
-          L(
-            "The prefix function: after a mismatch, it knows how long a prefix of the pattern is already matched (the longest border), so the text pointer never moves back",
-            "Префікс-функція: після розбіжності вона знає, яка довжина префікса шаблону вже збіглася (найдовша грань), тож вказівник на текст ніколи не повертається назад",
-          ),
+          L("The prefix function", "Префікс-функція"),
           L("Hashing every substring", "Хешування кожного підрядка"),
           L("Sorting the text", "Сортування тексту"),
           L("Searching from both ends", "Пошук з обох кінців"),
         ],
         "a",
+        L(
+            "The prefix function: after a mismatch, it knows how long a prefix of the pattern is already matched (the longest border), so the text pointer never moves back",
+            "Префікс-функція: після розбіжності вона знає, яка довжина префікса шаблону вже збіглася (найдовша грань), тож вказівник на текст ніколи не повертається назад",
+          ),
       ),
       q(
         "rabin",
         L("Why must Rabin–Karp compare the characters after the hashes match?", "Чому Рабін–Карп мусить порівняти символи після збігу хешів?"),
         [
           L("It doesn't need to", "Не мусить"),
-          L("Different strings can have the same hash (a collision); the check makes the answer exact", "Різні рядки можуть мати однаковий хеш (колізія); перевірка робить відповідь точною"),
+          L("Different strings can have the same hash", "Різні рядки можуть мати однаковий хеш"),
           L("To compute the next hash", "Щоб обчислити наступний хеш"),
           L("Because hashes are always different", "Бо хеші завжди різні"),
         ],
         "b",
+        L("Different strings can have the same hash (a collision); the check makes the answer exact", "Різні рядки можуть мати однаковий хеш (колізія); перевірка робить відповідь точною"),
       ),
       q(
         "rolling",
         L("How does a rolling hash move the window one character to the right in O(1)?", "Як ковзний хеш зсуває вікно на один символ праворуч за O(1)?"),
         [
-          L(
-            "Subtract the leaving character times base^(m−1), multiply by the base, add the new character, all modulo a prime",
-            "Відняти символ, що виходить, помножений на base^(m−1), помножити на основу, додати новий символ — усе за модулем простого числа",
-          ),
+          L("Subtract the old character, multiply, add the new one", "Відняти старий символ, помножити, додати новий"),
           L("Recompute the hash of the whole window", "Перерахувати хеш усього вікна"),
           L("XOR the two characters", "Виконати XOR двох символів"),
           L("Use `string.GetHashCode()` on the substring", "Викликати `string.GetHashCode()` для підрядка"),
         ],
         "a",
+        L(
+            "Subtract the leaving character times base^(m−1), multiply by the base, add the new character, all modulo a prime",
+            "Відняти символ, що виходить, помножений на base^(m−1), помножити на основу, додати новий символ — усе за модулем простого числа",
+          ),
       ),
       q(
         "dotnet-search",
         L("`text.IndexOf(\"abc\")` vs `text.IndexOf(\"abc\", StringComparison.Ordinal)`: what's the difference?", "`text.IndexOf(\"abc\")` і `text.IndexOf(\"abc\", StringComparison.Ordinal)`: яка різниця?"),
         [
           L("None", "Жодної"),
-          L(
-            "Without a comparison, string search is culture-sensitive (slower, results can vary by culture); Ordinal compares the char codes exactly and is what you want for technical text",
-            "Без порівняння пошук рядка залежить від культури (повільніше, результати можуть різнитися); Ordinal порівнює коди символів точно — саме те, що потрібно для технічного тексту",
-          ),
+          L("The first depends on the culture", "Перший залежить від культури"),
           L("Ordinal ignores case", "Ordinal ігнорує регістр"),
           L("The first throws an exception", "Перший кидає виняток"),
         ],
         "b",
+        L(
+            "Without a comparison, string search is culture-sensitive (slower, results can vary by culture); Ordinal compares the char codes exactly and is what you want for technical text",
+            "Без порівняння пошук рядка залежить від культури (повільніше, результати можуть різнитися); Ordinal порівнює коди символів точно — саме те, що потрібно для технічного тексту",
+          ),
       ),
       q(
         "anagram-window",
         L("\"Find all anagrams of p in s\": what's the efficient approach?", "«Знайти всі анаграми p у s»: який ефективний підхід?"),
         [
           L("Generate all permutations of p and search for each", "Згенерувати всі перестановки p і шукати кожну"),
-          L(
-            "A fixed sliding window of length |p| with an `int[26]` of letter counts, updated in O(1) per step and compared with p's counts",
-            "Фіксоване ковзне вікно довжини |p| з `int[26]` лічильників літер, що оновлюється за O(1) на крок і порівнюється з лічильниками p",
-          ),
+          L("A fixed window with letter counts", "Вікно сталої довжини з лічильниками літер"),
           L("Sort every substring", "Сортувати кожен підрядок"),
           L("KMP with p", "KMP з p"),
         ],
         "b",
+        L(
+            "A fixed sliding window of length |p| with an `int[26]` of letter counts, updated in O(1) per step and compared with p's counts",
+            "Фіксоване ковзне вікно довжини |p| з `int[26]` лічильників літер, що оновлюється за O(1) на крок і порівнюється з лічильниками p",
+          ),
       ),
     ]),
     csPractice({

@@ -112,7 +112,9 @@ export type Database = {
         };
         Insert: never;
         Update: never;
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: "course_progress_slide_id_fkey"; columns: ["slide_id"]; isOneToOne: false; referencedRelation: "course_slides"; referencedColumns: ["id"] },
+        ];
       };
       tasks: {
         Row: {

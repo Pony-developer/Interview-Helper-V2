@@ -146,42 +146,45 @@ export const backtrackingModule: ModuleDef = {
         ),
         [
           L("To free memory", "Щоб звільнити пам'ять"),
-          L(
-            "To undo the choice, so the next branch starts from the same state; all branches share one `current` list",
-            "Щоб скасувати вибір і наступна гілка починалася з того самого стану; усі гілки поділяють один список `current`",
-          ),
+          L("To undo the choice", "Щоб скасувати вибір"),
           L("It's optional", "Він необов'язковий"),
           L("To sort the result", "Щоб відсортувати результат"),
         ],
         "b",
+        L(
+            "To undo the choice, so the next branch starts from the same state; all branches share one `current` list",
+            "Щоб скасувати вибір і наступна гілка починалася з того самого стану; усі гілки поділяють один список `current`",
+          ),
       ),
       q(
         "copy",
         L("When you record a complete answer, why add `new List<int>(current)` and not `current`?", "Коли записуєте готову відповідь, чому додають `new List<int>(current)`, а не `current`?"),
         [
-          L(
-            "`current` keeps changing as the search continues; without a copy every stored answer is the same list, empty at the end",
-            "`current` змінюється й далі під час пошуку; без копії кожна збережена відповідь — той самий список, порожній наприкінці",
-          ),
+          L("`current` keeps changing as the search continues", "`current` змінюється й далі під час пошуку"),
           L("`List<int>` can't be stored in another list", "`List<int>` не можна зберегти в іншому списку"),
           L("A copy is faster", "Копія швидша"),
           L("There's no difference", "Різниці немає"),
         ],
         "a",
+        L(
+            "`current` keeps changing as the search continues; without a copy every stored answer is the same list, empty at the end",
+            "`current` змінюється й далі під час пошуку; без копії кожна збережена відповідь — той самий список, порожній наприкінці",
+          ),
       ),
       q(
         "pruning",
         L("What is pruning in backtracking?", "Що таке відсікання в переборі з поверненням?"),
         [
           L("Deleting the result list", "Видалення списку результатів"),
-          L(
-            "Stopping a branch as soon as it can't lead to a valid answer (the sum is already too big, the queen is attacked), so whole subtrees are never explored",
-            "Зупинка гілки, щойно стало ясно, що вона не приведе до коректної відповіді (сума вже завелика, ферзя атакують), тож цілі піддерева не досліджуються",
-          ),
+          L("Stopping a branch that can't succeed", "Зупинка гілки, що не може дати відповіді"),
           L("Sorting the input", "Сортування входу"),
           L("Using a hash set instead of a list", "Хеш-множина замість списку"),
         ],
         "b",
+        L(
+            "Stopping a branch as soon as it can't lead to a valid answer (the sum is already too big, the queen is attacked), so whole subtrees are never explored",
+            "Зупинка гілки, щойно стало ясно, що вона не приведе до коректної відповіді (сума вже завелика, ферзя атакують), тож цілі піддерева не досліджуються",
+          ),
       ),
       q(
         "duplicates",
@@ -190,29 +193,31 @@ export const backtrackingModule: ModuleDef = {
           "У вході є дублікати, `[1, 2, 2]`, а потрібні унікальні підмножини. Який звичайний трюк?",
         ),
         [
-          L(
-            "Sort the input, and at each level skip an element equal to the previous one at the same level (`i > start && a[i] == a[i - 1]`)",
-            "Відсортувати вхід і на кожному рівні пропускати елемент, рівний попередньому на тому самому рівні (`i > start && a[i] == a[i - 1]`)",
-          ),
+          L("Sort, then skip equal neighbours at one level", "Відсортувати й пропускати рівних сусідів на рівні"),
           L("Generate everything and hope there are no duplicates", "Згенерувати все й сподіватися, що дублікатів немає"),
           L("Use `Distinct()` on the input, which changes the answer", "Застосувати `Distinct()` до входу, що змінює відповідь"),
           L("It's impossible", "Це неможливо"),
         ],
         "a",
+        L(
+            "Sort the input, and at each level skip an element equal to the previous one at the same level (`i > start && a[i] == a[i - 1]`)",
+            "Відсортувати вхід і на кожному рівні пропускати елемент, рівний попередньому на тому самому рівні (`i > start && a[i] == a[i - 1]`)",
+          ),
       ),
       q(
         "queens-diag",
         L("In N-Queens, how do you check in O(1) whether a diagonal through (r, c) is taken?", "Як у задачі про ферзів за O(1) перевірити, чи зайнята діагональ через (r, c)?"),
         [
           L("Scan the whole board", "Переглянути всю дошку"),
-          L(
-            "All cells of one diagonal share `r + c`, all cells of the other share `r − c`; keep a boolean array for each",
-            "Усі клітинки однієї діагоналі мають однакове `r + c`, другої — однакове `r − c`; тримайте булевий масив для кожної",
-          ),
+          L("Its cells share `r + c` or `r − c`", "Її клітинки мають спільне `r + c` або `r − c`"),
           L("Use a `Dictionary<(int, int), bool>` of all cells", "Використати `Dictionary<(int, int), bool>` усіх клітинок"),
           L("Diagonals don't matter for queens", "Для ферзів діагоналі неважливі"),
         ],
         "b",
+        L(
+            "All cells of one diagonal share `r + c`, all cells of the other share `r − c`; keep a boolean array for each",
+            "Усі клітинки однієї діагоналі мають однакове `r + c`, другої — однакове `r − c`; тримайте булевий масив для кожної",
+          ),
       ),
     ]),
     csPractice({

@@ -225,10 +225,11 @@ Kyiv, Ukraine
         [
           L("`<strong>` is bolder", "`<strong>` жирніший"),
           L("None at all", "Нічим"),
-          L("`<strong>` says it's important, `<b>` only draws the eye", "`<strong>` каже, що це важливо, `<b>` лише привертає погляд"),
+          L("`<strong>` means importance", "`<strong>` означає важливість"),
           L("`<b>` is obsolete and doesn't work", "`<b>` застарів і не працює"),
         ],
         "c",
+        L("`<strong>` says it's important, `<b>` only draws the eye", "`<strong>` каже, що це важливо, `<b>` лише привертає погляд"),
       ),
       q(
         "3",
@@ -257,11 +258,12 @@ Kyiv, Ukraine
         L("What is `<cite>` for?", "Для чого `<cite>`?"),
         [
           L("The text of a quote", "Текст цитати"),
-          L("The title of a book, film or article", "Назва книжки, фільму чи статті"),
+          L("The title of a work", "Назва твору"),
           L("A link to the source", "Посилання на джерело"),
           L("The author's name", "Ім'я автора"),
         ],
         "b",
+        L("The title of a book, film or article", "Назва книжки, фільму чи статті"),
       ),
       q(
         "6",
@@ -292,9 +294,10 @@ Kyiv, Ukraine
           L("Turns the list into text", "Перетворить список на текст"),
           L("Shows the list inside the paragraph", "Покаже список усередині абзацу"),
           L("Doesn't show the list", "Не покаже списку"),
-          L("Closes `<p>` before `<ul>`: a paragraph can't hold a list", "Закриє `<p>` перед `<ul>`: абзац не може містити список"),
+          L("Closes `<p>` before `<ul>`", "Закриє `<p>` перед `<ul>`"),
         ],
         "d",
+        L("Closes `<p>` before `<ul>`: a paragraph can't hold a list", "Закриє `<p>` перед `<ul>`: абзац не може містити список"),
       ),
     ]),
   ],

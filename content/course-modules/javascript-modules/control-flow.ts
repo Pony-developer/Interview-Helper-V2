@@ -123,11 +123,12 @@ console.log(primesUpTo(1).length, primesUpTo(2).length, primesUpTo(1000).length)
         L("How do you stop `array.forEach(...)` halfway?", "Як зупинити `array.forEach(...)` на півдорозі?"),
         [
           L("With `break`", "Через `break`"),
-          L("You can't without throwing; use `for...of`, `some` or `find` instead", "Без викидання помилки ніяк; беріть `for...of`, `some` чи `find`"),
+          L("Only by throwing", "Лише помилкою"),
           L("With `return false`", "Через `return false`"),
           L("With `continue`", "Через `continue`"),
         ],
         "b",
+        L("You can't without throwing; use `for...of`, `some` or `find` instead", "Без викидання помилки ніяк; беріть `for...of`, `some` чи `find`"),
       ),
       q(
         "loop-var",

@@ -120,22 +120,24 @@ export const xmlJsonModule: ModuleDef = {
         ["`XElement e = new XElement(\"price\", 9.99m);` How do you read it back as a decimal safely?", "`XElement e = new XElement(\"price\", 9.99m);` Як безпечно прочитати це як decimal?"],
         [
           ["`decimal.Parse(e.Value)`", "`decimal.Parse(e.Value)`"],
-          ["`(decimal)e`: the explicit conversion uses XML (culture-invariant) formatting; `(decimal?)` returns null for a missing element", "`(decimal)e`: явне перетворення використовує формат XML (незалежний від культури); `(decimal?)` повертає null для відсутнього елемента"],
+          ["`(decimal)e`", "`(decimal)e`"],
           ["`e.ToString()`", "`e.ToString()`"],
           ["`Convert.ToDecimal(e.Name)`", "`Convert.ToDecimal(e.Name)`"],
         ],
         "b",
+        ["`(decimal)e`: the explicit conversion uses XML (culture-invariant) formatting; `(decimal?)` returns null for a missing element", "`(decimal)e`: явне перетворення використовує формат XML (незалежний від культури); `(decimal?)` повертає null для відсутнього елемента"],
       ),
       question(
         "functional-construction",
         ["What is \"functional construction\" in LINQ to XML?", "Що таке «функціональна побудова» в LINQ to XML?"],
         [
-          ["Building an XML tree in a single expression by nesting `new XElement(name, content...)` calls, often with LINQ queries inside", "Побудова XML-дерева одним виразом через вкладені виклики `new XElement(name, content...)`, часто з LINQ-запитами всередині"],
+          ["Nesting `new XElement(...)` calls", "Вкладання викликів `new XElement(...)`"],
           ["Using XSLT", "Використання XSLT"],
           ["Parsing XML with regular expressions", "Розбір XML регулярними виразами"],
           ["A way to write XML schemas", "Спосіб писати XML-схеми"],
         ],
         "a",
+        ["Building an XML tree in a single expression by nesting `new XElement(name, content...)` calls, often with LINQ queries inside", "Побудова XML-дерева одним виразом через вкладені виклики `new XElement(name, content...)`, часто з LINQ-запитами всередині"],
       ),
       question(
         "namespace",
@@ -143,10 +145,11 @@ export const xmlJsonModule: ModuleDef = {
         [
           ["The document is invalid", "Документ невалідний"],
           ["Element names are case-insensitive", "Назви елементів не чутливі до регістру"],
-          ["`item` is in the `urn:shop` namespace; you must ask for `ns + \"item\"` with `XNamespace ns = \"urn:shop\"`", "`item` належить простору імен `urn:shop`; треба шукати `ns + \"item\"` з `XNamespace ns = \"urn:shop\"`"],
+          ["`item` is in the `urn:shop` namespace", "`item` належить простору імен `urn:shop`"],
           ["Element() only searches attributes", "Element() шукає лише атрибути"],
         ],
         "c",
+        ["`item` is in the `urn:shop` namespace; you must ask for `ns + \"item\"` with `XNamespace ns = \"urn:shop\"`", "`item` належить простору імен `urn:shop`; треба шукати `ns + \"item\"` з `XNamespace ns = \"urn:shop\"`"],
       ),
       question(
         "xmlreader",
@@ -155,20 +158,22 @@ export const xmlJsonModule: ModuleDef = {
           ["For small configuration files", "Для невеликих конфігураційних файлів"],
           ["When you need to modify the document", "Коли документ треба змінювати"],
           ["Never, XmlReader is obsolete", "Ніколи, XmlReader застарів"],
-          ["For very large files: it reads forward-only with constant memory instead of building the whole tree", "Для дуже великих файлів: він читає лише вперед зі сталою пам'яттю, не будуючи все дерево"],
+          ["For very large files", "Для дуже великих файлів"],
         ],
         "d",
+        ["For very large files: it reads forward-only with constant memory instead of building the whole tree", "Для дуже великих файлів: він читає лише вперед зі сталою пам'яттю, не будуючи все дерево"],
       ),
       question(
         "json-case",
         ["By default, how does `JsonSerializer.Serialize` name the property `FirstName`?", "Як за замовчуванням `JsonSerializer.Serialize` називає властивість `FirstName`?"],
         [
-          ["`FirstName`: exactly as declared, unless you set `PropertyNamingPolicy = JsonNamingPolicy.CamelCase` (ASP.NET Core sets camelCase for you)", "`FirstName`: точно як оголошено, якщо не задати `PropertyNamingPolicy = JsonNamingPolicy.CamelCase` (ASP.NET Core ставить camelCase сам)"],
+          ["`FirstName`", "`FirstName`"],
           ["`firstName`", "`firstName`"],
           ["`first_name`", "`first_name`"],
           ["`FIRSTNAME`", "`FIRSTNAME`"],
         ],
         "a",
+        ["`FirstName`: exactly as declared, unless you set `PropertyNamingPolicy = JsonNamingPolicy.CamelCase` (ASP.NET Core sets camelCase for you)", "`FirstName`: точно як оголошено, якщо не задати `PropertyNamingPolicy = JsonNamingPolicy.CamelCase` (ASP.NET Core ставить camelCase сам)"],
       ),
       question(
         "json-attrs",
@@ -186,11 +191,12 @@ export const xmlJsonModule: ModuleDef = {
         ["You need to read and modify a JSON document whose shape you don't have a class for. Which API fits?", "Треба прочитати й змінити JSON-документ, для форми якого немає класу. Який API підходить?"],
         [
           ["`JsonDocument`, because it's mutable", "`JsonDocument`, бо він змінний"],
-          ["`JsonNode` (`JsonObject`/`JsonArray`, .NET 6): a mutable DOM", "`JsonNode` (`JsonObject`/`JsonArray`, .NET 6): змінний DOM"],
+          ["`JsonNode`", "`JsonNode`"],
           ["`Utf8JsonWriter` alone", "Лише `Utf8JsonWriter`"],
           ["`XDocument`", "`XDocument`"],
         ],
         "b",
+        ["`JsonNode` (`JsonObject`/`JsonArray`, .NET 6): a mutable DOM", "`JsonNode` (`JsonObject`/`JsonArray`, .NET 6): змінний DOM"],
       ),
       question(
         "jsondocument-dispose",
@@ -198,10 +204,11 @@ export const xmlJsonModule: ModuleDef = {
         [
           ["It holds a file handle", "Він тримає дескриптор файлу"],
           ["It starts a background thread", "Він запускає фоновий потік"],
-          ["It rents buffers from a shared array pool for its read-only representation; disposing returns them", "Він позичає буфери зі спільного пулу масивів для свого подання лише для читання; Dispose їх повертає"],
+          ["It rents buffers from a pool", "Він орендує буфери з пулу"],
           ["It doesn't need to be", "Не треба"],
         ],
         "c",
+        ["It rents buffers from a shared array pool for its read-only representation; disposing returns them", "Він позичає буфери зі спільного пулу масивів для свого подання лише для читання; Dispose їх повертає"],
       ),
     ]),
     practice("json-writer-practice", "A tiny JSON serializer", "Крихітний JSON-серіалізатор", {

@@ -60,11 +60,12 @@ ORDER BY m.month;
             uk: "`SELECT c.name, count(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.name`: що отримає клієнт без замовлень?",
           },
           options: [
-            { id: "a", text: { en: "1, because `count(*)` counts the row with NULLs; `count(o.id)` would give 0", uk: "1, бо `count(*)` рахує рядок із NULL; `count(o.id)` дав би 0" } },
+            { id: "a", text: { en: "1", uk: "1" } },
             { id: "b", text: { en: "0", uk: "0" } },
             { id: "c", text: { en: "The customer is not in the result", uk: "Клієнта немає в результаті" } },
           ],
           correct: ["a"],
+          note: { en: "1, because `count(*)` counts the row with NULLs; `count(o.id)` would give 0", uk: "1, бо `count(*)` рахує рядок із NULL; `count(o.id)` дав би 0" },
         },
         {
           id: "second-highest",
@@ -108,22 +109,24 @@ ORDER BY m.month;
             uk: "ORM завантажує 50 замовлень, а потім для кожного виконує окремий запит, щоб завантажити клієнта. Що це і як виправити?",
           },
           options: [
-            { id: "a", text: { en: "The N+1 problem; load with a join or one `WHERE id IN (…)` query (eager loading)", uk: "Проблема N+1; завантажувати через з'єднання або один запит `WHERE id IN (…)` (eager loading)" } },
+            { id: "a", text: { en: "The N+1 problem", uk: "Проблема N+1" } },
             { id: "b", text: { en: "A deadlock; add retries", uk: "Взаємоблокування; додати повтори" } },
             { id: "c", text: { en: "Normal behaviour with no cost", uk: "Нормальна поведінка без жодної ціни" } },
           ],
           correct: ["a"],
+          note: { en: "The N+1 problem; load with a join or one `WHERE id IN (…)` query (eager loading)", uk: "Проблема N+1; завантажувати через з'єднання або один запит `WHERE id IN (…)` (eager loading)" },
         },
         {
           id: "sql-injection",
           mode: "single",
           prompt: { en: "How do you safely put user input into a SQL query?", uk: "Як безпечно підставити введення користувача в SQL-запит?" },
           options: [
-            { id: "a", text: { en: "Parameterised queries (`WHERE email = $1`), never string concatenation", uk: "Параметризовані запити (`WHERE email = $1`), ніколи не склеювання рядків" } },
+            { id: "a", text: { en: "Parameterised queries", uk: "Параметризовані запити" } },
             { id: "b", text: { en: "Remove single quotes from the input", uk: "Прибрати з введення одинарні лапки" } },
             { id: "c", text: { en: "Wrap the whole query in a transaction", uk: "Обгорнути весь запит у транзакцію" } },
           ],
           correct: ["a"],
+          note: { en: "Parameterised queries (`WHERE email = $1`), never string concatenation", uk: "Параметризовані запити (`WHERE email = $1`), ніколи не склеювання рядків" },
         },
         {
           id: "isolation-report",
@@ -158,11 +161,12 @@ ORDER BY m.month;
             uk: "Яка вимога — найсильніший аргумент на користь MongoDB, а не PostgreSQL?",
           },
           options: [
-            { id: "a", text: { en: "Self-contained documents read as a whole, at a scale that needs built-in sharding", uk: "Самодостатні документи, які читають цілком, у масштабі, що потребує вбудованого шардингу" } },
+            { id: "a", text: { en: "Whole documents with built-in sharding", uk: "Цілі документи й вбудований шардинг" } },
             { id: "b", text: { en: "Many-to-many relationships with strict integrity", uk: "Зв'язки «багато-до-багатьох» зі суворою цілісністю" } },
             { id: "c", text: { en: "Ad-hoc financial reports across many entities", uk: "Довільні фінансові звіти по багатьох сутностях" } },
           ],
           correct: ["a"],
+          note: { en: "Self-contained documents read as a whole, at a scale that needs built-in sharding", uk: "Самодостатні документи, які читають цілком, у масштабі, що потребує вбудованого шардингу" },
         },
         {
           id: "delete-vs-soft",
@@ -172,11 +176,12 @@ ORDER BY m.month;
             uk: "Як за м'якого видалення (`deleted_at`) зберегти унікальність email лише серед активних користувачів?",
           },
           options: [
-            { id: "a", text: { en: "A partial unique index: `UNIQUE (email) WHERE deleted_at IS NULL`", uk: "Частковий унікальний індекс: `UNIQUE (email) WHERE deleted_at IS NULL`" } },
+            { id: "a", text: { en: "A partial unique index", uk: "Частковий унікальний індекс" } },
             { id: "b", text: { en: "A normal `UNIQUE (email)` constraint", uk: "Звичайне обмеження `UNIQUE (email)`" } },
             { id: "c", text: { en: "It is impossible", uk: "Це неможливо" } },
           ],
           correct: ["a"],
+          note: { en: "A partial unique index: `UNIQUE (email) WHERE deleted_at IS NULL`", uk: "Частковий унікальний індекс: `UNIQUE (email) WHERE deleted_at IS NULL`" },
         },
       ],
     },

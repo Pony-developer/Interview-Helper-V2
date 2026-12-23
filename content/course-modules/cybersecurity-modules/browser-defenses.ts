@@ -72,11 +72,12 @@ function audit(header) {
         ),
         [
           L("It runs, because 'unsafe-inline' allows it", "Виконається, бо 'unsafe-inline' це дозволяє"),
-          L("It is blocked: when a nonce or hash is present, 'unsafe-inline' is ignored", "Буде заблокований: коли є nonce чи хеш, 'unsafe-inline' ігнорується"),
+          L("It is blocked", "Буде заблокований"),
           L("The whole policy is ignored", "Уся політика ігнорується"),
           L("It runs only on HTTPS", "Виконається лише на HTTPS"),
         ],
         "b",
+        L("It is blocked: when a nonce or hash is present, 'unsafe-inline' is ignored", "Буде заблокований: коли є nonce чи хеш, 'unsafe-inline' ігнорується"),
       ),
       q(
         "report-only",
@@ -86,11 +87,12 @@ function audit(header) {
         ),
         [
           L("Enforce the strictest policy right away", "Одразу застосувати найсуворішу політику"),
-          L("Run it in report-only mode with a reporting endpoint, fix the violations, then enforce", "Запустити в режимі лише звітів із точкою звітування, виправити порушення, потім застосувати"),
+          L("Run it in report-only mode", "Запустити в режимі report-only"),
           L("Add 'unsafe-inline' and 'unsafe-eval' forever", "Назавжди додати 'unsafe-inline' і 'unsafe-eval'"),
           L("Disable CSP in Power Pages instead", "Натомість вимкнути CSP у Power Pages"),
         ],
         "b",
+        L("Run it in report-only mode with a reporting endpoint, fix the violations, then enforce", "Запустити в режимі лише звітів із точкою звітування, виправити порушення, потім застосувати"),
       ),
       q(
         "cors",
@@ -100,11 +102,12 @@ function audit(header) {
         ),
         [
           L("`Access-Control-Allow-Origin: *` without credentials", "`Access-Control-Allow-Origin: *` без облікових даних"),
-          L("Reflecting the request's Origin back together with `Access-Control-Allow-Credentials: true`", "Повернення Origin із запиту разом із `Access-Control-Allow-Credentials: true`"),
+          L("A reflected Origin with credentials allowed", "Відбитий Origin із дозволеними credentials"),
           L("No CORS headers at all", "Жодних заголовків CORS"),
           L("`Access-Control-Allow-Origin: https://portal.contoso.com`", "`Access-Control-Allow-Origin: https://portal.contoso.com`"),
         ],
         "b",
+        L("Reflecting the request's Origin back together with `Access-Control-Allow-Credentials: true`", "Повернення Origin із запиту разом із `Access-Control-Allow-Credentials: true`"),
       ),
       q(
         "cookie-flags",
@@ -117,11 +120,12 @@ function audit(header) {
         L("What does `Strict-Transport-Security` do?", "Що робить `Strict-Transport-Security`?"),
         [
           L("Encrypts cookies", "Шифрує cookie"),
-          L("Makes the browser use only HTTPS for the site for the given time", "Змушує браузер використовувати для сайту лише HTTPS упродовж заданого часу"),
+          L("Forces HTTPS for a time", "Вимагає HTTPS на певний час"),
           L("Blocks inline scripts", "Блокує inline-скрипти"),
           L("Prevents MIME sniffing", "Запобігає вгадуванню MIME-типу"),
         ],
         "b",
+        L("Makes the browser use only HTTPS for the site for the given time", "Змушує браузер використовувати для сайту лише HTTPS упродовж заданого часу"),
       ),
     ]),
   ],

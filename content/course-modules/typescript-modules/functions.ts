@@ -111,23 +111,25 @@ console.log(applyAll(42));
         "void-callback",
         L("`forEach` expects `(x: number) => void`. Can you pass `(x) => list.push(x)`, which returns a number?", "`forEach` очікує `(x: number) => void`. Чи можна передати `(x) => list.push(x)`, що повертає число?"),
         [
-          L("Yes: a `void` callback type means the result is ignored", "Так: тип колбека `void` означає, що результат ігнорують"),
+          L("Yes", "Так"),
           L("No: the callback must return `undefined`", "Ні: колбек має повертати `undefined`"),
           L("Only with `as void`", "Лише з `as void`"),
           L("Only if `strict` is off", "Лише якщо `strict` вимкнено"),
         ],
         "a",
+        L("Yes: a `void` callback type means the result is ignored", "Так: тип колбека `void` означає, що результат ігнорують"),
       ),
       q(
         "this-param",
         L("What does `function onClick(this: HTMLButtonElement, e: MouseEvent)` declare?", "Що оголошує `function onClick(this: HTMLButtonElement, e: MouseEvent)`?"),
         [
           L("A function with two parameters", "Функцію з двома параметрами"),
-          L("The type of `this` inside the function; callers pass only `e`", "Тип `this` усередині функції; викликач передає лише `e`"),
+          L("The type of `this` inside the function", "Тип `this` усередині функції"),
           L("A method of the class HTMLButtonElement", "Метод класу HTMLButtonElement"),
           L("A syntax error", "Синтаксичну помилку"),
         ],
         "b",
+        L("The type of `this` inside the function; callers pass only `e`", "Тип `this` усередині функції; викликач передає лише `e`"),
       ),
       q(
         "rest-type",

@@ -133,15 +133,16 @@ export const weightedGraphsModule: ModuleDef = {
         "dijkstra-negative",
         L("Why doesn't Dijkstra's algorithm work with negative edge weights?", "Чому алгоритм Дейкстри не працює з від'ємними вагами ребер?"),
         [
-          L(
-            "It finalises the closest unvisited vertex, assuming no later path can be shorter; a negative edge found later can make it shorter",
-            "Він фіксує найближчу невідвідану вершину, вважаючи, що жоден пізніший шлях не буде коротшим; від'ємне ребро, знайдене пізніше, може його скоротити",
-          ),
+          L("A finalised vertex could still get closer", "Завершена вершина ще могла б стати ближчою"),
           L("Negative numbers can't be stored in a heap", "Від'ємні числа не можна зберігати в купі"),
           L("It does work with them", "Він з ними працює"),
           L("It overflows", "Він переповнюється"),
         ],
         "a",
+        L(
+            "It finalises the closest unvisited vertex, assuming no later path can be shorter; a negative edge found later can make it shorter",
+            "Він фіксує найближчу невідвідану вершину, вважаючи, що жоден пізніший шлях не буде коротшим; від'ємне ребро, знайдене пізніше, може його скоротити",
+          ),
       ),
       q(
         "dijkstra-cost",
@@ -152,19 +153,21 @@ export const weightedGraphsModule: ModuleDef = {
       q(
         "which",
         L("Match the problem with the algorithm: shortest paths with negative edges, from one source.", "Знайдіть алгоритм: найкоротші шляхи з від'ємними ребрами від одного джерела."),
-        [L("BFS", "BFS"), L("Dijkstra", "Дейкстра"), L("Bellman–Ford, which also detects negative cycles", "Беллман–Форд, який ще й виявляє від'ємні цикли"), L("Kruskal", "Крускал")],
+        [L("BFS", "BFS"), L("Dijkstra", "Дейкстра"), L("Bellman–Ford", "Беллмана — Форда"), L("Kruskal", "Крускал")],
         "c",
+        L("Bellman–Ford, which also detects negative cycles", "Беллман–Форд, який ще й виявляє від'ємні цикли"),
       ),
       q(
         "floyd",
         L("When is Floyd–Warshall a good choice?", "Коли Флойд–Воршелл — добрий вибір?"),
         [
           L("For a million vertices", "Для мільйона вершин"),
-          L("For all-pairs shortest paths in a small graph (a few hundred vertices): O(V³) and three nested loops", "Для найкоротших шляхів між усіма парами в малому графі (кілька сотень вершин): O(V³) і три вкладені цикли"),
+          L("For all pairs in a small graph", "Для всіх пар у малому графі"),
           L("For minimum spanning trees", "Для мінімальних кістякових дерев"),
           L("Only for trees", "Лише для дерев"),
         ],
         "b",
+        L("For all-pairs shortest paths in a small graph (a few hundred vertices): O(V³) and three nested loops", "Для найкоротших шляхів між усіма парами в малому графі (кілька сотень вершин): O(V³) і три вкладені цикли"),
       ),
       q(
         "uf-ops",
@@ -172,10 +175,11 @@ export const weightedGraphsModule: ModuleDef = {
         [
           L("O(n)", "O(n)"),
           L("O(log n) exactly", "Рівно O(log n)"),
-          L("Amortized O(α(n)), the inverse Ackermann function: at most 4 or 5 for any realistic n, effectively constant", "Амортизовано O(α(n)), обернена функція Аккермана: щонайбільше 4–5 для будь-якого реального n, фактично константа"),
+          L("Amortized O(α(n)), the inverse Ackermann function", "Амортизовано O(α(n)), обернена функція Аккермана"),
           L("O(1) worst case for every single operation", "O(1) у найгіршому випадку для кожної окремої операції"),
         ],
         "c",
+        L("Amortized O(α(n)), the inverse Ackermann function: at most 4 or 5 for any realistic n, effectively constant", "Амортизовано O(α(n)), обернена функція Аккермана: щонайбільше 4–5 для будь-якого реального n, фактично константа"),
       ),
       q(
         "uf-use",
@@ -192,29 +196,31 @@ export const weightedGraphsModule: ModuleDef = {
         "kruskal",
         L("How does Kruskal's algorithm build a minimum spanning tree?", "Як алгоритм Крускала будує мінімальне кістякове дерево?"),
         [
-          L(
-            "Sort edges by weight; take each edge unless it connects two vertices already in the same component (checked with union-find); stop at V − 1 edges",
-            "Відсортувати ребра за вагою; брати кожне ребро, якщо воно не з'єднує дві вершини, вже в одній компоненті (перевірка через union-find); зупинитися на V − 1 ребрі",
-          ),
+          L("Take light edges that close no cycle", "Брати легкі ребра, що не замикають цикл"),
           L("Run BFS from every vertex", "Запустити BFS з кожної вершини"),
           L("Take the V − 1 heaviest edges", "Узяти V − 1 найважчих ребер"),
           L("Run Dijkstra and keep the parent edges", "Запустити Дейкстру й лишити батьківські ребра"),
         ],
         "a",
+        L(
+            "Sort edges by weight; take each edge unless it connects two vertices already in the same component (checked with union-find); stop at V − 1 edges",
+            "Відсортувати ребра за вагою; брати кожне ребро, якщо воно не з'єднує дві вершини, вже в одній компоненті (перевірка через union-find); зупинитися на V − 1 ребрі",
+          ),
       ),
       q(
         "spt-vs-mst",
         L("Is the tree of shortest paths from a source the same as a minimum spanning tree?", "Чи дерево найкоротших шляхів від джерела те саме, що мінімальне кістякове дерево?"),
         [
           L("Yes, always", "Так, завжди"),
-          L(
-            "No: the MST minimises the total weight of all edges; the shortest-path tree minimises each vertex's distance from the source. They often differ",
-            "Ні: MST мінімізує сумарну вагу всіх ребер; дерево найкоротших шляхів мінімізує відстань кожної вершини від джерела. Вони часто відрізняються",
-          ),
+          L("No", "Ні"),
           L("Only for directed graphs", "Лише для орієнтованих графів"),
           L("Only if all weights are equal, never otherwise", "Лише якщо всі ваги рівні й ніколи інакше"),
         ],
         "b",
+        L(
+            "No: the MST minimises the total weight of all edges; the shortest-path tree minimises each vertex's distance from the source. They often differ",
+            "Ні: MST мінімізує сумарну вагу всіх ребер; дерево найкоротших шляхів мінімізує відстань кожної вершини від джерела. Вони часто відрізняються",
+          ),
       ),
     ]),
     csPractice({

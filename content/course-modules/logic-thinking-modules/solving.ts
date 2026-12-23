@@ -170,13 +170,13 @@ console.log([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => measure(6, 9, g) !== -1).j
   quiz("solving-quiz", "Quiz: problem solving", [
     ["What are Pólya's four steps, in order?", "*Understand, plan, carry out, look back", "Plan, understand, carry out, test", "Understand, code, test, optimise"],
     ["You're stuck on a task. What is usually the most promising first move?", "Search for the solution on the internet", "*Solve a small example by hand and watch what you do", "Start coding and see where it leads"],
-    ["One of the conditions of a task hasn't been used in your solution. What does that suggest?", "*You may have missed something: conditions are rarely there by accident", "The condition is a decoy", "The solution is especially elegant"],
+    ["One of the conditions of a task hasn't been used in your solution. What does that suggest?", "*You may have missed something ¦ You may have missed something: conditions are rarely there by accident", "The condition is a decoy", "The solution is especially elegant"],
     ["Which plan reduces the risk most?", "First the easy parts, to make progress", "*First a thin version that goes through all parts", "First the database, then the API, then the interface"],
     ["Tasks: A (3 days), B (2, needs A), C (4), D (1, needs B and C). What is the shortest possible time with enough people?", "10", "*6", "5", "7"],
     ["To undo “open the file, lock it, write”, in which order do you clean up?", "Close, then unlock", "*Unlock, then close", "The order doesn't matter"],
     ["Which statement about abstraction is true?", "It hides details, so you never need to know them", "*It leaves out what doesn't matter for the question at hand", "The more general, the better"],
-    ["Why does a sorted copy of the input often help?", "It takes less memory", "*It puts things that belong together next to each other", "Sorted lists have no duplicates"],
+    ["Why does a sorted copy of the input often help?", "It takes less memory", "*Related things become neighbours ¦ It puts things that belong together next to each other", "Sorted lists have no duplicates"],
     ["21 matches, each player takes 1–3, the last match wins. Which numbers do you want to leave to your opponent?", "Odd numbers", "Multiples of 3", "*Multiples of 4"],
-    ["“Fix one, solve the rest” means…", "correct one bug at a time", "*choose a value for one part of the answer, solve the simpler remaining problem, and try all choices", "solve the hardest part and guess the others"],
+    ["“Fix one, solve the rest” means…", "correct one bug at a time", "*try each choice for one part and solve the rest ¦ choose a value for one part of the answer, solve the simpler remaining problem, and try all choices", "solve the hardest part and guess the others"],
   ]),
 ]);

@@ -138,9 +138,10 @@ volumes:
           L("Through `localhost`", "Через `localhost`"),
           L("Through the host's IP address", "Через IP-адресу хоста"),
           L("Only through published ports", "Лише через опубліковані порти"),
-          L("By the name `db`: Compose puts them on one network with DNS", "За іменем `db`: Compose об'єднує їх в одну мережу з DNS"),
+          L("By the name `db`", "За іменем `db`"),
         ],
         "d",
+        L("By the name `db`: Compose puts them on one network with DNS", "За іменем `db`: Compose об'єднує їх в одну мережу з DNS"),
       ),
       q(
         "depends",
@@ -159,10 +160,11 @@ volumes:
         [
           L("Prints more details", "Виводить більше подробиць"),
           L("Validates the file", "Перевіряє файл"),
-          L("Deletes named volumes, that is the data", "Видаляє іменовані томи, тобто дані"),
+          L("Deletes named volumes", "Видаляє іменовані томи"),
           L("Removes the images", "Видаляє образи"),
         ],
         "c",
+        L("Deletes named volumes, that is the data", "Видаляє іменовані томи, тобто дані"),
       ),
       q(
         "latest",
@@ -179,12 +181,13 @@ volumes:
         "digest",
         L("What makes a digest (`@sha256:…`) different from a tag?", "Чим дайджест (`@sha256:…`) відрізняється від тегу?"),
         [
-          L("It identifies exact content and can't be moved", "Він позначає точний вміст, і його не можна перемістити"),
+          L("It can't be moved", "Його не можна перемістити"),
           L("It is encrypted", "Він зашифрований"),
           L("It is shorter", "Він коротший"),
           L("It works only on Docker Hub", "Він працює лише на Docker Hub"),
         ],
         "a",
+        L("It identifies exact content and can't be moved", "Він позначає точний вміст, і його не можна перемістити"),
       ),
       q(
         "exec-format",

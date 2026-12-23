@@ -160,11 +160,12 @@ console.log(chunk([], 3), zip([], [1]));
         L("What does this print?\n\n```js\nconsole.log([1, 2].map((x) => { x * 2; }));\n```", "Що це надрукує?\n\n```js\nconsole.log([1, 2].map((x) => { x * 2; }));\n```"),
         [
           L("`[ 2, 4 ]`", "`[ 2, 4 ]`"),
-          L("`[ undefined, undefined ]`", "`[ undefined, undefined ]`"),
+          L("Two `undefined`", "Два `undefined`"),
           L("`[]`", "`[]`"),
           L("`[ 1, 2 ]`", "`[ 1, 2 ]`"),
         ],
         "b",
+        L("`[ undefined, undefined ]`", "`[ undefined, undefined ]`"),
       ),
       q(
         "every-empty",
@@ -216,10 +217,11 @@ console.log(chunk([], 3), zip([], [1]));
         [
           L("It returns `NaN`", "Поверне `NaN`"),
           L("It returns `0`", "Поверне `0`"),
-          L("A TypeError: an empty array with no initial value", "TypeError: порожній масив без початкового значення"),
+          L("A TypeError", "TypeError"),
           L("It returns `undefined`", "Поверне `undefined`"),
         ],
         "c",
+        L("A TypeError: an empty array with no initial value", "TypeError: порожній масив без початкового значення"),
       ),
     ]),
   ],

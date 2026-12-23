@@ -25,11 +25,12 @@ export const behavioralModule: ModuleDef = {
           ],
           [
             ["Singleton", "Singleton"],
-            ["Strategy: each way of calculating is a separate class behind `IDiscount`, and the caller gets the one it needs", "Strategy: кожен спосіб розрахунку — окремий клас за `IDiscount`, а код отримує потрібний"],
+            ["Strategy", "Strategy"],
             ["Facade", "Facade"],
             ["Prototype", "Prototype"],
           ],
           "b",
+          ["Strategy: each way of calculating is a separate class behind `IDiscount`, and the caller gets the one it needs", "Strategy: кожен спосіб розрахунку — окремий клас за `IDiscount`, а код отримує потрібний"],
         ),
         question(
           "observer",
@@ -37,24 +38,26 @@ export const behavioralModule: ModuleDef = {
           [
             ["`using` statements", "Інструкція `using`"],
             ["Properties", "Властивості"],
-            ["`event` and `+=` / `-=` subscriptions", "`event` і підписки `+=` / `-=`"],
+            ["`event` and `+=`", "`event` і `+=`"],
             ["Generics", "Узагальнення"],
           ],
           "c",
+          ["`event` and `+=` / `-=` subscriptions", "`event` і підписки `+=` / `-=`"],
         ),
         question(
           "observer-leak",
           ["What is the classic bug with Observer / events in .NET?", "Яка класична помилка з Observer / подіями в .NET?"],
           [
-            [
-              "Forgetting to unsubscribe: the publisher keeps a reference to the subscriber, so a short-lived subscriber is never garbage-collected (a memory leak) and keeps reacting",
-              "Забути відписатися: видавець тримає посилання на підписника, тож короткоживучий підписник ніколи не прибирається збирачем сміття (витік пам'яті) і далі реагує",
-            ],
+            ["Forgetting to unsubscribe", "Забути відписатися"],
             ["Events can have only one subscriber", "Подія може мати лише одного підписника"],
             ["Events are always asynchronous", "Події завжди асинхронні"],
             ["Subscribers can't receive parameters", "Підписники не можуть отримувати параметри"],
           ],
           "a",
+          [
+              "Forgetting to unsubscribe: the publisher keeps a reference to the subscriber, so a short-lived subscriber is never garbage-collected (a memory leak) and keeps reacting",
+              "Забути відписатися: видавець тримає посилання на підписника, тож короткоживучий підписник ніколи не прибирається збирачем сміття (витік пам'яті) і далі реагує",
+            ],
         ),
         question(
           "command",
@@ -74,26 +77,28 @@ export const behavioralModule: ModuleDef = {
             ["They are the same pattern", "Це той самий патерн"],
             ["Template Method works only with interfaces", "Template Method працює лише з інтерфейсами"],
             ["Strategy needs inheritance, Template Method doesn't", "Strategy потребує успадкування, а Template Method — ні"],
-            [
+            ["Template Method uses inheritance, Strategy composition", "Template Method — успадкування, Strategy — композиція"],
+          ],
+          "d",
+          [
               "Template Method fixes the order of steps in a base class and lets subclasses fill in some steps (inheritance); Strategy swaps the whole algorithm as a separate object (composition)",
               "Template Method фіксує порядок кроків у базовому класі й дає підкласам заповнити окремі кроки (успадкування); Strategy замінює весь алгоритм окремим об'єктом (композиція)",
             ],
-          ],
-          "d",
         ),
         question(
           "chain",
           ["Which is a real-world example of Chain of Responsibility?", "Що з цього — реальний приклад Chain of Responsibility?"],
           [
-            [
-              "ASP.NET Core middleware: each piece handles the request or passes it on with `next()`",
-              "Middleware в ASP.NET Core: кожна ланка обробляє запит або передає його далі через `next()`",
-            ],
+            ["ASP.NET Core middleware", "Middleware в ASP.NET Core"],
             ["A static `Math` class", "Статичний клас `Math`"],
             ["A `List<T>`", "`List<T>`"],
             ["A constructor with default parameters", "Конструктор зі значеннями за замовчуванням"],
           ],
           "a",
+          [
+              "ASP.NET Core middleware: each piece handles the request or passes it on with `next()`",
+              "Middleware в ASP.NET Core: кожна ланка обробляє запит або передає його далі через `next()`",
+            ],
         ),
       ],
     },
@@ -119,15 +124,16 @@ export const behavioralMoreModule: ModuleDef = {
           "state",
           ["How does State differ from Strategy, if both swap an object behind an interface?", "Чим State відрізняється від Strategy, якщо обидва підміняють об'єкт за інтерфейсом?"],
           [
-            [
-              "In State the states switch THEMSELVES (Paid decides that Ship leads to Shipped); in Strategy the client chooses the algorithm from outside and it usually doesn't change by itself",
-              "У State стани перемикаються САМІ (Paid вирішує, що Ship веде до Shipped); у Strategy алгоритм вибирає клієнт ззовні, і сам по собі він зазвичай не змінюється",
-            ],
+            ["In State the states switch THEMSELVES", "У State стани перемикаються САМІ"],
             ["State can't use interfaces", "State не може використовувати інтерфейси"],
             ["Strategy has to be a singleton", "Strategy мусить бути singleton"],
             ["There is no difference", "Різниці немає"],
           ],
           "a",
+          [
+              "In State the states switch THEMSELVES (Paid decides that Ship leads to Shipped); in Strategy the client chooses the algorithm from outside and it usually doesn't change by itself",
+              "У State стани перемикаються САМІ (Paid вирішує, що Ship веде до Shipped); у Strategy алгоритм вибирає клієнт ззовні, і сам по собі він зазвичай не змінюється",
+            ],
         ),
         question(
           "iterator",
@@ -145,14 +151,15 @@ export const behavioralMoreModule: ModuleDef = {
           ["What does Mediator change in how objects talk?", "Що Mediator змінює в тому, як спілкуються об'єкти?"],
           [
             ["Objects stop talking at all", "Об'єкти взагалі перестають спілкуватися"],
-            [
-              "Instead of everyone calling everyone (a web of links), objects talk only to one mediator, which forwards and coordinates, like a control tower for planes",
-              "Замість того щоб усі викликали всіх (павутиння зв'язків), об'єкти говорять лише з одним посередником, який пересилає й координує, як диспетчерська вежа для літаків",
-            ],
+            ["They talk only through one mediator", "Вони спілкуються лише через посередника"],
             ["Every object gets a copy of every other object", "Кожен об'єкт отримує копію кожного іншого"],
             ["Objects become immutable", "Об'єкти стають незмінними"],
           ],
           "b",
+          [
+              "Instead of everyone calling everyone (a web of links), objects talk only to one mediator, which forwards and coordinates, like a control tower for planes",
+              "Замість того щоб усі викликали всіх (павутиння зв'язків), об'єкти говорять лише з одним посередником, який пересилає й координує, як диспетчерська вежа для літаків",
+            ],
         ),
         question(
           "memento",
@@ -160,13 +167,14 @@ export const behavioralMoreModule: ModuleDef = {
           [
             ["To make sure there is one instance", "Щоб гарантувати один екземпляр"],
             ["To cache network responses", "Щоб кешувати відповіді мережі"],
-            [
-              "To save a snapshot of an object's state and restore it later (undo, \"cancel changes\" in a form) without exposing its private fields",
-              "Щоб зберегти знімок стану об'єкта й пізніше відновити його (скасування, «відмінити зміни» у формі), не відкриваючи його приватних полів",
-            ],
+            ["To save an object's state and restore it", "Щоб зберегти стан об'єкта й відновити його"],
             ["To send events", "Щоб надсилати події"],
           ],
           "c",
+          [
+              "To save a snapshot of an object's state and restore it later (undo, \"cancel changes\" in a form) without exposing its private fields",
+              "Щоб зберегти знімок стану об'єкта й пізніше відновити його (скасування, «відмінити зміни» у формі), не відкриваючи його приватних полів",
+            ],
         ),
         question(
           "visitor",
@@ -175,12 +183,13 @@ export const behavioralMoreModule: ModuleDef = {
             ["When new kinds of objects are added every week", "Коли нові види об'єктів додаються щотижня"],
             ["When you need one global object", "Коли потрібен один глобальний об'єкт"],
             ["When you need to wrap a slow service", "Коли треба обгорнути повільний сервіс"],
-            [
+            ["When you keep adding operations over stable types", "Коли до сталих типів постійно додаються операції"],
+          ],
+          "d",
+          [
               "When the set of object types is stable but you keep adding new operations over them (export, price calculation, validation) and don't want to edit every class each time",
               "Коли набір типів об'єктів стабільний, але над ними постійно додаються нові операції (експорт, підрахунок ціни, перевірка), і не хочеться щоразу правити кожен клас",
             ],
-          ],
-          "d",
         ),
       ],
     },

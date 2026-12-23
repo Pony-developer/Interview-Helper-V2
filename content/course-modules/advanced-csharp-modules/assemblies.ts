@@ -67,12 +67,13 @@ export const assembliesModule: ModuleDef = {
         "contents",
         ["What does a .NET assembly contain?", "Що містить збірка .NET?"],
         [
-          ["A manifest (name, version, references), type metadata, IL code, and optionally resources", "Маніфест (ім'я, версія, посилання), метадані типів, IL-код і, за потреби, ресурси"],
+          ["A manifest, type metadata and IL", "Маніфест, метадані типів та IL"],
           ["Only native machine code", "Лише нативний машинний код"],
           ["Only source code", "Лише вихідний код"],
           ["A copy of the .NET runtime", "Копію рантайму .NET"],
         ],
         "a",
+        ["A manifest (name, version, references), type metadata, IL code, and optionally resources", "Маніфест (ім'я, версія, посилання), метадані типів, IL-код і, за потреби, ресурси"],
       ),
       question(
         "versions",
@@ -90,22 +91,24 @@ export const assembliesModule: ModuleDef = {
         ["What does a strong name give an assembly?", "Що дає збірці строге ім'я?"],
         [
           ["Protection against reverse engineering", "Захист від реверс-інжинірингу"],
-          ["A unique identity (name + version + culture + public key token) and tamper detection; it is not a statement of trust about the publisher", "Унікальну ідентичність (ім'я + версія + культура + токен публічного ключа) і виявлення підробок; це не заява про довіру до видавця"],
+          ["A unique identity", "Унікальну ідентичність"],
           ["Faster loading", "Швидше завантаження"],
           ["Encryption of the IL", "Шифрування IL"],
         ],
         "b",
+        ["A unique identity (name + version + culture + public key token) and tamper detection; it is not a statement of trust about the publisher", "Унікальну ідентичність (ім'я + версія + культура + токен публічного ключа) і виявлення підробок; це не заява про довіру до видавця"],
       ),
       question(
         "satellite",
         ["The UI culture is `uk-UA`. Where does the ResourceManager look for a string?", "Культура UI — `uk-UA`. Де ResourceManager шукає рядок?"],
         [
           ["Only in the main assembly", "Лише в основній збірці"],
-          ["In uk-UA, then uk, then the neutral resources in the main assembly", "У uk-UA, потім uk, потім нейтральні ресурси в основній збірці"],
+          ["In uk-UA, uk, then neutral", "В uk-UA, uk, потім у нейтральних"],
           ["In en-US first", "Спершу в en-US"],
           ["In a random satellite", "У випадковій сателітній збірці"],
         ],
         "b",
+        ["In uk-UA, then uk, then the neutral resources in the main assembly", "У uk-UA, потім uk, потім нейтральні ресурси в основній збірці"],
       ),
       question(
         "alc",
@@ -113,10 +116,11 @@ export const assembliesModule: ModuleDef = {
         [
           ["Compiling C# at run time", "Компіляції C# під час виконання"],
           ["Signing assemblies", "Підписування збірок"],
-          ["Isolating groups of assemblies (e.g. plug-ins with their own dependency versions) and unloading them when collectible", "Ізоляції груп збірок (наприклад, плагінів з власними версіями залежностей) і їх вивантаження, коли контекст collectible"],
+          ["Isolating groups of assemblies", "Ізоляції груп збірок"],
           ["Loading assemblies from the GAC", "Завантаження збірок з GAC"],
         ],
         "c",
+        ["Isolating groups of assemblies (e.g. plug-ins with their own dependency versions) and unloading them when collectible", "Ізоляції груп збірок (наприклад, плагінів з власними версіями залежностей) і їх вивантаження, коли контекст collectible"],
       ),
       question(
         "loadfrom",
@@ -133,23 +137,25 @@ export const assembliesModule: ModuleDef = {
         "authenticode",
         ["What is Authenticode signing for?", "Для чого підписування Authenticode?"],
         [
-          ["Proving who published a file, using a certificate from a trusted authority, so Windows and users can trust it", "Довести, хто опублікував файл, за допомогою сертифіката від довіреного центру, щоб Windows і користувачі могли йому довіряти"],
+          ["Proving who published the file", "Щоб довести, хто видав файл"],
           ["Giving the assembly a unique identity for binding", "Надати збірці унікальну ідентичність для зв'язування"],
           ["Compressing the assembly", "Стиснути збірку"],
           ["Making the assembly cross-platform", "Зробити збірку кросплатформною"],
         ],
         "a",
+        ["Proving who published a file, using a certificate from a trusted authority, so Windows and users can trust it", "Довести, хто опублікував файл, за допомогою сертифіката від довіреного центру, щоб Windows і користувачі могли йому довіряти"],
       ),
       question(
         "single-file",
         ["What does `PublishSingleFile` do?", "Що робить `PublishSingleFile`?"],
         [
           ["Merges all source files into one", "Зливає всі файли з кодом в один"],
-          ["Bundles the app and its dependencies (and optionally the runtime) into one executable file", "Пакує застосунок і його залежності (і за бажанням рантайм) в один виконуваний файл"],
+          ["Bundles the app and its dependencies", "Пакує застосунок і його залежності"],
           ["Compiles to JavaScript", "Компілює в JavaScript"],
           ["Removes all resources", "Видаляє всі ресурси"],
         ],
         "b",
+        ["Bundles the app and its dependencies (and optionally the runtime) into one executable file", "Пакує застосунок і його залежності (і за бажанням рантайм) в один виконуваний файл"],
       ),
     ]),
     practice("resource-fallback-practice", "Culture fallback like a ResourceManager", "Відкат культур, як у ResourceManager", {

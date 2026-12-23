@@ -168,11 +168,12 @@ await run();
         L("What does `// @ts-check` at the top of a `.js` file do?", "Що робить `// @ts-check` на початку файлу `.js`?"),
         [
           L("Converts the file to TypeScript", "Перетворює файл на TypeScript"),
-          L("Type-checks that JavaScript file, using inference and JSDoc annotations", "Перевіряє типи в цьому JavaScript-файлі, використовуючи виведення та JSDoc-анотації"),
+          L("Type-checks that JavaScript file", "Перевіряє типи в цьому JS-файлі"),
           L("Runs the file's tests", "Запускає тести файлу"),
           L("Nothing unless the file is renamed", "Нічого, доки файл не перейменовано"),
         ],
         "b",
+        L("Type-checks that JavaScript file, using inference and JSDoc annotations", "Перевіряє типи в цьому JavaScript-файлі, використовуючи виведення та JSDoc-анотації"),
       ),
       q(
         "jsdoc",
@@ -190,33 +191,36 @@ await run();
         L("Why prefer `// @ts-expect-error` to `// @ts-ignore`?", "Чому `// @ts-expect-error` кращий за `// @ts-ignore`?"),
         [
           L("It hides more errors", "Він приховує більше помилок"),
-          L("It reports an error itself when the line below no longer has one, so stale suppressions get removed", "Він сам повідомляє про помилку, коли рядок нижче вже без помилки, тож застарілі приглушення прибирають"),
+          L("It complains once it isn't needed", "Він скаржиться, коли вже не потрібен"),
           L("It works in JavaScript files only", "Він працює лише у файлах JavaScript"),
           L("It's faster to compile", "Він швидше компілюється"),
         ],
         "b",
+        L("It reports an error itself when the line below no longer has one, so stale suppressions get removed", "Він сам повідомляє про помилку, коли рядок нижче вже без помилки, тож застарілі приглушення прибирають"),
       ),
       q(
         "vitest-types",
         L("Your Vitest suite is green, but `tsc --noEmit` fails. How is that possible?", "Набір тестів Vitest зелений, а `tsc --noEmit` падає. Як таке можливо?"),
         [
           L("It isn't: Vitest type-checks every file", "Неможливо: Vitest перевіряє типи кожного файлу"),
-          L("Vitest strips the types and runs the JavaScript without type checking, so CI needs both steps", "Vitest стирає типи й запускає JavaScript без перевірки типів, тож CI потрібні обидва кроки"),
+          L("Vitest strips types without checking them", "Vitest стирає типи, не перевіряючи їх"),
           L("`tsc` is checking a different TypeScript version", "`tsc` перевіряє іншу версію TypeScript"),
           L("Tests don't import the source files", "Тести не імпортують вихідні файли"),
         ],
         "b",
+        L("Vitest strips the types and runs the JavaScript without type checking, so CI needs both steps", "Vitest стирає типи й запускає JavaScript без перевірки типів, тож CI потрібні обидва кроки"),
       ),
       q(
         "typed-mock",
         L("What do you gain from `vi.fn<(id: string) => Promise<User>>()` over a bare `vi.fn()`?", "Що дає `vi.fn<(id: string) => Promise<User>>()` порівняно з простим `vi.fn()`?"),
         [
           L("The mock runs faster", "Мок працює швидше"),
-          L("`mockResolvedValue`, `mock.calls` and the places you pass the mock are checked against the real signature", "`mockResolvedValue`, `mock.calls` і місця, куди ви передаєте мок, перевіряються на відповідність справжній сигнатурі"),
+          L("The mock's signature is checked", "Перевірку сигнатури мока"),
           L("The mock is reset automatically", "Мок скидається автоматично"),
           L("Nothing", "Нічого"),
         ],
         "b",
+        L("`mockResolvedValue`, `mock.calls` and the places you pass the mock are checked against the real signature", "`mockResolvedValue`, `mock.calls` і місця, куди ви передаєте мок, перевіряються на відповідність справжній сигнатурі"),
       ),
       q(
         "type-test",

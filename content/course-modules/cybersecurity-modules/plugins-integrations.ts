@@ -93,11 +93,12 @@ function handle(request, { secret, now, seen }) {
         ),
         [
           L("The initiating user's", "Користувача, що ініціював дію"),
-          L("The SYSTEM user's: it bypasses the caller's security", "Користувача SYSTEM: він обходить безпеку викликача"),
+          L("The SYSTEM user's", "Користувача SYSTEM"),
           L("Nobody's: calls fail", "Нічиї: виклики падають"),
           L("The plug-in owner's", "Власника плагіна"),
         ],
         "b",
+        L("The SYSTEM user's: it bypasses the caller's security", "Користувача SYSTEM: він обходить безпеку викликача"),
       ),
       q(
         "custom-api",
@@ -108,10 +109,11 @@ function handle(request, { secret, now, seen }) {
         [
           L("Set IsPrivate to true", "Встановити IsPrivate у true"),
           L("Hide the ribbon button", "Сховати кнопку стрічки"),
-          L("Set ExecutePrivilegeName to a privilege only managers' roles have", "Задати ExecutePrivilegeName привілей, який є лише в ролях менеджерів"),
+          L("Set ExecutePrivilegeName", "Задати ExecutePrivilegeName"),
           L("Register it as a synchronous step", "Зареєструвати як синхронний крок"),
         ],
         "c",
+        L("Set ExecutePrivilegeName to a privilege only managers' roles have", "Задати ExecutePrivilegeName привілей, який є лише в ролях менеджерів"),
       ),
       q(
         "initiating",
@@ -129,12 +131,13 @@ function handle(request, { secret, now, seen }) {
           "Плагін завантажує логотип з URL, збереженого в стовпці `websiteurl` акаунта. Який ризик?",
         ),
         [
-          L("Server-side request forgery: users choose where the server sends requests", "Підробка запитів на боці сервера: користувачі обирають, куди сервер надсилає запити"),
+          L("Server-side request forgery", "Підробка запитів на боці сервера"),
           L("XSS in the form", "XSS на формі"),
           L("None: plug-ins can't make HTTP calls", "Жодного: плагіни не можуть робити HTTP-викликів"),
           L("Only a performance risk", "Лише ризик продуктивності"),
         ],
         "a",
+        L("Server-side request forgery: users choose where the server sends requests", "Підробка запитів на боці сервера: користувачі обирають, куди сервер надсилає запити"),
       ),
       q(
         "webhook-auth",

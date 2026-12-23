@@ -128,11 +128,12 @@ export const modernCssModule: ModuleDef = {
         L("When does the block work?\n\n```css\n@supports (display: grid) { … }\n```", "Коли спрацює блок?\n\n```css\n@supports (display: grid) { … }\n```"),
         [
           L("Always", "Завжди"),
-          L("If the browser understands `display: grid`", "Якщо браузер розуміє `display: grid`"),
+          L("If the browser knows grid", "Якщо браузер розуміє grid"),
           L("If JavaScript allows it", "Якщо дозволить JavaScript"),
           L("If the page has a grid", "Якщо на сторінці є grid"),
         ],
         "b",
+        L("If the browser understands `display: grid`", "Якщо браузер розуміє `display: grid`"),
       ),
       q(
         "scrollmargin",
@@ -149,12 +150,13 @@ export const modernCssModule: ModuleDef = {
         "startingstyle",
         L("What is `@starting-style` for?", "Для чого `@starting-style`?"),
         [
-          L("To animate an element as it appears from `display: none`", "Анімувати появу елемента з `display: none`"),
+          L("To animate an appearance", "Анімувати появу елемента"),
           L("To set the default theme", "Задати типову тему"),
           L("To load styles first", "Завантажити стилі першими"),
           L("To reset styles", "Скинути стилі"),
         ],
         "a",
+        L("To animate an element as it appears from `display: none`", "Анімувати появу елемента з `display: none`"),
       ),
     ]),
   ],

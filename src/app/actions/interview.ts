@@ -3,6 +3,8 @@
 import { z } from "zod";
 import { fetchJobPage, type JobPageResult } from "@/lib/jobs/fetch-job-page";
 import type { SelProgress, SelTask } from "@/lib/selection/select";
+import type { Tables } from "@/lib/supabase/database.types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 
 type ActionError = { ok: false; error: "unauthenticated" | "rate_limited" | "invalid" | "server" };
@@ -39,6 +41,10 @@ export type SelectionContext = {
   progress: SelProgress[];
 };
 
+type TaskWithSkills = Pick<Tables<"tasks">, "id" | "slug" | "kind" | "complexity" | "est_seconds"> & {
+  task_skills: { skill_id: string; weight: number }[];
+};
+
 const slugList = z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1).max(40);
 
 /** Loads the catalogue slice + the user's history needed to pick tasks. */
@@ -55,40 +61,51 @@ export async function getSelectionContext(skillSlugs: string[]): Promise<Selecti
   if (e1) return { ok: false, error: "server" };
 
   const skillIds = (skills ?? []).map((s) => s.id);
-  const { data: links, error: e2 } = skillIds.length
-    ? await supabase.from("task_skills").select("task_id").in("skill_id", skillIds)
-    : { data: [], error: null };
-  if (e2) return { ok: false, error: "server" };
-  const taskIds = [...new Set((links ?? []).map((l) => l.task_id))];
-
-  const [tasksRes, allLinksRes, progressRes] = taskIds.length
-    ? await Promise.all([
-        supabase.from("tasks").select("id, slug, kind, complexity, est_seconds").in("id", taskIds).eq("published", true),
-        supabase.from("task_skills").select("task_id, skill_id, weight").in("task_id", taskIds),
-        supabase.from("user_task_progress").select("task_id, status, attempts, last_score, last_attempt_at").in("task_id", taskIds),
-      ])
-    : [{ data: [], error: null }, { data: [], error: null }, { data: [], error: null }];
-  if (tasksRes.error || allLinksRes.error || progressRes.error) return { ok: false, error: "server" };
-
-  const linksByTask = new Map<string, { skillId: string; weight: number }[]>();
-  for (const l of allLinksRes.data ?? []) {
-    const list = linksByTask.get(l.task_id) ?? [];
-    list.push({ skillId: l.skill_id, weight: l.weight });
-    linksByTask.set(l.task_id, list);
+  // One popular skill links well over 1000 tasks, so this pages, and filters by skill rather than by task id.
+  let tasks: TaskWithSkills[] = [];
+  let progress: Pick<Tables<"user_task_progress">, "task_id" | "status" | "attempts" | "last_score" | "last_attempt_at">[] = [];
+  if (skillIds.length) {
+    try {
+      const [taskRows, progressRows] = await Promise.all([
+        fetchAll((from, to) =>
+          supabase
+            .from("tasks")
+            .select("id, slug, kind, complexity, est_seconds, task_skills(skill_id, weight), matched:task_skills!inner(skill_id)")
+            .in("matched.skill_id", skillIds)
+            .eq("published", true)
+            .order("id")
+            .range(from, to),
+        ),
+        // RLS: only the user's own rows.
+        fetchAll((from, to) =>
+          supabase
+            .from("user_task_progress")
+            .select("task_id, status, attempts, last_score, last_attempt_at")
+            .order("task_id")
+            .range(from, to),
+        ),
+      ]);
+      tasks = taskRows as unknown as TaskWithSkills[];
+      const taskIds = new Set(tasks.map((t) => t.id));
+      progress = progressRows.filter((p) => taskIds.has(p.task_id));
+    } catch (e) {
+      console.error("getSelectionContext failed", e);
+      return { ok: false, error: "server" };
+    }
   }
 
   return {
     ok: true,
     skills: (skills ?? []).map((s) => ({ id: s.id, slug: s.slug, name: s.name, codeable: s.codeable, hasContent: s.has_content })),
-    tasks: (tasksRes.data ?? []).map((t) => ({
+    tasks: tasks.map((t) => ({
       id: t.id,
       slug: t.slug,
       kind: t.kind,
       complexity: t.complexity,
       estSeconds: t.est_seconds,
-      skills: linksByTask.get(t.id) ?? [],
+      skills: t.task_skills.map((l) => ({ skillId: l.skill_id, weight: l.weight })),
     })),
-    progress: (progressRes.data ?? []).map((p) => ({
+    progress: progress.map((p) => ({
       taskId: p.task_id,
       status: p.status,
       attempts: p.attempts,

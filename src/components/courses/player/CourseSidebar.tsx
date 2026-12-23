@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { CourseOutline, SlideProgress } from "@/lib/data/course-player";
-import { CertificateMeter, type CertificateState } from "./CertificateMeter";
+import { canClaim, CertificateMeter, type CertificateState } from "./CertificateMeter";
 import { KindIcon } from "./kind-icon";
 
 type Props = {
@@ -138,7 +138,7 @@ export function CourseSidebar({ outline, progress, certificate }: Props) {
       </button>
       <h2 className="mt-4 font-display text-2xl font-extrabold leading-tight text-forest-700">{mod.title}</h2>
       <ProgressBar done={moduleDone} total={mod.slides.length} label={t("progress", { done: moduleDone, total: mod.slides.length })} />
-      {certificate?.certificateId ? <CertificateMeter state={certificate} /> : null}
+      {certificate && (certificate.certificateId || canClaim(certificate)) ? <CertificateMeter state={certificate} /> : null}
 
       <ol className="relative mt-8">
         {mod.slides.map((s, i) => {

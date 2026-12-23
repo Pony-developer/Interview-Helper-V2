@@ -561,8 +561,8 @@ export default defineTasks([
     ],
     "a",
     [
-      "Undo has to remember where it came from so that Redo can get back. Moving the present onto `future` keeps the step reversible, and taking the last `past` entry restores the earlier state. The opposite assignment in option B is exactly what Redo does, which is why mixing the two stacks breaks history.",
-      "Скасування має пам'ятати, звідки прийшло, щоб повтор міг повернути назад. Перенесення поточного значення у `future` робить крок оборотним, а взяття останнього елемента `past` відновлює попередній стан. Протилежне призначення у варіанті B саме те, що робить повтор, тому змішування двох стеків ламає історію.",
+      "Undo has to remember where it came from so that Redo can get back. Moving the present onto `future` keeps the step reversible, and taking the last `past` entry restores the earlier state. The opposite move, pushing the present onto `past`, is exactly what Redo does, which is why mixing the two stacks breaks history.",
+      "Скасування має пам'ятати, звідки прийшло, щоб повтор міг повернути назад. Перенесення поточного значення у `future` робить крок оборотним, а взяття останнього елемента `past` відновлює попередній стан. Протилежна дія, коли поточне значення кладуть у `past`, саме те, що робить повтор, тому змішування двох стеків ламає історію.",
     ],
   ),
 

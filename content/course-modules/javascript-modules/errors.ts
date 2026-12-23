@@ -161,10 +161,11 @@ try {
         [
           L("Yes, but only in strict mode", "Так, але лише у строгому режимі"),
           L("No: timers can't throw", "Ні: таймери не можуть кидати помилки"),
-          L("No: the callback runs after the `try` block has finished", "Ні: колбек виконається вже після завершення блоку `try`"),
+          L("No: it runs after `try`", "Ні: він спрацює після `try`"),
           L("Yes, it prints `caught`", "Так, надрукує `caught`"),
         ],
         "c",
+        L("No: the callback runs after the `try` block has finished", "Ні: колбек виконається вже після завершення блоку `try`"),
       ),
       q(
         "error-type",
@@ -194,21 +195,23 @@ try {
         [
           L("To set the error's name", "Щоб задати ім'я помилки"),
           L("To stop the program", "Щоб зупинити програму"),
-          L("To keep the original error when you throw a new one", "Щоб зберегти вихідну помилку, коли кидаєте нову"),
+          L("To keep the first error", "Щоб не втратити першу"),
           L("To hide the stack", "Щоб приховати стек"),
         ],
         "c",
+        L("To keep the original error when you throw a new one", "Щоб зберегти вихідну помилку, коли кидаєте нову"),
       ),
       q(
         "rethrow",
         L("Why check the error type in `catch` and throw unknown errors again?", "Навіщо в `catch` перевіряти тип помилки й кидати невідомі далі?"),
         [
           L("It is faster", "Так швидше"),
-          L("So that real bugs aren't silently hidden", "Щоб справжні баги не ховалися мовчки"),
+          L("To keep bugs visible", "Щоб баги не ховалися"),
           L("`catch` requires it", "Цього вимагає `catch`"),
           L("To get a longer stack", "Щоб отримати довший стек"),
         ],
         "b",
+        L("So that real bugs aren't silently hidden", "Щоб справжні баги не ховалися мовчки"),
       ),
     ]),
   ],

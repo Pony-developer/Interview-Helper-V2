@@ -168,9 +168,10 @@ export const htmlFormsAdvancedModule: ModuleDef = {
           L("The largest one", "Найбільшу"),
           L("The last one", "Останню"),
           L("None", "Жодної"),
-          L("The first submit button in the code", "Першу кнопку надсилання в коді"),
+          L("The first submit", "Першу submit"),
         ],
         "d",
+        L("The first submit button in the code", "Першу кнопку надсилання в коді"),
       ),
       q(
         "3",

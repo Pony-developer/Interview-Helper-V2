@@ -247,20 +247,20 @@ PATCH new_events(${SUMMIT})
     }),
     quiz("events-quiz", L("Custom tables check", "Перевірка: власні таблиці"), [
       q("why-table", L("Why is a registration its own table and not a lookup to the event on the contact?", "Чому реєстрація — окрема таблиця, а не lookup на подію в контакті?"), [
-        L("A contact may attend many events, and a registration has data of its own (status)", "Контакт може відвідати багато подій, а реєстрація має власні дані (статус)"),
+        L("A registration has data of its own", "Реєстрація має власні дані"),
         L("Lookups can't point at custom tables", "Lookup не може посилатися на власні таблиці"),
         L("It's faster", "Так швидше"),
-      ], "a"),
+      ], "a", L("A contact may attend many events, and a registration has data of its own (status)", "Контакт може відвідати багато подій, а реєстрація має власні дані (статус)")),
       q("nn", L("What is this pattern called: two 1:N relationships through a table of its own?", "Як називається цей патерн: два зв'язки 1:N через окрему таблицю?"), [
-        L("A manual (custom) N:N relationship, with an intersect table you control", "Ручний (власний) зв'язок N:N із проміжною таблицею, якою ви керуєте"),
+        L("A manual N:N", "Ручний N:N"),
         L("A self-join", "Self-join"),
         L("A rollup", "Rollup"),
-      ], "a"),
+      ], "a", L("A manual (custom) N:N relationship, with an intersect table you control", "Ручний (власний) зв'язок N:N із проміжною таблицею, якою ви керуєте")),
       q("nn-native", L("When is the platform's native N:N relationship enough?", "Коли досить вбудованого зв'язку N:N платформи?"), [
-        L("When the link carries no data of its own, such as *contacts interested in products*", "Коли зв'язок не має власних даних, як-от *контакти, зацікавлені в продуктах*"),
+        L("When the link has no data of its own", "Коли зв'язок не має власних даних"),
         L("Never", "Ніколи"),
         L("When there are fewer than 100 records", "Коли записів менше 100"),
-      ], "a"),
+      ], "a", L("When the link carries no data of its own, such as contacts interested in products", "Коли зв'язок не має власних даних, як-от «контакти, зацікавлені в продуктах»")),
       q("capacity", L("Two people take the last seat at the same moment. What can happen with the plug-in from this project?", "Двоє займають останнє місце одночасно. Що може статися з плагіном із цього проєкту?"), [
         L("Nothing: plug-ins never run at the same time", "Нічого: плагіни ніколи не виконуються одночасно"),
         L("Both may count the same number and both get in", "Обидва можуть порахувати те саме число й обидва пройдуть"),

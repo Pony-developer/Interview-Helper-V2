@@ -45,7 +45,7 @@ function localizeQuestions(quiz: RawQuiz | null, locale: string): QuizQuestion[]
 function localCourse(courseSlug: string) {
   const meta = catalog.find((c) => c.slug === courseSlug);
   if (!meta) return null;
-  const loaded = loadCourseModules().courses.find((c) => c.course === courseSlug);
+  const loaded = loadCourseModules(courseSlug).courses[0];
   return { meta, modules: loaded?.modules ?? [] };
 }
 
@@ -189,11 +189,12 @@ export const getCourseProgress = cache(async (outline: CourseOutline): Promise<C
     const { data: claims } = await supabase.auth.getClaims();
     if (!claims?.claims?.sub) return { signedIn: false, bySlide: {}, certificateId: null };
 
-    const ids = outline.modules.flatMap((m) => m.slides.map((s) => s.id));
     const [progress, certificate] = await Promise.all([
-      ids.length
-        ? supabase.from("course_progress").select("slide_id, score, completed, attempts, last_code").in("slide_id", ids)
-        : Promise.resolve({ data: [], error: null }),
+      // By course, not by slide ids: the ids of a big course don't fit in the request URL.
+      supabase
+        .from("course_progress")
+        .select("slide_id, score, completed, attempts, last_code, course_slides!inner(course_id)")
+        .eq("course_slides.course_id", outline.id),
       supabase.from("course_certificates").select("id").eq("course_id", outline.id).maybeSingle(),
     ]);
     if (progress.error) throw progress.error;

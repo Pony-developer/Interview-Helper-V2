@@ -2,6 +2,7 @@ import "server-only";
 
 import type { AdminCourseStructure, CourseFormState, Loc, QuestionForm, SlideFormState, SlideKind, Source } from "@/lib/admin/course-forms";
 import type { Json } from "@/lib/supabase/database.types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 
 /** Course admin reads. Callers must run `requireAdmin()` first; RLS and the admin RPCs enforce it again. */
@@ -25,19 +26,19 @@ export async function listAdminCourses(): Promise<AdminCourseRow[]> {
   const supabase = await createClient();
   const [courses, modules, slides] = await Promise.all([
     supabase.from("courses").select("id, slug, title, published, source, updated_at").order("sort_order"),
-    supabase.from("course_modules").select("course_id"),
-    supabase.from("course_slides").select("course_id"),
+    fetchAll((from, to) => supabase.from("course_modules").select("course_id").order("id").range(from, to)),
+    fetchAll((from, to) => supabase.from("course_slides").select("course_id").order("id").range(from, to)),
   ]);
   if (courses.error) throw courses.error;
-  const count = (rows: { course_id: string }[] | null, id: string) => (rows ?? []).filter((r) => r.course_id === id).length;
+  const count = (rows: { course_id: string }[], id: string) => rows.filter((r) => r.course_id === id).length;
   return courses.data.map((c) => ({
     slug: c.slug,
     title: toLoc(c.title).en || c.slug,
     published: c.published,
     source: c.source,
     updatedAt: c.updated_at,
-    modules: count(modules.data, c.id),
-    slides: count(slides.data, c.id),
+    modules: count(modules, c.id),
+    slides: count(slides, c.id),
   }));
 }
 

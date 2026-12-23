@@ -70,11 +70,12 @@ server {
         L("A company left a storage bucket open to the whole internet. Who is responsible?", "Компанія залишила бакет відкритим для всього інтернету. Хто відповідає?"),
         [
           L("The cloud provider", "Хмарний провайдер"),
-          L("The company: configuring access is the customer's part", "Компанія: налаштування доступу — частина клієнта"),
+          L("The company", "Компанія"),
           L("Nobody", "Ніхто"),
           L("The browser's vendor", "Виробник браузера"),
         ],
         "b",
+        L("The company: configuring access is the customer's part", "Компанія: налаштування доступу — частина клієнта"),
       ),
       q(
         "az",
@@ -83,20 +84,22 @@ server {
           L("It's cheaper", "Це дешевше"),
           L("It's required by law", "Цього вимагає закон"),
           L("For users on other continents", "Для користувачів з інших континентів"),
-          L("The failure of one data centre won't stop the service", "Відмова одного дата-центру не зупинить сервіс"),
+          L("To survive a data centre failure", "Щоб пережити збій дата-центру"),
         ],
         "d",
+        L("The failure of one data centre won't stop the service", "Відмова одного дата-центру не зупинить сервіс"),
       ),
       q(
         "subnet",
         L("Where should a production database be placed?", "Де має бути продакшн-база?"),
         [
-          L("In a private subnet, accepting connections only from the application", "У приватній підмережі, приймаючи з'єднання лише від застосунку"),
+          L("In a private subnet", "У приватній підмережі"),
           L("In a public subnet with a strong password", "У публічній підмережі з надійним паролем"),
           L("On the same machine as the balancer", "На одній машині з балансувальником"),
           L("In a public subnet on a non-standard port", "У публічній підмережі на нестандартному порту"),
         ],
         "a",
+        L("In a private subnet, accepting connections only from the application", "У приватній підмережі, приймаючи з'єднання лише від застосунку"),
       ),
       q(
         "roles",
@@ -104,10 +107,11 @@ server {
         [
           L("Put an access key into the code", "Покласти ключ доступу в код"),
           L("Put an access key into the image", "Покласти ключ доступу в образ"),
-          L("Attach a role with the minimum rights to the VM", "Приєднати до VM роль із мінімальними правами"),
+          L("Attach a role to the VM", "Прикріпити роль до VM"),
           L("Make the bucket public", "Зробити бакет публічним"),
         ],
         "c",
+        L("Attach a role with the minimum rights to the VM", "Приєднати до VM роль із мінімальними правами"),
       ),
       q(
         "l4-l7",
@@ -264,12 +268,13 @@ ORDER BY service;
         "p99",
         L("What does p99 = 2 s mean?", "Що означає p99 = 2 с?"),
         [
-          L("99 % of requests take 2 seconds or less", "99 % запитів тривають 2 секунди або менше"),
+          L("99 % of requests fit in 2 seconds", "99 % запитів укладаються у 2 секунди"),
           L("The average is 2 seconds", "Середнє — 2 секунди"),
           L("99 requests took 2 seconds", "99 запитів тривали 2 секунди"),
           L("1 % of requests fail", "1 % запитів невдалі"),
         ],
         "a",
+        L("99 % of requests take 2 seconds or less", "99 % запитів тривають 2 секунди або менше"),
       ),
       q(
         "counter",
@@ -293,11 +298,12 @@ ORDER BY service;
         L("How are an SLO and an SLA related?", "Як пов'язані SLO та SLA?"),
         [
           L("They are synonyms", "Це синоніми"),
-          L("The SLO is an internal goal, stricter than the promise to the client (SLA)", "SLO — внутрішня ціль, суворіша за обіцянку клієнту (SLA)"),
+          L("The SLO is internal and stricter", "SLO внутрішній і суворіший"),
           L("The SLA is measured by Prometheus, the SLO isn't", "SLA вимірює Prometheus, а SLO — ні"),
           L("The SLA is always stricter", "SLA завжди суворіший"),
         ],
         "b",
+        L("The SLO is an internal goal, stricter than the promise to the client (SLA)", "SLO — внутрішня ціль, суворіша за обіцянку клієнту (SLA)"),
       ),
       q(
         "budget",

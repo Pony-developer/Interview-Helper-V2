@@ -134,10 +134,11 @@ a { color: var(--link); }
         [
           L("They're faster to write", "Їх швидше писати"),
           L("They need a build step", "Потребують збирання"),
-          L("They work in the browser and can change on the fly", "Працюють у браузері й можуть змінюватися на льоту"),
+          L("They live in the browser", "Працюють у браузері"),
           L("They can't hold colors", "Не можуть містити кольори"),
         ],
         "c",
+        L("They work in the browser and can change on the fly", "Працюють у браузері й можуть змінюватися на льоту"),
       ),
       q(
         "unit",
@@ -200,10 +201,11 @@ a { color: var(--link); }
         [
           L("All your colors", "Усі ваші кольори"),
           L("Only images", "Лише зображення"),
-          L("Scrollbars, form fields and default colors", "Смуги прокрутки, поля форм і типові кольори"),
+          L("Scrollbars and form fields", "Прокрутку й поля форм"),
           L("Nothing without JavaScript", "Нічого без JavaScript"),
         ],
         "c",
+        L("Scrollbars, form fields and default colors", "Смуги прокрутки, поля форм і типові кольори"),
       ),
     ]),
   ],

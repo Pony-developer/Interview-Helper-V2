@@ -78,8 +78,8 @@ export default defineTasks([
     ],
     "c",
     [
-      "Each item is either in or out of a subset, so there are 2ⁿ subsets: 2²⁰ = 1,048,576. Permutations would be n! (option D), which is astronomically larger.",
-      "Кожен елемент або входить до підмножини, або ні, тож підмножин 2ⁿ: 2²⁰ = 1 048 576. Перестановок було б n! (варіант D), що астрономічно більше.",
+      "Each item is either in or out of a subset, so there are 2ⁿ subsets: 2²⁰ = 1,048,576. Permutations would be n! (20! here), which is astronomically larger.",
+      "Кожен елемент або входить до підмножини, або ні, тож підмножин 2ⁿ: 2²⁰ = 1 048 576. Перестановок було б n! (тут 20!), що астрономічно більше.",
     ],
   ),
   quiz(

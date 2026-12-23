@@ -12,14 +12,15 @@ export const top2027HttpQuiz: SlideDef = {
       ["Which order best describes what happens after you type a URL and press Enter?", "Який порядок найкраще описує, що відбувається після введення URL і натискання Enter?"],
       [
         ["The browser paints the page, then asks DNS for the IP address", "Браузер малює сторінку, а потім питає в DNS IP-адресу"],
-        [
-          "Check the caches → resolve the domain with DNS → open a connection (TCP or QUIC) and do the TLS handshake → send the HTTP request → get the response → parse HTML into the DOM and CSS into the CSSOM, load subresources → layout, paint and composite",
-          "Перевірити кеші → знайти IP домену через DNS → відкрити з'єднання (TCP чи QUIC) і виконати TLS-рукостискання → надіслати HTTP-запит → отримати відповідь → розібрати HTML у DOM, а CSS у CSSOM, завантажити підресурси → layout, paint і composite",
-        ],
+        ["DNS lookup, connection and TLS, request, response, rendering", "Пошук DNS, з'єднання й TLS, запит, відповідь, рендеринг"],
         ["The server sends a ready-made screenshot of the page", "Сервер надсилає готовий знімок сторінки"],
         ["The browser downloads every file of the site, then shows the home page", "Браузер завантажує всі файли сайту, а потім показує головну сторінку"],
       ],
       "b",
+      [
+          "Check the caches → resolve the domain with DNS → open a connection (TCP or QUIC) and do the TLS handshake → send the HTTP request → get the response → parse HTML into the DOM and CSS into the CSSOM, load subresources → layout, paint and composite",
+          "Перевірити кеші → знайти IP домену через DNS → відкрити з'єднання (TCP чи QUIC) і виконати TLS-рукостискання → надіслати HTTP-запит → отримати відповідь → розібрати HTML у DOM, а CSS у CSSOM, завантажити підресурси → layout, paint і composite",
+        ],
     ),
     question(
       "http-message",
@@ -37,11 +38,12 @@ export const top2027HttpQuiz: SlideDef = {
       ["How do the statuses 401 and 403 differ?", "Чим відрізняються статуси 401 і 403?"],
       [
         ["They are the same", "Вони однакові"],
-        ["401: the server doesn't know who you are (no or invalid credentials), so sign in; 403: the server knows who you are, but you have no permission, so signing in again won't help", "401: сервер не знає, хто ви (немає облікових даних або вони недійсні), тож треба увійти; 403: сервер знає, хто ви, але у вас немає прав, тож повторний вхід не допоможе"],
+        ["401: who are you? 403: you may not", "401: хто ви? 403: вам не можна"],
         ["401 is a server error, 403 a client error", "401 — помилка сервера, 403 — помилка клієнта"],
         ["403 means the page doesn't exist", "403 означає, що сторінки не існує"],
       ],
       "b",
+      ["401: the server doesn't know who you are (no or invalid credentials), so sign in; 403: the server knows who you are, but you have no permission, so signing in again won't help", "401: сервер не знає, хто ви (немає облікових даних або вони недійсні), тож треба увійти; 403: сервер знає, хто ви, але у вас немає прав, тож повторний вхід не допоможе"],
     ),
     question(
       "http-headers",
@@ -59,14 +61,15 @@ export const top2027HttpQuiz: SlideDef = {
       ["How is a domain name such as `shop.example.com` resolved?", "Як знаходять IP для доменного імені, як-от `shop.example.com`?"],
       [
         ["The browser asks the website itself for its IP", "Браузер питає IP у самого сайту"],
-        [
-          "The browser, the OS and a recursive resolver check their caches; on a miss the resolver asks a root server, then the `.com` server, then the domain's authoritative server, which returns the record (A, AAAA or CNAME); answers are cached for their TTL",
-          "Браузер, ОС і рекурсивний резолвер перевіряють свої кеші; якщо там порожньо, резолвер питає кореневий сервер, потім сервер зони `.com`, потім авторитетний сервер домену, який повертає запис (A, AAAA чи CNAME); відповіді кешуються на час їхнього TTL",
-        ],
+        ["A resolver asks root, `.com` and authoritative servers", "Резолвер питає кореневий, `.com` і авторитетний сервери"],
         ["DNS works only over HTTPS", "DNS працює лише через HTTPS"],
         ["Each domain has a fixed IP built into the browser", "Кожен домен має фіксовану IP, вбудовану в браузер"],
       ],
       "b",
+      [
+          "The browser, the OS and a recursive resolver check their caches; on a miss the resolver asks a root server, then the `.com` server, then the domain's authoritative server, which returns the record (A, AAAA or CNAME); answers are cached for their TTL",
+          "Браузер, ОС і рекурсивний резолвер перевіряють свої кеші; якщо там порожньо, резолвер питає кореневий сервер, потім сервер зони `.com`, потім авторитетний сервер домену, який повертає запис (A, AAAA чи CNAME); відповіді кешуються на час їхнього TTL",
+        ],
     ),
     question(
       "cdn",
@@ -115,28 +118,30 @@ export const top2027ArchitectureQuiz: SlideDef = {
       ["What is dependency injection, and where do you see it on the frontend?", "Що таке впровадження залежностей і де воно трапляється у фронтенді?"],
       [
         ["Installing npm packages", "Встановлення npm-пакетів"],
-        [
-          "A module receives its dependencies from outside instead of creating them, for example an API client passed in or provided through React Context or Angular's injector; this makes code easy to test and swap",
-          "Модуль отримує залежності ззовні, а не створює їх сам, наприклад API-клієнт, переданий параметром або наданий через React Context чи інжектор Angular; так код легко тестувати й замінювати",
-        ],
+        ["A module receives its dependencies from outside", "Модуль отримує свої залежності ззовні"],
         ["Injecting scripts into the page with `<script>`", "Вставлення скриптів на сторінку через `<script>`"],
         ["A kind of SQL injection", "Різновид SQL-ін'єкції"],
       ],
       "b",
+      [
+          "A module receives its dependencies from outside instead of creating them, for example an API client passed in or provided through React Context or Angular's injector; this makes code easy to test and swap",
+          "Модуль отримує залежності ззовні, а не створює їх сам, наприклад API-клієнт, переданий параметром або наданий через React Context чи інжектор Angular; так код легко тестувати й замінювати",
+        ],
     ),
     question(
       "separation-of-concerns",
       ["Which example follows separation of concerns best?", "Який приклад найкраще відповідає принципу розділення відповідальності?"],
       [
-        [
-          "Data access sits in an API module, business rules in plain functions or hooks, and components only render and handle UI events",
-          "Доступ до даних — в API-модулі, бізнес-правила — у звичайних функціях чи хуках, а компоненти лише рендерять і обробляють події UI",
-        ],
+        ["API calls, business rules and rendering live in separate parts", "Виклики API, бізнес-правила й рендеринг живуть окремо"],
         ["All code sits in one file so it is easy to find", "Увесь код в одному файлі, щоб його легко було знайти"],
         ["Files are split only by type: all components in one folder, all styles in another", "Файли розділені лише за типом: усі компоненти в одній теці, усі стилі в іншій"],
         ["One component fetches data, validates forms, formats prices and renders the page", "Один компонент завантажує дані, перевіряє форми, форматує ціни й рендерить сторінку"],
       ],
       "a",
+      [
+          "Data access sits in an API module, business rules in plain functions or hooks, and components only render and handle UI events",
+          "Доступ до даних — в API-модулі, бізнес-правила — у звичайних функціях чи хуках, а компоненти лише рендерять і обробляють події UI",
+        ],
     ),
     question(
       "feature-sliced-design",
@@ -155,13 +160,14 @@ export const top2027ArchitectureQuiz: SlideDef = {
       [
         ["Call the database directly from the browser", "Звертатися до бази даних прямо з браузера"],
         ["Every component calls `fetch` with its own URL and error handling", "Кожен компонент викликає `fetch` зі своєю URL і своєю обробкою помилок"],
-        [
-          "One HTTP client with interceptors for the token, errors and retries; typed endpoint functions (ideally generated from OpenAPI); a server-state library such as TanStack Query for caching and loading states; DTOs mapped to the app's own types",
-          "Один HTTP-клієнт з інтерсепторами для токена, помилок і повторів; типізовані функції ендпоінтів (в ідеалі згенеровані з OpenAPI); бібліотека для серверного стану, як-от TanStack Query, для кешування й станів завантаження; DTO перетворюються на власні типи застосунку",
-        ],
+        ["One HTTP client with interceptors for the token, errors and retries", "Один HTTP-клієнт з інтерсепторами для токена, помилок і повторів"],
         ["Store every response in `localStorage` and never refetch", "Зберігати кожну відповідь у `localStorage` і ніколи не запитувати повторно"],
       ],
       "c",
+      [
+          "One HTTP client with interceptors for the token, errors and retries; typed endpoint functions (ideally generated from OpenAPI); a server-state library such as TanStack Query for caching and loading states; DTOs mapped to the app's own types",
+          "Один HTTP-клієнт з інтерсепторами для токена, помилок і повторів; типізовані функції ендпоінтів (в ідеалі згенеровані з OpenAPI); бібліотека для серверного стану, як-от TanStack Query, для кешування й станів завантаження; DTO перетворюються на власні типи застосунку",
+        ],
     ),
     question(
       "circular-dependencies",
@@ -190,12 +196,13 @@ export const top2027GitTestingQuiz: SlideDef = {
         ["Merges the whole branch that contains the commit", "Зливає всю гілку, що містить цей коміт"],
         ["Moves `HEAD` to that commit", "Переміщує `HEAD` на цей коміт"],
         ["Deletes that commit from history", "Видаляє цей коміт з історії"],
-        [
+        ["Applies that commit to the current branch", "Застосовує цей коміт до поточної гілки"],
+      ],
+      "d",
+      [
           "Applies the changes of that commit on top of the current branch as a new commit with a new hash, for example to bring a hotfix into a release branch",
           "Застосовує зміни цього коміту поверх поточної гілки як новий коміт із новим хешем, наприклад щоб перенести хотфікс у релізну гілку",
         ],
-      ],
-      "d",
     ),
     question(
       "fetch-vs-pull",
@@ -203,13 +210,14 @@ export const top2027GitTestingQuiz: SlideDef = {
       [
         ["`pull` only downloads tags", "`pull` завантажує лише теги"],
         ["They are the same", "Вони однакові"],
-        [
-          "`fetch` downloads new commits and updates remote-tracking branches (`origin/main`) without touching your branch; `pull` is `fetch` followed by a merge (or a rebase with `--rebase`) into the current branch",
-          "`fetch` завантажує нові коміти й оновлює гілки відстеження (`origin/main`), не чіпаючи вашу гілку; `pull` — це `fetch`, після якого йде злиття (або rebase з `--rebase`) у поточну гілку",
-        ],
+        ["`fetch` doesn't touch your branch", "`fetch` не чіпає вашу гілку"],
         ["`fetch` uploads your commits", "`fetch` вивантажує ваші коміти"],
       ],
       "c",
+      [
+          "`fetch` downloads new commits and updates remote-tracking branches (`origin/main`) without touching your branch; `pull` is `fetch` followed by a merge (or a rebase with `--rebase`) into the current branch",
+          "`fetch` завантажує нові коміти й оновлює гілки відстеження (`origin/main`), не чіпаючи вашу гілку; `pull` — це `fetch`, після якого йде злиття (або rebase з `--rebase`) у поточну гілку",
+        ],
     ),
     question(
       "ci-cd",
@@ -237,15 +245,16 @@ export const top2027GitTestingQuiz: SlideDef = {
       "jest-vs-vitest",
       ["How does Vitest differ from Jest?", "Чим Vitest відрізняється від Jest?"],
       [
-        [
-          "Vitest reuses the Vite config and transforms, so TypeScript and ES modules work without extra setup and watch mode is fast; its API is close to Jest's (`vi.fn()` instead of `jest.fn()`), while Jest is older, with a bigger ecosystem",
-          "Vitest використовує конфігурацію й перетворення Vite, тож TypeScript і ES-модулі працюють без додаткових налаштувань, а режим спостереження швидкий; його API близький до Jest (`vi.fn()` замість `jest.fn()`), а Jest старший і має більшу екосистему",
-        ],
+        ["Vitest reuses the Vite config and transforms", "Vitest використовує конфігурацію й перетворення Vite"],
         ["Jest runs tests in a real browser, Vitest doesn't run them at all", "Jest запускає тести в справжньому браузері, а Vitest не запускає їх узагалі"],
         ["They use completely different assertion syntax", "Вони мають зовсім різний синтаксис перевірок"],
         ["Vitest can't test React components", "Vitest не вміє тестувати React-компоненти"],
       ],
       "a",
+      [
+          "Vitest reuses the Vite config and transforms, so TypeScript and ES modules work without extra setup and watch mode is fast; its API is close to Jest's (`vi.fn()` instead of `jest.fn()`), while Jest is older, with a bigger ecosystem",
+          "Vitest використовує конфігурацію й перетворення Vite, тож TypeScript і ES-модулі працюють без додаткових налаштувань, а режим спостереження швидкий; його API близький до Jest (`vi.fn()` замість `jest.fn()`), а Jest старший і має більшу екосистему",
+        ],
     ),
     question(
       "playwright-vs-cypress",
@@ -263,14 +272,15 @@ export const top2027GitTestingQuiz: SlideDef = {
       ["How does a mock differ from a stub?", "Чим мок відрізняється від стабу?"],
       [
         ["They are the same thing", "Це одне й те саме"],
-        [
-          "A stub returns prepared answers so the code under test can run (you check the result); a mock also records calls so the test can check how it was used, such as `expect(send).toHaveBeenCalledWith(...)`",
-          "Стаб повертає заготовлені відповіді, щоб код під тестом міг виконатися (ви перевіряєте результат); мок ще й записує виклики, щоб тест міг перевірити, як ним користувалися, як-от `expect(send).toHaveBeenCalledWith(...)`",
-        ],
+        ["A mock also checks how it was called", "Mock ще й перевіряє, як його викликали"],
         ["A mock is a real database, a stub a fake one", "Мок — справжня база даних, а стаб — фальшива"],
         ["Stubs are used only in end-to-end tests", "Стаби використовують лише в end-to-end тестах"],
       ],
       "b",
+      [
+          "A stub returns prepared answers so the code under test can run (you check the result); a mock also records calls so the test can check how it was used, such as `expect(send).toHaveBeenCalledWith(...)`",
+          "Стаб повертає заготовлені відповіді, щоб код під тестом міг виконатися (ви перевіряєте результат); мок ще й записує виклики, щоб тест міг перевірити, як ним користувалися, як-от `expect(send).toHaveBeenCalledWith(...)`",
+        ],
     ),
     question(
       "snapshot-testing",
@@ -287,15 +297,16 @@ export const top2027GitTestingQuiz: SlideDef = {
       "code-coverage",
       ["What does code coverage tell you?", "Що показує покриття коду тестами?"],
       [
-        [
-          "Which lines, branches and functions ran during the tests; low coverage shows untested code, but high coverage doesn't prove the tests check anything, so 100% isn't a goal in itself",
-          "Які рядки, гілки та функції виконалися під час тестів; низьке покриття показує неперевірений код, але високе не доводить, що тести щось перевіряють, тож 100% — не самоціль",
-        ],
+        ["Which code ran during the tests", "Який код виконався під час тестів"],
         ["How many users use each feature", "Скільки користувачів користуються кожною функцією"],
         ["How fast the tests run", "Як швидко виконуються тести"],
         ["That the code has no bugs", "Що в коді немає багів"],
       ],
       "a",
+      [
+          "Which lines, branches and functions ran during the tests; low coverage shows untested code, but high coverage doesn't prove the tests check anything, so 100% isn't a goal in itself",
+          "Які рядки, гілки та функції виконалися під час тестів; низьке покриття показує неперевірений код, але високе не доводить, що тести щось перевіряють, тож 100% — не самоціль",
+        ],
     ),
     question(
       "bdd-vs-tdd",
@@ -304,12 +315,13 @@ export const top2027GitTestingQuiz: SlideDef = {
         ["BDD forbids unit tests", "BDD забороняє юніт-тести"],
         ["They are two names for the same thing", "Це дві назви одного й того самого"],
         ["BDD means writing tests after the release", "BDD означає писати тести після релізу"],
-        [
+        ["BDD describes behavior in business language", "BDD описує поведінку мовою бізнесу"],
+      ],
+      "d",
+      [
           "TDD is a developer's red–green–refactor loop around small units; BDD describes the expected behavior in business language (Given / When / Then) that the team agrees on, and those scenarios become tests",
           "TDD — це цикл розробника «червоний — зелений — рефакторинг» навколо малих модулів; BDD описує очікувану поведінку бізнес-мовою (Given / When / Then), про яку домовляється команда, і ці сценарії стають тестами",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -363,12 +375,13 @@ export const top2027TasksQuiz: SlideDef = {
         ["Split the list into chunks of 5 and run each chunk with `setTimeout`", "Розбити список на частини по 5 і запускати кожну через `setTimeout`"],
         ["Await each URL in a `for` loop: that is 5 at a time", "Чекати кожну URL у циклі `for`: це і є 5 одночасно"],
         ["`Promise.all(urls.map(fetch))`", "`Promise.all(urls.map(fetch))`"],
-        [
+        ["Start 5 workers that each take the next URL when free", "Запустити 5 «воркерів», що беруть наступний URL, коли вільні"],
+      ],
+      "d",
+      [
           "Start 5 workers; each takes the next index from a shared counter, awaits that task, stores the result at its index and repeats until the list is empty; then `await Promise.all(workers)`",
           "Запустити 5 «воркерів»; кожен бере наступний індекс зі спільного лічильника, чекає цю задачу, кладе результат за її індексом і повторює, доки список не скінчиться; потім `await Promise.all(workers)`",
         ],
-      ],
-      "d",
     ),
     question(
       "own-map",
@@ -389,11 +402,12 @@ export const top2027TasksQuiz: SlideDef = {
       ],
       [
         ["A new random number each time", "Щоразу нове випадкове число"],
-        ["The same number as the first call: `fn` ran only once, and the closure keeps its result", "Те саме число, що й перший виклик: `fn` виконалася лише раз, а замикання зберігає її результат"],
+        ["The same number as the first call", "Те саме число, що й перший виклик"],
         ["`undefined` after the first call", "`undefined` після першого виклику"],
         ["An error on the second call", "Помилку на другому виклику"],
       ],
       "b",
+      ["The same number as the first call: `fn` ran only once, and the closure keeps its result", "Те саме число, що й перший виклик: `fn` виконалася лише раз, а замикання зберігає її результат"],
     ),
     question(
       "empty-object",
@@ -402,23 +416,25 @@ export const top2027TasksQuiz: SlideDef = {
         ["`!obj`", "`!obj`"],
         ["`obj.length === 0`", "`obj.length === 0`"],
         ["`obj === {}`", "`obj === {}`"],
-        ["`Object.keys(obj).length === 0`: it counts own enumerable string keys; use `Reflect.ownKeys(obj).length === 0` to include symbols and non-enumerable keys", "`Object.keys(obj).length === 0`: рахує власні перелічувані рядкові ключі; щоб урахувати символи й неперелічувані ключі, використайте `Reflect.ownKeys(obj).length === 0`"],
+        ["`Object.keys(obj).length === 0`", "`Object.keys(obj).length === 0`"],
       ],
       "d",
+      ["`Object.keys(obj).length === 0`: it counts own enumerable string keys; use `Reflect.ownKeys(obj).length === 0` to include symbols and non-enumerable keys", "`Object.keys(obj).length === 0`: рахує власні перелічувані рядкові ключі; щоб урахувати символи й неперелічувані ключі, використайте `Reflect.ownKeys(obj).length === 0`"],
     ),
     question(
       "array-intersection",
       ["What is an efficient way to find the common elements of two large arrays `a` and `b`?", "Який ефективний спосіб знайти спільні елементи двох великих масивів `a` і `b`?"],
       [
         ["`a.filter(x => b.includes(x))`: it is O(n) because `includes` is instant", "`a.filter(x => b.includes(x))`: це O(n), бо `includes` миттєвий"],
-        [
-          "`const set = new Set(b); a.filter(x => set.has(x))`, which is O(n + m); with two sets, `setA.intersection(setB)` (ES2025) does the same",
-          "`const set = new Set(b); a.filter(x => set.has(x))`, що дає O(n + m); для двох множин те саме робить `setA.intersection(setB)` (ES2025)",
-        ],
+        ["`const set = new Set(b); a.filter(x => set.has(x))`, which is O(n + m)", "`const set = new Set(b); a.filter(x => set.has(x))`, що дає O(n + m)"],
         ["`a.concat(b)`", "`a.concat(b)`"],
         ["`a == b`", "`a == b`"],
       ],
       "b",
+      [
+          "`const set = new Set(b); a.filter(x => set.has(x))`, which is O(n + m); with two sets, `setA.intersection(setB)` (ES2025) does the same",
+          "`const set = new Set(b); a.filter(x => set.has(x))`, що дає O(n + m); для двох множин те саме робить `setA.intersection(setB)` (ES2025)",
+        ],
     ),
   ],
 };
@@ -461,6 +477,17 @@ export const top2027DesignQuiz: SlideDef = {
         ["Reset to the first page when a filter changes, and keep the previous results on screen while new ones load", "Повертатися на першу сторінку, коли змінюється фільтр, і тримати попередні результати на екрані, поки вантажаться нові"],
       ],
       ["b", "c", "d"],
+    ),
+    question(
+      "infinite-feed",
+      ["Which decisions fit a social feed with infinite scroll?", "Які рішення підходять для стрічки з нескінченним прокручуванням?"],
+      [
+        ["Cursor pagination, so new posts don't shift the pages", "Курсорна пагінація, щоб нові дописи не зсували сторінок"],
+        ["Load the whole feed at once and hide the rest with CSS", "Завантажити всю стрічку одразу, а решту сховати через CSS"],
+        ["Virtualize the list, so the DOM stays small", "Віртуалізувати список, щоб DOM лишався малим"],
+        ["Reserve space for images, so the content doesn't jump", "Резервувати місце для зображень, щоб вміст не стрибав"],
+      ],
+      ["a", "c", "d"],
     ),
   ],
 };

@@ -86,9 +86,10 @@ export const cssAndJavascriptModule: ModuleDef = {
           L("`el.setVar(\"--x\", 10)`", "`el.setVar(\"--x\", 10)`"),
           L("`el.style.--x = \"10px\"`", "`el.style.--x = \"10px\"`"),
           L("`el.style.x = \"10px\"`", "`el.style.x = \"10px\"`"),
-          L("`el.style.setProperty(\"--x\", \"10px\")`", "`el.style.setProperty(\"--x\", \"10px\")`"),
+          L("`el.style.setProperty(…)`", "`el.style.setProperty(…)`"),
         ],
         "d",
+        L("`el.style.setProperty(\"--x\", \"10px\")`", "`el.style.setProperty(\"--x\", \"10px\")`"),
       ),
       q(
         "thrash",
@@ -96,10 +97,11 @@ export const cssAndJavascriptModule: ModuleDef = {
         [
           L("Too many CSS files", "Забагато файлів CSS"),
           L("An animation that's too fast", "Надто швидка анімація"),
-          L("Alternating writes of styles and reads of sizes in a loop", "Почергові запис стилів і читання розмірів у циклі"),
+          L("Mixing style writes and reads", "Чергування запису й читання"),
           L("A broken grid", "Зламана сітка"),
         ],
         "c",
+        L("Alternating writes of styles and reads of sizes in a loop", "Почергові запис стилів і читання розмірів у циклі"),
       ),
       q(
         "cut",
@@ -117,11 +119,12 @@ export const cssAndJavascriptModule: ModuleDef = {
         L("Why is it risky to remove an element only in `transitionend`?", "Чому ризиковано видаляти елемент лише в `transitionend`?"),
         [
           L("It works only in Chrome", "Працює лише в Chrome"),
-          L("If the transition is off, the event never comes", "Якщо перехід вимкнено, події не буде"),
+          L("The event may never come", "Події може не бути"),
           L("It's deprecated", "Вона застаріла"),
           L("It comes too early", "Вона надходить зарано"),
         ],
         "b",
+        L("If the transition is off, the event never comes", "Якщо перехід вимкнено, події не буде"),
       ),
     ]),
   ],

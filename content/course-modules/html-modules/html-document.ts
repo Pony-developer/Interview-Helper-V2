@@ -152,12 +152,13 @@ export const htmlDocumentModule: ModuleDef = {
         "3",
         L("Instead of Ukrainian letters there are strange characters. What's the likely reason?", "Замість українських літер дивні символи. Яка ймовірна причина?"),
         [
-          L("No `<meta charset=\"utf-8\">`, or the file is saved in another encoding", "Немає `<meta charset=\"utf-8\">` або файл збережено в іншому кодуванні"),
+          L("`<meta charset>` is missing", "Немає `<meta charset>`"),
           L("The doctype is missing", "Бракує doctype"),
           L("No `lang=\"uk\"`", "Немає `lang=\"uk\"`"),
           L("No Ukrainian font on the server", "На сервері немає українського шрифту"),
         ],
         "a",
+        L("No `<meta charset=\"utf-8\">`, or the file is saved in another encoding", "Немає `<meta charset=\"utf-8\">` або файл збережено в іншому кодуванні"),
       ),
       q(
         "4",

@@ -117,10 +117,11 @@ export const htmlSecurityModule: ModuleDef = {
         [
           L("Yes, with POST", "Так, із POST"),
           L("Yes, it isn't visible", "Так, його не видно"),
-          L("No, anyone can change it to `admin`", "Ні, будь-хто змінить її на `admin`"),
+          L("No, anyone can change it", "Ні, її легко змінити"),
           L("Yes, with `disabled`", "Так, із `disabled`"),
         ],
         "c",
+        L("No, anyone can change it to `admin`", "Ні, будь-хто змінить її на `admin`"),
       ),
       q(
         "4",
@@ -140,9 +141,10 @@ export const htmlSecurityModule: ModuleDef = {
           L("From XSS", "Від XSS"),
           L("From password guessing", "Від підбору пароля"),
           L("From viruses", "Від вірусів"),
-          L("From a form sent by another site on behalf of your visitor", "Від форми, яку чужий сайт надсилає від імені вашого відвідувача"),
+          L("From forged requests", "Від підроблених форм"),
         ],
         "d",
+        L("From a form sent by another site on behalf of your visitor", "Від форми, яку чужий сайт надсилає від імені вашого відвідувача"),
       ),
       q(
         "6",

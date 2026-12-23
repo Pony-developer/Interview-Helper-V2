@@ -13,7 +13,13 @@ export type CertificateState = {
   certificateId: string | null;
   signedIn: boolean;
   threshold: number;
+  /** Admins can take the certificate at any score. */
+  admin: boolean;
 };
+
+/** Whether the certificate can be taken right now. */
+export const canClaim = ({ percent, certificateId, signedIn, threshold, admin }: CertificateState) =>
+  !certificateId && signedIn && percent !== null && (admin || percent >= threshold);
 
 /** Sidebar block: how close the learner is to the certificate, or a link to it once earned. */
 export function CertificateMeter({ state }: { state: CertificateState }) {
@@ -21,7 +27,7 @@ export function CertificateMeter({ state }: { state: CertificateState }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState(false);
-  const { percent, certificateId, signedIn, threshold } = state;
+  const { percent, certificateId, signedIn, threshold, admin } = state;
   if (percent === null) return null;
 
   if (certificateId) {
@@ -42,7 +48,6 @@ export function CertificateMeter({ state }: { state: CertificateState }) {
     );
   }
 
-  const qualifies = signedIn && percent >= threshold;
   function claim() {
     setError(false);
     startTransition(async () => {
@@ -71,16 +76,19 @@ export function CertificateMeter({ state }: { state: CertificateState }) {
           <p className="mt-2 font-mono text-xs tabular-nums text-ink">{t("score", { percent })}</p>
         </>
       ) : null}
-      {qualifies ? (
-        <button
-          type="button"
-          onClick={claim}
-          disabled={pending}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-4 py-2 text-sm font-bold text-forest-950 transition hover:bg-gold-400 disabled:opacity-60"
-        >
-          {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Award aria-hidden className="h-4 w-4" />}
-          {pending ? t("claiming") : t("claim")}
-        </button>
+      {canClaim(state) ? (
+        <>
+          <button
+            type="button"
+            onClick={claim}
+            disabled={pending}
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-4 py-2 text-sm font-bold text-forest-950 transition hover:bg-gold-400 disabled:opacity-60"
+          >
+            {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Award aria-hidden className="h-4 w-4" />}
+            {pending ? t("claiming") : t("claim")}
+          </button>
+          {admin && percent < threshold ? <p className="mt-2 text-xs leading-relaxed text-ink-muted">{t("adminNote", { percent })}</p> : null}
+        </>
       ) : (
         <p className="mt-1 text-xs leading-relaxed text-ink-muted">{signedIn ? t("goal", { threshold }) : t("signIn")}</p>
       )}

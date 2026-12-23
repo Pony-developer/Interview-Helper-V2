@@ -110,22 +110,24 @@ export const cachingModule: ModuleDef = {
         L("In the cache-aside pattern, who loads data into the cache on a miss?", "Хто в шаблоні cache-aside завантажує дані в кеш при промаху?"),
         [
           L("The cache itself, from the database", "Сам кеш — з бази даних"),
-          L("The application: it reads the database and writes the result to the cache", "Застосунок: він читає базу й записує результат у кеш"),
+          L("The application", "Застосунок"),
           L("The database, through a trigger", "База даних — через тригер"),
           L("Nobody: the cache is warmed once at startup", "Ніхто: кеш прогрівається один раз під час запуску"),
         ],
         "b",
+        L("The application: it reads the database and writes the result to the cache", "Застосунок: він читає базу й записує результат у кеш"),
       ),
       q(
         "write-behind",
         L("What is the main risk of write-behind (write-back) caching?", "Який головний ризик кешування write-behind (write-back)?"),
         [
           L("Writes become slower", "Записи стають повільнішими"),
-          L("Data acknowledged to the user can be lost if the cache fails before it's flushed", "Підтверджені користувачу дані можуть загубитися, якщо кеш відмовить до скидання в базу"),
+          L("Acknowledged data can be lost", "Підтверджені дані можна втратити"),
           L("Reads always miss", "Читання завжди промахуються"),
           L("It can't be used with Redis", "Його не можна використовувати з Redis"),
         ],
         "b",
+        L("Data acknowledged to the user can be lost if the cache fails before it's flushed", "Підтверджені користувачу дані можуть загубитися, якщо кеш відмовить до скидання в базу"),
       ),
       q(
         "stampede",
@@ -174,11 +176,12 @@ export const cachingModule: ModuleDef = {
         ),
         [
           L("Purge every CDN node and every browser", "Очистити кожен вузол CDN і кожен браузер"),
-          L("Publish it under a new URL, e.g. app.3f9a1c.js, and reference that from the HTML", "Опублікувати його за новою адресою, наприклад app.3f9a1c.js, і посилатися на неї з HTML"),
+          L("Publish it under a new URL", "Опублікувати під новим URL"),
           L("Wait a year", "Чекати рік"),
           L("Lower max-age on the old file", "Зменшити max-age у старого файлу"),
         ],
         "b",
+        L("Publish it under a new URL, e.g. app.3f9a1c.js, and reference that from the HTML", "Опублікувати його за новою адресою, наприклад app.3f9a1c.js, і посилатися на неї з HTML"),
       ),
       q(
         "lru",

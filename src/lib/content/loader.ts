@@ -7,6 +7,7 @@ import { skills as catalogSkills } from "@content/skills";
 import { taskFiles } from "@content/tasks";
 import matter from "gray-matter";
 import { countTests } from "@/lib/playground/frameworks";
+import { orderOptions } from "./option-order";
 import { lectureFrontmatter, skillDef, taskDef, type Localized, type Skill, type Task } from "./schema";
 
 export type LoadedLecture = {
@@ -100,7 +101,8 @@ export async function loadTasks() {
         errors.push(`tasks/${file} ${slug}: ${parsed.error.issues.map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}`);
         return;
       }
-      tasks.push({ ...parsed.data, file });
+      const task = parsed.data;
+      tasks.push(task.kind === "quiz" ? { ...task, options: orderOptions(task.options, task.slug), file } : { ...task, file });
     });
   }
   return { tasks, errors };

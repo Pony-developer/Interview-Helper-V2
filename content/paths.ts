@@ -27,8 +27,8 @@ export const paths: PathContent[] = [
     slug: "dynamics-crm-developer",
     title: { en: "Dynamics CRM Developer", uk: "Dynamics CRM розробник" },
     summary: {
-      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, and the TypeScript that PCF controls and typed form scripts are written in, then the platform itself: plug-ins, solutions, integrations and security, then cybersecurity for Dynamics 365: web attacks, identity, secrets, secure web resources, Power Pages and plug-ins, and finally DevOps: the pipelines and cloud that take your work to production.",
-      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, а також TypeScript, яким пишуть PCF-контроли й типізовані скрипти форм, далі сама платформа: плагіни, рішення, інтеграції та безпека, далі кібербезпека для Dynamics 365: вебатаки, ідентичність, секрети, безпечні веб-ресурси, Power Pages і плагіни, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
+      en: "The route to a Dynamics 365 and Power Platform developer role: first Git and Git Flow, the way the team shares and ships code, then the C# that plugins and custom APIs are written in and how it works under the hood, then the logic and exact thinking behind every condition and every bug hunt, then the algorithms and data structures that every interview tests and that keep code fast, then the design patterns that shape well-built code, the relational thinking behind Dataverse tables, relationships and queries, then the HTML that web resources and portals are built of, the JavaScript they run on and the CSS that makes them look right, and the TypeScript that PCF controls and typed form scripts are written in, then the platform itself: plug-ins, solutions, integrations and security, then cybersecurity for Dynamics 365: web attacks, identity, secrets, secure web resources, Power Pages and plug-ins, and finally DevOps: the pipelines and cloud that take your work to production.",
+      uk: "Шлях до ролі розробника Dynamics 365 і Power Platform: спершу Git і Git Flow, якими команда ділиться кодом і випускає його, далі C#, яким пишуть плагіни та custom API, і те, як він працює під капотом, далі логіка й точне мислення, на яких тримаються кожна умова й кожен пошук бага, далі алгоритми та структури даних, які перевіряють на кожній співбесіді й завдяки яким код працює швидко, далі патерни проєктування, з яких складається добре збудований код, реляційне мислення, на якому тримаються таблиці, зв'язки та запити Dataverse, далі HTML, з якого складаються веб-ресурси й портали, JavaScript, на якому вони працюють, і CSS, який дає їм вигляд, а також TypeScript, яким пишуть PCF-контроли й типізовані скрипти форм, далі сама платформа: плагіни, рішення, інтеграції та безпека, далі кібербезпека для Dynamics 365: вебатаки, ідентичність, секрети, безпечні веб-ресурси, Power Pages і плагіни, і насамкінець DevOps: конвеєри та хмара, які доставляють вашу роботу в продакшн.",
     },
     outcomes: [
       {
@@ -42,6 +42,10 @@ export const paths: PathContent[] = [
       {
         en: "Explain what happens under the hood: garbage collection and disposal, thread safety, reflection, serialization and HttpClient usage in integrations",
         uk: "Пояснювати, що відбувається під капотом: збирання сміття та звільнення ресурсів, потокобезпечність, рефлексію, серіалізацію та використання HttpClient в інтеграціях",
+      },
+      {
+        en: "Reason precisely: simplify conditions, turn vague requirements into decision tables and state machines, and debug by testing hypotheses instead of guessing",
+        uk: "Мислити точно: спрощувати умови, перетворювати розмиті вимоги на таблиці рішень і скінченні автомати та налагоджувати код, перевіряючи гіпотези, а не вгадуючи",
       },
       {
         en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task: hashing, two pointers, sliding windows, trees, graphs, heaps and dynamic programming",
@@ -116,6 +120,13 @@ export const paths: PathContent[] = [
         why: {
           en: "Then go deeper than everyday C#: how the CLR, garbage collector and thread pool really behave, delegates and expression trees behind LINQ, reflection and attributes, async pitfalls, locking, serialization and HTTP. Plug-ins run in a sandbox with strict time limits and are inspected via reflection by the platform, so this depth is what separates a working plug-in from a reliable one.",
           uk: "Далі заглибтеся за межі повсякденного C#: як насправді поводяться CLR, збирач сміття та пул потоків, делегати й дерева виразів за LINQ, рефлексія та атрибути, пастки async, блокування, серіалізація та HTTP. Плагіни виконуються в пісочниці зі строгими обмеженнями часу, а платформа досліджує їх через рефлексію, тож саме ця глибина відрізняє плагін, що просто працює, від надійного.",
+        },
+      },
+      {
+        course: "logic-thinking",
+        why: {
+          en: "Before algorithms, train the reasoning itself. Business rules in a CRM are conditions: when a plug-in fires, who may see a record, which status may follow which. This course teaches you to simplify such conditions, find the gaps in a client's requirements with decision tables and state machines, and debug by testing hypotheses. Loop invariants and induction prepare you for the algorithms course. It's taught in English; a few practices use basic JavaScript, so if you don't know it yet, come back to them after the JavaScript course.",
+          uk: "Перед алгоритмами потренуйте саме мислення. Бізнес-правила в CRM — це умови: коли спрацьовує плагін, хто може бачити запис, який статус може йти за яким. Курс учить спрощувати такі умови, знаходити прогалини у вимогах клієнта за допомогою таблиць рішень і скінченних автоматів та налагоджувати код, перевіряючи гіпотези. Інваріанти циклів та індукція готують до курсу алгоритмів. Курс викладається англійською; кілька практик потребують базового JavaScript, тож якщо ви його ще не знаєте, поверніться до них після курсу JavaScript.",
         },
       },
       {
@@ -230,8 +241,8 @@ export const paths: PathContent[] = [
     slug: "frontend-developer",
     title: { en: "Frontend Developer", uk: "Frontend-розробник" },
     summary: {
-      en: "The route to a frontend developer role: Git, the way every team shares code, then the three layers of the web in the order the browser reads them: HTML for structure and accessibility, CSS for layout and themes, JavaScript for behaviour and the browser APIs, then TypeScript, which almost every modern frontend codebase is written in, then the algorithms and design patterns that interviews test and that keep a growing interface maintainable, and finally the frontend interview itself and the English you'll use at work.",
-      uk: "Шлях до ролі frontend-розробника: Git, яким кожна команда ділиться кодом, далі три шари вебу в тому порядку, в якому їх читає браузер: HTML для структури й доступності, CSS для розкладок і тем, JavaScript для поведінки та API браузера, далі TypeScript, яким написана майже кожна сучасна frontend-кодова база, далі алгоритми й патерни проєктування, які перевіряють на співбесідах і завдяки яким інтерфейс, що росте, лишається підтримуваним, і насамкінець сама frontend-співбесіда та англійська, якою ви користуватиметеся на роботі.",
+      en: "The route to a frontend developer role: Git, the way every team shares code, then the three layers of the web in the order the browser reads them: HTML for structure and accessibility, CSS for layout and themes, JavaScript for behaviour and the browser APIs, then TypeScript, which almost every modern frontend codebase is written in, then the logic and exact thinking behind every condition and every bug hunt, then the algorithms and design patterns that interviews test and that keep a growing interface maintainable, and finally the frontend interview itself and the English you'll use at work.",
+      uk: "Шлях до ролі frontend-розробника: Git, яким кожна команда ділиться кодом, далі три шари вебу в тому порядку, в якому їх читає браузер: HTML для структури й доступності, CSS для розкладок і тем, JavaScript для поведінки та API браузера, далі TypeScript, яким написана майже кожна сучасна frontend-кодова база, далі логіка й точне мислення, на яких тримаються кожна умова й кожен пошук бага, далі алгоритми й патерни проєктування, які перевіряють на співбесідах і завдяки яким інтерфейс, що росте, лишається підтримуваним, і насамкінець сама frontend-співбесіда та англійська, якою ви користуватиметеся на роботі.",
     },
     outcomes: [
       {
@@ -257,6 +268,10 @@ export const paths: PathContent[] = [
       {
         en: "Keep pages fast and safe: Core Web Vitals, image loading, XSS and Content Security Policy",
         uk: "Тримати сторінки швидкими й безпечними: Core Web Vitals, завантаження зображень, XSS і Content Security Policy",
+      },
+      {
+        en: "Reason precisely: simplify conditions, turn vague requirements into decision tables and state machines, and debug by testing hypotheses instead of guessing",
+        uk: "Мислити точно: спрощувати умови, перетворювати розмиті вимоги на таблиці рішень і скінченні автомати та налагоджувати код, перевіряючи гіпотези, а не вгадуючи",
       },
       {
         en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
@@ -312,6 +327,13 @@ export const paths: PathContent[] = [
         },
       },
       {
+        course: "logic-thinking",
+        why: {
+          en: "Before algorithms, train the reasoning itself. An interface is full of conditions and states: when a button is active, what to show while data loads, which combinations must never occur. This course teaches you to simplify conditions, replace a pile of flags with a state machine, and find a bug by hypotheses and bisection. Loop invariants and induction prepare you for the algorithms course, and the last module for thinking aloud in the interview. It's taught in English, with coding tasks in JavaScript.",
+          uk: "Перед алгоритмами потренуйте саме мислення. Інтерфейс повен умов і станів: коли кнопка активна, що показувати, поки дані завантажуються, яких комбінацій не має бути ніколи. Курс учить спрощувати умови, замінювати купу прапорців скінченним автоматом і знаходити баг гіпотезами та бісекцією. Інваріанти циклів та індукція готують до курсу алгоритмів, а останній модуль — до міркувань уголос на співбесіді. Курс викладається англійською, задачі з кодом — на JavaScript.",
+        },
+      },
+      {
         course: "algorithms",
         why: {
           en: "Most frontend interviews include an algorithmic task, and the same thinking keeps a long list, a search box or a tree of comments fast. Focus on complexity, arrays and strings, hash tables, sorting and searching, trees and graphs; dynamic programming can wait until you prepare for the interview. The course is written in C#, so pair it with the algorithms module of the JavaScript course.",
@@ -360,8 +382,8 @@ export const paths: PathContent[] = [
     slug: "backend-csharp-developer",
     title: { en: "Backend C# Developer", uk: "Backend-розробник на C#" },
     summary: {
-      en: "The route to a .NET backend developer role: Git, the way every team shares and ships code, then C# from the first program to ASP.NET Core, then the depth below it: the CLR, memory, threads, async and reflection, then the algorithms and data structures that every interview tests, the design patterns behind clean services, and the relational databases almost every backend keeps its data in, then DevOps: the containers, pipelines and cloud your services run on, and finally the .NET interview and the English you'll use at work.",
-      uk: "Шлях до ролі backend-розробника на .NET: Git, яким кожна команда ділиться кодом і випускає його, далі C# від першої програми до ASP.NET Core, далі глибина під ним: CLR, пам'ять, потоки, async і рефлексія, далі алгоритми та структури даних, які перевіряють на кожній співбесіді, патерни проєктування, на яких тримаються чисті сервіси, і реляційні бази даних, у яких майже кожен backend зберігає дані, далі DevOps: контейнери, конвеєри та хмара, у яких працюють ваші сервіси, і насамкінець .NET-співбесіда та англійська, якою ви користуватиметеся на роботі.",
+      en: "The route to a .NET backend developer role: Git, the way every team shares and ships code, then C# from the first program to ASP.NET Core, then the depth below it: the CLR, memory, threads, async and reflection, then the logic and exact thinking behind every condition and every bug hunt, then the algorithms and data structures that every interview tests, the design patterns behind clean services, and the relational databases almost every backend keeps its data in, then DevOps: the containers, pipelines and cloud your services run on, and finally the .NET interview and the English you'll use at work.",
+      uk: "Шлях до ролі backend-розробника на .NET: Git, яким кожна команда ділиться кодом і випускає його, далі C# від першої програми до ASP.NET Core, далі глибина під ним: CLR, пам'ять, потоки, async і рефлексія, далі логіка й точне мислення, на яких тримаються кожна умова й кожен пошук бага, далі алгоритми та структури даних, які перевіряють на кожній співбесіді, патерни проєктування, на яких тримаються чисті сервіси, і реляційні бази даних, у яких майже кожен backend зберігає дані, далі DevOps: контейнери, конвеєри та хмара, у яких працюють ваші сервіси, і насамкінець .NET-співбесіда та англійська, якою ви користуватиметеся на роботі.",
     },
     outcomes: [
       {
@@ -379,6 +401,10 @@ export const paths: PathContent[] = [
       {
         en: "Write correct concurrent code: tasks, async/await, locking and parallel programming without deadlocks or race conditions",
         uk: "Писати коректний конкурентний код: задачі, async/await, блокування та паралельне програмування без дедлоків і гонок",
+      },
+      {
+        en: "Reason precisely: simplify conditions, turn vague requirements into decision tables and state machines, and debug by testing hypotheses instead of guessing",
+        uk: "Мислити точно: спрощувати умови, перетворювати розмиті вимоги на таблиці рішень і скінченні автомати та налагоджувати код, перевіряючи гіпотези, а не вгадуючи",
       },
       {
         en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
@@ -425,6 +451,13 @@ export const paths: PathContent[] = [
         why: {
           en: "Then go below everyday C#. Middle and Senior interviews ask how the garbage collector, the thread pool and async/await really work, and production bugs come from exactly there: a leaked connection, a deadlock, a slow serializer. Take the modules on disposal and garbage collection, threads and locking, and streams and networking first; reflection, code generation and Span<T> can follow.",
           uk: "Далі опустіться нижче повсякденного C#. На співбесідах рівня Middle і Senior питають, як насправді працюють збирач сміття, пул потоків і async/await, і саме звідти беруться помилки в продакшні: з'єднання, що витікає, дедлок, повільний серіалізатор. Спершу пройдіть модулі про звільнення ресурсів і збирання сміття, потоки та блокування, потоки даних і мережу; рефлексію, генерацію коду та Span<T> можна взяти пізніше.",
+        },
+      },
+      {
+        course: "logic-thinking",
+        why: {
+          en: "Before algorithms, train the reasoning itself. Services are built of rules: who may do what, which order status may follow which, what a method promises its callers. This course teaches you to simplify conditions, close the gaps in requirements with decision tables, think in contracts and invariants, and debug by testing hypotheses, all of which the algorithms course relies on. It's taught in English. Eleven of the 63 practices are written in basic JavaScript; the ideas carry over to C#, and you can skip these tasks if you don't know the syntax.",
+          uk: "Перед алгоритмами потренуйте саме мислення. Сервіси складаються з правил: хто що може робити, який статус замовлення може йти за яким, що метод обіцяє тим, хто його викликає. Курс учить спрощувати умови, закривати прогалини у вимогах таблицями рішень, мислити контрактами й інваріантами та налагоджувати код, перевіряючи гіпотези, а на це все спирається курс алгоритмів. Курс викладається англійською. 11 із 63 практик написано на базовому JavaScript; ідеї ті самі й для C#, а якщо синтаксис вам незнайомий, ці задачі можна пропустити.",
         },
       },
       {
@@ -497,8 +530,8 @@ export const paths: PathContent[] = [
     slug: "backend-js-developer",
     title: { en: "Backend JS Developer", uk: "Backend-розробник на JS" },
     summary: {
-      en: "The route to a Node.js backend developer role: Git, the way every team shares and ships code, then JavaScript in depth, above all the event loop, promises and async/await that every Node.js service runs on, then TypeScript, which most Node.js codebases are written in today, then the algorithms and data structures that interviews test, the design patterns behind clean services, and the SQL and NoSQL databases your services keep their data in, then NestJS, the framework that puts all of it together into a structured service, then DevOps: containers, pipelines and the cloud, and finally the interview questions on JavaScript, TypeScript, NestJS, HTTP and APIs, and the English you'll use at work.",
-      uk: "Шлях до ролі backend-розробника на Node.js: Git, яким кожна команда ділиться кодом і випускає його, далі глибокий JavaScript, передусім цикл подій, проміси та async/await, на яких працює кожен сервіс на Node.js, далі TypeScript, яким сьогодні написана більшість кодових баз на Node.js, далі алгоритми та структури даних, які перевіряють на співбесідах, патерни проєктування, на яких тримаються чисті сервіси, і SQL- та NoSQL-бази, у яких ваші сервіси зберігають дані, далі NestJS — фреймворк, що збирає все це в структурований сервіс, далі DevOps: контейнери, конвеєри та хмара, і насамкінець питання співбесіди про JavaScript, TypeScript, NestJS, HTTP та API, а також англійська, якою ви користуватиметеся на роботі.",
+      en: "The route to a Node.js backend developer role: Git, the way every team shares and ships code, then JavaScript in depth, above all the event loop, promises and async/await that every Node.js service runs on, then TypeScript, which most Node.js codebases are written in today, then the logic and exact thinking behind every condition and every bug hunt, then the algorithms and data structures that interviews test, the design patterns behind clean services, and the SQL and NoSQL databases your services keep their data in, then NestJS, the framework that puts all of it together into a structured service, then DevOps: containers, pipelines and the cloud, and finally the interview questions on JavaScript, TypeScript, NestJS, HTTP and APIs, and the English you'll use at work.",
+      uk: "Шлях до ролі backend-розробника на Node.js: Git, яким кожна команда ділиться кодом і випускає його, далі глибокий JavaScript, передусім цикл подій, проміси та async/await, на яких працює кожен сервіс на Node.js, далі TypeScript, яким сьогодні написана більшість кодових баз на Node.js, далі логіка й точне мислення, на яких тримаються кожна умова й кожен пошук бага, далі алгоритми та структури даних, які перевіряють на співбесідах, патерни проєктування, на яких тримаються чисті сервіси, і SQL- та NoSQL-бази, у яких ваші сервіси зберігають дані, далі NestJS — фреймворк, що збирає все це в структурований сервіс, далі DevOps: контейнери, конвеєри та хмара, і насамкінець питання співбесіди про JavaScript, TypeScript, NestJS, HTTP та API, а також англійська, якою ви користуватиметеся на роботі.",
     },
     outcomes: [
       {
@@ -516,6 +549,10 @@ export const paths: PathContent[] = [
       {
         en: "Explain how HTTP APIs work: REST, CORS, WebSocket, authentication and GraphQL",
         uk: "Пояснювати, як працюють HTTP API: REST, CORS, WebSocket, автентифікація та GraphQL",
+      },
+      {
+        en: "Reason precisely: simplify conditions, turn vague requirements into decision tables and state machines, and debug by testing hypotheses instead of guessing",
+        uk: "Мислити точно: спрощувати умови, перетворювати розмиті вимоги на таблиці рішень і скінченні автомати та налагоджувати код, перевіряючи гіпотези, а не вгадуючи",
       },
       {
         en: "Choose the right data structure and algorithm, state its Big O, and solve the algorithmic interview task",
@@ -566,6 +603,13 @@ export const paths: PathContent[] = [
         why: {
           en: "Most Node.js codebases are TypeScript today, from Express apps to NestJS. Focus on narrowing, discriminated unions and generics, the module on typing async code and errors, and the run-time safety module: a service has to validate every request body it receives, because types are gone at run time. Skip the Dynamics 365 module.",
           uk: "Більшість кодових баз на Node.js сьогодні написані на TypeScript, від застосунків на Express до NestJS. Зосередьтеся на звуженні, розмічених об'єднаннях і узагальненнях, модулі про типізацію асинхронного коду та помилок і модулі про безпеку під час виконання: сервіс мусить перевіряти кожне тіло запиту, бо під час виконання типів уже немає. Модуль про Dynamics 365 пропустіть.",
+        },
+      },
+      {
+        course: "logic-thinking",
+        why: {
+          en: "Before algorithms, train the reasoning itself. Services are built of rules: who may do what, which order status may follow which, what an endpoint promises its clients. This course teaches you to simplify conditions, close the gaps in requirements with decision tables, think in contracts and invariants, and find a bug by hypotheses and bisection. The modules on programs and induction prepare you for the algorithms course, and the one on probability for retries, alarms and capacity estimates. It's taught in English, with coding tasks in JavaScript.",
+          uk: "Перед алгоритмами потренуйте саме мислення. Сервіси складаються з правил: хто що може робити, який статус замовлення може йти за яким, що ендпоінт обіцяє клієнтам. Курс учить спрощувати умови, закривати прогалини у вимогах таблицями рішень, мислити контрактами й інваріантами та знаходити баг гіпотезами й бісекцією. Модулі про програми та індукцію готують до курсу алгоритмів, а модуль про ймовірності — до повторних запитів, сповіщень та оцінок навантаження. Курс викладається англійською, задачі з кодом — на JavaScript.",
         },
       },
       {

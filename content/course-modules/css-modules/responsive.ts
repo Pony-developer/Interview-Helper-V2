@@ -132,12 +132,13 @@ export const responsiveModule: ModuleDef = {
         "viewport",
         L("Why do you need `<meta name=\"viewport\">`?", "Навіщо потрібен `<meta name=\"viewport\">`?"),
         [
-          L("Without it a phone lays the page out as if it were a wide screen", "Без нього телефон верстає сторінку, ніби екран широкий"),
+          L("Phones assume a wide screen", "Інакше телефон вважає екран широким"),
           L("It speeds up loading", "Він пришвидшує завантаження"),
           L("It turns on media queries", "Він вмикає медіазапити"),
           L("It's needed only for zooming", "Він потрібен лише для масштабування"),
         ],
         "a",
+        L("Without it a phone lays the page out as if it were a wide screen", "Без нього телефон верстає сторінку, ніби екран широкий"),
       ),
       q(
         "mobilefirst",
@@ -167,10 +168,11 @@ export const responsiveModule: ModuleDef = {
         [
           L("It's faster", "Він швидший"),
           L("It works in old browsers", "Він працює у старих браузерах"),
-          L("It depends on the card's place, not on the window", "Залежить від місця картки, а не від вікна"),
+          L("It depends on the card's place", "Залежить від місця картки"),
           L("It knows the size of the picture", "Він знає розмір картинки"),
         ],
         "c",
+        L("It depends on the card's place, not on the window", "Залежить від місця картки, а не від вікна"),
       ),
       q(
         "self",

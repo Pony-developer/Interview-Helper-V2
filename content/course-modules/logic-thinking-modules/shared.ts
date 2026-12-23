@@ -38,6 +38,8 @@ function hash(text: string): number {
 /**
  * A quiz. Right options start with "*"; several of them make the question multiple choice. The options are put
  * into a fixed but scrambled order, so the right one isn't always in the place where the author likes to write it.
+ * "*short ¦ full" shows the short form as the option and the full answer after the check; the order depends on the
+ * full form only, so shortening an option doesn't change the ids that learners' saved answers refer to.
  */
 export function quiz(slug: string, title: string, questions: [prompt: string, ...options: string[]][]): SlideDef {
   return {
@@ -45,10 +47,15 @@ export function quiz(slug: string, title: string, questions: [prompt: string, ..
     slug,
     title: T(title),
     questions: questions.map(([prompt, ...raw], n): QuizQuestionDef => {
-      const options = [...raw].sort((a, b) => hash(prompt + a) - hash(prompt + b));
-      const correct = options.flatMap((o, i) => (o.startsWith("*") ? [LETTERS[i]] : []));
-      if (!correct.length || correct.length === options.length || new Set(options).size !== options.length) throw new Error(`logic quiz ${slug}, question ${n + 1}: mark the right options with *`);
-      return { id: `${slug}-${n + 1}`, mode: correct.length > 1 ? "multi" : "single", prompt: T(prompt), options: options.map((o, i) => ({ id: LETTERS[i], text: T(o.replace(/^\*/, "")) })), correct };
+      const parsed = raw.map((text) => {
+        const [short, full] = text.split(" ¦ ");
+        return { short, key: full ? `*${full}` : short, full };
+      });
+      const options = parsed.sort((a, b) => hash(prompt + a.key) - hash(prompt + b.key));
+      const correct = options.flatMap((o, i) => (o.short.startsWith("*") ? [LETTERS[i]] : []));
+      if (!correct.length || correct.length === options.length || new Set(options.map((o) => o.short)).size !== options.length) throw new Error(`logic quiz ${slug}, question ${n + 1}: mark the right options with *`);
+      const note = options.find((o) => o.full)?.full;
+      return { id: `${slug}-${n + 1}`, mode: correct.length > 1 ? "multi" : "single", prompt: T(prompt), options: options.map((o, i) => ({ id: LETTERS[i], text: T(o.short.replace(/^\*/, "")) })), correct, ...(note ? { note: T(note) } : {}) };
     }),
   };
 }

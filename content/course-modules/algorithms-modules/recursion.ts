@@ -95,25 +95,27 @@ export const recursionModule: ModuleDef = {
         L("Which two parts must every recursive function have?", "Які дві частини мусить мати кожна рекурсивна функція?"),
         [
           L("A loop and a counter", "Цикл і лічильник"),
-          L("A base case that returns without recursing, and a recursive case that moves towards the base case", "Базовий випадок, що повертає результат без рекурсії, і рекурсивний випадок, що наближається до базового"),
+          L("A base case and a recursive case", "Базовий випадок і рекурсивний випадок"),
           L("A static field and a lock", "Статичне поле й lock"),
           L("Two recursive calls", "Два рекурсивні виклики"),
         ],
         "b",
+        L("A base case that returns without recursing, and a recursive case that moves towards the base case", "Базовий випадок, що повертає результат без рекурсії, і рекурсивний випадок, що наближається до базового"),
       ),
       q(
         "overflow",
         L("Why might a correct recursive function throw `StackOverflowException` on a large input?", "Чому коректна рекурсивна функція може кинути `StackOverflowException` на великому вході?"),
         [
           L("Recursion is not allowed in C#", "Рекурсія в C# заборонена"),
-          L(
-            "Each pending call keeps a frame on the call stack (about 1 MB in total by default); a recursion 100 000 levels deep can exhaust it. In .NET it can't be caught and kills the process",
-            "Кожен незавершений виклик тримає кадр у стеку викликів (за замовчуванням приблизно 1 МБ загалом); рекурсія глибиною 100 000 рівнів може його вичерпати. У .NET її не можна перехопити, і вона завершує процес",
-          ),
+          L("Each pending call keeps a frame on the call stack", "Кожен незавершений виклик тримає кадр у стеку викликів"),
           L("The garbage collector removes the frames too early", "Збирач сміття видаляє кадри зарано"),
           L("Because of integer overflow", "Через переповнення цілого числа"),
         ],
         "b",
+        L(
+            "Each pending call keeps a frame on the call stack (about 1 MB in total by default); a recursion 100 000 levels deep can exhaust it. In .NET it can't be caught and kills the process",
+            "Кожен незавершений виклик тримає кадр у стеку викликів (за замовчуванням приблизно 1 МБ загалом); рекурсія глибиною 100 000 рівнів може його вичерпати. У .NET її не можна перехопити, і вона завершує процес",
+          ),
       ),
       q(
         "fast-power",
@@ -125,15 +127,16 @@ export const recursionModule: ModuleDef = {
         "fib",
         L("Why is the naive recursive Fibonacci exponential, and how is it fixed?", "Чому наївний рекурсивний Фібоначчі експоненційний і як це виправити?"),
         [
-          L(
-            "It solves the same subproblems again and again (`Fib(n-2)` is computed by both branches). Caching results (memoization) or a loop makes it O(n)",
-            "Він розв'язує ті самі підзадачі знову й знову (`Fib(n-2)` обчислюють обидві гілки). Кешування результатів (мемоізація) або цикл роблять його O(n)",
-          ),
+          L("It repeats subproblems; cache them", "Повторює підзадачі; їх треба кешувати"),
           L("Because addition is slow", "Бо додавання повільне"),
           L("It's not exponential, it's O(n)", "Він не експоненційний, це O(n)"),
           L("Making it `static` fixes it", "Його виправляє `static`"),
         ],
         "a",
+        L(
+            "It solves the same subproblems again and again (`Fib(n-2)` is computed by both branches). Caching results (memoization) or a loop makes it O(n)",
+            "Він розв'язує ті самі підзадачі знову й знову (`Fib(n-2)` обчислюють обидві гілки). Кешування результатів (мемоізація) або цикл роблять його O(n)",
+          ),
       ),
       q(
         "hanoi",
@@ -152,14 +155,15 @@ export const recursionModule: ModuleDef = {
         L("Does the C# compiler turn tail recursion into a loop?", "Чи перетворює компілятор C# хвостову рекурсію на цикл?"),
         [
           L("Yes, always", "Так, завжди"),
-          L(
-            "Not guaranteed: the C# compiler doesn't, and the JIT only sometimes does. Write a loop yourself if the depth can be large",
-            "Не гарантовано: компілятор C# цього не робить, а JIT — лише інколи. Якщо глибина може бути великою, пишіть цикл самі",
-          ),
+          L("Not guaranteed", "Не гарантовано"),
           L("Only in Debug builds", "Лише в Debug-збірках"),
           L("Only for `async` methods", "Лише для `async`-методів"),
         ],
         "b",
+        L(
+            "Not guaranteed: the C# compiler doesn't, and the JIT only sometimes does. Write a loop yourself if the depth can be large",
+            "Не гарантовано: компілятор C# цього не робить, а JIT — лише інколи. Якщо глибина може бути великою, пишіть цикл самі",
+          ),
       ),
     ]),
     csPractice({

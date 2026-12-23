@@ -5,6 +5,7 @@ import { loadCourseModules } from "@/lib/content/course-loader";
 import { runCSharp, type RunResult } from "@/lib/runner/csharp";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import type { Localized } from "@content/course-modules";
 
 const slideId = z.string().min(1).max(200);
 const answersSchema = z.record(z.string().max(60), z.array(z.string().max(20)).max(10));
@@ -18,6 +19,8 @@ export type QuizOutcome = {
   results: Record<string, boolean>;
   /** Answer key per question, revealed only in the response to a submission. Absent before the 20261123180000 migration. */
   correct?: Record<string, string[]>;
+  /** Full answers of the questions that have one, revealed together with the key. Absent before the 20261224120000 migration. */
+  notes?: Record<string, Localized>;
   saved: boolean;
   certificate?: CertificateRef;
 };
@@ -33,13 +36,12 @@ const normalize = (s: string) =>
 /** Finds a slide in the authored content by its local id "<course>/<slide>" (development without Supabase). */
 function localSlide(id: string) {
   const [course, slug] = id.split("/");
-  return loadCourseModules()
-    .courses.find((c) => c.course === course)
-    ?.modules.flatMap((m) => m.slides)
+  return loadCourseModules(course)
+    .courses[0]?.modules.flatMap((m) => m.slides)
     .find((s) => s.slug === slug);
 }
 
-/** Issues the course certificate to a signed-in learner who already has 90% of the points. */
+/** Issues the course certificate to a signed-in learner who already has 90% of the points, or to an admin at any score. */
 export async function claimCertificateAction(courseId: string) {
   if (!z.string().uuid().safeParse(courseId).success || !isSupabaseConfigured()) return { ok: false as const };
   const supabase = await createClient();
@@ -65,13 +67,15 @@ export async function submitQuizAction(id: string, answers: Record<string, strin
     if (slide?.kind !== "quiz") return { ok: false as const, error: "invalid" as const };
     const results: Record<string, boolean> = {};
     const correct: Record<string, string[]> = {};
+    const notes: Record<string, Localized> = {};
     for (const q of slide.questions) {
       const selected = [...new Set(parsed.data[q.id] ?? [])].sort();
       results[q.id] = selected.join(",") === [...q.correct].sort().join(",");
       correct[q.id] = q.correct;
+      if (q.note) notes[q.id] = q.note;
     }
     const score = Object.values(results).filter(Boolean).length;
-    return { ok: true as const, outcome: { score, max: slide.maxScore, results, correct, saved: false } satisfies QuizOutcome };
+    return { ok: true as const, outcome: { score, max: slide.maxScore, results, correct, notes, saved: false } satisfies QuizOutcome };
   }
 
   const supabase = await createClient();

@@ -12,14 +12,15 @@ export const htmlQuiz: SlideDef = {
       ["What does `<!DOCTYPE html>` do?", "Що робить `<!DOCTYPE html>`?"],
       [
         ["Imports the HTML library", "Підключає бібліотеку HTML"],
-        [
-          "Tells the browser to render the page in standards mode by the HTML5 rules, not in quirks mode",
-          "Каже браузеру рендерити сторінку в стандартному режимі за правилами HTML5, а не в режимі сумісності (quirks mode)",
-        ],
+        ["Switches the browser to standards mode", "Вмикає в браузері стандартний режим"],
         ["Declares the language of the page", "Оголошує мову сторінки"],
         ["It is an HTML comment and does nothing", "Це HTML-коментар, який нічого не робить"],
       ],
       "b",
+      [
+          "Tells the browser to render the page in standards mode by the HTML5 rules, not in quirks mode",
+          "Каже браузеру рендерити сторінку в стандартному режимі за правилами HTML5, а не в режимі сумісності (quirks mode)",
+        ],
     ),
     question(
       "page-structure",
@@ -28,9 +29,10 @@ export const htmlQuiz: SlideDef = {
         ["`<page>`, `<top>`, `<content>`", "`<page>`, `<top>`, `<content>`"],
         ["`<div>`, `<span>`, `<p>`", "`<div>`, `<span>`, `<p>`"],
         ["`<header>`, `<style>`, `<script>`", "`<header>`, `<style>`, `<script>`"],
-        ["`<html>`, `<head>` (with `<meta>` and `<title>`), `<body>`", "`<html>`, `<head>` (з `<meta>` і `<title>`), `<body>`"],
+        ["`<html>`, `<head>`, `<body>`", "`<html>`, `<head>`, `<body>`"],
       ],
       "d",
+      ["`<html>`, `<head>` (with `<meta>` and `<title>`), `<body>`", "`<html>`, `<head>` (з `<meta>` і `<title>`), `<body>`"],
     ),
     question(
       "semantic-tags",
@@ -49,13 +51,14 @@ export const htmlQuiz: SlideDef = {
       [
         ["It must always be closed as `<br></br>`", "Його завжди треба закривати як `<br></br>`"],
         ["It is the right way to add space between paragraphs", "Це правильний спосіб додати відступ між абзацами"],
-        [
-          "It is a void element for a line break inside text (addresses, poems), not a tool for vertical spacing",
-          "Це порожній елемент для розриву рядка всередині тексту (адреси, вірші), а не інструмент для вертикальних відступів",
-        ],
+        ["It is a void element for a line break inside text", "Це порожній елемент для розриву рядка всередині тексту"],
         ["It was removed in HTML5", "Його прибрали в HTML5"],
       ],
       "c",
+      [
+          "It is a void element for a line break inside text (addresses, poems), not a tool for vertical spacing",
+          "Це порожній елемент для розриву рядка всередині тексту (адреси, вірші), а не інструмент для вертикальних відступів",
+        ],
     ),
     question(
       "new-tags",
@@ -73,14 +76,15 @@ export const htmlQuiz: SlideDef = {
       ["What is the difference between `<div>` and `<span>`?", "Яка різниця між `<div>` і `<span>`?"],
       [
         ["`<span>` is semantic, `<div>` is not", "`<span>` семантичний, а `<div>` ні"],
-        [
-          "`<div>` is a block container, `<span>` is an inline one; neither has any meaning of its own",
-          "`<div>` — блоковий контейнер, `<span>` — рядковий; жоден не має власного змісту",
-        ],
+        ["`<div>` is a block, `<span>` is inline", "`<div>` блоковий, `<span>` рядковий"],
         ["`<div>` can only hold text", "`<div>` може містити лише текст"],
         ["There is no difference", "Різниці немає"],
       ],
       "b",
+      [
+          "`<div>` is a block container, `<span>` is an inline one; neither has any meaning of its own",
+          "`<div>` — блоковий контейнер, `<span>` — рядковий; жоден не має власного змісту",
+        ],
     ),
     question(
       "data-attributes",
@@ -100,12 +104,13 @@ export const htmlQuiz: SlideDef = {
         ["`class` is only for JS, `id` is only for CSS", "`class` лише для JS, а `id` лише для CSS"],
         ["An element can have several ids", "Елемент може мати кілька id"],
         ["There is no difference", "Різниці немає"],
-        [
+        ["An `id` is unique on the page, a `class` can repeat", "`id` унікальний на сторінці, `class` може повторюватися"],
+      ],
+      "d",
+      [
           "An `id` must be unique on the page and has higher specificity; one class can be used on many elements, and an element can have several classes",
           "`id` має бути унікальним на сторінці й має вищу специфічність; один клас можна використати на багатьох елементах, а елемент може мати кілька класів",
         ],
-      ],
-      "d",
     ),
     question(
       "links",
@@ -154,14 +159,15 @@ export const htmlQuiz: SlideDef = {
       ["Which description of HTML lists is correct?", "Який опис списків у HTML правильний?"],
       [
         ["`<ul>` is numbered, `<ol>` is bulleted, `<dl>` is a dropdown", "`<ul>` нумерований, `<ol>` маркований, `<dl>` випадний"],
-        [
-          "`<ul>` is unordered, `<ol>` is ordered, `<dl>` is a description list of `<dt>` terms and `<dd>` descriptions",
-          "`<ul>` невпорядкований, `<ol>` впорядкований, `<dl>` — список описів із термінів `<dt>` та описів `<dd>`",
-        ],
+        ["`<ul>` is unordered, `<ol>` is ordered, `<dl>` holds descriptions", "`<ul>` невпорядкований, `<ol>` впорядкований, `<dl>` — список описів"],
         ["`<ul>`, `<ol>` and `<dl>` all contain only `<li>`", "`<ul>`, `<ol>` і `<dl>` містять лише `<li>`"],
         ["`<dl>` is a deprecated tag", "`<dl>` — застарілий тег"],
       ],
       "b",
+      [
+          "`<ul>` is unordered, `<ol>` is ordered, `<dl>` is a description list of `<dt>` terms and `<dd>` descriptions",
+          "`<ul>` невпорядкований, `<ol>` впорядкований, `<dl>` — список описів із термінів `<dt>` та описів `<dd>`",
+        ],
     ),
     question(
       "iframe",
@@ -169,38 +175,41 @@ export const htmlQuiz: SlideDef = {
       [
         ["To include a CSS file", "Щоб підключити CSS-файл"],
         ["To make an image responsive", "Щоб зробити зображення адаптивним"],
-        ["To embed another HTML document in the page: maps, videos, widgets", "Щоб вбудувати в сторінку інший HTML-документ: карти, відео, віджети"],
+        ["To embed another HTML document in the page", "Щоб вбудувати в сторінку інший HTML-документ"],
         ["To create a frame-by-frame animation", "Щоб створити покадрову анімацію"],
       ],
       "c",
+      ["To embed another HTML document in the page: maps, videos, widgets", "Щоб вбудувати в сторінку інший HTML-документ: карти, відео, віджети"],
     ),
     question(
       "form-methods",
       ["What is the difference between `method=\"get\"` and `method=\"post\"` on a form?", "Яка різниця між `method=\"get\"` і `method=\"post\"` у формі?"],
       [
         ["GET is encrypted, POST is not", "GET шифрується, а POST ні"],
-        [
-          "GET puts the data into the URL query string (it can be bookmarked, is limited in length and is not for secrets); POST sends it in the request body",
-          "GET кладе дані в рядок запиту URL (його можна зберегти в закладках, він обмежений за довжиною і не для секретів); POST передає їх у тілі запиту",
-        ],
+        ["GET puts data in the URL, POST in the body", "GET передає дані в URL, POST — у тілі"],
         ["POST can only send files", "POST може надсилати лише файли"],
         ["There is no difference", "Різниці немає"],
       ],
       "b",
+      [
+          "GET puts the data into the URL query string (it can be bookmarked, is limited in length and is not for secrets); POST sends it in the request body",
+          "GET кладе дані в рядок запиту URL (його можна зберегти в закладках, він обмежений за довжиною і не для секретів); POST передає їх у тілі запиту",
+        ],
     ),
     question(
       "block-inline",
       ["How does a block element differ from an inline one?", "Чим блоковий елемент відрізняється від рядкового?"],
       [
-        [
-          "A block element starts on a new line and takes the full available width, and its width and height apply; an inline element flows with the text, and its width, height and vertical margins are ignored",
-          "Блоковий починається з нового рядка й займає всю доступну ширину, його ширина й висота застосовуються; рядковий тече разом із текстом, а його ширина, висота й вертикальні margin ігноруються",
-        ],
+        ["A block element starts on a new line", "Блоковий елемент починається з нового рядка"],
         ["It is the other way around", "Навпаки"],
         ["They only differ in color", "Вони відрізняються лише кольором"],
         ["Inline elements cannot contain text", "Рядкові елементи не можуть містити текст"],
       ],
       "a",
+      [
+          "A block element starts on a new line and takes the full available width, and its width and height apply; an inline element flows with the text, and its width, height and vertical margins are ignored",
+          "Блоковий починається з нового рядка й займає всю доступну ширину, його ширина й висота застосовуються; рядковий тече разом із текстом, а його ширина, висота й вертикальні margin ігноруються",
+        ],
     ),
   ],
 };

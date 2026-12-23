@@ -95,12 +95,13 @@ function buildFilter(criteria) {
           "Плагін будує FetchXML конкатенацією рядків зі значення, яке ввів користувач. Яке виправлення найбезпечніше?",
         ),
         [
-          L("Use QueryExpression with a ConditionExpression, or XML-escape the value with SecurityElement.Escape", "Використати QueryExpression з ConditionExpression або XML-екранувати значення через SecurityElement.Escape"),
+          L("Use QueryExpression conditions", "Використати умови QueryExpression"),
           L("Run the plug-in as SYSTEM", "Запускати плагін як SYSTEM"),
           L("Check the value only in the form script", "Перевіряти значення лише в скрипті форми"),
           L("Wrap the query in try/catch", "Обгорнути запит у try/catch"),
         ],
         "a",
+        L("Use QueryExpression with a ConditionExpression, or XML-escape the value with SecurityElement.Escape", "Використати QueryExpression з ConditionExpression або XML-екранувати значення через SecurityElement.Escape"),
       ),
       q(
         "validation-encoding",

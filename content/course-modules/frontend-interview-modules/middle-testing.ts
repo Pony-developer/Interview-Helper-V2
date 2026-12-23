@@ -23,14 +23,15 @@ export const middleTestingQuiz: SlideDef = {
       ["When might automated tests not be worth writing?", "Коли автоматичні тести можуть бути недоцільними?"],
       [
         ["For payment logic", "Для логіки платежів"],
-        [
-          "For a throwaway prototype or a short experiment whose code will soon be deleted, where the cost is higher than the benefit",
-          "Для одноразового прототипу чи короткого експерименту, код якого скоро видалять, коли витрати більші за користь",
-        ],
+        ["For a throwaway prototype that will soon be deleted", "Для одноразового прототипу, який скоро видалять"],
         ["For a shared library used by many teams", "Для спільної бібліотеки, якою користуються багато команд"],
         ["For code that changes often and often breaks", "Для коду, що часто змінюється і часто ламається"],
       ],
       "b",
+      [
+          "For a throwaway prototype or a short experiment whose code will soon be deleted, where the cost is higher than the benefit",
+          "Для одноразового прототипу чи короткого експерименту, код якого скоро видалять, коли витрати більші за користь",
+        ],
     ),
     question(
       "test-types",
@@ -49,13 +50,14 @@ export const middleTestingQuiz: SlideDef = {
       [
         ["It is the other way around: unit tests run in a real browser", "Навпаки: юніт-тести запускаються в справжньому браузері"],
         ["They are the same thing", "Це одне й те саме"],
-        [
-          "A unit test checks one small piece in isolation and is fast; an e2e test drives the whole app in a real browser like a user, is slower and more brittle, but catches integration problems",
-          "Юніт-тест перевіряє одну невелику частину ізольовано й працює швидко; e2e-тест проганяє весь застосунок у справжньому браузері, як користувач, він повільніший і крихкіший, зате ловить проблеми інтеграції",
-        ],
+        ["A unit test checks one small piece in isolation and is fast", "Юніт-тест перевіряє одну невелику частину ізольовано й працює швидко"],
         ["E2E tests are only for the backend", "E2E-тести лише для бекенда"],
       ],
       "c",
+      [
+          "A unit test checks one small piece in isolation and is fast; an e2e test drives the whole app in a real browser like a user, is slower and more brittle, but catches integration problems",
+          "Юніт-тест перевіряє одну невелику частину ізольовано й працює швидко; e2e-тест проганяє весь застосунок у справжньому браузері, як користувач, він повільніший і крихкіший, зате ловить проблеми інтеграції",
+        ],
     ),
     question(
       "test-tools",
@@ -84,28 +86,30 @@ export const middleTestingQuiz: SlideDef = {
       ["What is TDD?", "Що таке TDD?"],
       [
         ["Testing the code after it is deployed", "Тестування коду після деплою"],
-        [
-          "Red, green, refactor: write a failing test first, then the minimum code that passes it, then clean up",
-          "Red, green, refactor: спершу написати тест, що падає, потім мінімальний код, що його проходить, потім прибрати",
-        ],
+        ["Red, green, refactor", "Red, green, refactor"],
         ["Writing design documents before tests", "Написання дизайн-документів перед тестами"],
         ["Testing only by hand", "Тестування лише вручну"],
       ],
       "b",
+      [
+          "Red, green, refactor: write a failing test first, then the minimum code that passes it, then clean up",
+          "Red, green, refactor: спершу написати тест, що падає, потім мінімальний код, що його проходить, потім прибрати",
+        ],
     ),
     question(
       "what-to-cover",
       ["Which code is usually most worth covering with tests?", "Який код зазвичай найбільше варто покривати тестами?"],
       [
-        [
-          "Business-critical and complex logic that breaks easily (calculations, validation, permissions), and places where bugs have already happened",
-          "Критичну для бізнесу й складну логіку, яка легко ламається (обчислення, валідація, права доступу), і місця, де баги вже траплялися",
-        ],
+        ["Critical and complex business logic", "Критична й складна бізнес-логіка"],
         ["Every getter, to reach 100% coverage", "Кожен геттер, щоб досягти 100% покриття"],
         ["The internals of third-party libraries", "Внутрішню будову сторонніх бібліотек"],
         ["Static markup with no logic", "Статичну розмітку без логіки"],
       ],
       "a",
+      [
+          "Business-critical and complex logic that breaks easily (calculations, validation, permissions), and places where bugs have already happened",
+          "Критичну для бізнесу й складну логіку, яка легко ламається (обчислення, валідація, права доступу), і місця, де баги вже траплялися",
+        ],
     ),
     question(
       "debugging",
@@ -133,13 +137,14 @@ export const middleAccessibilityQuiz: SlideDef = {
       [
         ["1, 2, 3 and 4", "1, 2, 3 і 4"],
         ["Bronze, silver and gold", "Бронзовий, срібний і золотий"],
-        [
-          "A (the minimum), AA (the usual legal and industry target) and AAA (the strictest, not expected for whole sites)",
-          "A (мінімальний), AA (звична вимога законів і галузі) і AAA (найсуворіший, якого не очікують для цілих сайтів)",
-        ],
+        ["A, AA and AAA", "A, AA і AAA"],
         ["Low and high", "Низький і високий"],
       ],
       "c",
+      [
+          "A (the minimum), AA (the usual legal and industry target) and AAA (the strictest, not expected for whole sites)",
+          "A (мінімальний), AA (звична вимога законів і галузі) і AAA (найсуворіший, якого не очікують для цілих сайтів)",
+        ],
     ),
     question(
       "keyboard-nav",
@@ -163,14 +168,15 @@ export const middleAccessibilityQuiz: SlideDef = {
       ],
       [
         ["Only for styling", "Лише для стилізації"],
-        [
-          "They let users of assistive technology jump between regions of the page, for example straight to the main content",
-          "Вони дають користувачам допоміжних технологій переходити між частинами сторінки, наприклад одразу до основного вмісту",
-        ],
+        ["To jump between regions of the page", "Щоб переходити між ділянками сторінки"],
         ["Only for SEO", "Лише для SEO"],
         ["For form validation", "Для валідації форм"],
       ],
       "b",
+      [
+          "They let users of assistive technology jump between regions of the page, for example straight to the main content",
+          "Вони дають користувачам допоміжних технологій переходити між частинами сторінки, наприклад одразу до основного вмісту",
+        ],
     ),
     question(
       "spa-a11y",

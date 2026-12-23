@@ -107,11 +107,12 @@ export const threadingTasksModule: ModuleDef = {
         ["What happens to a background thread (`IsBackground = true`) when all foreground threads finish?", "Що відбувається з фоновим потоком (`IsBackground = true`), коли всі основні потоки завершилися?"],
         [
           ["The process waits for it", "Процес його чекає"],
-          ["It is terminated abruptly with the process, without running its finally blocks", "Він різко припиняється разом із процесом, без виконання своїх блоків finally"],
+          ["It is stopped abruptly", "Його різко зупиняють"],
           ["It becomes a foreground thread", "Він стає основним потоком"],
           ["It throws ThreadAbortException", "Він кидає ThreadAbortException"],
         ],
         "b",
+        ["It is terminated abruptly with the process, without running its finally blocks", "Він різко припиняється разом із процесом, без виконання своїх блоків finally"],
       ),
       question(
         "unhandled-thread",
@@ -128,12 +129,13 @@ export const threadingTasksModule: ModuleDef = {
         "task-exception",
         ["How does an exception thrown inside `Task.Run` reach the caller?", "Як виняток, кинутий усередині `Task.Run`, доходить до викликача?"],
         [
-          ["It's stored in the task; `await` rethrows it directly, `.Wait()`/`.Result` wrap it in an AggregateException", "Він зберігається в задачі; `await` кидає його напряму, `.Wait()`/`.Result` обгортають в AggregateException"],
+          ["It's stored in the task", "Він зберігається в задачі"],
           ["It crashes the process immediately", "Він одразу обвалює процес"],
           ["It's printed to the console and lost", "Він друкується в консоль і губиться"],
           ["It's thrown on the thread pool thread and can't be observed", "Він кидається в потоці пулу і його неможливо спостерігати"],
         ],
         "a",
+        ["It's stored in the task; `await` rethrows it directly, `.Wait()`/`.Result` wrap it in an AggregateException", "Він зберігається в задачі; `await` кидає його напряму, `.Wait()`/`.Result` обгортають в AggregateException"],
       ),
       question(
         "thread-pool",
@@ -142,20 +144,22 @@ export const threadingTasksModule: ModuleDef = {
           ["Pool threads have less memory", "Потоки пулу мають менше пам'яті"],
           ["Pool threads can't do I/O", "Потоки пулу не можуть виконувати I/O"],
           ["It's not a problem", "Це не проблема"],
-          ["It ties up pool threads; the pool injects new threads slowly, so other work queues up (thread-pool starvation)", "Вона займає потоки пулу; пул додає нові потоки повільно, тож інша робота стає в чергу (голодування пулу)"],
+          ["It ties up pool threads", "Вона займає потоки пулу"],
         ],
         "d",
+        ["It ties up pool threads; the pool injects new threads slowly, so other work queues up (thread-pool starvation)", "Вона займає потоки пулу; пул додає нові потоки повільно, тож інша робота стає в чергу (голодування пулу)"],
       ),
       question(
         "tcs",
         ["What is `TaskCompletionSource<T>` for?", "Для чого `TaskCompletionSource<T>`?"],
         [
           ["Creating a task that runs code on a new thread", "Створити задачу, що виконує код у новому потоці"],
-          ["Creating a task you complete manually (SetResult/SetException/SetCanceled), e.g. to wrap callback- or event-based APIs", "Створити задачу, яку ви завершуєте вручну (SetResult/SetException/SetCanceled), наприклад, щоб обгорнути API на колбеках чи подіях"],
+          ["Creating a task you complete manually", "Створити задачу, яку ви завершуєте вручну"],
           ["Cancelling running tasks", "Скасувати задачі, що виконуються"],
           ["Measuring task duration", "Виміряти тривалість задачі"],
         ],
         "b",
+        ["Creating a task you complete manually (SetResult/SetException/SetCanceled), e.g. to wrap callback- or event-based APIs", "Створити задачу, яку ви завершуєте вручну (SetResult/SetException/SetCanceled), наприклад, щоб обгорнути API на колбеках чи подіях"],
       ),
       question(
         "delay",
@@ -163,21 +167,23 @@ export const threadingTasksModule: ModuleDef = {
         [
           ["No difference", "Нічим"],
           ["Task.Delay is less precise", "Task.Delay менш точний"],
-          ["Task.Delay uses a timer and frees the thread while waiting; Thread.Sleep blocks the thread", "Task.Delay використовує таймер і звільняє потік на час очікування; Thread.Sleep блокує потік"],
+          ["Task.Delay doesn't block the thread", "Task.Delay не блокує потік"],
           ["Thread.Sleep can be cancelled", "Thread.Sleep можна скасувати"],
         ],
         "c",
+        ["Task.Delay uses a timer and frees the thread while waiting; Thread.Sleep blocks the thread", "Task.Delay використовує таймер і звільняє потік на час очікування; Thread.Sleep блокує потік"],
       ),
       question(
         "longrunning",
         ["When is `TaskCreationOptions.LongRunning` appropriate?", "Коли доречний `TaskCreationOptions.LongRunning`?"],
         [
-          ["For a task that blocks for a long time (e.g. a dedicated loop reading a blocking queue): it gets its own thread instead of a pool thread", "Для задачі, що довго блокується (наприклад, окремий цикл читання блокуючої черги): вона отримує власний потік замість потоку пулу"],
+          ["For a task that blocks for a long time", "Для задачі, що довго блокується"],
           ["For any async I/O", "Для будь-якого асинхронного I/O"],
           ["To make a task run faster", "Щоб задача виконувалася швидше"],
           ["For tasks that return large results", "Для задач, що повертають великі результати"],
         ],
         "a",
+        ["For a task that blocks for a long time (e.g. a dedicated loop reading a blocking queue): it gets its own thread instead of a pool thread", "Для задачі, що довго блокується (наприклад, окремий цикл читання блокуючої черги): вона отримує власний потік замість потоку пулу"],
       ),
       question(
         "local-shared",
@@ -185,10 +191,11 @@ export const threadingTasksModule: ModuleDef = {
         [
           ["Yes, local variables are shared", "Так, локальні змінні спільні"],
           ["Only if the method is static", "Лише якщо метод статичний"],
-          ["No: each thread has its own stack, so each call gets its own local (unless a lambda captures it)", "Ні: кожен потік має власний стек, тож кожен виклик має власну локальну змінну (якщо її не захопила лямбда)"],
+          ["No", "Ні"],
           ["Only on multi-core machines", "Лише на багатоядерних машинах"],
         ],
         "c",
+        ["No: each thread has its own stack, so each call gets its own local (unless a lambda captures it)", "Ні: кожен потік має власний стек, тож кожен виклик має власну локальну змінну (якщо її не захопила лямбда)"],
       ),
     ]),
     practice("tcs-practice", "Wrap a callback API in a Task", "Обгорніть API на колбеках у Task", {

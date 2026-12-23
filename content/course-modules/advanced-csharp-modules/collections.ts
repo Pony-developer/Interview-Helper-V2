@@ -133,11 +133,12 @@ export const collectionsModule: ModuleDef = {
         ["What is the cost of `list.Insert(0, x)` on a `List<T>` with n items?", "Яка вартість `list.Insert(0, x)` для `List<T>` з n елементами?"],
         [
           ["O(1)", "O(1)"],
-          ["O(n): every element is shifted one position to the right", "O(n): кожен елемент зсувається на одну позицію праворуч"],
+          ["O(n)", "O(n)"],
           ["O(log n)", "O(log n)"],
           ["O(n²)", "O(n²)"],
         ],
         "b",
+        ["O(n): every element is shifted one position to the right", "O(n): кожен елемент зсувається на одну позицію праворуч"],
       ),
       question(
         "dict-lookup",
@@ -145,10 +146,11 @@ export const collectionsModule: ModuleDef = {
         [
           ["It keeps keys sorted", "Він тримає ключі відсортованими"],
           ["It scans all keys in parallel", "Він сканує всі ключі паралельно"],
-          ["The key's hash code picks a bucket directly; only the few keys in that bucket are compared with `Equals`", "Хеш-код ключа одразу вказує на кошик; з `Equals` порівнюються лише кілька ключів у цьому кошику"],
+          ["The hash code picks a bucket directly", "Хеш-код одразу вказує на кошик"],
           ["It uses a binary tree", "Він використовує бінарне дерево"],
         ],
         "c",
+        ["The key's hash code picks a bucket directly; only the few keys in that bucket are compared with `Equals`", "Хеш-код ключа одразу вказує на кошик; з `Equals` порівнюються лише кілька ключів у цьому кошику"],
       ),
       question(
         "mutable-key",
@@ -157,31 +159,34 @@ export const collectionsModule: ModuleDef = {
           ["The dictionary rehashes it automatically", "Словник автоматично перехешує його"],
           ["An exception is thrown immediately", "Одразу кидається виняток"],
           ["Nothing, keys are copied", "Нічого, ключі копіюються"],
-          ["The entry becomes unreachable: lookups search the wrong bucket", "Запис стає недосяжним: пошук іде не в той кошик"],
+          ["The entry becomes unreachable", "Запис стає недосяжним"],
         ],
         "d",
+        ["The entry becomes unreachable: lookups search the wrong bucket", "Запис стає недосяжним: пошук іде не в той кошик"],
       ),
       question(
         "sorted",
         ["Which collection keeps keys sorted with O(log n) insert and lookup?", "Яка колекція тримає ключі відсортованими зі вставкою й пошуком за O(log n)?"],
         [
-          ["`SortedDictionary<TKey, TValue>` (a red-black tree)", "`SortedDictionary<TKey, TValue>` (червоно-чорне дерево)"],
+          ["`SortedDictionary<K, V>`", "`SortedDictionary<K, V>`"],
           ["`Dictionary<TKey, TValue>`", "`Dictionary<TKey, TValue>`"],
           ["`HashSet<T>`", "`HashSet<T>`"],
           ["`Queue<T>`", "`Queue<T>`"],
         ],
         "a",
+        ["`SortedDictionary<TKey, TValue>` (a red-black tree)", "`SortedDictionary<TKey, TValue>` (червоно-чорне дерево)"],
       ),
       question(
         "readonly-vs-immutable",
         ["What is the difference between `ReadOnlyCollection<T>` and `ImmutableList<T>`?", "Чим відрізняються `ReadOnlyCollection<T>` та `ImmutableList<T>`?"],
         [
           ["None", "Нічим"],
-          ["A read-only collection is a view: the owner can still change the underlying list. An immutable list can never change; \"modifications\" return new lists", "Read-only колекція — це представлення: власник досі може змінювати внутрішній список. Незмінний список не може змінитися ніколи; «зміни» повертають нові списки"],
+          ["A read-only collection is a view", "Read-only колекція — це представлення"],
           ["`ImmutableList<T>` is a struct", "`ImmutableList<T>` — структура"],
           ["`ReadOnlyCollection<T>` is thread-unsafe, `ImmutableList<T>` is slow to read", "`ReadOnlyCollection<T>` не потокобезпечна, а `ImmutableList<T>` повільно читається"],
         ],
         "b",
+        ["A read-only collection is a view: the owner can still change the underlying list. An immutable list can never change; \"modifications\" return new lists", "Read-only колекція — це представлення: власник досі може змінювати внутрішній список. Незмінний список не може змінитися ніколи; «зміни» повертають нові списки"],
       ),
       question(
         "capacity",
@@ -189,10 +194,11 @@ export const collectionsModule: ModuleDef = {
         [
           ["It makes the list read-only", "Список стає лише для читання"],
           ["It limits the list to 10,000 items", "Список обмежується 10 000 елементів"],
-          ["It avoids repeated reallocations and copying as the internal array doubles", "Це уникає повторних перевиділень і копіювань, коли внутрішній масив подвоюється"],
+          ["It avoids repeated reallocations", "Це уникає повторних перевиділень"],
           ["It sorts the list", "Список сортується"],
         ],
         "c",
+        ["It avoids repeated reallocations and copying as the internal array doubles", "Це уникає повторних перевиділень і копіювань, коли внутрішній масив подвоюється"],
       ),
       question(
         "queue-stack",
@@ -210,11 +216,12 @@ export const collectionsModule: ModuleDef = {
         ["What does `Array.Resize(ref arr, 10)` actually do?", "Що насправді робить `Array.Resize(ref arr, 10)`?"],
         [
           ["Grows the array in place", "Збільшує масив на місці"],
-          ["Allocates a new array, copies the elements and points `arr` at it", "Виділяє новий масив, копіює елементи й змушує `arr` вказувати на нього"],
+          ["Copies the items into a new array", "Копіює елементи в новий масив"],
           ["Throws, arrays have a fixed size", "Кидає виняток, масиви мають фіксований розмір"],
           ["Creates a view over the old array", "Створює представлення над старим масивом"],
         ],
         "b",
+        ["Allocates a new array, copies the elements and points `arr` at it", "Виділяє новий масив, копіює елементи й змушує `arr` вказувати на нього"],
       ),
     ]),
     practice("lru-cache-practice", "An LRU cache", "LRU-кеш", {

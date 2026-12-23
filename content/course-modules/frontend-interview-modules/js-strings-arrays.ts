@@ -12,14 +12,15 @@ export const jsStringsQuiz: SlideDef = {
       ["What do `'Hello World'.slice(-5)` and `'Hello World'.substring(-5)` return?", "Що повертають `'Hello World'.slice(-5)` і `'Hello World'.substring(-5)`?"],
       [
         ["Both `'World'`", "Обидва `'World'`"],
-        [
-          "`'World'` and `'Hello World'`: `slice` counts negative indexes from the end, `substring` treats them as `0` (and `substr(start, length)` is deprecated)",
-          "`'World'` і `'Hello World'`: `slice` рахує від'ємні індекси з кінця, а `substring` вважає їх нулем (а `substr(start, length)` застарів)",
-        ],
+        ["`'World'` and `'Hello World'`", "`'World'` і `'Hello World'`"],
         ["Both throw a RangeError", "Обидва кидають RangeError"],
         ["`'Hello'` and `'World'`", "`'Hello'` і `'World'`"],
       ],
       "b",
+      [
+          "`'World'` and `'Hello World'`: `slice` counts negative indexes from the end, `substring` treats them as `0` (and `substr(start, length)` is deprecated)",
+          "`'World'` і `'Hello World'`: `slice` рахує від'ємні індекси з кінця, а `substring` вважає їх нулем (а `substr(start, length)` застарів)",
+        ],
     ),
     question(
       "string-search",
@@ -28,20 +29,22 @@ export const jsStringsQuiz: SlideDef = {
         ["`6`", "`6`"],
         ["`true`", "`true`"],
         ["`undefined`", "`undefined`"],
-        ["`-1`: the search is case-sensitive, and `indexOf` returns `-1` when there is no match", "`-1`: пошук чутливий до регістру, а `indexOf` повертає `-1`, коли збігу немає"],
+        ["`-1`", "`-1`"],
       ],
       "d",
+      ["`-1`: the search is case-sensitive, and `indexOf` returns `-1` when there is no match", "`-1`: пошук чутливий до регістру, а `indexOf` повертає `-1`, коли збігу немає"],
     ),
     question(
       "replace-all",
       ["What does `'a-b-c'.replace('-', '+')` return?", "Що повертає `'a-b-c'.replace('-', '+')`?"],
       [
-        ["`'a+b-c'`: with a string pattern only the first match is replaced; use `replaceAll` or a regex with the `g` flag for all", "`'a+b-c'`: із рядковим шаблоном замінюється лише перший збіг; для всіх — `replaceAll` або regex із прапорцем `g`"],
+        ["`'a+b-c'`", "`'a+b-c'`"],
         ["`'a+b+c'`", "`'a+b+c'`"],
         ["`'a-b-c'`: strings can't be changed", "`'a-b-c'`: рядки не можна змінювати"],
         ["A TypeError", "TypeError"],
       ],
       "a",
+      ["`'a+b-c'`: with a string pattern only the first match is replaced; use `replaceAll` or a regex with the `g` flag for all", "`'a+b-c'`: із рядковим шаблоном замінюється лише перший збіг; для всіх — `replaceAll` або regex із прапорцем `g`"],
     ),
     question(
       "split-chars",
@@ -49,13 +52,14 @@ export const jsStringsQuiz: SlideDef = {
       [
         ["`split('')` returns a string, not an array", "`split('')` повертає рядок, а не масив"],
         ["There is no difference", "Різниці немає"],
-        [
-          "`split('')` cuts by UTF-16 code units and breaks characters such as emoji into halves; spreading iterates by code points",
-          "`split('')` ріже за кодовими одиницями UTF-16 і розбиває символи на кшталт емодзі на половинки; розгортання ітерує за кодовими точками",
-        ],
+        ["`split('')` breaks emoji into halves", "`split('')` розриває емодзі навпіл"],
         ["Spreading a string is not allowed", "Розгортати рядок не можна"],
       ],
       "c",
+      [
+          "`split('')` cuts by UTF-16 code units and breaks characters such as emoji into halves; spreading iterates by code points",
+          "`split('')` ріже за кодовими одиницями UTF-16 і розбиває символи на кшталт емодзі на половинки; розгортання ітерує за кодовими точками",
+        ],
     ),
     question(
       "charat",
@@ -64,9 +68,10 @@ export const jsStringsQuiz: SlideDef = {
         ["Both `undefined`", "Обидва `undefined`"],
         ["Both throw a RangeError", "Обидва кидають RangeError"],
         ["`'o'` and `'o'`", "`'o'` і `'o'`"],
-        ["`''` (an empty string) and `undefined`", "`''` (порожній рядок) і `undefined`"],
+        ["`''` and `undefined`", "`''` і `undefined`"],
       ],
       "d",
+      ["`''` (an empty string) and `undefined`", "`''` (порожній рядок) і `undefined`"],
     ),
     question(
       "pad-start",
@@ -83,12 +88,13 @@ export const jsStringsQuiz: SlideDef = {
       "case-immutable",
       ["`let s = 'Hello'; s.toUpperCase(); console.log(s);` What is printed?", "`let s = 'Hello'; s.toUpperCase(); console.log(s);` Що виведеться?"],
       [
-        ["`'Hello'`: strings are immutable, so `toUpperCase` returns a new string that was never stored", "`'Hello'`: рядки незмінні, тож `toUpperCase` повертає новий рядок, який ніде не збережено"],
+        ["`'Hello'`", "`'Hello'`"],
         ["`'HELLO'`", "`'HELLO'`"],
         ["`undefined`", "`undefined`"],
         ["A TypeError", "TypeError"],
       ],
       "a",
+      ["`'Hello'`: strings are immutable, so `toUpperCase` returns a new string that was never stored", "`'Hello'`: рядки незмінні, тож `toUpperCase` повертає новий рядок, який ніде не збережено"],
     ),
     question(
       "compare-strings",
@@ -96,13 +102,14 @@ export const jsStringsQuiz: SlideDef = {
       [
         ["`names.sort((a, b) => a - b)`", "`names.sort((a, b) => a - b)`"],
         ["`names.sort((a, b) => a > b)`", "`names.sort((a, b) => a > b)`"],
-        [
-          "`names.sort((a, b) => a.localeCompare(b, 'uk'))`: it returns a negative number, zero or a positive number and knows the alphabet's order",
-          "`names.sort((a, b) => a.localeCompare(b, 'uk'))`: він повертає від'ємне число, нуль чи додатне й знає порядок літер в абетці",
-        ],
+        ["`names.sort((a, b) => a.localeCompare(b, 'uk'))`", "`names.sort((a, b) => a.localeCompare(b, 'uk'))`"],
         ["`names.reverse()`", "`names.reverse()`"],
       ],
       "c",
+      [
+          "`names.sort((a, b) => a.localeCompare(b, 'uk'))`: it returns a negative number, zero or a positive number and knows the alphabet's order",
+          "`names.sort((a, b) => a.localeCompare(b, 'uk'))`: він повертає від'ємне число, нуль чи додатне й знає порядок літер в абетці",
+        ],
     ),
     question(
       "match-all",
@@ -111,23 +118,25 @@ export const jsStringsQuiz: SlideDef = {
         ["`matchAll` works without the `g` flag", "`matchAll` працює без прапорця `g`"],
         ["`exec` cannot return capture groups", "`exec` не може повертати групи захоплення"],
         ["`matchAll` returns a single string", "`matchAll` повертає один рядок"],
-        [
+        ["It doesn't depend on a mutable `lastIndex`", "Він не залежить від змінного `lastIndex`"],
+      ],
+      "d",
+      [
           "It returns an iterator of full match objects with their groups and doesn't depend on the regex's mutable `lastIndex`, so it is shorter and avoids infinite-loop bugs",
           "Він повертає ітератор повних об'єктів збігів із групами й не залежить від змінного `lastIndex` регулярного виразу, тож код коротший і без багів із нескінченним циклом",
         ],
-      ],
-      "d",
     ),
     question(
       "parse-number",
       ["What do `parseInt('FF', 16)`, `parseInt('12px')` and `Number('12px')` return?", "Що повертають `parseInt('FF', 16)`, `parseInt('12px')` і `Number('12px')`?"],
       [
-        ["`255`, `12` and `NaN`: `parseInt` stops at the first invalid character, `Number` needs the whole string to be a number", "`255`, `12` і `NaN`: `parseInt` зупиняється на першому неприпустимому символі, а `Number` вимагає, щоб увесь рядок був числом"],
+        ["`255`, `12` and `NaN`", "`255`, `12` і `NaN`"],
         ["`NaN`, `12` and `12`", "`NaN`, `12` і `12`"],
         ["`255`, `NaN` and `NaN`", "`255`, `NaN` і `NaN`"],
         ["`15`, `12` and `12`", "`15`, `12` і `12`"],
       ],
       "a",
+      ["`255`, `12` and `NaN`: `parseInt` stops at the first invalid character, `Number` needs the whole string to be a number", "`255`, `12` і `NaN`: `parseInt` зупиняється на першому неприпустимому символі, а `Number` вимагає, щоб увесь рядок був числом"],
     ),
     question(
       "reverse-string",
@@ -144,15 +153,16 @@ export const jsStringsQuiz: SlideDef = {
       "count-words",
       ["What are the problems with counting words as `str.match(/\\w+/g).length`?", "Які проблеми з підрахунком слів як `str.match(/\\w+/g).length`?"],
       [
-        [
-          "`match` returns `null` when there are no matches, so `.length` throws; and `\\w` matches only Latin letters, digits and `_`, so Cyrillic words aren't counted (use `/\\p{L}+/gu`)",
-          "`match` повертає `null`, коли збігів немає, тож `.length` кидає помилку; а `\\w` знаходить лише латинські літери, цифри й `_`, тож кириличні слова не рахуються (використовуйте `/\\p{L}+/gu`)",
-        ],
+        ["`match` may return `null`; `\\w` is Latin only", "`match` може дати `null`; `\\w` — лише латиниця"],
         ["There are no problems", "Проблем немає"],
         ["`match` cannot take the `g` flag", "`match` не приймає прапорець `g`"],
         ["It counts characters, not words", "Він рахує символи, а не слова"],
       ],
       "a",
+      [
+          "`match` returns `null` when there are no matches, so `.length` throws; and `\\w` matches only Latin letters, digits and `_`, so Cyrillic words aren't counted (use `/\\p{L}+/gu`)",
+          "`match` повертає `null`, коли збігів немає, тож `.length` кидає помилку; а `\\w` знаходить лише латинські літери, цифри й `_`, тож кириличні слова не рахуються (використовуйте `/\\p{L}+/gu`)",
+        ],
     ),
     question(
       "longest-word",
@@ -207,11 +217,12 @@ export const jsArraysQuiz: SlideDef = {
       ["How do you reliably check that a value is an array?", "Як надійно перевірити, що значення є масивом?"],
       [
         ["`typeof value === 'array'`", "`typeof value === 'array'`"],
-        ["`Array.isArray(value)`, because `typeof []` is `'object'`", "`Array.isArray(value)`, бо `typeof []` дорівнює `'object'`"],
+        ["`Array.isArray(value)`", "`Array.isArray(value)`"],
         ["`value.length > 0`", "`value.length > 0`"],
         ["`value instanceof Object`", "`value instanceof Object`"],
       ],
       "b",
+      ["`Array.isArray(value)`, because `typeof []` is `'object'`", "`Array.isArray(value)`, бо `typeof []` дорівнює `'object'`"],
     ),
     question(
       "copy-arrays",
@@ -230,24 +241,26 @@ export const jsArraysQuiz: SlideDef = {
       [
         ["`false` and `false`", "`false` і `false`"],
         ["`true` and `true`", "`true` і `true`"],
-        ["`false` and `true`: no element passes the test, and no element fails it", "`false` і `true`: жоден елемент не проходить перевірку, і жоден її не провалює"],
+        ["`false` and `true`", "`false` і `true`"],
         ["Both throw a TypeError", "Обидва кидають TypeError"],
       ],
       "c",
+      ["`false` and `true`: no element passes the test, and no element fails it", "`false` і `true`: жоден елемент не проходить перевірку, і жоден її не провалює"],
     ),
     question(
       "find-filter",
       ["How does `find()` differ from `filter()`, and what does `findLast()` add?", "Чим `find()` відрізняється від `filter()` і що додає `findLast()`?"],
       [
-        [
-          "`find` returns the first matching element (or `undefined`) and stops; `filter` returns a new array of all matches; `findLast` searches from the end, for example for the latest matching entry",
-          "`find` повертає перший відповідний елемент (або `undefined`) і зупиняється; `filter` повертає новий масив усіх збігів; `findLast` шукає з кінця, наприклад останній відповідний запис",
-        ],
+        ["`find` returns the first matching element", "`find` повертає перший відповідний елемент"],
         ["They are the same", "Вони однакові"],
         ["`filter` returns the first match, `find` all of them", "`filter` повертає перший збіг, а `find` усі"],
         ["`findLast` sorts the array first", "`findLast` спершу сортує масив"],
       ],
       "a",
+      [
+          "`find` returns the first matching element (or `undefined`) and stops; `filter` returns a new array of all matches; `findLast` searches from the end, for example for the latest matching entry",
+          "`find` повертає перший відповідний елемент (або `undefined`) і зупиняється; `filter` повертає новий масив усіх збігів; `findLast` шукає з кінця, наприклад останній відповідний запис",
+        ],
     ),
     question(
       "includes-indexof",
@@ -256,23 +269,25 @@ export const jsArraysQuiz: SlideDef = {
         ["`true` and `0`", "`true` і `0`"],
         ["`false` and `-1`", "`false` і `-1`"],
         ["`false` and `0`", "`false` і `0`"],
-        ["`true` and `-1`: `includes` finds `NaN`, while `indexOf` uses `===`, and `NaN !== NaN`", "`true` і `-1`: `includes` знаходить `NaN`, а `indexOf` порівнює через `===`, і `NaN !== NaN`"],
+        ["`true` and `-1`", "`true` і `-1`"],
       ],
       "d",
+      ["`true` and `-1`: `includes` finds `NaN`, while `indexOf` uses `===`, and `NaN !== NaN`", "`true` і `-1`: `includes` знаходить `NaN`, а `indexOf` порівнює через `===`, і `NaN !== NaN`"],
     ),
     question(
       "mutating-methods",
       ["`const a = [1, 2, 3]; const b = a.reverse();` What are `a` and `b`?", "`const a = [1, 2, 3]; const b = a.reverse();` Чому дорівнюють `a` і `b`?"],
       [
         ["`a` is `[1, 2, 3]` and `b` is `[3, 2, 1]`", "`a` — `[1, 2, 3]`, а `b` — `[3, 2, 1]`"],
-        [
-          "Both are `[3, 2, 1]` and are the same array: `reverse` mutates in place; `toReversed()` returns a new array instead",
-          "Обидва `[3, 2, 1]` і це той самий масив: `reverse` змінює масив на місці; натомість `toReversed()` повертає новий",
-        ],
+        ["Both are `[3, 2, 1]` and are the same array", "Обидва `[3, 2, 1]` і це той самий масив"],
         ["`b` is `undefined`", "`b` дорівнює `undefined`"],
         ["`a` is `[3, 2, 1]` and `b` is `[1, 2, 3]`", "`a` — `[3, 2, 1]`, а `b` — `[1, 2, 3]`"],
       ],
       "b",
+      [
+          "Both are `[3, 2, 1]` and are the same array: `reverse` mutates in place; `toReversed()` returns a new array instead",
+          "Обидва `[3, 2, 1]` і це той самий масив: `reverse` змінює масив на місці; натомість `toReversed()` повертає новий",
+        ],
     ),
     question(
       "fill",
@@ -283,13 +298,14 @@ export const jsArraysQuiz: SlideDef = {
       [
         ["`fill` cannot take an array", "`fill` не може приймати масив"],
         ["`push` is not allowed on nested arrays", "`push` заборонений для вкладених масивів"],
-        [
-          "All three slots hold the same array, so every row now contains `'x'`; use `Array.from({ length: 3 }, () => [])`",
-          "Усі три слоти містять той самий масив, тож тепер `'x'` є в кожному рядку; використовуйте `Array.from({ length: 3 }, () => [])`",
-        ],
+        ["All three slots hold the same array", "Усі три слоти містять той самий масив"],
         ["There is no problem", "Проблеми немає"],
       ],
       "c",
+      [
+          "All three slots hold the same array, so every row now contains `'x'`; use `Array.from({ length: 3 }, () => [])`",
+          "Усі три слоти містять той самий масив, тож тепер `'x'` є в кожному рядку; використовуйте `Array.from({ length: 3 }, () => [])`",
+        ],
     ),
     question(
       "splice",
@@ -331,15 +347,16 @@ export const jsArraysQuiz: SlideDef = {
       "sort",
       ["What does `[10, 2, 30, 4].sort()` return?", "Що повертає `[10, 2, 30, 4].sort()`?"],
       [
-        [
-          "`[10, 2, 30, 4]`: by default elements are compared as strings; for numbers pass `(a, b) => a - b`, and for objects `(a, b) => a.age - b.age`",
-          "`[10, 2, 30, 4]`: за замовчуванням елементи порівнюються як рядки; для чисел передайте `(a, b) => a - b`, а для об'єктів — `(a, b) => a.age - b.age`",
-        ],
+        ["`[10, 2, 30, 4]`", "`[10, 2, 30, 4]`"],
         ["`[2, 4, 10, 30]`", "`[2, 4, 10, 30]`"],
         ["`[30, 10, 4, 2]`", "`[30, 10, 4, 2]`"],
         ["A new array, leaving the original unchanged", "Новий масив, не змінюючи початкового"],
       ],
       "a",
+      [
+          "`[10, 2, 30, 4]`: by default elements are compared as strings; for numbers pass `(a, b) => a - b`, and for objects `(a, b) => a.age - b.age`",
+          "`[10, 2, 30, 4]`: за замовчуванням елементи порівнюються як рядки; для чисел передайте `(a, b) => a - b`, а для об'єктів — `(a, b) => a.age - b.age`",
+        ],
     ),
     question(
       "deep-copy",
@@ -347,13 +364,14 @@ export const jsArraysQuiz: SlideDef = {
       [
         ["`{ ...obj }` copies nested objects too", "`{ ...obj }` копіює й вкладені об'єкти"],
         ["`JSON.parse(JSON.stringify(obj))` preserves dates, `Map`s and functions", "`JSON.parse(JSON.stringify(obj))` зберігає дати, `Map` і функції"],
-        [
-          "A shallow copy shares nested objects with the original; `structuredClone(obj)` makes a deep copy and handles dates, `Map`s and cycles (but not functions)",
-          "Поверхнева копія ділить вкладені об'єкти з оригіналом; `structuredClone(obj)` робить глибоку копію й підтримує дати, `Map` і цикли (але не функції)",
-        ],
+        ["A shallow copy shares nested objects with the original", "Поверхнева копія ділить вкладені об'єкти з оригіналом"],
         ["JavaScript has no way to make a deep copy", "У JavaScript немає способу зробити глибоку копію"],
       ],
       "c",
+      [
+          "A shallow copy shares nested objects with the original; `structuredClone(obj)` makes a deep copy and handles dates, `Map`s and cycles (but not functions)",
+          "Поверхнева копія ділить вкладені об'єкти з оригіналом; `structuredClone(obj)` робить глибоку копію й підтримує дати, `Map` і цикли (але не функції)",
+        ],
     ),
   ],
 };

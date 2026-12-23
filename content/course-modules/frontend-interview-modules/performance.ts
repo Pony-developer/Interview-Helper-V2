@@ -13,27 +13,29 @@ export const performanceQuiz: SlideDef = {
       [
         ["FCP, TTI, FID", "FCP, TTI, FID"],
         ["TTFB, FPS, DOM size", "TTFB, FPS, розмір DOM"],
-        [
-          "LCP (loading), INP (responsiveness), CLS (visual stability)",
-          "LCP (завантаження), INP (чуйність), CLS (візуальна стабільність)",
-        ],
+        ["LCP, INP, CLS", "LCP, INP, CLS"],
         ["LCP, FID, TBT", "LCP, FID, TBT"],
       ],
       "c",
+      [
+          "LCP (loading), INP (responsiveness), CLS (visual stability)",
+          "LCP (завантаження), INP (чуйність), CLS (візуальна стабільність)",
+        ],
     ),
     question(
       "lab-vs-field",
       ["How do lab and field performance measurements differ?", "Чим відрізняються лабораторні та польові заміри перформансу?"],
       [
-        [
-          "Lab data (Lighthouse, DevTools) comes from a controlled, repeatable run, good for debugging; field data (CrUX, RUM) is collected from real users on real devices and networks",
-          "Лабораторні дані (Lighthouse, DevTools) отримують у контрольованому відтворюваному запуску, зручному для налагодження; польові (CrUX, RUM) збирають від реальних користувачів на реальних пристроях і мережах",
-        ],
+        ["Lab data is a controlled run, field data is from real users", "Лабораторні — контрольований запуск, польові — від реальних людей"],
         ["It is the other way around", "Навпаки"],
         ["They always give the same numbers", "Вони завжди дають однакові цифри"],
         ["Field data exists only for desktop", "Польові дані бувають лише для десктопа"],
       ],
       "a",
+      [
+          "Lab data (Lighthouse, DevTools) comes from a controlled, repeatable run, good for debugging; field data (CrUX, RUM) is collected from real users on real devices and networks",
+          "Лабораторні дані (Lighthouse, DevTools) отримують у контрольованому відтворюваному запуску, зручному для налагодження; польові (CrUX, RUM) збирають від реальних користувачів на реальних пристроях і мережах",
+        ],
     ),
     question(
       "image-formats",
@@ -42,23 +44,25 @@ export const performanceQuiz: SlideDef = {
         ["PNG", "PNG"],
         ["BMP", "BMP"],
         ["GIF", "GIF"],
-        ["AVIF or WebP, with a fallback where needed", "AVIF або WebP, із fallback там, де потрібно"],
+        ["AVIF or WebP", "AVIF або WebP"],
       ],
       "d",
+      ["AVIF or WebP, with a fallback where needed", "AVIF або WebP, із fallback там, де потрібно"],
     ),
     question(
       "slow-mobile",
       ["Your site loads slowly on mobile. What is a sensible first step?", "Сайт повільно завантажується на мобільному. Який розумний перший крок?"],
       [
         ["Rewrite the whole frontend in another framework", "Переписати весь фронтенд на іншому фреймворку"],
-        [
-          "Measure: Lighthouse or PageSpeed Insights with mobile throttling, the DevTools Network and Performance panels, and CrUX field data, to find which metric and which resources are slow",
-          "Виміряти: Lighthouse чи PageSpeed Insights з мобільним обмеженням швидкості, панелі Network і Performance у DevTools та польові дані CrUX, щоб знайти, яка метрика і які ресурси повільні",
-        ],
+        ["Measure it with Lighthouse on a throttled connection", "Виміряти через Lighthouse з обмеженим з'єднанням"],
         ["Buy a more powerful server right away", "Одразу купити потужніший сервер"],
         ["Remove all the images", "Прибрати всі зображення"],
       ],
       "b",
+      [
+          "Measure: Lighthouse or PageSpeed Insights with mobile throttling, the DevTools Network and Performance panels, and CrUX field data, to find which metric and which resources are slow",
+          "Виміряти: Lighthouse чи PageSpeed Insights з мобільним обмеженням швидкості, панелі Network і Performance у DevTools та польові дані CrUX, щоб знайти, яка метрика і які ресурси повільні",
+        ],
     ),
     question(
       "perf-tools",

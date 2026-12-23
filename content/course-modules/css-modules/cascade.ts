@@ -117,10 +117,11 @@ section p.text.final { font-size: 24px; }
         [
           L("Yes, the last class wins", "Так, перемагає останній клас"),
           L("Only for ids", "Лише для id"),
-          L("No, only the order of rules in CSS does", "Ні, важливий лише порядок правил у CSS"),
+          L("No, only the rules' order", "Ні, лише порядок правил у CSS"),
           L("Yes, the first class wins", "Так, перемагає перший клас"),
         ],
         "c",
+        L("No, only the order of rules in CSS does", "Ні, важливий лише порядок правил у CSS"),
       ),
       q(
         "spec",

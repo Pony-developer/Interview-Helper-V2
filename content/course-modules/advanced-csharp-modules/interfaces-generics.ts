@@ -126,22 +126,24 @@ export const interfacesGenericsModule: ModuleDef = {
         ["A class implements `ISaver.Save()` explicitly. How can you call it?", "Клас реалізує `ISaver.Save()` явно. Як його викликати?"],
         [
           ["`obj.Save()`", "`obj.Save()`"],
-          ["Only through a variable of type `ISaver`, e.g. `((ISaver)obj).Save()`", "Лише через змінну типу `ISaver`, наприклад `((ISaver)obj).Save()`"],
+          ["`((ISaver)obj).Save()`", "`((ISaver)obj).Save()`"],
           ["It can't be called", "Його не можна викликати"],
           ["Only from inside the class", "Лише зсередини класу"],
         ],
         "b",
+        ["Only through a variable of type `ISaver`, e.g. `((ISaver)obj).Save()`", "Лише через змінну типу `ISaver`, наприклад `((ISaver)obj).Save()`"],
       ),
       question(
         "default-member",
         ["What problem do default interface members (C# 8) solve?", "Яку проблему розв'язують члени інтерфейсу за замовчуванням (C# 8)?"],
         [
-          ["Adding a member to a published interface without breaking every class that already implements it", "Додати член до вже опублікованого інтерфейсу, не зламавши всі класи, що його реалізують"],
+          ["Adding a member without breaking old code", "Додавання члена без поломки старого коду"],
           ["Multiple inheritance of state", "Множинне успадкування стану"],
           ["Making interfaces faster", "Пришвидшити інтерфейси"],
           ["Allowing fields in interfaces", "Дозволити поля в інтерфейсах"],
         ],
         "a",
+        ["Adding a member to a published interface without breaking every class that already implements it", "Додати член до вже опублікованого інтерфейсу, не зламавши всі класи, що його реалізують"],
       ),
       question(
         "flags",
@@ -149,10 +151,11 @@ export const interfacesGenericsModule: ModuleDef = {
         [
           ["`p == P.Write`", "`p == P.Write`"],
           ["`p > P.Write`", "`p > P.Write`"],
-          ["`(p & P.Write) != 0` or `p.HasFlag(P.Write)`", "`(p & P.Write) != 0` або `p.HasFlag(P.Write)`"],
+          ["`p.HasFlag(P.Write)`", "`p.HasFlag(P.Write)`"],
           ["`p.Contains(P.Write)`", "`p.Contains(P.Write)`"],
         ],
         "c",
+        ["`(p & P.Write) != 0` or `p.HasFlag(P.Write)`", "`(p & P.Write) != 0` або `p.HasFlag(P.Write)`"],
       ),
       question(
         "enum-cast",
@@ -161,9 +164,10 @@ export const interfacesGenericsModule: ModuleDef = {
           ["`InvalidCastException`", "`InvalidCastException`"],
           ["A compile error", "Помилка компіляції"],
           ["`c` becomes 0", "`c` стане 0"],
-          ["It works: `c` holds 42, so validate with `Enum.IsDefined` when the value comes from outside", "Працює: `c` містить 42, тож перевіряйте через `Enum.IsDefined`, коли значення приходить ззовні"],
+          ["It works: `c` holds 42", "Працює: `c` містить 42"],
         ],
         "d",
+        ["It works: `c` holds 42, so validate with `Enum.IsDefined` when the value comes from outside", "Працює: `c` містить 42, тож перевіряйте через `Enum.IsDefined`, коли значення приходить ззовні"],
       ),
       question(
         "constraints",
@@ -180,12 +184,13 @@ export const interfacesGenericsModule: ModuleDef = {
         "static-fields",
         ["`class Counter<T> { public static int Count; }`. How many `Count` fields exist after using `Counter<int>` and `Counter<string>`?", "`class Counter<T> { public static int Count; }`. Скільки полів `Count` існує після використання `Counter<int>` і `Counter<string>`?"],
         [
-          ["Two: each closed generic type has its own static fields", "Два: кожен закритий узагальнений тип має власні статичні поля"],
+          ["Two", "Два"],
           ["One, shared by all", "Одне, спільне для всіх"],
           ["None until an instance is created", "Жодного, доки не створено екземпляр"],
           ["It does not compile", "Не скомпілюється"],
         ],
         "a",
+        ["Two: each closed generic type has its own static fields", "Два: кожен закритий узагальнений тип має власні статичні поля"],
       ),
       question(
         "covariance",
@@ -193,10 +198,11 @@ export const interfacesGenericsModule: ModuleDef = {
         [
           ["`List<T>` is a class, and classes can't be generic", "`List<T>` — клас, а класи не можуть бути узагальненими"],
           ["It is a compiler bug", "Це помилка компілятора"],
-          ["`IEnumerable<out T>` is covariant because it only returns T; `List<T>` also accepts T (Add), so it must be invariant", "`IEnumerable<out T>` коваріантний, бо лише повертає T; `List<T>` ще й приймає T (Add), тож мусить бути інваріантним"],
+          ["`IEnumerable<out T>` is covariant", "`IEnumerable<out T>` коваріантний"],
           ["`string` doesn't derive from `object`", "`string` не походить від `object`"],
         ],
         "c",
+        ["`IEnumerable<out T>` is covariant because it only returns T; `List<T>` also accepts T (Add), so it must be invariant", "`IEnumerable<out T>` коваріантний, бо лише повертає T; `List<T>` ще й приймає T (Add), тож мусить бути інваріантним"],
       ),
       question(
         "contravariance",
@@ -214,11 +220,12 @@ export const interfacesGenericsModule: ModuleDef = {
         ["What can a nested type do that a top-level type can't?", "Що може вкладений тип, чого не може тип верхнього рівня?"],
         [
           ["Inherit from two classes", "Наслідуватися від двох класів"],
-          ["Access the private members of its enclosing type, and be declared `private` itself", "Мати доступ до приватних членів охопного типу і сам бути оголошеним `private`"],
+          ["Read its outer type's private members", "Читати приватні члени зовнішнього типу"],
           ["Skip the garbage collector", "Обходити збирач сміття"],
           ["Be used without a namespace", "Використовуватися без простору імен"],
         ],
         "b",
+        ["Access the private members of its enclosing type, and be declared `private` itself", "Мати доступ до приватних членів охопного типу і сам бути оголошеним `private`"],
       ),
     ]),
     practice("flags-practice", "Permissions with a flags enum", "Дозволи на enum-прапорцях", {

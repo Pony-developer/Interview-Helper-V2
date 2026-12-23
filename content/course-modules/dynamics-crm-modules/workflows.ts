@@ -183,11 +183,12 @@ export const workflowsModule: ModuleDef = {
             uk: "Як власна workflow activity отримує значення з дизайнера workflow і повертає результати?",
           },
           options: [
-            { id: "a", text: { en: "Public InArgument<T> and OutArgument<T> properties marked with [Input] and [Output]", uk: "Публічні властивості InArgument<T> та OutArgument<T> з атрибутами [Input] і [Output]" } },
+            { id: "a", text: { en: "Through InArgument and OutArgument", uk: "Через InArgument і OutArgument" } },
             { id: "b", text: { en: "Through InputParameters[\"Target\"] only", uk: "Лише через InputParameters[\"Target\"]" } },
             { id: "c", text: { en: "Through static fields of the class", uk: "Через статичні поля класу" } },
           ],
           correct: ["a"],
+          note: { en: "Public InArgument<T> and OutArgument<T> properties marked with [Input] and [Output]", uk: "Публічні властивості InArgument<T> та OutArgument<T> з атрибутами [Input] і [Output]" },
         },
         {
           id: "services",
@@ -211,11 +212,12 @@ export const workflowsModule: ModuleDef = {
             uk: "Чи може хмарний flow у Power Automate використати власну workflow activity?",
           },
           options: [
-            { id: "a", text: { en: "No: they run only in classic workflows; to share code with flows, expose it as a Custom API", uk: "Ні: вони працюють лише в класичних workflow; щоб поділитися кодом із flow, зробіть Custom API" } },
+            { id: "a", text: { en: "No", uk: "Ні" } },
             { id: "b", text: { en: "Yes, directly as a flow action", uk: "Так, напряму як дію flow" } },
             { id: "c", text: { en: "Only in desktop flows", uk: "Лише в desktop flow" } },
           ],
           correct: ["a"],
+          note: { en: "No: they run only in classic workflows; to share code with flows, expose it as a Custom API", uk: "Ні: вони працюють лише в класичних workflow; щоб поділитися кодом із flow, зробіть Custom API" },
         },
         {
           id: "versioning",
@@ -225,11 +227,12 @@ export const workflowsModule: ModuleDef = {
             uk: "Потрібна несумісна зміна вхідних параметрів activity, але старі workflow мають працювати. Що робити?",
           },
           options: [
-            { id: "a", text: { en: "Register the assembly with a new major or minor version, so both versions exist side by side, and move workflows over one by one", uk: "Зареєструвати збірку з новою major чи minor версією, щоб обидві версії існували поруч, і переводити workflow по одному" } },
+            { id: "a", text: { en: "Register it with a new major or minor version", uk: "Зареєструвати з новою major чи minor версією" } },
             { id: "b", text: { en: "Change only the revision number and update the assembly in place", uk: "Змінити лише revision і оновити збірку на місці" } },
             { id: "c", text: { en: "Delete the old assembly first", uk: "Спершу видалити стару збірку" } },
           ],
           correct: ["a"],
+          note: { en: "Register the assembly with a new major or minor version, so both versions exist side by side, and move workflows over one by one", uk: "Зареєструвати збірку з новою major чи minor версією, щоб обидві версії існували поруч, і переводити workflow по одному" },
         },
         {
           id: "compare",

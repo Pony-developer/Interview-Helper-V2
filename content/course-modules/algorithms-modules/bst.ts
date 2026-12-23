@@ -181,39 +181,42 @@ export const bstModule: ModuleDef = {
         L("You insert 1, 2, 3, …, n into a plain (unbalanced) BST. What happens?", "Ви вставляєте 1, 2, 3, …, n у звичайне (незбалансоване) дерево пошуку. Що станеться?"),
         [
           L("It stays balanced automatically", "Воно автоматично лишається збалансованим"),
-          L("It becomes a chain of height n: search, insert and delete degrade to O(n)", "Воно стає ланцюжком висоти n: пошук, вставка й видалення деградують до O(n)"),
+          L("It becomes a chain of height n", "Воно стає ланцюжком висоти n"),
           L("Insertion throws an exception", "Вставка кидає виняток"),
           L("Its height becomes log n", "Його висота стає log n"),
         ],
         "b",
+        L("It becomes a chain of height n: search, insert and delete degrade to O(n)", "Воно стає ланцюжком висоти n: пошук, вставка й видалення деградують до O(n)"),
       ),
       q(
         "delete-two",
         L("How do you delete a node that has two children?", "Як видалити вузол, що має двох дітей?"),
         [
-          L(
-            "Replace its value with its in-order successor (the minimum of the right subtree) and delete that successor, which has at most one child",
-            "Замінити його значення наступником у симетричному порядку (мінімумом правого піддерева) і видалити цього наступника, у якого щонайбільше одна дитина",
-          ),
+          L("Replace it with its in-order successor", "Замінити його наступником за порядком"),
           L("Delete the whole subtree", "Видалити все піддерево"),
           L("It's impossible", "Це неможливо"),
           L("Swap it with the root", "Переставити його з коренем"),
         ],
         "a",
+        L(
+            "Replace its value with its in-order successor (the minimum of the right subtree) and delete that successor, which has at most one child",
+            "Замінити його значення наступником у симетричному порядку (мінімумом правого піддерева) і видалити цього наступника, у якого щонайбільше одна дитина",
+          ),
       ),
       q(
         "validate",
         L("Why is checking `left.Value < node.Value < right.Value` at every node not enough to validate a BST?", "Чому перевірки `left.Value < node.Value < right.Value` у кожному вузлі недостатньо, щоб перевірити дерево пошуку?"),
         [
-          L(
-            "A value deep in the left subtree may still be larger than an ancestor. Pass the allowed (min, max) range down, or check that the inorder sequence is strictly increasing",
-            "Значення глибоко в лівому піддереві все одно може бути більшим за предка. Передавайте вниз допустимий діапазон (min, max) або перевіряйте, що симетричний обхід строго зростає",
-          ),
+          L("A deeper value may break an ancestor's limit", "Глибше значення може порушити межу предка"),
           L("It is enough", "Цього достатньо"),
           L("Because of integer overflow only", "Лише через переповнення цілих"),
           L("Because leaves have no children", "Бо листки не мають дітей"),
         ],
         "a",
+        L(
+            "A value deep in the left subtree may still be larger than an ancestor. Pass the allowed (min, max) range down, or check that the inorder sequence is strictly increasing",
+            "Значення глибоко в лівому піддереві все одно може бути більшим за предка. Передавайте вниз допустимий діапазон (min, max) або перевіряйте, що симетричний обхід строго зростає",
+          ),
       ),
       q(
         "red-black",
@@ -225,29 +228,31 @@ export const bstModule: ModuleDef = {
         "btree",
         L("Why do databases index with B-trees (B+ trees) rather than binary trees?", "Чому бази даних будують індекси на B-деревах (B+), а не на бінарних?"),
         [
-          L(
-            "A node holds hundreds of keys and fills a whole disk page, so the tree is only 3–4 levels deep: few page reads per lookup. Leaves are linked for fast range scans",
-            "Вузол тримає сотні ключів і займає цілу сторінку диска, тож дерево має лише 3–4 рівні: мало читань сторінок на пошук. Листки зв'язані для швидкого перегляду діапазонів",
-          ),
+          L("They are shallow, so few pages are read", "Вони неглибокі, тож читається мало сторінок"),
           L("B-trees use less CPU per comparison", "B-дерева витрачають менше процесора на порівняння"),
           L("Binary trees can't store strings", "Бінарні дерева не можуть зберігати рядки"),
           L("B-trees are always unbalanced", "B-дерева завжди незбалансовані"),
         ],
         "a",
+        L(
+            "A node holds hundreds of keys and fills a whole disk page, so the tree is only 3–4 levels deep: few page reads per lookup. Leaves are linked for fast range scans",
+            "Вузол тримає сотні ключів і займає цілу сторінку диска, тож дерево має лише 3–4 рівні: мало читань сторінок на пошук. Листки зв'язані для швидкого перегляду діапазонів",
+          ),
       ),
       q(
         "sorted-vs-hash",
         L("When should you choose `SortedDictionary` over `Dictionary`?", "Коли варто обрати `SortedDictionary` замість `Dictionary`?"),
         [
           L("Always: it's faster", "Завжди: він швидший"),
-          L(
-            "When you need keys in order, min/max, or \"the nearest key to x\"; you pay O(log n) per operation instead of O(1)",
-            "Коли потрібні ключі по порядку, мінімум/максимум чи «найближчий до x ключ»; платите O(log n) на операцію замість O(1)",
-          ),
+          L("When you need keys in order", "Коли ключі потрібні за порядком"),
           L("When keys are strings", "Коли ключі — рядки"),
           L("Never", "Ніколи"),
         ],
         "b",
+        L(
+            "When you need keys in order, min/max, or \"the nearest key to x\"; you pay O(log n) per operation instead of O(1)",
+            "Коли потрібні ключі по порядку, мінімум/максимум чи «найближчий до x ключ»; платите O(log n) на операцію замість O(1)",
+          ),
       ),
     ]),
     csPractice({

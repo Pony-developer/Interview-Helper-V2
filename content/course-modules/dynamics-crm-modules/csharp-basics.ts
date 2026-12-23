@@ -175,11 +175,12 @@ export const csharpBasicsModule: ModuleDef = {
             uk: "Що повертає account.GetAttributeValue<Money>(\"creditlimit\"), коли стовпця немає?",
           },
           options: [
-            { id: "a", text: { en: "null, so check it before using .Value", uk: "null, тож перевірте його перед .Value" } },
+            { id: "a", text: { en: "null", uk: "null" } },
             { id: "b", text: { en: "A Money with value 0", uk: "Money зі значенням 0" } },
             { id: "c", text: { en: "It throws an exception", uk: "Кидає виняток" } },
           ],
           correct: ["a"],
+          note: { en: "null, so check it before using .Value", uk: "null, тож перевірте його перед .Value" },
         },
         {
           id: "types",

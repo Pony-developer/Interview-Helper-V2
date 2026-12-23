@@ -277,11 +277,12 @@ export const pluginFundamentalsModule: ModuleDef = {
             uk: "Запис створює інтеграція через Web API, а не форма. Яка логіка все одно виконується?",
           },
           options: [
-            { id: "a", text: { en: "Server-side logic: plug-ins, table-scope business rules, workflows and flows", uk: "Серверна логіка: плагіни, бізнес-правила з областю таблиці, workflow і flow" } },
+            { id: "a", text: { en: "Server-side logic", uk: "Серверна логіка" } },
             { id: "b", text: { en: "Form scripts and form business rules", uk: "Скрипти форм і бізнес-правила форми" } },
             { id: "c", text: { en: "Nothing: the API writes straight to SQL", uk: "Нічого: API пише просто в SQL" } },
           ],
           correct: ["a"],
+          note: { en: "Server-side logic: plug-ins, table-scope business rules, workflows and flows", uk: "Серверна логіка: плагіни, бізнес-правила з областю таблиці, workflow і flow" },
         },
         {
           id: "web-api",
@@ -305,11 +306,12 @@ export const pluginFundamentalsModule: ModuleDef = {
             uk: "Як плагін читає чи записує інші записи?",
           },
           options: [
-            { id: "a", text: { en: "Through the IOrganizationService that the platform passes in, without HTTP or authentication code", uk: "Через IOrganizationService, який передає платформа, без HTTP і коду автентифікації" } },
+            { id: "a", text: { en: "Through the IOrganizationService it is given", uk: "Через наданий йому IOrganizationService" } },
             { id: "b", text: { en: "By calling the Web API with HttpClient and a token", uk: "Викликаючи Web API через HttpClient із токеном" } },
             { id: "c", text: { en: "By creating a new ServiceClient with a connection string", uk: "Створюючи новий ServiceClient із рядком підключення" } },
           ],
           correct: ["a"],
+          note: { en: "Through the IOrganizationService that the platform passes in, without HTTP or authentication code", uk: "Через IOrganizationService, який передає платформа, без HTTP і коду автентифікації" },
         },
         {
           id: "async-service",
@@ -319,11 +321,12 @@ export const pluginFundamentalsModule: ModuleDef = {
             uk: "Яка частина платформи виконує асинхронні кроки плагінів і системні завдання?",
           },
           options: [
-            { id: "a", text: { en: "The asynchronous service, which works through a queue of system jobs", uk: "Асинхронний сервіс, що обробляє чергу системних завдань" } },
+            { id: "a", text: { en: "The asynchronous service", uk: "Асинхронна служба" } },
             { id: "b", text: { en: "The user's browser", uk: "Браузер користувача" } },
             { id: "c", text: { en: "SQL Server Agent", uk: "SQL Server Agent" } },
           ],
           correct: ["a"],
+          note: { en: "The asynchronous service, which works through a queue of system jobs", uk: "Асинхронний сервіс, що обробляє чергу системних завдань" },
         },
         {
           id: "sandbox",

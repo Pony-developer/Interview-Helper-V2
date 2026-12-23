@@ -180,83 +180,90 @@ export const advancedStructuresModule: ModuleDef = {
       q(
         "trie-cost",
         L("What does it cost to check whether a word of length L is in a trie of n words?", "Скільки коштує перевірити, чи є слово довжини L у префіксному дереві з n слів?"),
-        [L("O(n)", "O(n)"), L("O(L), independent of how many words are stored", "O(L), незалежно від кількості збережених слів"), L("O(log n)", "O(log n)"), L("O(n · L)", "O(n · L)")],
+        [L("O(n)", "O(n)"), L("O(L)", "O(L)"), L("O(log n)", "O(log n)"), L("O(n · L)", "O(n · L)")],
         "b",
+        L("O(L), independent of how many words are stored", "O(L), незалежно від кількості збережених слів"),
       ),
       q(
         "trie-vs-hash",
         L("What can a trie do that a `HashSet<string>` can't do efficiently?", "Що вміє префіксне дерево, чого `HashSet<string>` не робить ефективно?"),
         [
           L("Store words", "Зберігати слова"),
-          L("Prefix queries: \"all words starting with car\", counting them, autocomplete, longest common prefix", "Запити за префіксом: «усі слова, що починаються з car», їх підрахунок, автодоповнення, найдовший спільний префікс"),
+          L("Prefix queries", "Запити за префіксом"),
           L("Check exact membership", "Перевіряти точну наявність"),
           L("Use less memory in every case", "Використовувати менше пам'яті в будь-якому випадку"),
         ],
         "b",
+        L("Prefix queries: \"all words starting with car\", counting them, autocomplete, longest common prefix", "Запити за префіксом: «усі слова, що починаються з car», їх підрахунок, автодоповнення, найдовший спільний префікс"),
       ),
       q(
         "prefix-vs-fenwick",
         L("When do you need a Fenwick tree instead of a plain prefix-sum array?", "Коли потрібне дерево Фенвіка замість звичайного масиву префіксних сум?"),
         [
           L("Never", "Ніколи"),
-          L(
-            "When values change between queries: a prefix array needs O(n) per update, a Fenwick tree O(log n) for both updates and queries",
-            "Коли значення змінюються між запитами: масив префіксів потребує O(n) на оновлення, дерево Фенвіка — O(log n) і на оновлення, і на запити",
-          ),
+          L("When values change between queries", "Коли значення змінюються між запитами"),
           L("When the array is sorted", "Коли масив відсортовано"),
           L("When there are no updates", "Коли оновлень немає"),
         ],
         "b",
+        L(
+            "When values change between queries: a prefix array needs O(n) per update, a Fenwick tree O(log n) for both updates and queries",
+            "Коли значення змінюються між запитами: масив префіксів потребує O(n) на оновлення, дерево Фенвіка — O(log n) і на оновлення, і на запити",
+          ),
       ),
       q(
         "lowbit",
         L("In a Fenwick tree, what does `i & -i` give?", "Що дає `i & -i` у дереві Фенвіка?"),
         [
-          L("The lowest set bit of i: the size of the range that tree[i] covers", "Наймолодший встановлений біт i: розмір діапазону, який покриває tree[i]"),
+          L("The lowest set bit of i", "Наймолодший встановлений біт i"),
           L("Always zero", "Завжди нуль"),
           L("The parity of i", "Парність i"),
           L("The highest set bit", "Найстарший встановлений біт"),
         ],
         "a",
+        L("The lowest set bit of i: the size of the range that tree[i] covers", "Наймолодший встановлений біт i: розмір діапазону, який покриває tree[i]"),
       ),
       q(
         "segment",
         L("What can a segment tree do that a Fenwick tree can't easily?", "Що вміє дерево відрізків, чого дерево Фенвіка не робить легко?"),
         [
-          L(
-            "Range minimum/maximum (and any associative operation) with updates, and range updates with lazy propagation",
-            "Мінімум/максимум на діапазоні (та будь-яка асоціативна операція) з оновленнями, а також оновлення діапазонів із лінивим поширенням",
-          ),
+          L("Range minimum/maximum", "Мінімум/максимум на діапазоні"),
           L("Prefix sums", "Префіксні суми"),
           L("Point updates", "Точкові оновлення"),
           L("Nothing", "Нічого"),
         ],
         "a",
+        L(
+            "Range minimum/maximum (and any associative operation) with updates, and range updates with lazy propagation",
+            "Мінімум/максимум на діапазоні (та будь-яка асоціативна операція) з оновленнями, а також оновлення діапазонів із лінивим поширенням",
+          ),
       ),
       q(
         "bloom",
         L("A Bloom filter says an item is present. What does that mean?", "Фільтр Блума каже, що елемент є. Що це означає?"),
         [
           L("It's definitely present", "Він точно є"),
-          L("It's probably present (false positives are possible); \"absent\" answers are always correct", "Він, ймовірно, є (хибнопозитивні відповіді можливі); відповіді «немає» завжди правильні"),
+          L("It's probably present", "Він, ймовірно, є"),
           L("It's definitely absent", "Його точно немає"),
           L("The filter is full", "Фільтр заповнений"),
         ],
         "b",
+        L("It's probably present (false positives are possible); \"absent\" answers are always correct", "Він, ймовірно, є (хибнопозитивні відповіді можливі); відповіді «немає» завжди правильні"),
       ),
       q(
         "segment-size",
         L("Why is a segment tree array usually allocated with 4n elements?", "Чому масив дерева відрізків зазвичай виділяють на 4n елементів?"),
         [
           L("To store four values per position", "Щоб зберігати чотири значення на позицію"),
-          L(
-            "With the 1-based layout (children of i at 2i and 2i + 1), indexes can reach almost 4n when n is not a power of two",
-            "З нумерацією від 1 (діти i на 2i і 2i + 1) індекси можуть сягати майже 4n, коли n не є степенем двійки",
-          ),
+          L("Child indexes can reach almost 4n", "Індекси дітей можуть сягати майже 4n"),
           L("It's a .NET requirement", "Цього вимагає .NET"),
           L("For lazy deletion", "Для лінивого видалення"),
         ],
         "b",
+        L(
+            "With the 1-based layout (children of i at 2i and 2i + 1), indexes can reach almost 4n when n is not a power of two",
+            "З нумерацією від 1 (діти i на 2i і 2i + 1) індекси можуть сягати майже 4n, коли n не є степенем двійки",
+          ),
       ),
     ]),
     csPractice({

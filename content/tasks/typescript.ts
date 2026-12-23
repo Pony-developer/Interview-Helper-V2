@@ -82,8 +82,8 @@ export default defineTasks([
     ],
     "a",
     [
-      "`Omit<User, \"id\">` drops the key, and `Partial<…>` makes the rest optional. (`Omit<Partial<User>, \"id\">` would also work; the `| undefined` key in option B makes no sense.)",
-      "`Omit<User, \"id\">` прибирає ключ, а `Partial<…>` робить решту необов'язковими. (`Omit<Partial<User>, \"id\">` теж спрацював би; ключ `| undefined` у варіанті B не має сенсу.)",
+      "`Omit<User, \"id\">` drops the key, and `Partial<…>` makes the rest optional. (`Omit<Partial<User>, \"id\">` would also work; the `| undefined` key makes no sense.)",
+      "`Omit<User, \"id\">` прибирає ключ, а `Partial<…>` робить решту необов'язковими. (`Omit<Partial<User>, \"id\">` теж спрацював би; ключ `| undefined` не має сенсу.)",
     ],
   ),
   quiz(

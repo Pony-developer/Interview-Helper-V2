@@ -88,10 +88,11 @@ console.log(receipt([], "USD"));
         [
           L("`string`", "`string`"),
           L("`any`", "`any`"),
-          L("The literal type `\"draft\"`", "Літеральний тип `\"draft\"`"),
+          L("`\"draft\"`", "`\"draft\"`"),
           L("`String`", "`String`"),
         ],
         "c",
+        L("The literal type `\"draft\"`", "Літеральний тип `\"draft\"`"),
       ),
       q(
         "annotate-where",

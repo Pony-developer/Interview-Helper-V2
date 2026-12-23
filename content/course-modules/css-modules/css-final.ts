@@ -429,10 +429,11 @@ body { margin: 0; font: 14px "Segoe UI", sans-serif; }
         [
           L("Green, it's the last", "Зеленого, воно останнє"),
           L("Red, it has two classes", "Червоного, там два класи"),
-          L("Blue, if the paragraph itself has `id=\"x\"`", "Синього, якщо `id=\"x\"` має сам абзац"),
+          L("Blue, if it has that id", "Синього, якщо id у нього"),
           L("Black", "Чорного"),
         ],
         "c",
+        L("Blue, if the paragraph itself has `id=\"x\"`", "Синього, якщо `id=\"x\"` має сам абзац"),
       ),
       q(
         "2",
@@ -538,11 +539,12 @@ body { margin: 0; font: 14px "Segoe UI", sans-serif; }
         L("Which code is the best for a theme?", "Який код найкращий для теми?"),
         [
           L("`filter: invert(1)` on `body`", "`filter: invert(1)` на `body`"),
-          L("Components use `var(--color-bg)`, and the theme changes the variable", "Компоненти беруть `var(--color-bg)`, а тема змінює змінну"),
+          L("A variable that the theme changes", "Змінна, яку змінює тема"),
           L("`!important` in the dark rules", "`!important` у темних правилах"),
           L("A second copy of all the CSS", "Друга копія всього CSS"),
         ],
         "b",
+        L("Components use `var(--color-bg)`, and the theme changes the variable", "Компоненти беруть `var(--color-bg)`, а тема змінює змінну"),
       ),
       q(
         "12",

@@ -12,14 +12,15 @@ export const backendQuiz: SlideDef = {
       ["How does a frontend usually talk to a backend API?", "Як фронтенд зазвичай взаємодіє з API бекенда?"],
       [
         ["It reads the database directly", "Напряму читає базу даних"],
-        [
-          "It sends HTTP requests to endpoints (with `fetch` or a client library) and gets data back, usually as JSON",
-          "Надсилає HTTP-запити на ендпоінти (через `fetch` чи клієнтську бібліотеку) і отримує у відповідь дані, зазвичай у JSON",
-        ],
+        ["It sends HTTP requests to endpoints", "Надсилає HTTP-запити на ендпоінти"],
         ["Through CSS files", "Через CSS-файли"],
         ["Only through cookies", "Лише через cookies"],
       ],
       "b",
+      [
+          "It sends HTTP requests to endpoints (with `fetch` or a client library) and gets data back, usually as JSON",
+          "Надсилає HTTP-запити на ендпоінти (через `fetch` чи клієнтську бібліотеку) і отримує у відповідь дані, зазвичай у JSON",
+        ],
     ),
     question(
       "data-formats",
@@ -48,11 +49,12 @@ export const backendQuiz: SlideDef = {
       ["Which of these is a good use case for WebSockets?", "Що з цього — вдалий сценарій для вебсокетів?"],
       [
         ["Downloading a static image", "Завантаження статичного зображення"],
-        ["A chat or live notifications, where the server pushes updates as they happen", "Чат чи сповіщення в реальному часі, де сервер надсилає оновлення, щойно вони стаються"],
+        ["A chat with live updates", "Чат з миттєвими оновленнями"],
         ["Pages that must be indexed by search engines", "Сторінки, які мають індексувати пошукові системи"],
         ["Submitting a sign-in form once", "Одноразова відправка форми входу"],
       ],
       "b",
+      ["A chat or live notifications, where the server pushes updates as they happen", "Чат чи сповіщення в реальному часі, де сервер надсилає оновлення, щойно вони стаються"],
     ),
     question(
       "auth",
@@ -82,13 +84,14 @@ export const backendQuiz: SlideDef = {
       [
         ["GraphQL is a database", "GraphQL — це база даних"],
         ["GraphQL cannot change data", "GraphQL не вміє змінювати дані"],
-        [
-          "The client asks one endpoint for exactly the fields it needs, which avoids over- and under-fetching; the cost is harder HTTP caching and the need to limit expensive queries on the server",
-          "Клієнт запитує в одного ендпоінта рівно ті поля, які йому потрібні, що позбавляє від надлишкових і недостатніх даних; ціна — складніше HTTP-кешування й потреба обмежувати дорогі запити на сервері",
-        ],
+        ["The client asks for exactly the fields it needs", "Клієнт просить саме ті поля, які йому потрібні"],
         ["There is no difference", "Різниці немає"],
       ],
       "c",
+      [
+          "The client asks one endpoint for exactly the fields it needs, which avoids over- and under-fetching; the cost is harder HTTP caching and the need to limit expensive queries on the server",
+          "Клієнт запитує в одного ендпоінта рівно ті поля, які йому потрібні, що позбавляє від надлишкових і недостатніх даних; ціна — складніше HTTP-кешування й потреба обмежувати дорогі запити на сервері",
+        ],
     ),
     question(
       "frontend-caching",

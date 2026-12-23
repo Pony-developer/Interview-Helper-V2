@@ -27,11 +27,12 @@ export const jsBasicsModule: ModuleDef = {
             uk: "Як скрипт форми має отримувати контекст форми?",
           },
           options: [
-            { id: "a", text: { en: "From the execution context: executionContext.getFormContext(), with 'Pass execution context' ticked", uk: "З контексту виконання: executionContext.getFormContext(), з увімкненим «Pass execution context»" } },
+            { id: "a", text: { en: "From the execution context", uk: "З контексту виконання" } },
             { id: "b", text: { en: "From the global Xrm.Page object", uk: "З глобального об'єкта Xrm.Page" } },
             { id: "c", text: { en: "With document.getElementById on the form's HTML", uk: "Через document.getElementById у HTML форми" } },
           ],
           correct: ["a"],
+          note: { en: "From the execution context: executionContext.getFormContext(), with 'Pass execution context' ticked", uk: "З контексту виконання: executionContext.getFormContext(), з увімкненим «Pass execution context»" },
         },
         {
           id: "lookup-value",
@@ -41,11 +42,12 @@ export const jsBasicsModule: ModuleDef = {
             uk: "Що повертає formContext.getAttribute(\"parentcustomerid\").getValue() для заповненого lookup?",
           },
           options: [
-            { id: "a", text: { en: "An array with one object: { id, name, entityType }", uk: "Масив з одним об'єктом: { id, name, entityType }" } },
+            { id: "a", text: { en: "An array with one object", uk: "Масив з одним об'єктом" } },
             { id: "b", text: { en: "The GUID as a string", uk: "GUID як рядок" } },
             { id: "c", text: { en: "The name of the related record", uk: "Назву пов'язаного запису" } },
           ],
           correct: ["a"],
+          note: { en: "An array with one object: { id, name, entityType }", uk: "Масив з одним об'єктом: { id, name, entityType }" },
         },
         {
           id: "strict-equal",

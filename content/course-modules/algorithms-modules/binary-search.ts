@@ -128,61 +128,66 @@ export const binarySearchModule: ModuleDef = {
         L("Why write `mid = lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?", "Навіщо писати `mid = lo + (hi - lo) / 2` замість `(lo + hi) / 2`?"),
         [
           L("It's faster", "Так швидше"),
-          L("`lo + hi` can overflow `int` for large indexes or values, becoming negative", "`lo + hi` може переповнити `int` для великих індексів чи значень і стати від'ємним"),
+          L("`lo + hi` can overflow `int`", "`lo + hi` може переповнити `int`"),
           L("It rounds up instead of down", "Воно округлює вгору, а не вниз"),
           L("There's no difference", "Різниці немає"),
         ],
         "b",
+        L("`lo + hi` can overflow `int` for large indexes or values, becoming negative", "`lo + hi` може переповнити `int` для великих індексів чи значень і стати від'ємним"),
       ),
       q(
         "lower-bound",
         L("In `[1, 2, 2, 2, 5]`, what are the lower bound and the upper bound of 2?", "Які в `[1, 2, 2, 2, 5]` нижня й верхня межі для 2?"),
         [
-          L("Lower bound 1 (the first ≥ 2), upper bound 4 (the first > 2): 2 occurs 4 − 1 = 3 times", "Нижня межа 1 (перший ≥ 2), верхня 4 (перший > 2): 2 трапляється 4 − 1 = 3 рази"),
+          L("Lower 1, upper 4", "Нижня 1, верхня 4"),
           L("Lower 0, upper 5", "Нижня 0, верхня 5"),
           L("Lower 1, upper 3", "Нижня 1, верхня 3"),
           L("Lower 2, upper 2", "Нижня 2, верхня 2"),
         ],
         "a",
+        L("Lower bound 1 (the first ≥ 2), upper bound 4 (the first > 2): 2 occurs 4 − 1 = 3 times", "Нижня межа 1 (перший ≥ 2), верхня 4 (перший > 2): 2 трапляється 4 − 1 = 3 рази"),
       ),
       q(
         "array-binarysearch",
         L("`Array.BinarySearch(a, x)` returns a negative number. What does it mean?", "`Array.BinarySearch(a, x)` повернув від'ємне число. Що це означає?"),
         [
           L("The array isn't sorted", "Масив не відсортовано"),
-          L("`x` is absent, and `~result` is the index where it would be inserted to keep the array sorted", "`x` відсутній, а `~result` — індекс, куди його треба вставити, щоб масив лишився відсортованим"),
+          L("`x` is absent; `~result` is its place", "`x` немає; `~result` — його місце"),
           L("An error occurred", "Сталася помилка"),
           L("`x` is at the index `-result`", "`x` стоїть на індексі `-result`"),
         ],
         "b",
+        L("`x` is absent, and `~result` is the index where it would be inserted to keep the array sorted", "`x` відсутній, а `~result` — індекс, куди його треба вставити, щоб масив лишився відсортованим"),
       ),
       q(
         "monotonic",
         L("What property does \"binary search on the answer\" need?", "Якої властивості потребує «бінарний пошук за відповіддю»?"),
         [
           L("The input must be sorted", "Вхід мусить бути відсортованим"),
-          L(
-            "A monotonic yes/no check: if capacity c works, every capacity above c works too. Then search for the smallest c that works",
-            "Монотонної перевірки «так/ні»: якщо місткість c підходить, підходить і будь-яка більша. Тоді шукаємо найменшу c, що підходить",
-          ),
+          L("A monotonic yes/no check", "Монотонної перевірки «так/ні»"),
           L("The answer must be a power of two", "Відповідь мусить бути степенем двійки"),
           L("The array must have no duplicates", "У масиві не має бути дублікатів"),
         ],
         "b",
+        L(
+            "A monotonic yes/no check: if capacity c works, every capacity above c works too. Then search for the smallest c that works",
+            "Монотонної перевірки «так/ні»: якщо місткість c підходить, підходить і будь-яка більша. Тоді шукаємо найменшу c, що підходить",
+          ),
       ),
       q(
         "rotated",
         L("In a rotated sorted array like `[15, 18, 22, 3, 4, 6]`, what does each step of binary search rely on?", "На що спирається кожен крок бінарного пошуку в повернутому відсортованому масиві, як-от `[15, 18, 22, 3, 4, 6]`?"),
         [
           L("Nothing, you must scan linearly", "Ні на що, треба переглядати лінійно"),
-          L(
-            "At least one half around `mid` is sorted; check whether the target lies within that half's range to decide where to go",
-            "Принаймні одна половина довкола `mid` відсортована; перевірте, чи ціль у діапазоні цієї половини, щоб вирішити, куди йти",
-          ),
+          L("At least one half around `mid` is sorted", "Принаймні одна половина довкола `mid` відсортована"),
           L("The first element is always the minimum", "Перший елемент завжди мінімум"),
           L("Sort it first", "Спершу відсортувати"),
         ],
         "b",
+        L(
+            "At least one half around `mid` is sorted; check whether the target lies within that half's range to decide where to go",
+            "Принаймні одна половина довкола `mid` відсортована; перевірте, чи ціль у діапазоні цієї половини, щоб вирішити, куди йти",
+          ),
       ),
       q(
         "loop",
@@ -192,11 +197,12 @@ export const binarySearchModule: ModuleDef = {
         ),
         [
           L("`hi = mid`", "`hi = mid`"),
-          L("`lo = mid` (when hi = lo + 1, mid equals lo and nothing changes)", "`lo = mid` (коли hi = lo + 1, mid дорівнює lo, і нічого не змінюється)"),
+          L("`lo = mid`", "`lo = mid`"),
           L("`lo = mid + 1`", "`lo = mid + 1`"),
           L("`return mid`", "`return mid`"),
         ],
         "b",
+        L("`lo = mid` (when hi = lo + 1, mid equals lo and nothing changes)", "`lo = mid` (коли hi = lo + 1, mid дорівнює lo, і нічого не змінюється)"),
       ),
     ]),
     csPractice({

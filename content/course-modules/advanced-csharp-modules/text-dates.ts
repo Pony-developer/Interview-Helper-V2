@@ -115,11 +115,12 @@ export const textDatesModule: ModuleDef = {
         ["Which comparison should you use for identifiers, file names and keys like \"SKU-42\"?", "Яке порівняння брати для ідентифікаторів, імен файлів і ключів на кшталт \"SKU-42\"?"],
         [
           ["`StringComparison.CurrentCulture`", "`StringComparison.CurrentCulture`"],
-          ["`StringComparison.Ordinal` or `OrdinalIgnoreCase`: byte-wise, fast and the same on every machine", "`StringComparison.Ordinal` або `OrdinalIgnoreCase`: побайтове, швидке й однакове на кожній машині"],
+          ["`StringComparison.Ordinal`", "`StringComparison.Ordinal`"],
           ["`ToLower()` on both sides and `==`", "`ToLower()` з обох боків і `==`"],
           ["`CompareTo` with the default culture", "`CompareTo` з культурою за замовчуванням"],
         ],
         "b",
+        ["`StringComparison.Ordinal` or `OrdinalIgnoreCase`: byte-wise, fast and the same on every machine", "`StringComparison.Ordinal` або `OrdinalIgnoreCase`: побайтове, швидке й однакове на кожній машині"],
       ),
       question(
         "utf8",
@@ -127,10 +128,11 @@ export const textDatesModule: ModuleDef = {
         [
           ["1 byte, 1 char", "1 байт, 1 char"],
           ["2 bytes, 2 chars", "2 байти, 2 char"],
-          ["3 bytes in UTF-8, 1 char (one UTF-16 code unit)", "3 байти в UTF-8, 1 char (одна кодова одиниця UTF-16)"],
+          ["3 bytes, 1 char", "3 байти, 1 char"],
           ["4 bytes, 2 chars", "4 байти, 2 char"],
         ],
         "c",
+        ["3 bytes in UTF-8, 1 char (one UTF-16 code unit)", "3 байти в UTF-8, 1 char (одна кодова одиниця UTF-16)"],
       ),
       question(
         "datetimeoffset",
@@ -150,20 +152,22 @@ export const textDatesModule: ModuleDef = {
           ["Timestamps of events", "Мітки часу подій"],
           ["Measuring durations", "Вимірювання тривалості"],
           ["Storing time zones", "Зберігання часових поясів"],
-          ["Calendar dates with no time of day, like a birthday or a due date", "Календарні дати без часу доби, як-от день народження чи термін оплати"],
+          ["Dates with no time, like a birthday", "Дати без часу, як-от день народження"],
         ],
         "d",
+        ["Calendar dates with no time of day, like a birthday or a due date", "Календарні дати без часу доби, як-от день народження чи термін оплати"],
       ),
       question(
         "invariant",
         ["A program writes `price.ToString()` to a file on a German machine and parses it on a US machine. What goes wrong?", "Програма пише `price.ToString()` у файл на німецькій машині, а розбирає на американській. Що піде не так?"],
         [
           ["Nothing", "Нічого"],
-          ["The decimal separator is a comma in de-DE, so \"12,5\" is read as 125 (or fails); machine-readable data should use `CultureInfo.InvariantCulture`", "У de-DE десятковий роздільник — кома, тож \"12,5\" прочитається як 125 (або впаде); машинні дані слід писати з `CultureInfo.InvariantCulture`"],
+          ["The decimal separator differs", "Десятковий роздільник інший"],
           ["The file encoding changes", "Змінюється кодування файлу"],
           ["`ToString()` throws", "`ToString()` кидає виняток"],
         ],
         "b",
+        ["The decimal separator is a comma in de-DE, so \"12,5\" is read as 125 (or fails); machine-readable data should use `CultureInfo.InvariantCulture`", "У de-DE десятковий роздільник — кома, тож \"12,5\" прочитається як 125 (або впаде); машинні дані слід писати з `CultureInfo.InvariantCulture`"],
       ),
       question(
         "format-strings",
@@ -182,21 +186,23 @@ export const textDatesModule: ModuleDef = {
         [
           ["It's thread-safe", "Він потокобезпечний"],
           ["It compresses text", "Він стискає текст"],
-          ["It appends into a growable buffer, avoiding a new string copy per iteration (O(n) instead of O(n²))", "Він дописує в буфер, що росте, уникаючи нової копії рядка на кожній ітерації (O(n) замість O(n²))"],
+          ["It avoids a new copy per iteration", "Не створює нову копію на кожній ітерації"],
           ["Strings can't be concatenated in loops", "Рядки не можна склеювати в циклах"],
         ],
         "c",
+        ["It appends into a growable buffer, avoiding a new string copy per iteration (O(n) instead of O(n²))", "Він дописує в буфер, що росте, уникаючи нової копії рядка на кожній ітерації (O(n) замість O(n²))"],
       ),
       question(
         "dst",
         ["Adding `TimeSpan.FromHours(24)` to a local `DateTime` the evening before a DST change gives...", "Додавання `TimeSpan.FromHours(24)` до локального `DateTime` увечері перед переходом на літній час дає..."],
         [
           ["Always the same wall-clock time tomorrow", "Завжди той самий час на годиннику завтра"],
-          ["A local time that may be an hour off from 'same time tomorrow': DateTime arithmetic ignores DST, so do instant math in UTC", "Локальний час, що може відрізнятися на годину від «того самого часу завтра»: арифметика DateTime ігнорує літній час, тож рахуйте моменти в UTC"],
+          ["A time that may be an hour off", "Час, що може відрізнятися на годину"],
           ["An exception", "Виняток"],
           ["UTC time", "Час UTC"],
         ],
         "b",
+        ["A local time that may be an hour off from 'same time tomorrow': DateTime arithmetic ignores DST, so do instant math in UTC", "Локальний час, що може відрізнятися на годину від «того самого часу завтра»: арифметика DateTime ігнорує літній час, тож рахуйте моменти в UTC"],
       ),
     ]),
     practice("culture-csv-practice", "Culture-safe CSV and parsing", "CSV і розбір, безпечні щодо культури", {

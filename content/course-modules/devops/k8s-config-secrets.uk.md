@@ -39,14 +39,18 @@ containers:
 **Як файли:**
 
 ```yaml
-    volumeMounts:
-      - name: config
-        mountPath: /etc/shop
-        readOnly: true
-volumes:
-  - name: config
-    configMap:
-      name: shop-config
+spec:
+  containers:
+    - name: shop
+      image: shop:1.4.2
+      volumeMounts:
+        - name: config
+          mountPath: /etc/shop
+          readOnly: true
+  volumes:
+    - name: config
+      configMap:
+        name: shop-config
 ```
 
 | | Змінні | Файли |

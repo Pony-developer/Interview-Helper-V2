@@ -112,11 +112,12 @@ export const securityModule: ModuleDef = {
             uk: "Менеджер у підрозділі Sales має читати акаунти всіх у Sales і в дочірніх підрозділах, але не в Service. Яка глибина Read?",
           },
           options: [
-            { id: "a", text: { en: "Parent: Child Business Units", uk: "Parent: Child Business Units" } },
+            { id: "a", text: { en: "Parent: Child Units", uk: "Parent: Child Units" } },
             { id: "b", text: { en: "Business Unit", uk: "Business Unit" } },
             { id: "c", text: { en: "Organization", uk: "Organization" } },
           ],
           correct: ["a"],
+          note: { en: "Parent: Child Business Units", uk: "Parent: Child Business Units" },
         },
         {
           id: "append",
@@ -126,11 +127,12 @@ export const securityModule: ModuleDef = {
             uk: "Користувач хоче заповнити lookup батьківського акаунта в контакті. Які привілеї перевіряються?",
           },
           options: [
-            { id: "a", text: { en: "Append on contact and Append To on account (plus Write on the contact)", uk: "Append на contact і Append To на account (а також Write на контакт)" } },
+            { id: "a", text: { en: "Append and Append To", uk: "Append і Append To" } },
             { id: "b", text: { en: "Only Read on account", uk: "Лише Read на account" } },
             { id: "c", text: { en: "Assign on both tables", uk: "Assign на обидві таблиці" } },
           ],
           correct: ["a"],
+          note: { en: "Append on contact and Append To on account (plus Write on the contact)", uk: "Append на contact і Append To на account (а також Write на контакт)" },
         },
         {
           id: "fls",
@@ -140,11 +142,12 @@ export const securityModule: ModuleDef = {
             uk: "Усі, хто може читати контакт, не повинні бачити стовпець зарплати, крім HR. Що використати?",
           },
           options: [
-            { id: "a", text: { en: "Column (field) security with a field security profile for HR", uk: "Безпеку стовпців (полів) із профілем безпеки полів для HR" } },
+            { id: "a", text: { en: "Column security with a profile for HR", uk: "Безпека стовпців із профілем для HR" } },
             { id: "b", text: { en: "Hide the field on the form with JavaScript", uk: "Приховати поле на формі за допомогою JavaScript" } },
             { id: "c", text: { en: "A business rule that clears the field", uk: "Бізнес-правило, яке очищає поле" } },
           ],
           correct: ["a"],
+          note: { en: "Column (field) security with a field security profile for HR", uk: "Безпеку стовпців (полів) із профілем безпеки полів для HR" },
         },
         {
           id: "teams",
@@ -169,11 +172,12 @@ export const securityModule: ModuleDef = {
             uk: "Запис надано в спільний доступ користувачу, роль якого взагалі не має привілею Read на цю таблицю. Чи може він його прочитати?",
           },
           options: [
-            { id: "a", text: { en: "No: sharing extends access only for users who have at least User-level privilege", uk: "Ні: спільний доступ розширює доступ лише тим, хто має привілей принаймні рівня User" } },
+            { id: "a", text: { en: "No", uk: "Ні" } },
             { id: "b", text: { en: "Yes: sharing always wins", uk: "Так: спільний доступ завжди має пріоритет" } },
             { id: "c", text: { en: "Only in model-driven apps, not through the API", uk: "Лише в model-driven застосунках, але не через API" } },
           ],
           correct: ["a"],
+          note: { en: "No: sharing extends access only for users who have at least User-level privilege", uk: "Ні: спільний доступ розширює доступ лише тим, хто має привілей принаймні рівня User" },
         },
         {
           id: "impersonate",

@@ -178,12 +178,13 @@ for (const r of list) console.log(r.status, r.value ?? r.reason.message);
         "all-fail",
         L("One of five promises in `Promise.all` is rejected. What happens to the other four operations?", "Один із п'яти промісів у `Promise.all` відхилено. Що буде з рештою чотирма операціями?"),
         [
-          L("They keep running, but their results are ignored", "Вони тривають, але їхні результати ігноруються"),
+          L("They keep running", "Вони тривають"),
           L("They are also rejected", "Вони теж відхиляються"),
           L("They restart", "Вони починаються заново"),
           L("They are cancelled", "Вони скасовуються"),
         ],
         "a",
+        L("They keep running, but their results are ignored", "Вони тривають, але їхні результати ігноруються"),
       ),
       q(
         "any-vs-race",
@@ -191,10 +192,11 @@ for (const r of list) console.log(r.status, r.value ?? r.reason.message);
         [
           L("They are the same", "Нічим"),
           L("`race` never fails", "`race` ніколи не буває невдалим"),
-          L("`any` waits for the first success and ignores failures, `race` takes the first to finish, even a failure", "`any` чекає першого успіху й ігнорує невдачі, `race` бере першого завершеного, навіть невдалого"),
+          L("`any` ignores failures", "`any` ігнорує невдачі"),
           L("`any` waits for all of them", "`any` чекає на всі"),
         ],
         "c",
+        L("`any` waits for the first success and ignores failures, `race` takes the first to finish, even a failure", "`any` чекає першого успіху й ігнорує невдачі, `race` бере першого завершеного, навіть невдалого"),
       ),
       q(
         "then-value",
@@ -212,11 +214,12 @@ for (const r of list) console.log(r.status, r.value ?? r.reason.message);
         L("What is wrong with `new Promise((res, rej) => fetchData().then(res).catch(rej))`?", "Що не так із `new Promise((res, rej) => fetchData().then(res).catch(rej))`?"),
         [
           L("`fetchData` will run twice", "`fetchData` виконається двічі"),
-          L("It is a useless wrapper: return `fetchData()` itself", "Це зайва обгортка: поверніть сам `fetchData()`"),
+          L("It is a useless wrapper", "Це зайва обгортка"),
           L("It never settles", "Він ніколи не завершиться"),
           L("Nothing, this is the recommended form", "Нічого, це рекомендована форма"),
         ],
         "b",
+        L("It is a useless wrapper: return `fetchData()` itself", "Це зайва обгортка: поверніть сам `fetchData()`"),
       ),
     ]),
   ],

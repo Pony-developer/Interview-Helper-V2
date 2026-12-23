@@ -24,41 +24,44 @@ export const frameworksQuiz: SlideDef = {
       [
         ["How popular it is on social media this month", "Тим, наскільки він популярний у соцмережах цього місяця"],
         ["Always picking whatever was released most recently", "Завжди обирати те, що вийшло найпізніше"],
-        [
-          "The project's needs, the team's experience, the ecosystem and community, long-term support and performance",
-          "Потребами проєкту, досвідом команди, екосистемою та спільнотою, довгостроковою підтримкою й продуктивністю",
-        ],
+        ["The project's needs and the team's experience", "Потреби проєкту й досвід команди"],
         ["The size of its logo", "Розміром його логотипа"],
       ],
       "c",
+      [
+          "The project's needs, the team's experience, the ecosystem and community, long-term support and performance",
+          "Потребами проєкту, досвідом команди, екосистемою та спільнотою, довгостроковою підтримкою й продуктивністю",
+        ],
     ),
     question(
       "components",
       ["What is the component-based approach?", "Що таке компонентно-орієнтований підхід?"],
       [
         ["Putting the whole app into one large file", "Розмістити весь застосунок в одному великому файлі"],
-        [
-          "Building the UI from independent, reusable pieces that each own their markup, logic and styles, and composing them into larger ones",
-          "Будувати UI з незалежних, повторно використовуваних частин, кожна з яких має власну розмітку, логіку й стилі, і складати з них більші",
-        ],
+        ["Building the UI from independent, reusable pieces", "Побудова UI з незалежних повторно використовуваних частин"],
         ["Writing the UI in CSS only", "Писати UI лише на CSS"],
         ["Rendering everything only on the server", "Рендерити все лише на сервері"],
       ],
       "b",
+      [
+          "Building the UI from independent, reusable pieces that each own their markup, logic and styles, and composing them into larger ones",
+          "Будувати UI з незалежних, повторно використовуваних частин, кожна з яких має власну розмітку, логіку й стилі, і складати з них більші",
+        ],
     ),
     question(
       "state-management",
       ["What is the core problem of state management?", "У чому суть проблеми керування станом?"],
       [
-        [
-          "Keeping data shared by many components consistent: one source of truth, predictable updates and no props passed down through many levels (prop drilling)",
-          "Тримати узгодженими дані, спільні для багатьох компонентів: одне джерело правди, передбачувані оновлення й жодного протягування пропсів через багато рівнів (prop drilling)",
-        ],
+        ["Keeping shared data consistent", "Узгодженість спільних даних"],
         ["Saving CSS between page loads", "Зберігати CSS між завантаженнями сторінки"],
         ["Choosing variable names", "Вибирати назви змінних"],
         ["Compressing images", "Стискати зображення"],
       ],
       "a",
+      [
+          "Keeping data shared by many components consistent: one source of truth, predictable updates and no props passed down through many levels (prop drilling)",
+          "Тримати узгодженими дані, спільні для багатьох компонентів: одне джерело правди, передбачувані оновлення й жодного протягування пропсів через багато рівнів (prop drilling)",
+        ],
     ),
     question(
       "virtual-dom",
@@ -67,12 +70,13 @@ export const frameworksQuiz: SlideDef = {
         ["A second browser running in the background", "Другий браузер, що працює у фоні"],
         ["A faster replacement for HTML", "Швидша заміна HTML"],
         ["Another name for the Shadow DOM", "Інша назва Shadow DOM"],
-        [
+        ["A lightweight in-memory copy of the UI tree", "Легка копія дерева UI в пам'яті"],
+      ],
+      "d",
+      [
           "A lightweight in-memory copy of the UI tree; the framework compares the new copy with the old one and applies only the differences to the real DOM",
           "Легка копія дерева UI в пам'яті; фреймворк порівнює нову копію зі старою й застосовує до справжнього DOM лише відмінності",
         ],
-      ],
-      "d",
     ),
     question(
       "lifecycle",
@@ -83,10 +87,11 @@ export const frameworksQuiz: SlideDef = {
       [
         ["`useMemo`", "`useMemo`"],
         ["`useRef`", "`useRef`"],
-        ["`useEffect` with an empty dependency array that returns a cleanup function", "`useEffect` із порожнім масивом залежностей, що повертає функцію очищення"],
+        ["`useEffect` with a cleanup", "`useEffect` з очищенням"],
         ["`useState`", "`useState`"],
       ],
       "c",
+      ["`useEffect` with an empty dependency array that returns a cleanup function", "`useEffect` із порожнім масивом залежностей, що повертає функцію очищення"],
     ),
     question(
       "framework-perf",
@@ -104,28 +109,30 @@ export const frameworksQuiz: SlideDef = {
       ["What is server-side rendering (SSR)?", "Що таке рендеринг на стороні сервера (SSR)?"],
       [
         ["Running CSS on the server", "Виконання CSS на сервері"],
-        [
-          "Rendering HTML on the server for each request, so users and search engines get content right away, and then the page hydrates in the browser; related options are static generation (SSG) and incremental regeneration (ISR)",
-          "Рендеринг HTML на сервері під кожен запит, щоб користувачі й пошукові системи одразу отримали вміст, після чого сторінка гідратується в браузері; споріднені варіанти — статична генерація (SSG) та інкрементальна регенерація (ISR)",
-        ],
+        ["Rendering HTML on the server for each request", "Рендеринг HTML на сервері під кожен запит"],
         ["Rendering only in the browser after an empty HTML shell loads", "Рендеринг лише в браузері після завантаження порожньої HTML-оболонки"],
         ["Saving screenshots of pages on the server", "Збереження скриншотів сторінок на сервері"],
       ],
       "b",
+      [
+          "Rendering HTML on the server for each request, so users and search engines get content right away, and then the page hydrates in the browser; related options are static generation (SSG) and incremental regeneration (ISR)",
+          "Рендеринг HTML на сервері під кожен запит, щоб користувачі й пошукові системи одразу отримали вміст, після чого сторінка гідратується в браузері; споріднені варіанти — статична генерація (SSG) та інкрементальна регенерація (ISR)",
+        ],
     ),
     question(
       "api-in-frameworks",
       ["What is a common way to load data from an API in a React app?", "Як зазвичай завантажують дані з API в React-застосунку?"],
       [
-        [
-          "A data library such as TanStack Query or SWR (or `fetch` in a server component) that handles loading, errors, caching and refetching",
-          "Бібліотека для даних, як-от TanStack Query чи SWR (або `fetch` у серверному компоненті), що бере на себе завантаження, помилки, кешування й повторні запити",
-        ],
+        ["A data library such as TanStack Query or SWR", "Бібліотека для даних, як-от TanStack Query чи SWR"],
         ["A synchronous XMLHttpRequest right inside render", "Синхронний XMLHttpRequest прямо в render"],
         ["Reading the data from the address bar", "Читати дані з адресного рядка"],
         ["Connecting to the database directly from the browser", "Підключатися до бази даних напряму з браузера"],
       ],
       "a",
+      [
+          "A data library such as TanStack Query or SWR (or `fetch` in a server component) that handles loading, errors, caching and refetching",
+          "Бібліотека для даних, як-от TanStack Query чи SWR (або `fetch` у серверному компоненті), що бере на себе завантаження, помилки, кешування й повторні запити",
+        ],
     ),
     question(
       "routing",
@@ -133,13 +140,14 @@ export const frameworksQuiz: SlideDef = {
       [
         ["Routes network packets between servers", "Маршрутизує мережеві пакети між серверами"],
         ["Reloads the whole page on every click", "Перезавантажує всю сторінку на кожен клік"],
-        [
-          "Maps URLs to views and switches pages without a full reload, using the History API, with nested routes, parameters and data loading",
-          "Зіставляє URL з поданнями й перемикає сторінки без повного перезавантаження через History API, з вкладеними маршрутами, параметрами та завантаженням даних",
-        ],
+        ["Maps URLs to views without a full reload", "Зіставляє URL з екранами без перезавантаження"],
         ["Works only on the server", "Працює лише на сервері"],
       ],
       "c",
+      [
+          "Maps URLs to views and switches pages without a full reload, using the History API, with nested routes, parameters and data loading",
+          "Зіставляє URL з поданнями й перемикає сторінки без повного перезавантаження через History API, з вкладеними маршрутами, параметрами та завантаженням даних",
+        ],
     ),
     question(
       "angular-vs-react",
@@ -148,26 +156,28 @@ export const frameworksQuiz: SlideDef = {
         ["React works only on mobile devices", "React працює лише на мобільних пристроях"],
         ["React is a full framework; Angular is a small UI library", "React — повноцінний фреймворк, а Angular — невелика UI-бібліотека"],
         ["There is no difference", "Різниці немає"],
-        [
+        ["Angular is a full framework", "Angular — повноцінний фреймворк"],
+      ],
+      "d",
+      [
           "Angular is a full framework (TypeScript, DI, router, forms and HTTP out of the box); React is a UI library, and routing, data and forms come from its ecosystem",
           "Angular — повноцінний фреймворк (TypeScript, DI, роутер, форми й HTTP з коробки); React — UI-бібліотека, а маршрутизація, дані й форми беруться з її екосистеми",
         ],
-      ],
-      "d",
     ),
     question(
       "class-vs-function",
       ["When do you still need a class component in modern React?", "Коли в сучасному React досі потрібен класовий компонент?"],
       [
         ["For every component that has state", "Для кожного компонента зі станом"],
-        [
-          "For error boundaries (`componentDidCatch` / `getDerivedStateFromError`); otherwise function components with hooks are the norm",
-          "Для error boundaries (`componentDidCatch` / `getDerivedStateFromError`); в інших випадках нормою є функціональні компоненти з хуками",
-        ],
+        ["For error boundaries", "Для error boundaries"],
         ["For every component that receives props", "Для кожного компонента, що отримує пропси"],
         ["For components that render lists", "Для компонентів, що рендерять списки"],
       ],
       "b",
+      [
+          "For error boundaries (`componentDidCatch` / `getDerivedStateFromError`); otherwise function components with hooks are the norm",
+          "Для error boundaries (`componentDidCatch` / `getDerivedStateFromError`); в інших випадках нормою є функціональні компоненти з хуками",
+        ],
     ),
     question(
       "react-perf",
@@ -189,13 +199,14 @@ export const frameworksQuiz: SlideDef = {
       [
         ["Always, for every value in the app", "Завжди, для кожного значення в застосунку"],
         ["Never", "Ніколи"],
-        [
-          "When many distant components read and update the same data, and lifting state up or Context becomes unwieldy",
-          "Коли багато віддалених компонентів читають і змінюють ті самі дані, а підняття стану чи Context стають громіздкими",
-        ],
+        ["When many distant components share the same data", "Коли ті самі дані потрібні багатьом віддаленим компонентам"],
         ["Only for the values of form inputs", "Лише для значень полів форми"],
       ],
       "c",
+      [
+          "When many distant components read and update the same data, and lifting state up or Context becomes unwieldy",
+          "Коли багато віддалених компонентів читають і змінюють ті самі дані, а підняття стану чи Context стають громіздкими",
+        ],
     ),
     question(
       "react-forms",
@@ -204,12 +215,13 @@ export const frameworksQuiz: SlideDef = {
         ["Uncontrolled inputs cannot be submitted", "Неконтрольовані поля не можна надіслати"],
         ["There is no difference", "Різниці немає"],
         ["It is the other way around: controlled inputs keep the value in the DOM", "Навпаки: контрольовані поля тримають значення в DOM"],
-        [
+        ["A controlled input gets its `value` from state and reports changes through `onChange`", "Контрольоване поле бере `value` зі стану й повідомляє про зміни через `onChange`"],
+      ],
+      "d",
+      [
           "A controlled input gets its `value` from state and reports changes through `onChange`; an uncontrolled one keeps its value in the DOM and is read through a ref (React Hook Form builds on this)",
           "Контрольоване поле бере `value` зі стану й повідомляє про зміни через `onChange`; неконтрольоване тримає значення в DOM, і його читають через ref (на цьому побудований React Hook Form)",
         ],
-      ],
-      "d",
     ),
     question(
       "first-render",
@@ -226,15 +238,16 @@ export const frameworksQuiz: SlideDef = {
       "react-events",
       ["What is true about event handling in React?", "Що правильно про обробку подій у React?"],
       [
-        [
-          "Handlers are passed as functions in camelCase props, like `onClick={handleClick}`, and receive a synthetic event with the same interface as the native one",
-          "Обробники передають як функції в camelCase-пропсах, як-от `onClick={handleClick}`, і вони отримують синтетичну подію з тим самим інтерфейсом, що й нативна",
-        ],
+        ["Handlers are functions, like `onClick={handleClick}`", "Обробники — це функції, як-от `onClick={handleClick}`"],
         ["Handlers are strings, like `onclick=\"handleClick()\"`", "Обробники — це рядки, як-от `onclick=\"handleClick()\"`"],
         ["You must call `addEventListener` on every element yourself", "Треба самому викликати `addEventListener` на кожному елементі"],
         ["React has no event handling", "У React немає обробки подій"],
       ],
       "a",
+      [
+          "Handlers are passed as functions in camelCase props, like `onClick={handleClick}`, and receive a synthetic event with the same interface as the native one",
+          "Обробники передають як функції в camelCase-пропсах, як-от `onClick={handleClick}`, і вони отримують синтетичну подію з тим самим інтерфейсом, що й нативна",
+        ],
     ),
     question(
       "hooks",
@@ -253,13 +266,14 @@ export const frameworksQuiz: SlideDef = {
       [
         ["It must return JSX", "Вона має повертати JSX"],
         ["It must be `async`", "Вона має бути `async`"],
-        [
-          "Its name starts with `use`, and it is called only at the top level of a component or another hook, never inside conditions, loops or callbacks",
-          "Її назва починається з `use`, і її викликають лише на верхньому рівні компонента чи іншого хука, ніколи в умовах, циклах чи колбеках",
-        ],
+        ["It starts with `use` and runs at the top level", "Починається з `use` і викликається на верхньому рівні"],
         ["It must be a method of a class", "Вона має бути методом класу"],
       ],
       "c",
+      [
+          "Its name starts with `use`, and it is called only at the top level of a component or another hook, never inside conditions, loops or callbacks",
+          "Її назва починається з `use`, і її викликають лише на верхньому рівні компонента чи іншого хука, ніколи в умовах, циклах чи колбеках",
+        ],
     ),
     question(
       "nextjs-ssr",
@@ -268,26 +282,28 @@ export const frameworksQuiz: SlideDef = {
         ["Only through `getInitialProps` in every component", "Лише через `getInitialProps` у кожному компоненті"],
         ["Next.js cannot render on the server", "Next.js не вміє рендерити на сервері"],
         ["By adding `'use client'` at the top of the file", "Додавши `'use client'` на початку файлу"],
-        [
+        ["Pages and layouts are Server Components by default", "Сторінки й layout-и за замовчуванням є Server Components"],
+      ],
+      "d",
+      [
           "Pages and layouts are Server Components by default: they render on the server and can load data directly with `async`/`await`; `'use client'` marks only the parts that need interactivity in the browser",
           "Сторінки й layout-и за замовчуванням є Server Components: вони рендеряться на сервері й можуть завантажувати дані напряму через `async`/`await`; `'use client'` позначає лише ті частини, яким потрібна інтерактивність у браузері",
         ],
-      ],
-      "d",
     ),
     question(
       "vue-components",
       ["What is a component in Vue.js?", "Що таке компонент у Vue.js?"],
       [
         ["A Vue plugin installed with npm", "Плагін Vue, встановлений через npm"],
-        [
-          "A reusable unit with its own template, logic and styles, often written as a single-file component (`.vue`) with `<template>`, `<script>` and `<style>`",
-          "Повторно використовувана частина з власним шаблоном, логікою й стилями, яку часто пишуть як однофайловий компонент (`.vue`) з `<template>`, `<script>` і `<style>`",
-        ],
+        ["A reusable piece with its own template", "Повторно використовувана частина з власним шаблоном"],
         ["A separate CSS file", "Окремий CSS-файл"],
         ["A route in the router", "Маршрут у роутері"],
       ],
       "b",
+      [
+          "A reusable unit with its own template, logic and styles, often written as a single-file component (`.vue`) with `<template>`, `<script>` and `<style>`",
+          "Повторно використовувана частина з власним шаблоном, логікою й стилями, яку часто пишуть як однофайловий компонент (`.vue`) з `<template>`, `<script>` і `<style>`",
+        ],
     ),
     question(
       "ngif",
@@ -296,12 +312,13 @@ export const frameworksQuiz: SlideDef = {
         ["It hides the element with `display: none`", "Ховає елемент через `display: none`"],
         ["It evaluates the condition only once, at startup", "Обчислює умову лише раз, під час запуску"],
         ["It is a CSS selector", "Це CSS-селектор"],
-        [
+        ["It adds the element to the DOM or removes it", "Додає елемент до DOM або прибирає його"],
+      ],
+      "d",
+      [
           "It adds the element to the DOM or removes it from the DOM depending on the condition, destroying the components inside; newer Angular's `@if` block does the same",
           "Додає елемент у DOM або прибирає його з DOM залежно від умови, знищуючи компоненти всередині; блок `@if` у новіших версіях Angular робить те саме",
         ],
-      ],
-      "d",
     ),
     question(
       "constant-coefficient",
@@ -312,13 +329,14 @@ export const frameworksQuiz: SlideDef = {
       [
         ["Inside the component, on every render", "Усередині компонента, на кожному рендері"],
         ["In a `useEffect` that saves it to state", "У `useEffect`, який зберігає його в стан"],
-        [
-          "Once, at module level, outside the component (next to the constants or in a config file)",
-          "Один раз, на рівні модуля, поза компонентом (поряд із константами чи в конфігураційному файлі)",
-        ],
+        ["Once, at module level, outside the component", "Один раз, на рівні модуля, поза компонентом"],
         ["On the server, on every request", "На сервері, на кожен запит"],
       ],
       "c",
+      [
+          "Once, at module level, outside the component (next to the constants or in a config file)",
+          "Один раз, на рівні модуля, поза компонентом (поряд із константами чи в конфігураційному файлі)",
+        ],
     ),
   ],
 };

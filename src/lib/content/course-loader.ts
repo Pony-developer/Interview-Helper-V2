@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { orderOptions } from "@/lib/content/option-order";
 import { courseModules, ENGLISH_ONLY_COURSES, type Localized, type ModuleDef, type SlideDef } from "@content/course-modules";
 
 const DIR = path.join(process.cwd(), "content", "course-modules");
@@ -23,12 +24,15 @@ function maxScoreOf(slide: SlideDef) {
 /**
  * Loads every authored course with its Markdown bodies and validates the structure:
  * unique slugs per course, both languages present (one for ENGLISH_ONLY_COURSES), quiz answers that point at real options.
+ * Quiz options are put in a stable shuffled order (see option-order.ts).
+ * Reading every course takes seconds, so pass `only` when a single course is needed.
  */
-export function loadCourseModules(): { courses: LoadedCourse[]; errors: string[] } {
+export function loadCourseModules(only?: string): { courses: LoadedCourse[]; errors: string[] } {
   const errors: string[] = [];
   const courses: LoadedCourse[] = [];
 
   for (const [course, modules] of Object.entries(courseModules)) {
+    if (only !== undefined && course !== only) continue;
     const seen = new Set<string>();
     const moduleSlugs = new Set<string>();
     const loaded: LoadedModule[] = modules.map((mod) => {
@@ -53,6 +57,7 @@ export function loadCourseModules(): { courses: LoadedCourse[]; errors: string[]
             for (const q of slide.questions) {
               if (ids.has(q.id)) errors.push(`${where}: duplicate question id "${q.id}"`);
               ids.add(q.id);
+              if (q.note && (!q.note.en || !q.note.uk)) errors.push(`${where}/${q.id}: note needs en and uk`);
               const options = new Set(q.options.map((o) => o.id));
               if (q.correct.length === 0 || q.correct.some((c) => !options.has(c))) errors.push(`${where}/${q.id}: invalid correct answers`);
               if (q.mode === "single" && q.correct.length !== 1) errors.push(`${where}/${q.id}: single-choice needs exactly one answer`);
@@ -60,7 +65,11 @@ export function loadCourseModules(): { courses: LoadedCourse[]; errors: string[]
           }
           if (slide.kind === "practice" && !slide.expectedOutput.trim()) errors.push(`${where}: empty expected output`);
 
-          return { ...slide, body: { en: en ?? "", uk: uk ?? "" }, maxScore: maxScoreOf(slide) };
+          const loadedSlide =
+            slide.kind === "quiz"
+              ? { ...slide, questions: slide.questions.map((q) => ({ ...q, options: orderOptions(q.options, `${where}/${q.id}`) })) }
+              : slide;
+          return { ...loadedSlide, body: { en: en ?? "", uk: uk ?? "" }, maxScore: maxScoreOf(slide) };
         }),
       };
     });

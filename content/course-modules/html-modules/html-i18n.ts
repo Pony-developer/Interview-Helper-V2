@@ -112,10 +112,11 @@ export const htmlI18nModule: ModuleDef = {
         [
           L("Chooses the direction by the country", "Вибирає напрямок за країною"),
           L("Translates the text", "Перекладає текст"),
-          L("Chooses the direction by the first letter of the text", "Вибирає напрямок за першою літерою тексту"),
+          L("Goes by the first letter's direction", "Вибирає напрямок за літерою"),
           L("Centers the text", "Центрує текст"),
         ],
         "c",
+        L("Chooses the direction by the first letter of the text", "Вибирає напрямок за першою літерою тексту"),
       ),
       q(
         "4",

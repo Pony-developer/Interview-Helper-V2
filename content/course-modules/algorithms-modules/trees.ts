@@ -189,8 +189,9 @@ export const treesModule: ModuleDef = {
       q(
         "height",
         L("What is the height of a balanced binary tree with n nodes, and of a degenerate one?", "Яка висота збалансованого бінарного дерева з n вузлів і виродженого?"),
-        [L("Both O(n)", "Обидва O(n)"), L("Balanced O(log n); degenerate (a chain) O(n)", "Збалансоване O(log n); вироджене (ланцюжок) O(n)"), L("Both O(log n)", "Обидва O(log n)"), L("Balanced O(√n)", "Збалансоване O(√n)")],
+        [L("Both O(n)", "Обидва O(n)"), L("O(log n) and O(n)", "O(log n) і O(n)"), L("Both O(log n)", "Обидва O(log n)"), L("Balanced O(√n)", "Збалансоване O(√n)")],
         "b",
+        L("Balanced O(log n); degenerate (a chain) O(n)", "Збалансоване O(log n); вироджене (ланцюжок) O(n)"),
       ),
       q(
         "inorder",
@@ -211,43 +212,46 @@ export const treesModule: ModuleDef = {
           "`IsBalanced` викликає `Height(left)` і `Height(right)` у кожному вузлі, а `Height` рекурсує до самого низу. Чому це повільно і як виправити?",
         ),
         [
-          L(
-            "Heights are recomputed for every ancestor: O(n²) on a chain. Compute height and balance in one post-order pass, returning −1 for \"unbalanced\": O(n)",
-            "Висоти перераховуються для кожного предка: O(n²) на ланцюжку. Рахуйте висоту й збалансованість за один зворотний обхід, повертаючи −1 для «незбалансоване»: O(n)",
-          ),
+          L("Heights are recomputed for every ancestor: O(n²) on a chain", "Висоти перераховуються для кожного предка: O(n²) на ланцюжку"),
           L("It's fine, it's O(n log n) always", "Усе гаразд, це завжди O(n log n)"),
           L("Use a level-order traversal instead", "Замінити на обхід за рівнями"),
           L("Cache heights in a static `Dictionary<int, int>` keyed by value", "Кешувати висоти в статичному `Dictionary<int, int>` за значенням"),
         ],
         "a",
+        L(
+            "Heights are recomputed for every ancestor: O(n²) on a chain. Compute height and balance in one post-order pass, returning −1 for \"unbalanced\": O(n)",
+            "Висоти перераховуються для кожного предка: O(n²) на ланцюжку. Рахуйте висоту й збалансованість за один зворотний обхід, повертаючи −1 для «незбалансоване»: O(n)",
+          ),
       ),
       q(
         "diameter",
         L("Does the diameter (longest path between two nodes) always pass through the root?", "Чи завжди діаметр (найдовший шлях між двома вузлами) проходить через корінь?"),
         [
           L("Yes, by definition", "Так, за означенням"),
-          L(
-            "No: it may lie entirely in one subtree. At every node compute `leftHeight + rightHeight` and keep the maximum",
-            "Ні: він може лежати повністю в одному піддереві. У кожному вузлі рахуйте `leftHeight + rightHeight` і зберігайте максимум",
-          ),
+          L("No: it may lie entirely in one subtree", "Ні: він може лежати повністю в одному піддереві"),
           L("Only in balanced trees", "Лише в збалансованих деревах"),
           L("Only if the tree has an even number of nodes", "Лише якщо в дереві парна кількість вузлів"),
         ],
         "b",
+        L(
+            "No: it may lie entirely in one subtree. At every node compute `leftHeight + rightHeight` and keep the maximum",
+            "Ні: він може лежати повністю в одному піддереві. У кожному вузлі рахуйте `leftHeight + rightHeight` і зберігайте максимум",
+          ),
       ),
       q(
         "serialize",
         L("Why does serializing a tree as a plain preorder list `1,2,3` not work, and what fixes it?", "Чому серіалізація дерева простим прямим обходом `1,2,3` не працює і що це виправляє?"),
         [
-          L(
-            "Different trees share the same preorder (3 could be a child of 2 or of 1). Writing a marker like `#` for every missing child makes it unambiguous",
-            "Різні дерева мають однаковий прямий обхід (3 може бути нащадком 2 або 1). Маркер на кшталт `#` для кожного відсутнього нащадка робить запис однозначним",
-          ),
+          L("Different trees share the same preorder", "Різні дерева мають однаковий прямий обхід"),
           L("Numbers can't be separated by commas", "Числа не можна розділяти комами"),
           L("Preorder loses the values", "Прямий обхід втрачає значення"),
           L("It works fine", "Усе працює"),
         ],
         "a",
+        L(
+            "Different trees share the same preorder (3 could be a child of 2 or of 1). Writing a marker like `#` for every missing child makes it unambiguous",
+            "Різні дерева мають однаковий прямий обхід (3 може бути нащадком 2 або 1). Маркер на кшталт `#` для кожного відсутнього нащадка робить запис однозначним",
+          ),
       ),
       q(
         "dotnet",

@@ -136,10 +136,11 @@ export const htmlCleanCodeModule: ModuleDef = {
         [
           L("There's too much CSS", "Забагато CSS"),
           L("The browser is old", "Браузер старий"),
-          L("There's little semantics in the markup", "У розмітці бракує семантики"),
+          L("The semantics is poor", "Бракує семантики"),
           L("That's normal", "Це нормально"),
         ],
         "c",
+        L("There's little semantics in the markup", "У розмітці бракує семантики"),
       ),
     ]),
   ],

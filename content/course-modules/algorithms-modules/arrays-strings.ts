@@ -163,8 +163,9 @@ export const arraysStringsModule: ModuleDef = {
       q(
         "insert-front",
         L("What does `list.Insert(0, x)` cost on a `List<int>` with n elements?", "Скільки коштує `list.Insert(0, x)` для `List<int>` з n елементів?"),
-        [L("O(1)", "O(1)"), L("O(log n)", "O(log n)"), L("O(n): every element moves one slot to the right", "O(n): кожен елемент зсувається на одну клітинку праворуч"), L("O(n²)", "O(n²)")],
+        [L("O(1)", "O(1)"), L("O(log n)", "O(log n)"), L("O(n)", "O(n)"), L("O(n²)", "O(n²)")],
         "c",
+        L("O(n): every element moves one slot to the right", "O(n): кожен елемент зсувається на одну клітинку праворуч"),
       ),
       q(
         "string-concat",
@@ -173,29 +174,31 @@ export const arraysStringsModule: ModuleDef = {
           "Чому `s += word` у циклі по n словах повільне і що це виправляє?",
         ),
         [
-          L(
-            "Strings are immutable, so each `+=` copies the whole string so far: O(n²) characters in total. `StringBuilder` or `string.Join` append into a growing buffer in O(n)",
-            "Рядки незмінні, тож кожне `+=` копіює весь рядок, складений досі: разом O(n²) символів. `StringBuilder` або `string.Join` дописують у буфер, що росте, за O(n)",
-          ),
+          L("Strings are immutable, so each `+=` copies the whole string so far", "Рядки незмінні, тож кожне `+=` копіює весь рядок, складений досі"),
           L("`+=` is slow because of the garbage collector; calling `GC.Collect()` fixes it", "`+=` повільне через збирач сміття; виклик `GC.Collect()` це виправить"),
           L("It isn't slow: the compiler always turns it into `StringBuilder`", "Воно не повільне: компілятор завжди перетворює його на `StringBuilder`"),
           L("Use `char[]` and `+=` on it instead", "Замість цього використати `char[]` і `+=` на ньому"),
         ],
         "a",
+        L(
+            "Strings are immutable, so each `+=` copies the whole string so far: O(n²) characters in total. `StringBuilder` or `string.Join` append into a growing buffer in O(n)",
+            "Рядки незмінні, тож кожне `+=` копіює весь рядок, складений досі: разом O(n²) символів. `StringBuilder` або `string.Join` дописують у буфер, що росте, за O(n)",
+          ),
       ),
       q(
         "two-pointers-when",
         L("When do two pointers moving towards each other work for \"find a pair with sum X\"?", "Коли два вказівники, що рухаються назустріч, працюють для «знайти пару із сумою X»?"),
         [
           L("Always, on any array", "Завжди, на будь-якому масиві"),
-          L(
-            "When the array is sorted: if the sum is too small, only moving the left pointer can increase it, so no pair is skipped",
-            "Коли масив відсортовано: якщо сума замала, збільшити її може лише зсув лівого вказівника, тож жодна пара не пропускається",
-          ),
+          L("When the array is sorted", "Коли масив відсортовано"),
           L("When all numbers are positive", "Коли всі числа додатні"),
           L("When the array has no duplicates", "Коли в масиві немає дублікатів"),
         ],
         "b",
+        L(
+            "When the array is sorted: if the sum is too small, only moving the left pointer can increase it, so no pair is skipped",
+            "Коли масив відсортовано: якщо сума замала, збільшити її може лише зсув лівого вказівника, тож жодна пара не пропускається",
+          ),
       ),
       q(
         "window-complexity",
@@ -205,11 +208,12 @@ export const arraysStringsModule: ModuleDef = {
         ),
         [
           L("O(n²), because there is a loop inside a loop", "O(n²), бо є цикл у циклі"),
-          L("O(n): each pointer only moves forward and at most n times in total", "O(n): кожен вказівник рухається лише вперед і загалом щонайбільше n разів"),
+          L("O(n)", "O(n)"),
           L("O(n log n)", "O(n log n)"),
           L("O(k), the size of the window", "O(k), розмір вікна"),
         ],
         "b",
+        L("O(n): each pointer only moves forward and at most n times in total", "O(n): кожен вказівник рухається лише вперед і загалом щонайбільше n разів"),
       ),
       q(
         "prefix",
@@ -227,29 +231,31 @@ export const arraysStringsModule: ModuleDef = {
           "«Порахувати підмасиви із сумою рівно k», числа можуть бути від'ємні. Чому ковзне вікно не працює і що працює?",
         ),
         [
-          L(
-            "With negatives, growing the window can decrease the sum, so you can't tell which pointer to move. Prefix sums plus a dictionary of how often each prefix sum occurred solve it in O(n)",
-            "З від'ємними числами розширення вікна може зменшити суму, тож незрозуміло, який вказівник рухати. Префіксні суми плюс словник, скільки разів траплялась кожна префіксна сума, розв'язують це за O(n)",
-          ),
+          L("Growing may lower the sum; use prefix sums", "Розширення може зменшити суму; візьміть префіксні суми"),
           L("It works fine; negatives don't matter", "Вікно працює, від'ємні числа нічого не змінюють"),
           L("Sort the array first, then use the window", "Спершу відсортувати масив, потім вікно"),
           L("Only an O(n³) brute force works", "Працює лише перебір за O(n³)"),
         ],
         "a",
+        L(
+            "With negatives, growing the window can decrease the sum, so you can't tell which pointer to move. Prefix sums plus a dictionary of how often each prefix sum occurred solve it in O(n)",
+            "З від'ємними числами розширення вікна може зменшити суму, тож незрозуміло, який вказівник рухати. Префіксні суми плюс словник, скільки разів траплялась кожна префіксна сума, розв'язують це за O(n)",
+          ),
       ),
       q(
         "kadane",
         L("What is the idea of Kadane's algorithm for the maximum subarray sum?", "У чому ідея алгоритму Кадана для максимальної суми підмасиву?"),
         [
-          L(
-            "For each position keep the best sum of a subarray that ends exactly here: either extend the previous one or start fresh, whichever is larger",
-            "Для кожної позиції тримати найкращу суму підмасиву, що закінчується саме тут: або продовжити попередній, або почати заново — що більше",
-          ),
+          L("Extend the previous best sum or start fresh", "Продовжити попередню найкращу суму чи почати нову"),
           L("Sort the array and take the positive numbers", "Відсортувати масив і взяти додатні числа"),
           L("Try every pair of start and end", "Перебрати кожну пару початку й кінця"),
           L("Binary search on the answer", "Бінарний пошук за відповіддю"),
         ],
         "a",
+        L(
+            "For each position keep the best sum of a subarray that ends exactly here: either extend the previous one or start fresh, whichever is larger",
+            "Для кожної позиції тримати найкращу суму підмасиву, що закінчується саме тут: або продовжити попередній, або почати заново — що більше",
+          ),
       ),
       q(
         "difference",
@@ -259,14 +265,15 @@ export const arraysStringsModule: ModuleDef = {
         ),
         [
           L("Loop over every range: O(total length of all ranges)", "Цикл по кожному діапазону: O(сумарна довжина діапазонів)"),
-          L(
-            "A difference array: `diff[l] += v; diff[r + 1] -= v` per range in O(1), then one prefix-sum pass rebuilds the array",
-            "Масив різниць: `diff[l] += v; diff[r + 1] -= v` на кожен діапазон за O(1), потім один прохід префіксних сум відновлює масив",
-          ),
+          L("A difference array", "Масив різниць"),
           L("Sort the ranges", "Відсортувати діапазони"),
           L("Use a `Dictionary<int, int>` per element", "Окремий `Dictionary<int, int>` на кожен елемент"),
         ],
         "b",
+        L(
+            "A difference array: `diff[l] += v; diff[r + 1] -= v` per range in O(1), then one prefix-sum pass rebuilds the array",
+            "Масив різниць: `diff[l] += v; diff[r + 1] -= v` на кожен діапазон за O(1), потім один прохід префіксних сум відновлює масив",
+          ),
       ),
     ]),
     csPractice({

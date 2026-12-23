@@ -177,11 +177,12 @@ export const powerAutomateModule: ModuleDef = {
             uk: "Потік, що належить менеджеру з продажу, має область тригера Business unit. Які рядки його запускають?",
           },
           options: [
-            { id: "a", text: { en: "Rows owned by users or teams in the flow owner's business unit", uk: "Рядки, якими володіють користувачі чи команди бізнес-підрозділу власника потоку" } },
+            { id: "a", text: { en: "Rows owned in the flow owner's unit", uk: "Рядки власників із підрозділу власника потоку" } },
             { id: "b", text: { en: "Rows the person who saved them can see", uk: "Рядки, які бачить той, хто їх зберіг" } },
             { id: "c", text: { en: "Every row in the environment", uk: "Усі рядки в середовищі" } },
           ],
           correct: ["a"],
+          note: { en: "Rows owned by users or teams in the flow owner's business unit", uk: "Рядки, якими володіють користувачі чи команди бізнес-підрозділу власника потоку" },
         },
         {
           id: "sync",
@@ -191,11 +192,12 @@ export const powerAutomateModule: ModuleDef = {
             uk: "Збереження замовлення треба блокувати, якщо клієнт на кредитному утриманні, і користувач має одразу побачити помилку. Чи підходить хмарний потік?",
           },
           options: [
-            { id: "a", text: { en: "No: cloud flows run asynchronously after the save; use a synchronous plug-in", uk: "Ні: хмарні потоки виконуються асинхронно після збереження; потрібен синхронний плагін" } },
+            { id: "a", text: { en: "No: cloud flows run asynchronously after the save", uk: "Ні: хмарні потоки виконуються асинхронно після збереження" } },
             { id: "b", text: { en: "Yes, if the flow uses a Terminate action with status Failed", uk: "Так, якщо потік використовує дію Terminate зі статусом Failed" } },
             { id: "c", text: { en: "Yes, flows run inside the save transaction", uk: "Так, потоки виконуються всередині транзакції збереження" } },
           ],
           correct: ["a"],
+          note: { en: "No: cloud flows run asynchronously after the save; use a synchronous plug-in", uk: "Ні: хмарні потоки виконуються асинхронно після збереження; потрібен синхронний плагін" },
         },
         {
           id: "conn-ref",
@@ -205,11 +207,12 @@ export const powerAutomateModule: ModuleDef = {
             uk: "Потік у рішенні імпортують у продакшн. Як він отримує продакшн-з'єднання без редагування потоку?",
           },
           options: [
-            { id: "a", text: { en: "Through a connection reference that is mapped to a production connection at import", uk: "Через connection reference, який під час імпорту прив'язують до продакшн-з'єднання" } },
+            { id: "a", text: { en: "Through a connection reference mapped at import", uk: "Через connection reference, зіставлене при імпорті" } },
             { id: "b", text: { en: "The developer's connection is exported inside the solution", uk: "З'єднання розробника експортується всередині рішення" } },
             { id: "c", text: { en: "Each flow must be opened and re-saved after import", uk: "Кожен потік треба відкрити й перезберегти після імпорту" } },
           ],
           correct: ["a"],
+          note: { en: "Through a connection reference that is mapped to a production connection at import", uk: "Через connection reference, який під час імпорту прив'язують до продакшн-з'єднання" },
         },
         {
           id: "try-catch",
@@ -219,11 +222,12 @@ export const powerAutomateModule: ModuleDef = {
             uk: "Як побудувати обробку помилок try/catch у хмарному потоці?",
           },
           options: [
-            { id: "a", text: { en: "A Try scope, then a Catch scope whose Configure run after is set to 'has failed' and 'has timed out'", uk: "Scope Try, потім scope Catch, у якого Configure run after = «has failed» і «has timed out»" } },
+            { id: "a", text: { en: "Try and Catch scopes with run after", uk: "Області Try і Catch із run after" } },
             { id: "b", text: { en: "Wrap the flow in a C# try/catch block", uk: "Обгорнути потік у блок try/catch на C#" } },
             { id: "c", text: { en: "Flows cannot handle errors; they always stop", uk: "Потоки не вміють обробляти помилки; вони завжди зупиняються" } },
           ],
           correct: ["a"],
+          note: { en: "A Try scope, then a Catch scope whose Configure run after is set to 'has failed' and 'has timed out'", uk: "Scope Try, потім scope Catch, у якого Configure run after = «has failed» і «has timed out»" },
         },
         {
           id: "flow-facts",

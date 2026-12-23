@@ -282,21 +282,23 @@ for (const request of [
         [
           L("`false`", "`false`"),
           L("`undefined`", "`undefined`"),
-          L("`true`: it is a non-empty string", "`true`: це непорожній рядок"),
+          L("`true`", "`true`"),
           L("An error", "Помилка"),
         ],
         "c",
+        L("`true`: it is a non-empty string", "`true`: це непорожній рядок"),
       ),
       q(
         "backpressure",
         L("What is backpressure?", "Що таке backpressure?"),
         [
           L("Repeating a failed request", "Повторення невдалого запиту"),
-          L("Pausing a fast source so that a slow receiver keeps up", "Призупинення швидкого джерела, щоб повільний приймач устигав"),
+          L("Pausing a source that's too fast", "Стримування швидкого джерела"),
           L("The memory limit of a process", "Обмеження пам'яті процесу"),
           L("Compressing data", "Стискання даних"),
         ],
         "b",
+        L("Pausing a fast source so that a slow receiver keeps up", "Призупинення швидкого джерела, щоб повільний приймач устигав"),
       ),
       q(
         "status-code",
@@ -316,9 +318,10 @@ for (const request of [
           L("In a comment", "У коментарі"),
           L("In a constant in the code", "У константі в коді"),
           L("In `package.json`", "У `package.json`"),
-          L("In an environment variable, outside the repository", "У змінній середовища, поза репозиторієм"),
+          L("In an environment variable", "У змінній середовища"),
         ],
         "d",
+        L("In an environment variable, outside the repository", "У змінній середовища, поза репозиторієм"),
       ),
       q(
         "tick-order",

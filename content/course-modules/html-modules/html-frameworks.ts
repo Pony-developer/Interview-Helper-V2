@@ -137,10 +137,11 @@ export const htmlFrameworksModule: ModuleDef = {
         [
           L("The second one won't be drawn", "Другий не намалюється"),
           L("Nothing", "Нічого"),
-          L("Ids are repeated, and labels lead to the wrong field", "id повторюються, і підписи ведуть не до того поля"),
+          L("Labels lead to the wrong field", "Підписи ведуть не туди"),
           L("React will rename them", "React їх перейменує"),
         ],
         "c",
+        L("Ids are repeated, and labels lead to the wrong field", "id повторюються, і підписи ведуть не до того поля"),
       ),
       q(
         "5",

@@ -128,22 +128,24 @@ ORDER BY users;
         L("The step that uploads the test report doesn't run when tests fail. Why?", "Крок, що завантажує звіт, не виконується, коли тести падають. Чому?"),
         [
           L("Artifacts are limited to 1 MB", "Артефакти обмежені 1 МБ"),
-          L("After a failed step the rest are skipped, unless `if: failure()` or `if: always()` is set", "Після невдалого кроку решта пропускається, якщо немає `if: failure()` чи `if: always()`"),
+          L("A failure skips later steps", "Після збою решту пропускають"),
           L("The report isn't created", "Звіт не створюється"),
           L("It needs another job", "Потрібне окреме завдання"),
         ],
         "b",
+        L("After a failed step the rest are skipped, unless `if: failure()` or `if: always()` is set", "Після невдалого кроку решта пропускається, якщо немає `if: failure()` чи `if: always()`"),
       ),
       q(
         "contract",
         L("What problem do contract tests solve?", "Яку проблему розв'язують контрактні тести?"),
         [
-          L("They notice a breaking API change without starting all services together", "Помічають ламальну зміну API, не запускаючи всі сервіси разом"),
+          L("They catch breaking API changes", "Помічають несумісні зміни API"),
           L("They measure load", "Вимірюють навантаження"),
           L("They check licences", "Перевіряють ліцензії"),
           L("They replace unit tests", "Замінюють модульні тести"),
         ],
         "a",
+        L("They notice a breaking API change without starting all services together", "Помічають ламальну зміну API, не запускаючи всі сервіси разом"),
       ),
       q(
         "little",
@@ -162,11 +164,12 @@ ORDER BY users;
         L("What does 95 % test coverage guarantee?", "Що гарантує покриття тестами 95 %?"),
         [
           L("There are no bugs", "Багів немає"),
-          L("95 % of the lines ran during tests, nothing more", "95 % рядків виконувалися під час тестів — і нічого більше"),
+          L("Only that those lines ran", "Лише те, що ці рядки виконалися"),
           L("95 % of users are satisfied", "95 % користувачів задоволені"),
           L("The tests check the right things", "Тести перевіряють правильне"),
         ],
         "b",
+        L("95 % of the lines ran during tests, nothing more", "95 % рядків виконувалися під час тестів — і нічого більше"),
       ),
       q(
         "429",
@@ -174,10 +177,11 @@ ORDER BY users;
         [
           L("Retry immediately", "Повторити негайно"),
           L("Open more connections", "Відкрити більше з'єднань"),
-          L("Wait as long as `Retry-After` says, and send fewer, larger batches", "Чекати стільки, скільки каже `Retry-After`, і надсилати рідше, більшими пакетами"),
+          L("Wait for `Retry-After`", "Чекати на `Retry-After`"),
           L("Ignore the error", "Ігнорувати помилку"),
         ],
         "c",
+        L("Wait as long as `Retry-After` says, and send fewer, larger batches", "Чекати стільки, скільки каже `Retry-After`, і надсилати рідше, більшими пакетами"),
       ),
       q(
         "e2e-rules",
@@ -208,10 +212,11 @@ export const systemDesignModule: ModuleDef = {
         [
           L("Draw a Kubernetes cluster", "Малюю кластер Kubernetes"),
           L("Choose a cloud", "Обираю хмару"),
-          L("Ask about the load, reliability, budget and team", "Питаю про навантаження, надійність, бюджет і команду"),
+          L("Ask about load and budget", "Питаю про навантаження й бюджет"),
           L("Name the tools I know", "Називаю інструменти, які знаю"),
         ],
         "c",
+        L("Ask about the load, reliability, budget and team", "Питаю про навантаження, надійність, бюджет і команду"),
       ),
       q(
         "estimate",
@@ -223,12 +228,13 @@ export const systemDesignModule: ModuleDef = {
         "spof",
         L("What is a single point of failure?", "Що таке єдина точка відмови?"),
         [
-          L("A component whose death stops the whole system", "Компонент, чия смерть зупиняє всю систему"),
+          L("A part whose death stops it all", "Частина, без якої все зупиняється"),
           L("The first error in a log", "Перша помилка в логу"),
           L("A service with one endpoint", "Сервіс з одним endpoint"),
           L("The person who deploys", "Людина, яка розгортає"),
         ],
         "a",
+        L("A component whose death stops the whole system", "Компонент, чия смерть зупиняє всю систему"),
       ),
       q(
         "outbox",
@@ -246,11 +252,12 @@ export const systemDesignModule: ModuleDef = {
         L("The format of a queue message changes. What is the safe order of deployment?", "Змінюється формат повідомлення в черзі. Який порядок розгортання безпечний?"),
         [
           L("First the sender, then the receiver", "Спершу відправник, потім отримувач"),
-          L("First a receiver that understands both formats, then the sender", "Спершу отримувач, що розуміє обидва формати, потім відправник"),
+          L("First the receiver, then the sender", "Спершу отримувач, потім відправник"),
           L("Both at exactly the same second", "Обидва в одну секунду"),
           L("The order doesn't matter", "Порядок неважливий"),
         ],
         "b",
+        L("First a receiver that understands both formats, then the sender", "Спершу отримувач, що розуміє обидва формати, потім відправник"),
       ),
       q(
         "small-team",
@@ -258,10 +265,11 @@ export const systemDesignModule: ModuleDef = {
         [
           L("Kubernetes with Istio in three regions", "Kubernetes з Istio у трьох регіонах"),
           L("Twenty microservices and Kafka", "Двадцять мікросервісів і Kafka"),
-          L("A managed container or web app service with a managed database", "Керований сервіс контейнерів чи вебзастосунків із керованою базою"),
+          L("A managed app service and database", "Керований сервіс застосунків і база"),
           L("Their own data centre", "Власний дата-центр"),
         ],
         "c",
+        L("A managed container or web app service with a managed database", "Керований сервіс контейнерів чи вебзастосунків із керованою базою"),
       ),
       q(
         "business-alert",
@@ -279,11 +287,12 @@ export const systemDesignModule: ModuleDef = {
         L("Why not call the ERP from a synchronous Dataverse plug-in?", "Чому не варто викликати ERP із синхронного плагіна Dataverse?"),
         [
           L("Plug-ins can't use HTTP", "Плагіни не можуть використовувати HTTP"),
-          L("If the ERP is slow or down, users can't save records", "Якщо ERP гальмує чи лежить, користувачі не можуть зберегти записи"),
+          L("A slow ERP would block saving", "Повільна ERP заблокує збереження"),
           L("It requires a Premium licence", "Потрібна ліцензія Premium"),
           L("Data isn't encrypted", "Дані не шифруються"),
         ],
         "b",
+        L("If the ERP is slow or down, users can't save records", "Якщо ERP гальмує чи лежить, користувачі не можуть зберегти записи"),
       ),
     ]),
   ],

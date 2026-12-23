@@ -116,11 +116,12 @@ export const executeModule: ModuleDef = {
             uk: "Як викликати Custom API contoso_Recalculate, для якого немає згенерованого класу запиту?",
           },
           options: [
-            { id: "a", text: { en: "new OrganizationRequest(\"contoso_Recalculate\") with Parameters, then read response.Results", uk: "new OrganizationRequest(\"contoso_Recalculate\") з Parameters, потім читати response.Results" } },
+            { id: "a", text: { en: "With a generic OrganizationRequest", uk: "Через загальний OrganizationRequest" } },
             { id: "b", text: { en: "It cannot be called from the SDK", uk: "Його не можна викликати з SDK" } },
             { id: "c", text: { en: "Only through a classic workflow", uk: "Лише через класичний workflow" } },
           ],
           correct: ["a"],
+          note: { en: "new OrganizationRequest(\"contoso_Recalculate\") with Parameters, then read response.Results", uk: "new OrganizationRequest(\"contoso_Recalculate\") з Parameters, потім читати response.Results" },
         },
         {
           id: "em-transaction",
@@ -130,11 +131,12 @@ export const executeModule: ModuleDef = {
             uk: "Запит 3 в ExecuteMultipleRequest падає, а ContinueOnError = true. Що буде із запитами 1 і 2?",
           },
           options: [
-            { id: "a", text: { en: "They stay saved: ExecuteMultiple is not a transaction", uk: "Вони лишаються збереженими: ExecuteMultiple — не транзакція" } },
+            { id: "a", text: { en: "They stay saved", uk: "Вони лишаються збереженими" } },
             { id: "b", text: { en: "They are rolled back", uk: "Вони відкочуються" } },
             { id: "c", text: { en: "They are retried", uk: "Вони повторюються" } },
           ],
           correct: ["a"],
+          note: { en: "They stay saved: ExecuteMultiple is not a transaction", uk: "Вони лишаються збереженими: ExecuteMultiple — не транзакція" },
         },
         {
           id: "em-limits",

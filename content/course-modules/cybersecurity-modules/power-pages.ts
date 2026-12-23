@@ -91,11 +91,12 @@ function decide(user, privilege, record, permissions) {
         ),
         [
           L("Each customer sees only their own cases", "Кожен клієнт бачить лише свої звернення"),
-          L("Every signed-in user can read every case in the environment", "Кожен, хто увійшов, може читати всі звернення в середовищі"),
+          L("Every signed-in user sees all cases", "Кожен, хто ввійшов, бачить усі звернення"),
           L("Nothing: Global scope is only for admins", "Нічого: область Global лише для адміністраторів"),
           L("Only cases of the user's account are visible", "Видно лише звернення акаунта користувача"),
         ],
         "b",
+        L("Every signed-in user can read every case in the environment", "Кожен, хто увійшов, може читати всі звернення в середовищі"),
       ),
       q(
         "web-api",
@@ -127,11 +128,12 @@ function decide(user, privilege, record, permissions) {
         L("A page is restricted to the Partners web role. Is the data shown on it protected?", "Сторінку обмежено веб-роллю Partners. Чи захищено дані, які на ній показано?"),
         [
           L("Yes, page permissions protect all data", "Так, дозволи сторінки захищають усі дані"),
-          L("Only if the table permissions on the tables it reads are also correct", "Лише якщо дозволи таблиць, які вона читає, теж правильні"),
+          L("Only with correct table permissions", "Лише з правильними дозволами на таблиці"),
           L("Yes, if the page is hidden from the menu", "Так, якщо сторінку сховано з меню"),
           L("Only for anonymous users", "Лише для анонімних користувачів"),
         ],
         "b",
+        L("Only if the table permissions on the tables it reads are also correct", "Лише якщо дозволи таблиць, які вона читає, теж правильні"),
       ),
       q(
         "registration",

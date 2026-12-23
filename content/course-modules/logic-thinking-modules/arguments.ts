@@ -254,15 +254,15 @@ export const argumentsAndProof = module_("arguments-and-proof", "Arguments and p
     },
   ]),
   quiz("arguments-quiz", "Quiz: arguments and proof", [
-    ["When is an argument valid?", "When its conclusion is true", "When all its premises are true", "*When its premises can't be true while its conclusion is false", "When most experts accept it"],
+    ["When is an argument valid?", "When its conclusion is true", "When all its premises are true", "*When its form preserves truth ¦ When its premises can't be true while its conclusion is false", "When most experts accept it"],
     ["A valid argument has a false conclusion. What do you know?", "*At least one of the premises is false", "All of the premises are false", "The argument is sound"],
     ["“If the disk is full, writes fail. Writes fail. So the disk is full.” What is this?", "Modus ponens", "Modus tollens", "*Affirming the consequent", "Denying the antecedent"],
     ["Which step is modus tollens?", "p → q, p ∴ q", "*p → q, ¬q ∴ ¬p", "p ∨ q, ¬p ∴ q", "p → q, ¬p ∴ ¬q"],
     ["A colleague gives a bad argument for using a queue. What follows about the queue?", "It's the wrong solution", "*Nothing: the conclusion may still be right", "It's probably the right solution"],
     ["From `A || B` you may derive…", "A", "B", "*`A || B || C`", "`A && B`"],
     ["You want to prove A → B. What is the usual first step?", "Assume B", "*Assume A", "Assume ¬A", "Prove A"],
-    ["Which lines may you use after an assumption has been discharged?", "*Lines outside the block, and the result of the block", "All earlier lines", "Only the premises"],
-    ["Two requirements contradict each other. Why is that dangerous in logic?", "Nothing can be derived from them", "*Any statement at all can be derived from them", "Only the newer one counts"],
+    ["Which lines may you use after an assumption has been discharged?", "*Lines outside it ¦ Lines outside the block, and the result of the block", "All earlier lines", "Only the premises"],
+    ["Two requirements contradict each other. Why is that dangerous in logic?", "Nothing can be derived from them", "*Anything can be derived from them ¦ Any statement at all can be derived from them", "Only the newer one counts"],
     ["You have been failing to prove a statement for an hour. What is the best next move?", "*Look for a counterexample", "Add a premise that helps", "Start again from the first line"],
   ]),
 ]);

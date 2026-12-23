@@ -178,20 +178,22 @@ console.log(called, all([]).or("empty"));
           L("`// function getUser`", "`// function getUser`"),
           L("`// const old = load();`", "`// const old = load();`"),
           L("`// add one to page`", "`// add one to page`"),
-          L("`// The API counts pages from 1, so we add one`", "`// The API counts pages from 1, so we add one`"),
+          L("`// The API starts from 1`", "`// The API starts from 1`"),
         ],
         "d",
+        L("`// The API counts pages from 1, so we add one`", "`// The API counts pages from 1, so we add one`"),
       ),
       q(
         "refactor-def",
         L("What is refactoring?", "Що таке рефакторинг?"),
         [
           L("Adding new features", "Додавання нових можливостей"),
-          L("Improving code without changing its behaviour", "Поліпшення коду без зміни його поведінки"),
+          L("Improving code inside", "Поліпшення коду зсередини"),
           L("Rewriting from scratch", "Переписування з нуля"),
           L("Fixing bugs", "Виправлення багів"),
         ],
         "b",
+        L("Improving code without changing its behaviour", "Поліпшення коду без зміни його поведінки"),
       ),
       q(
         "yagni",
@@ -209,11 +211,12 @@ console.log(called, all([]).or("empty"));
         L("What is wrong with the call `saveUser(user, true, false)`?", "Що не так із викликом `saveUser(user, true, false)`?"),
         [
           L("Nothing", "Нічого"),
-          L("It is unclear what the booleans mean; an object of parameters is better", "Незрозуміло, що означають булеві; кращий об'єкт параметрів"),
+          L("It is unclear what the booleans mean", "Незрозуміло, що означають булеві"),
           L("Booleans are slow", "Булеві повільні"),
           L("A function can't have three parameters", "У функції не може бути трьох параметрів"),
         ],
         "b",
+        L("It is unclear what the booleans mean; an object of parameters is better", "Незрозуміло, що означають булеві; кращий об'єкт параметрів"),
       ),
       q(
         "wrong-dry",

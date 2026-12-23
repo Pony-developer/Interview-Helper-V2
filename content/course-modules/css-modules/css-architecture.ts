@@ -132,10 +132,11 @@ article button:hover { background: gold; }
         [
           L("Margins are slow", "Відступи повільні"),
           L("Margins aren't in BEM", "Відступів немає в BEM"),
-          L("It doesn't know where it will be placed", "Він не знає, де його поставлять"),
+          L("It doesn't know its place", "Він не знає свого місця"),
           L("Margins don't work in flex", "Відступи не працюють у flex"),
         ],
         "c",
+        L("It doesn't know where it will be placed", "Він не знає, де його поставлять"),
       ),
       q(
         "prefix",

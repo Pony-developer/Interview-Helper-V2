@@ -255,10 +255,11 @@ console.log(bus.emit("msg", "nobody"), bus.emit("other"));
         [
           L("Inheritance is removed from modern JavaScript", "Успадкування вилучено із сучасного JavaScript"),
           L("Composition always runs faster", "Композиція завжди швидша"),
-          L("Parts can be swapped and tested separately, without a rigid hierarchy", "Частини можна замінювати й тестувати окремо, без жорсткої ієрархії"),
+          L("Parts can be swapped and tested separately", "Частини можна замінювати окремо"),
           L("Classes can't have methods with the same name", "Класи не можуть мати методів з однаковим ім'ям"),
         ],
         "c",
+        L("Parts can be swapped and tested separately, without a rigid hierarchy", "Частини можна замінювати й тестувати окремо, без жорсткої ієрархії"),
       ),
     ]),
   ],

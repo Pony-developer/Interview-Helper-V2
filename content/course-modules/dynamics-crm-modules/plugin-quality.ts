@@ -251,11 +251,12 @@ export const pluginQualityModule: ModuleDef = {
             uk: "Що найбільше спрощує модульне тестування логіки плагіна?",
           },
           options: [
-            { id: "a", text: { en: "Keeping Execute thin and moving the rules into a class that takes IOrganizationService and the data it needs", uk: "Тримати Execute тонким, а правила винести в клас, який отримує IOrganizationService і потрібні дані" } },
+            { id: "a", text: { en: "A thin Execute and rules in a separate class", uk: "Тонкий Execute, а правила в окремому класі" } },
             { id: "b", text: { en: "Putting all logic in Execute so there is one place to test", uk: "Покласти всю логіку в Execute, щоб тестувати в одному місці" } },
             { id: "c", text: { en: "Testing only by registering the plug-in in a dev environment", uk: "Тестувати лише реєстрацією плагіна в dev-середовищі" } },
           ],
           correct: ["a"],
+          note: { en: "Keeping Execute thin and moving the rules into a class that takes IOrganizationService and the data it needs", uk: "Тримати Execute тонким, а правила винести в клас, який отримує IOrganizationService і потрібні дані" },
         },
         {
           id: "depth",
@@ -265,11 +266,12 @@ export const pluginQualityModule: ModuleDef = {
             uk: "PostOperation-плагін на Update акаунта оновлює той самий акаунт. Що не дає йому виконуватися вічно і як краще це виправити?",
           },
           options: [
-            { id: "a", text: { en: "The platform's depth limit eventually fails the call; better: filter the step on the columns it cares about and set values in PreOperation instead", uk: "Ліміт глибини платформи зрештою зупинить виклик помилкою; краще: фільтрувати крок за потрібними стовпцями й задавати значення в PreOperation" } },
+            { id: "a", text: { en: "The platform's depth limit", uk: "Ліміт глибини платформи" } },
             { id: "b", text: { en: "Nothing stops it; add Thread.Sleep", uk: "Ніщо не зупинить; додати Thread.Sleep" } },
             { id: "c", text: { en: "The platform silently ignores updates from plug-ins", uk: "Платформа мовчки ігнорує оновлення з плагінів" } },
           ],
           correct: ["a"],
+          note: { en: "The platform's depth limit eventually fails the call; better: filter the step on the columns it cares about and set values in PreOperation instead", uk: "Ліміт глибини платформи зрештою зупинить виклик помилкою; краще: фільтрувати крок за потрібними стовпцями й задавати значення в PreOperation" },
         },
         {
           id: "columns",
@@ -294,11 +296,12 @@ export const pluginQualityModule: ModuleDef = {
             uk: "Куди потрапляють повідомлення, записані через ITracingService?",
           },
           options: [
-            { id: "a", text: { en: "In the plug-in trace log (when enabled) and in the error details when the plug-in fails", uk: "У журналі трасування плагінів (якщо ввімкнено) і в деталях помилки, коли плагін падає" } },
+            { id: "a", text: { en: "In the plug-in trace log", uk: "У журналі трасування плагінів" } },
             { id: "b", text: { en: "Only in the browser console", uk: "Лише в консолі браузера" } },
             { id: "c", text: { en: "In a file on the server's disk", uk: "У файлі на диску сервера" } },
           ],
           correct: ["a"],
+          note: { en: "In the plug-in trace log (when enabled) and in the error details when the plug-in fails", uk: "У журналі трасування плагінів (якщо ввімкнено) і в деталях помилки, коли плагін падає" },
         },
         {
           id: "timeout",
@@ -308,11 +311,12 @@ export const pluginQualityModule: ModuleDef = {
             uk: "Плагіну в пісочниці треба викликати зовнішній API, який іноді відповідає хвилину. Який дизайн найкращий?",
           },
           options: [
-            { id: "a", text: { en: "Hand the work off asynchronously: an async step, a Service Bus or webhook endpoint, or a flow", uk: "Передати роботу асинхронно: асинхронний крок, Service Bus чи webhook, або flow" } },
+            { id: "a", text: { en: "Hand the work off asynchronously", uk: "Передати роботу асинхронно" } },
             { id: "b", text: { en: "Call it synchronously and raise the timeout in the plug-in", uk: "Викликати синхронно й підняти тайм-аут у плагіні" } },
             { id: "c", text: { en: "Start a background thread and return immediately", uk: "Запустити фоновий потік і одразу повернутися" } },
           ],
           correct: ["a"],
+          note: { en: "Hand the work off asynchronously: an async step, a Service Bus or webhook endpoint, or a flow", uk: "Передати роботу асинхронно: асинхронний крок, Service Bus чи webhook, або flow" },
         },
       ],
     },

@@ -120,11 +120,12 @@ function createRing(vnodes) {
         ),
         [
           L("Nothing: async replication never loses data", "Нічого: асинхронна реплікація ніколи не втрачає даних"),
-          L("The write may be lost if no follower received it before the failover", "Запис може загубитися, якщо жоден послідовник не отримав його до перемикання"),
+          L("The acknowledged write may be lost", "Підтверджений запис може зникнути"),
           L("All followers will be corrupted", "Усі послідовники будуть пошкоджені"),
           L("Writes become synchronous automatically", "Записи автоматично стають синхронними"),
         ],
         "b",
+        L("The write may be lost if no follower received it before the failover", "Запис може загубитися, якщо жоден послідовник не отримав його до перемикання"),
       ),
       q(
         "read-your-writes",
@@ -140,11 +141,12 @@ function createRing(vnodes) {
         L("What is the main new problem with multi-leader replication?", "Яка головна нова проблема мультилідерної реплікації?"),
         [
           L("Reads become impossible", "Читання стає неможливим"),
-          L("Concurrent writes to the same data in different leaders conflict and must be resolved", "Паралельні записи тих самих даних у різних лідерах конфліктують, і їх треба розв'язувати"),
+          L("Concurrent writes can conflict", "Одночасні записи можуть конфліктувати"),
           L("It can't run across datacentres", "Вона не працює між дата-центрами"),
           L("It needs a single global lock", "Їй потрібне єдине глобальне блокування"),
         ],
         "b",
+        L("Concurrent writes to the same data in different leaders conflict and must be resolved", "Паралельні записи тих самих даних у різних лідерах конфліктують, і їх треба розв'язувати"),
       ),
       q(
         "shard-key",

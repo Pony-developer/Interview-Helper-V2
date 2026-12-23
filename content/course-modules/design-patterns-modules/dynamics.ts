@@ -27,13 +27,14 @@ export const dynamicsModule: ModuleDef = {
           [
             ["Dynamics renames one of them automatically", "Dynamics автоматично перейменує одну з них"],
             ["The form fails to load with a clear error", "Форма не завантажиться й покаже зрозумілу помилку"],
-            [
-              "The library loaded last silently replaces the other function, and both handlers end up calling the same code",
-              "Бібліотека, завантажена останньою, тихо замінить іншу функцію, і обидва обробники викликатимуть той самий код",
-            ],
+            ["The one loaded last silently replaces the other", "Завантажена останньою мовчки замінює іншу"],
             ["Each library keeps its own copy, because every web resource runs in its own scope", "Кожна бібліотека має свою копію, бо кожен веб-ресурс виконується у власній області видимості"],
           ],
           "c",
+          [
+              "The library loaded last silently replaces the other function, and both handlers end up calling the same code",
+              "Бібліотека, завантажена останньою, тихо замінить іншу функцію, і обидва обробники викликатимуть той самий код",
+            ],
         ),
         question(
           "namespace",
@@ -53,15 +54,16 @@ export const dynamicsModule: ModuleDef = {
             "`Contoso.Account.Form = (function () { var FIELD = \"creditlimit\"; function toggle(fc) { … } function onLoad(ctx) { … } return { onLoad: onLoad }; })();` Що дає функція, яку викликають одразу?",
           ],
           [
-            [
-              "Private helpers and constants that nothing outside can see or overwrite, and a small public API: only `onLoad` is reachable",
-              "Приватні допоміжні функції й константи, яких ніхто ззовні не бачить і не перезапише, та маленький публічний API: доступна лише `onLoad`",
-            ],
+            ["Private helpers and one public function, `onLoad`", "Приватні помічники й одна публічна функція `onLoad`"],
             ["Faster script loading", "Швидше завантаження скрипта"],
             ["Access to `Xrm.Page` without passing the execution context", "Доступ до `Xrm.Page` без передавання контексту виконання"],
             ["Nothing: it's the same as declaring the functions globally", "Нічого: це те саме, що оголосити функції глобально"],
           ],
           "a",
+          [
+              "Private helpers and constants that nothing outside can see or overwrite, and a small public API: only `onLoad` is reachable",
+              "Приватні допоміжні функції й константи, яких ніхто ззовні не бачить і не перезапише, та маленький публічний API: доступна лише `onLoad`",
+            ],
         ),
         question(
           "formcontext",
@@ -85,11 +87,12 @@ export const dynamicsModule: ModuleDef = {
           ],
           [
             ["Yes, always", "Так, завжди"],
-            ["No: `setValue` doesn't raise OnChange; call `fireOnChange()` if the subscribers must react", "Ні: `setValue` не викликає OnChange; викличте `fireOnChange()`, якщо підписники мають зреагувати"],
+            ["No", "Ні"],
             ["Only on the Create form", "Лише на формі створення"],
             ["Only if the field is required", "Лише якщо поле обов'язкове"],
           ],
           "b",
+          ["No: `setValue` doesn't raise OnChange; call `fireOnChange()` if the subscribers must react", "Ні: `setValue` не викликає OnChange; викличте `fireOnChange()`, якщо підписники мають зреагувати"],
         ),
       ],
     },
@@ -113,14 +116,15 @@ export const dynamicsModule: ModuleDef = {
           ],
           [
             ["Fields are not allowed in classes that implement `IPlugin`", "У класах, що реалізують `IPlugin`, поля заборонені"],
-            [
-              "The platform caches and reuses one plug-in instance, possibly on several threads at once, so two operations can overwrite each other's data",
-              "Платформа кешує й повторно використовує один екземпляр плагіна, можливо, у кількох потоках одночасно, тож дві операції можуть перезаписати дані одна одної",
-            ],
+            ["One instance is reused, so operations share the field", "Екземпляр використовується повторно, тож поле спільне"],
             ["It makes the assembly too large to register", "Через це збірка завелика для реєстрації"],
             ["It isn't a bug if the field is `private`", "Це не помилка, якщо поле `private`"],
           ],
           "b",
+          [
+              "The platform caches and reuses one plug-in instance, possibly on several threads at once, so two operations can overwrite each other's data",
+              "Платформа кешує й повторно використовує один екземпляр плагіна, можливо, у кількох потоках одночасно, тож дві операції можуть перезаписати дані одна одної",
+            ],
         ),
         question(
           "preop",
@@ -130,14 +134,15 @@ export const dynamicsModule: ModuleDef = {
           ],
           [
             ["Call `service.Update(account)` with the new value at the end of `Execute`", "Викликати `service.Update(account)` з новим значенням наприкінці `Execute`"],
-            [
-              "Set `target[\"new_segment\"] = …` on the Target: the platform saves it with the same operation, no extra request and no new pipeline run",
-              "Встановити `target[\"new_segment\"] = …` у Target: платформа збереже його тією ж операцією, без зайвого запиту й нового проходу конвеєром",
-            ],
+            ["Set `target[\"new_segment\"] = …` on the Target", "Встановити `target[\"new_segment\"] = …` у Target"],
             ["Register a second plug-in in PostOperation that retrieves the record and updates it", "Зареєструвати другий плагін у PostOperation, який отримає запис і оновить його"],
             ["Use a workflow instead, plug-ins can't change data", "Використати workflow, бо плагіни не можуть змінювати дані"],
           ],
           "b",
+          [
+              "Set `target[\"new_segment\"] = …` on the Target: the platform saves it with the same operation, no extra request and no new pipeline run",
+              "Встановити `target[\"new_segment\"] = …` у Target: платформа збереже його тією ж операцією, без зайвого запиту й нового проходу конвеєром",
+            ],
         ),
         question(
           "update",
@@ -147,14 +152,15 @@ export const dynamicsModule: ModuleDef = {
           ],
           [
             ["Nothing, that's the recommended way", "Нічого, так і рекомендують"],
-            [
-              "It reads every column and sends all of them back: plug-ins filtered on other fields fire, audit logs fake changes, and it can overwrite someone else's edits",
-              "Читає всі стовпці й надсилає їх усі назад: спрацьовують плагіни, відфільтровані на інших полях, аудит записує несправжні зміни, і можна перезаписати чужі правки",
-            ],
+            ["It reads every column and sends all of them back", "Читає всі стовпці й надсилає їх усі назад"],
             ["`Update` doesn't accept a retrieved entity", "`Update` не приймає отриману сутність"],
             ["`ColumnSet(true)` returns no columns", "`ColumnSet(true)` не повертає жодного стовпця"],
           ],
           "b",
+          [
+              "It reads every column and sends all of them back: plug-ins filtered on other fields fire, audit logs fake changes, and it can overwrite someone else's edits",
+              "Читає всі стовпці й надсилає їх усі назад: спрацьовують плагіни, відфільтровані на інших полях, аудит записує несправжні зміни, і можна перезаписати чужі правки",
+            ],
         ),
         question(
           "uow",
@@ -165,10 +171,11 @@ export const dynamicsModule: ModuleDef = {
           [
             ["`ExecuteMultipleRequest` with `ContinueOnError = true`", "`ExecuteMultipleRequest` з `ContinueOnError = true`"],
             ["Six separate `Create` calls in a `try` block", "Шість окремих викликів `Create` у блоці `try`"],
-            ["`ExecuteTransactionRequest`: one transaction, rolled back as a whole if any request fails (a Unit of Work)", "`ExecuteTransactionRequest`: одна транзакція, що відкочується повністю, якщо будь-який запит не вдався (Unit of Work)"],
+            ["`ExecuteTransactionRequest`", "`ExecuteTransactionRequest`"],
             ["`RetrieveMultipleRequest`", "`RetrieveMultipleRequest`"],
           ],
           "c",
+          ["`ExecuteTransactionRequest`: one transaction, rolled back as a whole if any request fails (a Unit of Work)", "`ExecuteTransactionRequest`: одна транзакція, що відкочується повністю, якщо будь-який запит не вдався (Unit of Work)"],
         ),
         question(
           "throttle",
@@ -180,12 +187,13 @@ export const dynamicsModule: ModuleDef = {
             ["Retry immediately in a tight loop until it works", "Негайно повторювати в щільному циклі, доки не спрацює"],
             ["Open more parallel connections to get around the limit", "Відкрити більше паралельних з'єднань, щоб обійти ліміт"],
             ["Give up and ask an admin to remove the limits", "Здатися й попросити адміністратора зняти ліміти"],
-            [
+            ["Wait the Retry-After time, then retry", "Зачекати час Retry-After і повторити"],
+          ],
+          "d",
+          [
               "Wait the Retry-After time, then retry; use exponential backoff for other transient errors, a maximum number of attempts, and no retry for business errors",
               "Зачекати час Retry-After і повторити; для інших тимчасових помилок — експоненційна затримка, обмежена кількість спроб, а бізнес-помилки не повторювати",
             ],
-          ],
-          "d",
         ),
         question(
           "upsert",
@@ -194,15 +202,16 @@ export const dynamicsModule: ModuleDef = {
             "Інтеграція може надіслати того самого клієнта двічі після мережевого збою. Який дизайн зберігає дані чистими?",
           ],
           [
-            [
-              "An alternate key on the external id and `UpsertRequest`: a repeated message updates the same record instead of creating a duplicate (idempotency)",
-              "Альтернативний ключ на зовнішньому ідентифікаторі й `UpsertRequest`: повторне повідомлення оновлює той самий запис, а не створює дубль (ідемпотентність)",
-            ],
+            ["An alternate key on the external id and `UpsertRequest`", "Альтернативний ключ на зовнішньому ідентифікаторі й `UpsertRequest`"],
             ["A duplicate detection rule that shows a warning to the user", "Правило виявлення дублікатів, яке показує попередження користувачеві"],
             ["A nightly job that deletes duplicates", "Нічне завдання, яке видаляє дублікати"],
             ["Always calling `Create` and catching the error", "Завжди викликати `Create` і перехоплювати помилку"],
           ],
           "a",
+          [
+              "An alternate key on the external id and `UpsertRequest`: a repeated message updates the same record instead of creating a duplicate (idempotency)",
+              "Альтернативний ключ на зовнішньому ідентифікаторі й `UpsertRequest`: повторне повідомлення оновлює той самий запис, а не створює дубль (ідемпотентність)",
+            ],
         ),
         question(
           "config",

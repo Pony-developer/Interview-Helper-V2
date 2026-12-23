@@ -12,28 +12,30 @@ export const javascriptQuiz: SlideDef = {
       ["Which list contains all of the JavaScript primitive types?", "Який список містить усі примітивні типи JavaScript?"],
       [
         ["string, number, boolean, array, object", "string, number, boolean, array, object"],
-        [
-          "string, number, bigint, boolean, undefined, null, symbol (everything else is an object)",
-          "string, number, bigint, boolean, undefined, null, symbol (усе інше — об'єкти)",
-        ],
+        ["string, number, bigint, boolean, undefined, null, symbol", "string, number, bigint, boolean, undefined, null, symbol"],
         ["int, float, char, string, boolean", "int, float, char, string, boolean"],
         ["string, number, boolean, undefined, null", "string, number, boolean, undefined, null"],
       ],
       "b",
+      [
+          "string, number, bigint, boolean, undefined, null, symbol (everything else is an object)",
+          "string, number, bigint, boolean, undefined, null, symbol (усе інше — об'єкти)",
+        ],
     ),
     question(
       "array-vs-object",
       ["When is an array a better choice than an object?", "Коли масив кращий вибір, ніж об'єкт?"],
       [
-        [
-          "For an ordered list of values accessed by index, such as a list of products to iterate over",
-          "Для впорядкованого списку значень із доступом за індексом, як-от списку товарів, який треба перебрати",
-        ],
+        ["For an ordered list of values accessed by index", "Для впорядкованого списку значень з доступом за індексом"],
         ["For a set of named properties of one entity, such as a user's profile", "Для набору іменованих властивостей однієї сутності, як-от профілю користувача"],
         ["Never: an object can always replace an array", "Ніколи: об'єкт завжди може замінити масив"],
         ["When the values are objects, because objects cannot hold objects", "Коли значення — об'єкти, бо об'єкт не може містити об'єкти"],
       ],
       "a",
+      [
+          "For an ordered list of values accessed by index, such as a list of products to iterate over",
+          "Для впорядкованого списку значень із доступом за індексом, як-от списку товарів, який треба перебрати",
+        ],
     ),
     question(
       "events",
@@ -56,12 +58,13 @@ export const javascriptQuiz: SlideDef = {
         ["All three are block-scoped", "Усі три мають блокову область видимості"],
         ["A `let` variable cannot be changed", "Змінну `let` не можна змінити"],
         ["`const` makes an object immutable", "`const` робить об'єкт незмінним"],
-        [
+        ["`var` is function-scoped, `let` is block-scoped", "`var` має область функції, `let` — блоку"],
+      ],
+      "d",
+      [
           "`var` is function-scoped and hoisted as `undefined`; `let` and `const` are block-scoped and sit in the temporal dead zone before their declaration; `const` cannot be reassigned",
           "`var` має функціональну область видимості й піднімається як `undefined`; `let` і `const` блокові та до оголошення перебувають у temporal dead zone; `const` не можна переприсвоїти",
         ],
-      ],
-      "d",
     ),
     question(
       "const-redefine",
@@ -71,14 +74,15 @@ export const javascriptQuiz: SlideDef = {
       ],
       [
         ["Both the second and the third line throw an error", "І другий, і третій рядки кидають помилку"],
-        [
-          "`user.name` becomes 'Bob'; `user = {}` throws a TypeError, because a `const` cannot be reassigned",
-          "`user.name` стає 'Bob'; `user = {}` кидає TypeError, бо `const` не можна переприсвоїти",
-        ],
+        ["The name changes, then the third line throws", "Ім'я змінюється, а третій рядок кидає помилку"],
         ["Both lines work", "Обидва рядки працюють"],
         ["Only the second line throws an error", "Помилку кидає лише другий рядок"],
       ],
       "b",
+      [
+          "`user.name` becomes 'Bob'; `user = {}` throws a TypeError, because a `const` cannot be reassigned",
+          "`user.name` стає 'Bob'; `user = {}` кидає TypeError, бо `const` не можна переприсвоїти",
+        ],
     ),
     question(
       "dry-kiss-yagni",
@@ -86,27 +90,29 @@ export const javascriptQuiz: SlideDef = {
       [
         ["They are names of JavaScript frameworks", "Це назви JavaScript-фреймворків"],
         ["DRY: write tests first; KISS: keep code short at any cost; YAGNI: optimize early", "DRY: спершу пиши тести; KISS: код якомога коротший за будь-яку ціну; YAGNI: оптимізуй заздалегідь"],
-        [
-          "DRY: don't repeat the same knowledge in several places; KISS: keep the solution simple; YAGNI: don't build what isn't needed yet",
-          "DRY: не повторюй те саме знання в кількох місцях; KISS: тримай рішення простим; YAGNI: не роби того, що ще не потрібно",
-        ],
+        ["DRY: don't repeat knowledge; KISS: keep it simple; YAGNI: don't build it early", "DRY: не повторюй знання; KISS: роби просто; YAGNI: не будуй завчасно"],
         ["DRY: duplicate code for clarity; KISS and YAGNI are about Git", "DRY: дублюй код заради зрозумілості; KISS і YAGNI стосуються Git"],
       ],
       "c",
+      [
+          "DRY: don't repeat the same knowledge in several places; KISS: keep the solution simple; YAGNI: don't build what isn't needed yet",
+          "DRY: не повторюй те саме знання в кількох місцях; KISS: тримай рішення простим; YAGNI: не роби того, що ще не потрібно",
+        ],
     ),
     question(
       "storage",
       ["How does sessionStorage differ from localStorage?", "Чим sessionStorage відрізняється від localStorage?"],
       [
-        [
-          "sessionStorage lives only for the tab's session and is not shared between tabs; localStorage stays until cleared and is shared by all tabs of the same origin",
-          "sessionStorage живе лише протягом сесії вкладки й не спільний між вкладками; localStorage зберігається, доки його не очистять, і спільний для всіх вкладок того самого origin",
-        ],
+        ["sessionStorage lives only as long as the tab", "sessionStorage живе лише разом із вкладкою"],
         ["It is the other way around", "Навпаки"],
         ["sessionStorage is sent to the server with every request", "sessionStorage надсилається на сервер із кожним запитом"],
         ["localStorage is a safe place for auth tokens because scripts cannot read it", "localStorage — безпечне місце для токенів, бо скрипти не можуть його читати"],
       ],
       "a",
+      [
+          "sessionStorage lives only for the tab's session and is not shared between tabs; localStorage stays until cleared and is shared by all tabs of the same origin",
+          "sessionStorage живе лише протягом сесії вкладки й не спільний між вкладками; localStorage зберігається, доки його не очистять, і спільний для всіх вкладок того самого origin",
+        ],
     ),
     question(
       "closure",
@@ -143,9 +149,10 @@ export const javascriptQuiz: SlideDef = {
         ["`function greet() {}`", "`function greet() {}`"],
         ["`class Greet {}`", "`class Greet {}`"],
         ["`const greet = 'hi'`", "`const greet = 'hi'`"],
-        ["`setTimeout(function () { console.log('hi'); }, 100)`", "`setTimeout(function () { console.log('hi'); }, 100)`"],
+        ["`setTimeout(function () {}, 100)`", "`setTimeout(function () {}, 100)`"],
       ],
       "d",
+      ["`setTimeout(function () { console.log('hi'); }, 100)`", "`setTimeout(function () { console.log('hi'); }, 100)`"],
     ),
     question(
       "arrow-function",
@@ -223,29 +230,31 @@ export const javascriptQuiz: SlideDef = {
       "prototype",
       ["What is a prototype in JavaScript?", "Що таке прототип у JavaScript?"],
       [
-        [
-          "An object that another object inherits properties from: when a property is missing, the lookup continues along the prototype chain",
-          "Об'єкт, від якого інший об'єкт успадковує властивості: якщо властивості немає, пошук продовжується ланцюжком прототипів",
-        ],
+        ["An object that another object inherits from", "Об'єкт, від якого успадковує інший об'єкт"],
         ["A draft version of a function", "Чорнова версія функції"],
         ["A copy of a class created with `new`", "Копія класу, створена через `new`"],
         ["A TypeScript type", "Тип у TypeScript"],
       ],
       "a",
+      [
+          "An object that another object inherits properties from: when a property is missing, the lookup continues along the prototype chain",
+          "Об'єкт, від якого інший об'єкт успадковує властивості: якщо властивості немає, пошук продовжується ланцюжком прототипів",
+        ],
     ),
     question(
       "null-undefined",
       ["What is true about `null` and `undefined`?", "Що правильно про `null` і `undefined`?"],
       [
         ["They are the same thing", "Це одне й те саме"],
-        [
-          "`undefined` means no value was assigned (a missing property, a function with no return); `null` is an empty value set on purpose; `null == undefined` is `true`, `null === undefined` is `false`",
-          "`undefined` означає, що значення не присвоєно (відсутня властивість, функція без return); `null` — порожнє значення, задане навмисно; `null == undefined` дає `true`, `null === undefined` дає `false`",
-        ],
+        ["`undefined` means no value was assigned", "`undefined` означає, що значення не присвоєно"],
         ["`typeof null` returns `'null'`", "`typeof null` повертає `'null'`"],
         ["`undefined` is an object", "`undefined` — це об'єкт"],
       ],
       "b",
+      [
+          "`undefined` means no value was assigned (a missing property, a function with no return); `null` is an empty value set on purpose; `null == undefined` is `true`, `null === undefined` is `false`",
+          "`undefined` означає, що значення не присвоєно (відсутня властивість, функція без return); `null` — порожнє значення, задане навмисно; `null == undefined` дає `true`, `null === undefined` дає `false`",
+        ],
     ),
     question(
       "context",
@@ -268,26 +277,28 @@ export const javascriptQuiz: SlideDef = {
         ["started, running, finished", "started, running, finished"],
         ["`true` or `false`", "`true` або `false`"],
         ["pending, fulfilled, rejected, and then back to pending", "pending, fulfilled, rejected, а потім знову pending"],
-        [
+        ["pending, then either fulfilled or rejected", "pending, а потім fulfilled або rejected"],
+      ],
+      "d",
+      [
           "pending, then either fulfilled or rejected; once settled, it never changes",
           "pending, а потім fulfilled або rejected; після цього стан уже не змінюється",
         ],
-      ],
-      "d",
     ),
     question(
       "oop-in-js",
       ["What is true about OOP in JavaScript?", "Що правильно про ООП у JavaScript?"],
       [
-        [
-          "Inheritance is prototype-based; `class` is syntax on top of prototypes; private fields are written with `#`",
-          "Успадкування побудоване на прототипах; `class` — це синтаксис поверх прототипів; приватні поля пишуть через `#`",
-        ],
+        ["Inheritance is prototype-based", "Успадкування побудоване на прототипах"],
         ["JS has class-based inheritance with interfaces, just like Java", "У JS класове успадкування з інтерфейсами, як у Java"],
         ["JS has no objects", "У JS немає об'єктів"],
         ["JS classes are compiled into Java classes", "Класи JS компілюються в класи Java"],
       ],
       "a",
+      [
+          "Inheritance is prototype-based; `class` is syntax on top of prototypes; private fields are written with `#`",
+          "Успадкування побудоване на прототипах; `class` — це синтаксис поверх прототипів; приватні поля пишуть через `#`",
+        ],
     ),
     question(
       "dom-text",
@@ -309,10 +320,11 @@ export const javascriptQuiz: SlideDef = {
       [
         ["`rest` is `['age', 'city']`", "`rest` дорівнює `['age', 'city']`"],
         ["A syntax error", "Синтаксичну помилку"],
-        ["`name` is `'Ann'` and `rest` is `{ age: 30, city: 'Kyiv' }`", "`name` дорівнює `'Ann'`, а `rest` — `{ age: 30, city: 'Kyiv' }`"],
+        ["`rest` is `{ age: 30, city: 'Kyiv' }`", "`rest` дорівнює `{ age: 30, city: 'Kyiv' }`"],
         ["`name` is `undefined`", "`name` дорівнює `undefined`"],
       ],
       "c",
+      ["`name` is `'Ann'` and `rest` is `{ age: 30, city: 'Kyiv' }`", "`name` дорівнює `'Ann'`, а `rest` — `{ age: 30, city: 'Kyiv' }`"],
     ),
     question(
       "out-of-range",

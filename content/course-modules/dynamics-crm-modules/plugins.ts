@@ -245,11 +245,12 @@ export const pluginsQuiz: SlideDef = {
         uk: "Потрібно заповнити стовпець запису, що створюється, без додаткового виклику Update. Де це зробити?",
       },
       options: [
-        { id: "a", text: { en: "Change the Target entity in a PreOperation (or PreValidation) step", uk: "Змінити сутність Target на етапі PreOperation (або PreValidation)" } },
+        { id: "a", text: { en: "Change the Target in a PreOperation step", uk: "Змінити Target на етапі PreOperation" } },
         { id: "b", text: { en: "Change the Target entity in a PostOperation step", uk: "Змінити сутність Target на етапі PostOperation" } },
         { id: "c", text: { en: "Call service.Update in a PreOperation step", uk: "Викликати service.Update на етапі PreOperation" } },
       ],
       correct: ["a"],
+      note: { en: "Change the Target entity in a PreOperation (or PreValidation) step", uk: "Змінити сутність Target на етапі PreOperation (або PreValidation)" },
     },
     {
       id: "preimage",
@@ -259,11 +260,12 @@ export const pluginsQuiz: SlideDef = {
         uk: "Плагіну на Update потрібне значення стовпця до зміни. Як правильно його отримати?",
       },
       options: [
-        { id: "a", text: { en: "Register a pre-entity image with that column and read context.PreEntityImages", uk: "Зареєструвати pre-entity image із цим стовпцем і читати context.PreEntityImages" } },
+        { id: "a", text: { en: "Read it from a registered pre-image", uk: "Прочитати із зареєстрованого pre-image" } },
         { id: "b", text: { en: "Read it from the Target: it holds every column of the record", uk: "Прочитати з Target: він містить усі стовпці запису" } },
         { id: "c", text: { en: "Retrieve the record in PostOperation", uk: "Отримати запис через Retrieve на етапі PostOperation" } },
       ],
       correct: ["a"],
+      note: { en: "Register a pre-entity image with that column and read context.PreEntityImages", uk: "Зареєструвати pre-entity image із цим стовпцем і читати context.PreEntityImages" },
     },
     {
       id: "transaction",
@@ -288,11 +290,12 @@ export const pluginsQuiz: SlideDef = {
         uk: "Чому клас плагіна не повинен зберігати дані запиту в полях екземпляра?",
       },
       options: [
-        { id: "a", text: { en: "The platform caches the instance and may run it for many requests, even at the same time", uk: "Платформа кешує екземпляр і може виконувати його для багатьох запитів, навіть одночасно" } },
+        { id: "a", text: { en: "One cached instance serves many requests", uk: "Один кешований екземпляр обслуговує багато запитів" } },
         { id: "b", text: { en: "Instance fields are not allowed by the compiler in plug-ins", uk: "Компілятор не дозволяє полів екземпляра в плагінах" } },
         { id: "c", text: { en: "Fields are reset to null after every stage", uk: "Поля скидаються в null після кожного етапу" } },
       ],
       correct: ["a"],
+      note: { en: "The platform caches the instance and may run it for many requests, even at the same time", uk: "Платформа кешує екземпляр і може виконувати його для багатьох запитів, навіть одночасно" },
     },
     {
       id: "error-message",
@@ -330,11 +333,12 @@ export const pluginsQuiz: SlideDef = {
         uk: "Крок на Update читає target[\"creditlimit\"], а користувач змінив лише телефон. Що станеться?",
       },
       options: [
-        { id: "a", text: { en: "A KeyNotFoundException: the column is not in the Target; use GetAttributeValue or Contains and a pre-image", uk: "KeyNotFoundException: стовпця немає в Target; використайте GetAttributeValue чи Contains і pre-image" } },
+        { id: "a", text: { en: "A KeyNotFoundException", uk: "KeyNotFoundException" } },
         { id: "b", text: { en: "It returns the value stored in the database", uk: "Повертається значення, збережене в базі" } },
         { id: "c", text: { en: "It returns 0", uk: "Повертається 0" } },
       ],
       correct: ["a"],
+      note: { en: "A KeyNotFoundException: the column is not in the Target; use GetAttributeValue or Contains and a pre-image", uk: "KeyNotFoundException: стовпця немає в Target; використайте GetAttributeValue чи Contains і pre-image" },
     },
     {
       id: "register",

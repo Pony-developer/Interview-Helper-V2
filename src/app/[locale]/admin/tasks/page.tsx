@@ -11,6 +11,9 @@ export const metadata = { title: "Tasks" };
 
 const OUTPUT_LABELS: Record<string, string> = { csharp: "C#", sql: "PostgreSQL" };
 
+/** Rows drawn at once; the filters reach the rest. */
+const MAX_ROWS = 300;
+
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
 export default async function AdminTasks({ searchParams }: PageProps<"/[locale]/admin/tasks">) {
@@ -100,6 +103,7 @@ export default async function AdminTasks({ searchParams }: PageProps<"/[locale]/
 
       <p className="mb-3 text-sm text-ink-muted">
         {tasks.length} of {all.length} tasks
+        {tasks.length > MAX_ROWS ? `. Showing the ${MAX_ROWS} most recently updated: use the filters to find others.` : null}
       </p>
       <div className="overflow-x-auto rounded-2xl border border-paper-3 bg-white shadow-card">
         <table className="w-full min-w-[760px] text-left text-sm">
@@ -126,7 +130,7 @@ export default async function AdminTasks({ searchParams }: PageProps<"/[locale]/
             </tr>
           </thead>
           <tbody>
-            {tasks.map((t) => (
+            {tasks.slice(0, MAX_ROWS).map((t) => (
               <tr key={t.slug} className="border-b border-paper-3 last:border-0 hover:bg-paper/60">
                 <td className="px-4 py-3">
                   <Link href={`/admin/tasks/${t.slug}`} className="font-semibold text-forest-800 hover:underline">

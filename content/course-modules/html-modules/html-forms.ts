@@ -180,11 +180,12 @@ export const htmlFormsModule: ModuleDef = {
         L("Pressing “Show password” reloads the page. Why?", "Натискання «Показати пароль» перезавантажує сторінку. Чому?"),
         [
           L("The password field has no name", "Поле пароля не має назви"),
-          L("The button has no `type=\"button\"`, so it sends the form", "Кнопка не має `type=\"button\"`, тож надсилає форму"),
+          L("The button has no `type=\"button\"`", "Бракує `type=\"button\"`"),
           L("The button is inside a label", "Кнопка всередині підпису"),
           L("JavaScript is off", "JavaScript вимкнено"),
         ],
         "b",
+        L("The button has no `type=\"button\"`, so it sends the form", "Кнопка не має `type=\"button\"`, тож надсилає форму"),
       ),
       q(
         "4",
@@ -214,10 +215,11 @@ export const htmlFormsModule: ModuleDef = {
         [
           L("Sends the form", "Надсилає форму"),
           L("Clears the field", "Очищає поле"),
-          L("Puts the focus in the field or switches the checkbox", "Ставить фокус у поле або перемикає прапорець"),
+          L("Activates the field", "Активує поле"),
           L("Nothing", "Нічого"),
         ],
         "c",
+        L("Puts the focus in the field or switches the checkbox", "Ставить фокус у поле або перемикає прапорець"),
       ),
       q(
         "7",

@@ -209,19 +209,19 @@ PATCH accounts(${recordId("account", 7)})
     quiz("gym-data-quiz", L("Web API and data loading check", "Перевірка: Web API та завантаження даних"), [
       q("idempotent", L("What does it mean that a load is *idempotent*?", "Що означає, що завантаження *ідемпотентне*?"), [
         L("It runs in one transaction", "Воно виконується в одній транзакції"),
-        L("Running it twice gives the same result as running it once", "Подвійний запуск дає той самий результат, що й один"),
+        L("Running it twice changes nothing", "Другий запуск нічого не змінює"),
         L("It never fails", "Воно ніколи не падає"),
-      ], "b"),
+      ], "b", L("Running it twice gives the same result as running it once", "Подвійний запуск дає той самий результат, що й один")),
       q("order", L("Accounts, contacts of accounts, opportunities of accounts. In which order do you load them?", "Акаунти, контакти акаунтів, угоди акаунтів. У якому порядку завантажувати?"), [
         L("Contacts, accounts, opportunities", "Контакти, акаунти, угоди"),
         L("Any order", "У будь-якому"),
         L("Accounts first: the others point at them", "Спершу акаунти: інші на них посилаються"),
       ], "c"),
       q("circular", L("An account points at its primary contact, the contact at its account. How do you load both?", "Акаунт посилається на основний контакт, контакт — на акаунт. Як завантажити обидва?"), [
-        L("Accounts without the primary contact, then contacts, then update the accounts", "Акаунти без основного контакту, потім контакти, потім оновити акаунти"),
+        L("Link them in a last pass", "Зв'язати останнім проходом"),
         L("It's impossible", "Це неможливо"),
         L("Turn off the relationships", "Вимкнути зв'язки"),
-      ], "a"),
+      ], "a", L("Accounts without the primary contact, then contacts, then update the accounts", "Акаунти без основного контакту, потім контакти, потім оновити акаунти")),
       q("if-none-match", L("Which header makes PATCH *only create*?", "Який заголовок змушує PATCH *лише створювати*?"), [
         L("`If-Match: *`", "`If-Match: *`"),
         L("`If-None-Match: *`", "`If-None-Match: *`"),
@@ -229,19 +229,19 @@ PATCH accounts(${recordId("account", 7)})
       ], "b"),
       q("metadata", L("How do you find out the entity set name of a custom table?", "Як дізнатися назву набору сутностей власної таблиці?"), [
         L("Add an s and hope", "Додати s і сподіватися"),
-        L("`GET EntityDefinitions(LogicalName='…')` and look at EntitySetName", "`GET EntityDefinitions(LogicalName='…')` і подивитися EntitySetName"),
+        L("Read EntityDefinitions", "Прочитати EntityDefinitions"),
         L("It can't be found out", "Дізнатися не можна"),
-      ], "b"),
+      ], "b", L("`GET EntityDefinitions(LogicalName='…')` and look at EntitySetName", "`GET EntityDefinitions(LogicalName='…')` і подивитися EntitySetName")),
       q("put-property", L("What does `DELETE accounts(<id>)/emailaddress1` do?", "Що робить `DELETE accounts(<id>)/emailaddress1`?"), [
         L("Deletes the account", "Видаляє акаунт"),
         L("Deletes the column from the table", "Видаляє стовпець із таблиці"),
         L("Empties the email of that account", "Очищає пошту цього акаунта"),
       ], "c"),
       q("deactivate", L("Why deactivate a duplicate instead of deleting it?", "Чому дублікат деактивують, а не видаляють?"), [
-        L("Deleting could cascade to records you forgot to move, and the history would be lost", "Видалення може каскадно зачепити записи, які забули перенести, і зникне історія"),
+        L("Deleting could cascade to its records", "Видалення може зачепити пов'язані записи"),
         L("Deleting isn't possible in Dataverse", "У Dataverse видаляти не можна"),
         L("Inactive records cost nothing", "Неактивні записи безкоштовні"),
-      ], "a"),
+      ], "a", L("Deleting could cascade to records you forgot to move, and the history would be lost", "Видалення може каскадно зачепити записи, які забули перенести, і зникне історія")),
     ]),
   ],
 };

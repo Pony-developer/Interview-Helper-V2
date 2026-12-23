@@ -67,11 +67,12 @@ function assess(threats) {
         ),
         [
           L("System Administrator, so it never fails", "System Administrator, щоб вона ніколи не падала"),
-          L("A custom role with Create (and what Create needs) on lead only", "Власну роль із Create (і тим, що потрібне для Create) лише на lead"),
+          L("A custom role with Create on lead only", "Власну роль із Create лише на lead"),
           L("System Customizer", "System Customizer"),
           L("No role: application users bypass security", "Жодної: користувачі застосунків обходять безпеку"),
         ],
         "b",
+        L("A custom role with Create (and what Create needs) on lead only", "Власну роль із Create (і тим, що потрібне для Create) лише на lead"),
       ),
       q(
         "stride",
@@ -91,10 +92,11 @@ function assess(threats) {
         [
           L("Patching the SQL servers behind Dataverse", "Оновлення SQL-серверів, на яких працює Dataverse"),
           L("Physical security of the datacentre", "Фізична безпека дата-центру"),
-          L("Security roles, user access and the code of plug-ins and web resources", "Ролі безпеки, доступ користувачів і код плагінів та веб-ресурсів"),
+          L("Security roles and custom code", "Ролі безпеки та власний код"),
           L("Encryption of the disks at rest", "Шифрування дисків у стані спокою"),
         ],
         "c",
+        L("Security roles, user access and the code of plug-ins and web resources", "Ролі безпеки, доступ користувачів і код плагінів та веб-ресурсів"),
       ),
       q(
         "defense-in-depth",

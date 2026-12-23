@@ -185,11 +185,12 @@ a:focus-visible::after { transform: scaleX(1); }
         L("Why doesn't the menu fade in?\n\n```css\n.menu { display: none; opacity: 0; transition: opacity 0.3s; }\n.nav:hover .menu { display: block; opacity: 1; }\n```", "Чому меню не з'являється плавно?\n\n```css\n.menu { display: none; opacity: 0; transition: opacity 0.3s; }\n.nav:hover .menu { display: block; opacity: 1; }\n```"),
         [
           L("0.3s is too fast", "0.3s — надто швидко"),
-          L("`display` switches at once, there's no starting state to animate from", "`display` перемикається миттєво, немає початкового стану для анімації"),
+          L("`display` switches at once", "`display` перемикається миттєво"),
           L("`transition` must be on `:hover`", "`transition` має бути на `:hover`"),
           L("`opacity` can't be animated", "`opacity` не анімується"),
         ],
         "b",
+        L("`display` switches at once, there's no starting state to animate from", "`display` перемикається миттєво, немає початкового стану для анімації"),
       ),
       q(
         "easing",

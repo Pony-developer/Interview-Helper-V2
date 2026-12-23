@@ -183,10 +183,11 @@ for (const action of [() => (cfg.port = 1), () => (cfg.db.host = "x"), () => del
         [
           L("It returns `undefined`", "Поверне `undefined`"),
           L("The trap `set` is called", "Викличеться пастка `set`"),
-          L("A TypeError: the method needs a real `Map` as `this`", "TypeError: методу потрібен справжній `Map` як `this`"),
+          L("A TypeError", "TypeError"),
           L("It works as usual", "Працює як звичайно"),
         ],
         "c",
+        L("A TypeError: the method needs a real `Map` as `this`", "TypeError: методу потрібен справжній `Map` як `this`"),
       ),
       q(
         "eval-risk",

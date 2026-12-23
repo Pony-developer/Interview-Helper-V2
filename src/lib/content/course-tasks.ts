@@ -128,6 +128,9 @@ export function deriveCourseTasks(
               prompt: qq.prompt,
               quiz: { mode: qq.mode, options: qq.options },
               correct: qq.correct,
+              explanation: qq.note
+                ? { en: `${qq.note.en}\n\n${common.explanation.en}`, uk: `${qq.note.uk}\n\n${common.explanation.uk}` }
+                : common.explanation,
             });
           });
         } else if (slide.language === "git") {

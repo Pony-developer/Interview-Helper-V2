@@ -26,14 +26,15 @@ export const seniorJavascriptQuiz: SlideDef = {
       ["What is a practical use of `Symbol`?", "Яке практичне застосування `Symbol`?"],
       [
         ["Encrypting data", "Шифрування даних"],
-        [
-          "Unique property keys that never clash with other keys, and well-known symbols such as `Symbol.iterator` to make an object iterable",
-          "Унікальні ключі властивостей, що ніколи не конфліктують з іншими, і вбудовані символи, як-от `Symbol.iterator`, щоб зробити об'єкт ітерованим",
-        ],
+        ["Property keys that never clash", "Ключі властивостей, що не конфліктують"],
         ["Formatting strings", "Форматування рядків"],
         ["Faster arithmetic with numbers", "Швидша арифметика з числами"],
       ],
       "b",
+      [
+          "Unique property keys that never clash with other keys, and well-known symbols such as `Symbol.iterator` to make an object iterable",
+          "Унікальні ключі властивостей, що ніколи не конфліктують з іншими, і вбудовані символи, як-от `Symbol.iterator`, щоб зробити об'єкт ітерованим",
+        ],
     ),
     question(
       "observer-browser",
@@ -64,26 +65,28 @@ export const seniorJavascriptQuiz: SlideDef = {
         ["It is the other way around: SSE is two-way", "Навпаки: SSE двосторонні"],
         ["They are the same", "Вони однакові"],
         ["SSE works only on top of a WebSocket", "SSE працюють лише поверх WebSocket"],
-        [
+        ["SSE is one-way, WebSockets are two-way", "SSE односторонні, WebSocket — двосторонні"],
+      ],
+      "d",
+      [
           "SSE is one-way, from server to client, over plain HTTP with automatic reconnection and text only; WebSockets are two-way, support binary data and use their own protocol",
           "SSE односпрямовані, від сервера до клієнта, працюють через звичайний HTTP з автоматичним перепідключенням і лише з текстом; WebSockets двосторонні, підтримують двійкові дані й мають власний протокол",
         ],
-      ],
-      "d",
     ),
     question(
       "service-worker-update",
       ["What happens when you deploy a new version of a Service Worker?", "Що відбувається, коли ви викочуєте нову версію Service Worker?"],
       [
-        [
-          "The browser installs it, but it waits until every tab using the old worker is closed before activating, unless you call `skipWaiting()` and `clients.claim()`",
-          "Браузер його встановлює, але він чекає, доки закриються всі вкладки зі старим воркером, і лише тоді активується, якщо не викликати `skipWaiting()` і `clients.claim()`",
-        ],
+        ["It waits until tabs with the old one are closed", "Він чекає, поки закриють вкладки зі старим"],
         ["It always activates immediately in every tab", "Він завжди одразу активується в кожній вкладці"],
         ["A Service Worker can never be updated", "Service Worker неможливо оновити"],
         ["It deletes all caches automatically", "Він автоматично видаляє всі кеші"],
       ],
       "a",
+      [
+          "The browser installs it, but it waits until every tab using the old worker is closed before activating, unless you call `skipWaiting()` and `clients.claim()`",
+          "Браузер його встановлює, але він чекає, доки закриються всі вкладки зі старим воркером, і лише тоді активується, якщо не викликати `skipWaiting()` і `clients.claim()`",
+        ],
     ),
     question(
       "websocket-practice",
@@ -101,14 +104,15 @@ export const seniorJavascriptQuiz: SlideDef = {
       ["An animation runs at a low FPS. How do you find the cause?", "Анімація працює з низьким FPS. Як знайти причину?"],
       [
         ["Reinstall the browser", "Перевстановити браузер"],
-        [
-          "Record it in the DevTools Performance panel and look for long tasks, layout and paint in each frame; typical causes are animating layout properties, layout thrashing, heavy JS on the main thread and too many large layers",
-          "Записати її в панелі Performance у DevTools і шукати довгі задачі, layout і paint у кожному кадрі; типові причини — анімація властивостей layout, layout thrashing, важкий JS у головному потоці та забагато великих шарів",
-        ],
+        ["Record it in the DevTools Performance panel", "Записати її на панелі Performance в DevTools"],
         ["Add more animations to warm up the GPU", "Додати більше анімацій, щоб «розігріти» GPU"],
         ["Switch to `setInterval`", "Перейти на `setInterval`"],
       ],
       "b",
+      [
+          "Record it in the DevTools Performance panel and look for long tasks, layout and paint in each frame; typical causes are animating layout properties, layout thrashing, heavy JS on the main thread and too many large layers",
+          "Записати її в панелі Performance у DevTools і шукати довгі задачі, layout і paint у кожному кадрі; типові причини — анімація властивостей layout, layout thrashing, важкий JS у головному потоці та забагато великих шарів",
+        ],
     ),
     question(
       "code-organization",
@@ -116,13 +120,14 @@ export const seniorJavascriptQuiz: SlideDef = {
       [
         ["Applying every Gang of Four pattern everywhere", "Застосовувати всі патерни «Банди чотирьох» усюди"],
         ["No structure: everyone puts files where they like", "Жодної структури: кожен кладе файли куди хоче"],
-        [
-          "Feature modules with clear boundaries, dependencies pointing from features to shared code (never the other way), and patterns chosen for a concrete need, such as an adapter around an API or a facade over a complex library",
-          "Модулі за функціональністю з чіткими межами, залежності, спрямовані від функціональностей до спільного коду (ніколи навпаки), і патерни, обрані під конкретну потребу, як-от адаптер навколо API чи фасад над складною бібліотекою",
-        ],
+        ["Feature modules with clear boundaries between them", "Модулі за функціональністю з чіткими межами між ними"],
         ["One global folder per file type for the whole app", "Одна глобальна тека на кожен тип файлів для всього застосунку"],
       ],
       "c",
+      [
+          "Feature modules with clear boundaries, dependencies pointing from features to shared code (never the other way), and patterns chosen for a concrete need, such as an adapter around an API or a facade over a complex library",
+          "Модулі за функціональністю з чіткими межами, залежності, спрямовані від функціональностей до спільного коду (ніколи навпаки), і патерни, обрані під конкретну потребу, як-от адаптер навколо API чи фасад над складною бібліотекою",
+        ],
     ),
     question(
       "client-storage",
@@ -130,13 +135,14 @@ export const seniorJavascriptQuiz: SlideDef = {
       [
         ["localStorage", "localStorage"],
         ["Cookies", "Cookies"],
-        [
-          "IndexedDB (or OPFS for files): asynchronous, with large quotas, and it stores objects and blobs",
-          "IndexedDB (або OPFS для файлів): асинхронне, з великими квотами, зберігає об'єкти та blob-и",
-        ],
+        ["IndexedDB", "IndexedDB"],
         ["sessionStorage", "sessionStorage"],
       ],
       "c",
+      [
+          "IndexedDB (or OPFS for files): asynchronous, with large quotas, and it stores objects and blobs",
+          "IndexedDB (або OPFS для файлів): асинхронне, з великими квотами, зберігає об'єкти та blob-и",
+        ],
     ),
     question(
       "client-caching",
@@ -145,12 +151,13 @@ export const seniorJavascriptQuiz: SlideDef = {
         ["Always; there are no risks", "Завжди; ризиків немає"],
         ["Never", "Ніколи"],
         ["Only for passwords", "Лише для паролів"],
-        [
+        ["For rarely changing data; it can go stale", "Для рідко змінюваних даних; вони застарівають"],
+      ],
+      "d",
+      [
           "For data that is read often and changes rarely (reference lists, the user profile); the risk is stale data, so you need invalidation: TTLs, stale-while-revalidate or invalidation after mutations",
           "Для даних, які часто читають і рідко змінюють (довідники, профіль користувача); ризик — застарілі дані, тож потрібна інвалідація: TTL, stale-while-revalidate чи скидання кешу після змін",
         ],
-      ],
-      "d",
     ),
     question(
       "auth-security",
@@ -167,15 +174,16 @@ export const seniorJavascriptQuiz: SlideDef = {
       "code-splitting",
       ["What is the main effect of code splitting on performance?", "Який головний вплив розбиття коду на продуктивність?"],
       [
-        [
-          "Less JavaScript to download, parse and run up front, so the first load and first interaction are faster; the cost is extra requests when other chunks load later, which prefetching can hide",
-          "Менше JavaScript потрібно одразу завантажити, розібрати й виконати, тож перше завантаження та перша взаємодія швидші; ціна — додаткові запити, коли пізніше вантажаться інші чанки, що можна сховати через prefetch",
-        ],
+        ["Less JavaScript to download, parse and run up front", "Менше JavaScript потрібно одразу завантажити, розібрати й виконати"],
         ["The total amount of code always shrinks", "Загальний обсяг коду завжди зменшується"],
         ["The first load becomes slower", "Перше завантаження стає повільнішим"],
         ["It has no effect", "Він ні на що не впливає"],
       ],
       "a",
+      [
+          "Less JavaScript to download, parse and run up front, so the first load and first interaction are faster; the cost is extra requests when other chunks load later, which prefetching can hide",
+          "Менше JavaScript потрібно одразу завантажити, розібрати й виконати, тож перше завантаження та перша взаємодія швидші; ціна — додаткові запити, коли пізніше вантажаться інші чанки, що можна сховати через prefetch",
+        ],
     ),
     question(
       "test-automation-tools",
@@ -183,13 +191,14 @@ export const seniorJavascriptQuiz: SlideDef = {
       [
         ["Only `console.log`", "Лише `console.log`"],
         ["Selenium for unit tests", "Selenium для юніт-тестів"],
-        [
-          "Vitest or Jest for unit tests, Testing Library for components, MSW to mock the network, and Playwright or Cypress end to end",
-          "Vitest чи Jest для юніт-тестів, Testing Library для компонентів, MSW для імітації мережі та Playwright чи Cypress для end-to-end",
-        ],
+        ["Vitest, Testing Library and Playwright", "Vitest, Testing Library і Playwright"],
         ["ESLint for every kind of testing", "ESLint для всіх видів тестування"],
       ],
       "c",
+      [
+          "Vitest or Jest for unit tests, Testing Library for components, MSW to mock the network, and Playwright or Cypress end to end",
+          "Vitest чи Jest для юніт-тестів, Testing Library для компонентів, MSW для імітації мережі та Playwright чи Cypress для end-to-end",
+        ],
     ),
     question(
       "cross-site-data",
@@ -199,14 +208,15 @@ export const seniorJavascriptQuiz: SlideDef = {
       ],
       [
         ["Read the other origin's localStorage directly", "Читати localStorage іншого origin напряму"],
-        [
-          "`window.postMessage`, checking `event.origin` on the receiving side",
-          "`window.postMessage` з перевіркою `event.origin` на боці отримувача",
-        ],
+        ["`window.postMessage` with a check of `event.origin`", "`window.postMessage` з перевіркою `event.origin`"],
         ["Access `iframe.contentWindow.document` across origins", "Звертатися до `iframe.contentWindow.document` між різними origin"],
         ["Cookies are shared between all sites automatically", "Cookies автоматично спільні для всіх сайтів"],
       ],
       "b",
+      [
+          "`window.postMessage`, checking `event.origin` on the receiving side",
+          "`window.postMessage` з перевіркою `event.origin` на боці отримувача",
+        ],
     ),
   ],
 };

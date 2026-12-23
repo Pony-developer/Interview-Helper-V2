@@ -1,5 +1,5 @@
 import type { ModuleDef } from "../types";
-import { L, lecture, q, quiz } from "./shared";
+import { jsPractice, L, lecture, q, quiz } from "./shared";
 
 export const securityInterviewModule: ModuleDef = {
   slug: "sec-interview",
@@ -7,6 +7,111 @@ export const securityInterviewModule: ModuleDef = {
   slides: [
     lecture("security-interview-questions", L("Typical questions and strong answers", "Типові питання та сильні відповіді")),
     lecture("security-review-checklist", L("A security review checklist for a Dynamics 365 solution", "Чек-лист перевірки безпеки рішення Dynamics 365")),
+    jsPractice({
+      slug: "solution-audit",
+      title: L("Practice: Audit a solution before release", "Практика: Аудит рішення перед релізом"),
+      starter: `function audit(solution) {
+  // your code: [{ severity, item, problem }, …]
+  return [];
+}
+
+const solution = {
+  name: "ContosoSales",
+  roles: [
+    { name: "Sales Rep", privileges: [{ table: "opportunity", action: "Delete", depth: "Organization" }, { table: "account", action: "Read", depth: "User" }] },
+    { name: "Support", privileges: [{ table: "incident", action: "Write", depth: "BusinessUnit" }] },
+  ],
+  webResources: [
+    { name: "cs_banner.js", content: "div.innerHTML = record.cs_note;" },
+    { name: "cs_total.js", content: "span.textContent = total;" },
+    { name: "cs_rules.js", content: "eval(config.rule);" },
+  ],
+  pluginSteps: [
+    { name: "CloseDeal", runAs: "System", checksCaller: false },
+    { name: "SetNumber", runAs: "Caller", checksCaller: false },
+    { name: "ShareCase", runAs: "System", checksCaller: true },
+  ],
+  tablePermissions: [
+    { table: "incident", scope: "Global", webRole: "Anonymous Users", rights: ["Read"] },
+    { table: "contact", scope: "Self", webRole: "Authenticated Users", rights: ["Read", "Write"] },
+    { table: "knowledgearticle", scope: "Global", webRole: "Authenticated Users", rights: ["Read"] },
+  ],
+  environmentVariables: [
+    { name: "cs_ErpUrl", type: "String", value: "https://erp.example.com" },
+    { name: "cs_ErpPassword", type: "String", value: "not-a-real-one" },
+    { name: "cs_MapKey", type: "Secret", value: "vault-reference" },
+  ],
+};
+
+const findings = audit(solution);
+for (const f of findings) console.log(\`[\${f.severity}] \${f.item}: \${f.problem}\`);
+console.log(\`Release: \${findings.some((f) => f.severity === "high") ? "blocked" : "allowed"}\`);
+const clean = audit({ name: "Empty", roles: [], webResources: [], pluginSteps: [], tablePermissions: [], environmentVariables: [] });
+console.log(\`Empty solution: \${clean.length} finding(s)\`);
+`,
+      solution: `const ORDER = { high: 0, medium: 1 };
+
+function audit(solution) {
+  const findings = [];
+  const add = (severity, item, problem) => findings.push({ severity, item, problem });
+
+  for (const role of solution.roles)
+    for (const p of role.privileges)
+      if (p.action === "Delete" && p.depth === "Organization") add("medium", role.name, \`can delete every \${p.table}\`);
+
+  for (const file of solution.webResources) {
+    if (/\\beval\\s*\\(/.test(file.content)) add("high", file.name, "runs text as code");
+    if (/\\.innerHTML\\s*=/.test(file.content)) add("high", file.name, "writes data as HTML");
+  }
+
+  for (const step of solution.pluginSteps)
+    if (step.runAs === "System" && !step.checksCaller) add("high", step.name, "runs as System without checking the caller");
+
+  for (const p of solution.tablePermissions)
+    if (p.scope === "Global" && p.webRole === "Anonymous Users") add("high", p.table, "is open to anonymous visitors");
+
+  for (const v of solution.environmentVariables)
+    if (v.type !== "Secret" && /password|secret|key|token/i.test(v.name)) add("medium", v.name, "looks like a secret but is stored as plain text");
+
+  return findings.sort((a, b) => ORDER[a.severity] - ORDER[b.severity]);
+}
+
+const solution = {
+  name: "ContosoSales",
+  roles: [
+    { name: "Sales Rep", privileges: [{ table: "opportunity", action: "Delete", depth: "Organization" }, { table: "account", action: "Read", depth: "User" }] },
+    { name: "Support", privileges: [{ table: "incident", action: "Write", depth: "BusinessUnit" }] },
+  ],
+  webResources: [
+    { name: "cs_banner.js", content: "div.innerHTML = record.cs_note;" },
+    { name: "cs_total.js", content: "span.textContent = total;" },
+    { name: "cs_rules.js", content: "eval(config.rule);" },
+  ],
+  pluginSteps: [
+    { name: "CloseDeal", runAs: "System", checksCaller: false },
+    { name: "SetNumber", runAs: "Caller", checksCaller: false },
+    { name: "ShareCase", runAs: "System", checksCaller: true },
+  ],
+  tablePermissions: [
+    { table: "incident", scope: "Global", webRole: "Anonymous Users", rights: ["Read"] },
+    { table: "contact", scope: "Self", webRole: "Authenticated Users", rights: ["Read", "Write"] },
+    { table: "knowledgearticle", scope: "Global", webRole: "Authenticated Users", rights: ["Read"] },
+  ],
+  environmentVariables: [
+    { name: "cs_ErpUrl", type: "String", value: "https://erp.example.com" },
+    { name: "cs_ErpPassword", type: "String", value: "not-a-real-one" },
+    { name: "cs_MapKey", type: "Secret", value: "vault-reference" },
+  ],
+};
+
+const findings = audit(solution);
+for (const f of findings) console.log(\`[\${f.severity}] \${f.item}: \${f.problem}\`);
+console.log(\`Release: \${findings.some((f) => f.severity === "high") ? "blocked" : "allowed"}\`);
+const clean = audit({ name: "Empty", roles: [], webResources: [], pluginSteps: [], tablePermissions: [], environmentVariables: [] });
+console.log(\`Empty solution: \${clean.length} finding(s)\`);
+`,
+      expectedOutput: "[high] cs_banner.js: writes data as HTML\n[high] cs_rules.js: runs text as code\n[high] CloseDeal: runs as System without checking the caller\n[high] incident: is open to anonymous visitors\n[medium] Sales Rep: can delete every opportunity\n[medium] cs_ErpPassword: looks like a secret but is stored as plain text\nRelease: blocked\nEmpty solution: 0 finding(s)\n",
+    }),
     quiz("final-quiz", L("Final quiz: cybersecurity for Dynamics 365", "Підсумковий квіз: кібербезпека для Dynamics 365"), [
       q(
         "final-hidden-button",
@@ -16,11 +121,12 @@ export const securityInterviewModule: ModuleDef = {
         ),
         [
           L("Agree: the button is the only way to close a deal", "Погоджуся: кнопка — єдиний спосіб закрити угоду"),
-          L("The action must be protected on the server: a privilege on the custom API or a plug-in check; the button only reflects it", "Дію треба захистити на сервері: привілей custom API чи перевірка в плагіні; кнопка лише відображає це"),
+          L("The action must be protected on the server", "Дію треба захистити на сервері"),
           L("Minify the ribbon JavaScript", "Мініфікувати JavaScript стрічки"),
           L("Move the button to another form", "Перенести кнопку на іншу форму"),
         ],
         "b",
+        L("The action must be protected on the server: a privilege on the custom API or a plug-in check; the button only reflects it", "Дію треба захистити на сервері: привілей custom API чи перевірка в плагіні; кнопка лише відображає це"),
       ),
       q(
         "final-portal",
@@ -64,11 +170,12 @@ export const securityInterviewModule: ModuleDef = {
         ),
         [
           L("Nothing: SYSTEM always has access", "Нічого: SYSTEM завжди має доступ"),
-          L("A check that the caller may read that account and its secured column, or reading with the caller's service", "Перевірки, що викликач може читати цей акаунт і його захищений стовпець, або читання сервісом викликача"),
+          L("A check of the caller's rights", "Перевірки прав викликача"),
           L("Caching the result", "Кешування результату"),
           L("Making the API private", "Зробити API приватним"),
         ],
         "b",
+        L("A check that the caller may read that account and its secured column, or reading with the caller's service", "Перевірки, що викликач може читати цей акаунт і його захищений стовпець, або читання сервісом викликача"),
       ),
       q(
         "final-token",
@@ -92,11 +199,12 @@ export const securityInterviewModule: ModuleDef = {
         ),
         [
           L("In a JavaScript web resource", "У веб-ресурсі JavaScript"),
-          L("In Azure Key Vault, referenced by a Secret environment variable", "В Azure Key Vault, на який посилається змінна середовища типу Secret"),
+          L("In Azure Key Vault", "В Azure Key Vault"),
           L("In the unsecure configuration of the step", "У незахищеній конфігурації кроку"),
           L("In a text column of a configuration table", "У текстовому стовпці таблиці конфігурації"),
         ],
         "b",
+        L("In Azure Key Vault, referenced by a Secret environment variable", "В Azure Key Vault, на який посилається змінна середовища типу Secret"),
       ),
       q(
         "final-detect",

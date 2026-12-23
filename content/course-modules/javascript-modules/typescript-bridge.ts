@@ -172,11 +172,12 @@ try {
         L("What happens to types when a TypeScript program runs?", "Що стається з типами, коли програма на TypeScript виконується?"),
         [
           L("They are checked on every call", "Вони перевіряються під час кожного виклику"),
-          L("They no longer exist: the compiler has erased them", "Їх уже немає: компілятор їх стер"),
+          L("They no longer exist", "Їх уже немає"),
           L("They become comments", "Вони стають коментарями"),
           L("They slow the program down", "Вони сповільнюють програму"),
         ],
         "b",
+        L("They no longer exist: the compiler has erased them", "Їх уже немає: компілятор їх стер"),
       ),
       q(
         "as-cast",
@@ -195,21 +196,23 @@ try {
         [
           L("They are the same", "Нічим"),
           L("`any` is stricter", "`any` суворіший"),
-          L("Before using `unknown`, you have to check the type", "Перед використанням `unknown` треба перевірити тип"),
+          L("`unknown` must be checked first", "`unknown` треба перевірити"),
           L("`unknown` accepts only objects", "`unknown` приймає лише об'єкти"),
         ],
         "c",
+        L("Before using `unknown`, you have to check the type", "Перед використанням `unknown` треба перевірити тип"),
       ),
       q(
         "union-field",
         L("What is a discriminated union?", "Що таке розмічене об'єднання?"),
         [
           L("Merging two objects", "Злиття двох об'єктів"),
-          L("Variants of objects told apart by a common field", "Варіанти об'єктів, які розрізняє спільне поле"),
+          L("Variants with a common tag field", "Варіанти з полем-міткою"),
           L("A class with several parents", "Клас із кількома батьками"),
           L("A union of numbers and strings", "Об'єднання чисел і рядків"),
         ],
         "b",
+        L("Variants of objects told apart by a common field", "Варіанти об'єктів, які розрізняє спільне поле"),
       ),
       q(
         "generic",
@@ -227,11 +230,12 @@ try {
         L("A function expects `{ name: string }`. Which variable will it accept?", "Функція чекає `{ name: string }`. Яку змінну вона прийме?"),
         [
           L("A string", "Рядок"),
-          L("One with the fields `name: string` and `age: number`", "З полями `name: string` і `age: number`"),
+          L("One with `name: string` and more", "З `name: string` і ще чимось"),
           L("One with the field `title: string`", "З полем `title: string`"),
           L("Only an instance of a class `Named`", "Лише екземпляр класу `Named`"),
         ],
         "b",
+        L("One with the fields `name: string` and `age: number`", "З полями `name: string` і `age: number`"),
       ),
     ]),
   ],

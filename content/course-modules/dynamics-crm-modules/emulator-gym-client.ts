@@ -290,23 +290,23 @@ Contoso.Contact = {
       ], "a"),
       q("roles-hide", L("A script hides the Billing tab from salespeople. Is the credit limit protected?", "Скрипт ховає вкладку Billing від продавців. Чи захищено кредитний ліміт?"), [
         L("Yes", "Так"),
-        L("No: they can still read it through the Web API, views and exports. Use column security", "Ні: його видно через Web API, подання та експорт. Потрібна безпека стовпців"),
+        L("No", "Ні"),
         L("Yes, if the script is minified", "Так, якщо скрипт мініфіковано"),
-      ], "b"),
+      ], "b", L("No: they can still read it through the Web API, views and exports. Use column security", "Ні: його видно через Web API, подання та експорт. Потрібна безпека стовпців")),
       q("role-name", L("What is fragile about checking roles by name in a script?", "Що ненадійного в перевірці ролей за назвою у скрипті?"), [
         L("Names can't be read", "Назви не можна прочитати"),
-        L("A role may be renamed or translated, and its id differs between business units", "Роль можуть перейменувати чи перекласти, а id різний у різних підрозділах"),
+        L("Names change", "Назви змінюються"),
         L("Nothing", "Нічого"),
-      ], "b"),
+      ], "b", L("A role may be renamed or translated, and its id differs between business units", "Роль можуть перейменувати чи перекласти, а id різний у різних підрозділах")),
       q("notification-id", L("Why does `setFormNotification` take an id?", "Навіщо `setFormNotification` приймає id?"), [
-        L("To replace or clear that very notification later", "Щоб згодом замінити або прибрати саме це повідомлення"),
+        L("To clear that very one later", "Щоб потім прибрати саме його"),
         L("For the audit log", "Для журналу аудиту"),
         L("It's the id of the record", "Це id запису"),
-      ], "a"),
+      ], "a", L("To replace or clear that very notification later", "Щоб згодом замінити або прибрати саме це повідомлення")),
       q("change-loop", L("OnChange of the phone calls `setValue` on the phone. Is that an endless loop?", "OnChange телефону викликає `setValue` для телефону. Це нескінченний цикл?"), [
         L("Yes", "Так"),
-        L("No: setValue from a script doesn't fire OnChange", "Ні: setValue зі скрипту не запускає OnChange"),
-      ], "b"),
+        L("No", "Ні"),
+      ], "b", L("No: setValue from a script doesn't fire OnChange", "Ні: setValue зі скрипту не запускає OnChange")),
       q("catch", L("What should the `catch` of a failed Web API call do?", "Що має робити `catch` невдалого виклику Web API?"), [
         L("Stay empty, so that nobody is disturbed", "Бути порожнім, щоб нікого не турбувати"),
         L("Tell the user something useful and log the details", "Сказати користувачу щось корисне й записати деталі"),

@@ -11,15 +11,16 @@ export const top2027ExperienceQuiz: SlideDef = {
       "experience-story",
       ["\"Tell us about your frontend experience.\" Which answer works best?", "«Розкажіть про свій досвід у frontend-розробці». Яка відповідь працює найкраще?"],
       [
-        [
-          "A two-minute story: the companies and products, your role, the stack, the kinds of tasks you owned, one or two results with numbers, and why the next step fits this role",
-          "Розповідь на дві хвилини: компанії та продукти, ваша роль, стек, задачі, за які ви відповідали, один-два результати з цифрами і чому наступний крок пасує саме до цієї ролі",
-        ],
+        ["A two-minute story", "Розповідь на дві хвилини"],
         ["Listing every library you have ever installed", "Перелічити всі бібліотеки, які ви колись встановлювали"],
         ["Saying that everything is in the CV", "Сказати, що все є в резюме"],
         ["Reading your CV aloud, job by job, from the very first one", "Зачитати резюме вголос, місце за місцем, починаючи з найпершого"],
       ],
       "a",
+      [
+          "A two-minute story: the companies and products, your role, the stack, the kinds of tasks you owned, one or two results with numbers, and why the next step fits this role",
+          "Розповідь на дві хвилини: компанії та продукти, ваша роль, стек, задачі, за які ви відповідали, один-два результати з цифрами і чому наступний крок пасує саме до цієї ролі",
+        ],
     ),
     question(
       "team-organization",
@@ -39,12 +40,13 @@ export const top2027ExperienceQuiz: SlideDef = {
         ["QA writes the code, developers test it", "QA пише код, розробники його тестують"],
         ["Release first, then write tests if users complain", "Спочатку реліз, а тести — якщо користувачі поскаржаться"],
         ["Code straight in `main`, then deploy from your own laptop", "Писати код одразу в `main`, а потім деплоїти зі свого ноутбука"],
-        [
+        ["A branch, tests, code review, merge, staging, release", "Гілка, тести, код-рев'ю, злиття, staging, реліз"],
+      ],
+      "d",
+      [
           "Refinement and estimation → a branch → code and tests → a pull request with CI checks and code review → merge → automatic deploy to staging and QA → release to production → monitoring",
           "Уточнення й оцінка → гілка → код і тести → pull request із перевірками CI та code review → злиття → автоматичний деплой на staging і QA → реліз у продакшен → моніторинг",
         ],
-      ],
-      "d",
     ),
     question(
       "code-review",
@@ -61,29 +63,31 @@ export const top2027ExperienceQuiz: SlideDef = {
       "hardest-task",
       ["How do you best answer \"Tell us about the hardest technical problem you solved\"?", "Як найкраще відповісти на «Розкажіть про найскладнішу технічну задачу, яку ви розв'язали»?"],
       [
-        [
-          "Use a structure such as STAR: the situation and constraints, your task, the options you weighed and why you chose one, what you did yourself, and the measurable result and lessons",
-          "Скористатися структурою на кшталт STAR: ситуація й обмеження, ваша задача, варіанти, які ви зважували, і чому обрали один, що ви зробили самі, а також вимірюваний результат і висновки",
-        ],
+        ["Use a structure such as STAR", "Скористатися структурою на кшталт STAR"],
         ["Describe the team's work without saying what you did", "Описати роботу команди, не кажучи, що робили ви"],
         ["Pick the newest framework you have heard of and describe it", "Узяти найновіший фреймворк, про який ви чули, і розповісти про нього"],
         ["Say every task was easy for you", "Сказати, що всі задачі були для вас легкими"],
       ],
       "a",
+      [
+          "Use a structure such as STAR: the situation and constraints, your task, the options you weighed and why you chose one, what you did yourself, and the measurable result and lessons",
+          "Скористатися структурою на кшталт STAR: ситуація й обмеження, ваша задача, варіанти, які ви зважували, і чому обрали один, що ви зробили самі, а також вимірюваний результат і висновки",
+        ],
     ),
     question(
       "legacy-code",
       ["You must change a fragile legacy module with no tests. What is a sound approach?", "Треба змінити крихкий легасі-модуль без тестів. Який підхід розумний?"],
       [
         ["Rewrite the whole module from scratch over a weekend", "Переписати весь модуль із нуля за вихідні"],
-        [
-          "First pin the current behavior with characterization tests, then make small refactorings in separate commits, change the behavior behind the tests, and improve the code you touch as you go",
-          "Спершу зафіксувати поточну поведінку характеризаційними тестами, потім робити малі рефакторинги окремими комітами, змінювати поведінку під захистом тестів і поступово покращувати код, якого торкаєтеся",
-        ],
+        ["Pin its behavior with tests, then refactor in small steps", "Зафіксувати поведінку тестами, а потім рефакторити дрібними кроками"],
         ["Copy the module and change only the copy, leaving both in the codebase", "Скопіювати модуль і змінювати лише копію, залишивши обидва в кодовій базі"],
         ["Avoid touching it and work around it everywhere else", "Не чіпати його й обходити всюди деінде"],
       ],
       "b",
+      [
+          "First pin the current behavior with characterization tests, then make small refactorings in separate commits, change the behavior behind the tests, and improve the code you touch as you go",
+          "Спершу зафіксувати поточну поведінку характеризаційними тестами, потім робити малі рефакторинги окремими комітами, змінювати поведінку під захистом тестів і поступово покращувати код, якого торкаєтеся",
+        ],
     ),
     question(
       "architecture-decisions",
@@ -136,27 +140,29 @@ export const top2027CssQuiz: SlideDef = {
       [
         ["The browser ignores `z-index` on child elements", "Браузер ігнорує `z-index` на дочірніх елементах"],
         ["`z-index` only accepts values up to 1000", "`z-index` приймає значення лише до 1000"],
-        [
-          "Its parent forms a stacking context (for example with `opacity` below 1, a `transform`, `filter`, `isolation: isolate` or a positioned element with a `z-index`), so the child's `z-index` only counts inside that context",
-          "Його батько утворює контекст накладання (наприклад, через `opacity` менше 1, `transform`, `filter`, `isolation: isolate` чи позиціонований елемент із `z-index`), тож `z-index` дитини діє лише всередині цього контексту",
-        ],
+        ["Its parent forms a stacking context", "Його батько утворює контекст накладання"],
         ["`z-index` works only on elements with `display: block`", "`z-index` працює лише для елементів із `display: block`"],
       ],
       "c",
+      [
+          "Its parent forms a stacking context (for example with `opacity` below 1, a `transform`, `filter`, `isolation: isolate` or a positioned element with a `z-index`), so the child's `z-index` only counts inside that context",
+          "Його батько утворює контекст накладання (наприклад, через `opacity` менше 1, `transform`, `filter`, `isolation: isolate` чи позиціонований елемент із `z-index`), тож `z-index` дитини діє лише всередині цього контексту",
+        ],
     ),
     question(
       "flex-grow-shrink-basis",
       ["What does `flex: 1 0 200px` mean for a flex item?", "Що означає `flex: 1 0 200px` для flex-елемента?"],
       [
         ["Grow up to 200px, then shrink", "Рости до 200px, а потім стискатися"],
-        [
-          "Start from a size of 200px (`flex-basis`), take a share of the free space (`flex-grow: 1`) and never shrink below 200px (`flex-shrink: 0`)",
-          "Почати з розміру 200px (`flex-basis`), забирати частку вільного місця (`flex-grow: 1`) і ніколи не стискатися менше ніж до 200px (`flex-shrink: 0`)",
-        ],
+        ["Start from a size of 200px", "Почати з розміру 200px"],
         ["Exactly 200px wide, no matter what", "Рівно 200px завширшки за будь-яких умов"],
         ["One column out of 200", "Одна колонка з 200"],
       ],
       "b",
+      [
+          "Start from a size of 200px (`flex-basis`), take a share of the free space (`flex-grow: 1`) and never shrink below 200px (`flex-shrink: 0`)",
+          "Почати з розміру 200px (`flex-basis`), забирати частку вільного місця (`flex-grow: 1`) і ніколи не стискатися менше ніж до 200px (`flex-shrink: 0`)",
+        ],
     ),
     question(
       "has-selector",
@@ -164,10 +170,11 @@ export const top2027CssQuiz: SlideDef = {
       [
         ["Nothing: `:has()` works only in JavaScript", "Нічого: `:has()` працює лише в JavaScript"],
         ["Every `img` inside a `.card`", "Кожен `img` усередині `.card`"],
-        ["`.card` elements that contain an `img`: `:has()` lets you style an element by what is inside it or after it", "Елементи `.card`, які містять `img`: `:has()` дає змогу стилізувати елемент за тим, що всередині нього чи після нього"],
+        ["`.card` elements that contain an `img`", "Елементи `.card`, які містять `img`"],
         ["Only a `.card` that is itself an `img`", "Лише `.card`, який сам є `img`"],
       ],
       "c",
+      ["`.card` elements that contain an `img`: `:has()` lets you style an element by what is inside it or after it", "Елементи `.card`, які містять `img`: `:has()` дає змогу стилізувати елемент за тим, що всередині нього чи після нього"],
     ),
     question(
       "container-queries",
@@ -205,14 +212,15 @@ export const top2027JavascriptQuiz: SlideDef = {
       ["What is currying?", "Що таке каррування?"],
       [
         ["Caching the results of a function", "Кешування результатів функції"],
-        [
-          "Turning `f(a, b, c)` into `f(a)(b)(c)`: a chain of functions that each take one argument, which makes partial application easy",
-          "Перетворення `f(a, b, c)` на `f(a)(b)(c)`: ланцюжок функцій, кожна з яких приймає один аргумент, що спрощує часткове застосування",
-        ],
+        ["Turning `f(a, b, c)` into `f(a)(b)(c)`", "Перетворення `f(a, b, c)` на `f(a)(b)(c)`"],
         ["Calling a function right after it is declared", "Виклик функції одразу після оголошення"],
         ["Running several functions in parallel", "Паралельний запуск кількох функцій"],
       ],
       "b",
+      [
+          "Turning `f(a, b, c)` into `f(a)(b)(c)`: a chain of functions that each take one argument, which makes partial application easy",
+          "Перетворення `f(a, b, c)` на `f(a)(b)(c)`: ланцюжок функцій, кожна з яких приймає один аргумент, що спрощує часткове застосування",
+        ],
     ),
     question(
       "pure-functions",
@@ -234,10 +242,11 @@ export const top2027JavascriptQuiz: SlideDef = {
       [
         ["It throws a TypeError", "Він кидає TypeError"],
         ["`C`", "`C`"],
-        ["`A`: the first `bind` fixes `this` for good; later calls can only add arguments", "`A`: перший `bind` фіксує `this` назавжди; наступні виклики можуть лише додати аргументи"],
+        ["`A`", "`A`"],
         ["`B`", "`B`"],
       ],
       "c",
+      ["`A`: the first `bind` fixes `this` for good; later calls can only add arguments", "`A`: перший `bind` фіксує `this` назавжди; наступні виклики можуть лише додати аргументи"],
     ),
     question(
       "proto-vs-prototype",
@@ -257,12 +266,13 @@ export const top2027JavascriptQuiz: SlideDef = {
         ["`users.sort()` removes duplicates automatically", "`users.sort()` автоматично прибирає дублікати"],
         ["`JSON.parse(JSON.stringify(users))`", "`JSON.parse(JSON.stringify(users))`"],
         ["`[...new Set(users)]`: a `Set` compares objects by their fields", "`[...new Set(users)]`: `Set` порівнює об'єкти за полями"],
-        [
+        ["Track seen ids", "Запам'ятовувати бачені id"],
+      ],
+      "d",
+      [
           "Track seen ids: `const seen = new Set(); users.filter(u => !seen.has(u.id) && seen.add(u.id))` (O(n)); for primitives `[...new Set(arr)]` is enough",
           "Запам'ятовувати бачені id: `const seen = new Set(); users.filter(u => !seen.has(u.id) && seen.add(u.id))` (O(n)); для примітивів достатньо `[...new Set(arr)]`",
         ],
-      ],
-      "d",
     ),
     question(
       "promise-finally",
@@ -293,12 +303,13 @@ export const top2027JavascriptQuiz: SlideDef = {
         "Слухач кліку висить на `<ul>`, а користувач клацає `<li>` усередині. Чим є `event.target` і `event.currentTarget`?",
       ],
       [
-        ["`target` is the `<li>` that was clicked; `currentTarget` is the `<ul>` whose listener is running", "`target` — `<li>`, який клацнули; `currentTarget` — `<ul>`, чий слухач зараз виконується"],
+        ["`target` is the `<li>` that was clicked", "`target` — `<li>`, який клацнули"],
         ["`target` is the `<ul>`; `currentTarget` is the `<li>`", "`target` — `<ul>`; `currentTarget` — `<li>`"],
         ["Both are the `<li>`", "Обидва — `<li>`"],
         ["Both are the `<ul>`", "Обидва — `<ul>`"],
       ],
       "a",
+      ["`target` is the `<li>` that was clicked; `currentTarget` is the `<ul>` whose listener is running", "`target` — `<li>`, який клацнули; `currentTarget` — `<ul>`, чий слухач зараз виконується"],
     ),
     question(
       "raf-vs-timers",
@@ -315,15 +326,16 @@ export const top2027JavascriptQuiz: SlideDef = {
       "static-vs-dynamic-import",
       ["How does `import('./chart.js')` differ from `import { draw } from './chart.js'`?", "Чим `import('./chart.js')` відрізняється від `import { draw } from './chart.js'`?"],
       [
-        [
-          "The static import is resolved before the code runs and must be at the top level; `import()` is an expression that loads the module on demand and returns a promise of it, so bundlers split it into a separate chunk",
-          "Статичний імпорт розв'язується до виконання коду й має бути на верхньому рівні; `import()` — вираз, що завантажує модуль на вимогу й повертає проміс із ним, тож бандлери виносять його в окремий чанк",
-        ],
+        ["`import()` loads the module on demand", "`import()` завантажує модуль на вимогу"],
         ["`import()` works only in Node.js", "`import()` працює лише в Node.js"],
         ["The static import loads the module lazily", "Статичний імпорт завантажує модуль ліниво"],
         ["They are the same", "Вони однакові"],
       ],
       "a",
+      [
+          "The static import is resolved before the code runs and must be at the top level; `import()` is an expression that loads the module on demand and returns a promise of it, so bundlers split it into a separate chunk",
+          "Статичний імпорт розв'язується до виконання коду й має бути на верхньому рівні; `import()` — вираз, що завантажує модуль на вимогу й повертає проміс із ним, тож бандлери виносять його в окремий чанк",
+        ],
     ),
     question(
       "tree-shaking",
@@ -396,12 +408,13 @@ export const top2027TypescriptQuiz: SlideDef = {
       "async-function-type",
       ["How do you type an async function that loads a `User`?", "Як типізувати асинхронну функцію, що завантажує `User`?"],
       [
-        ["`async function loadUser(id: string): Promise<User>`: an async function always returns a promise", "`async function loadUser(id: string): Promise<User>`: асинхронна функція завжди повертає проміс"],
+        ["`async function loadUser(id: string): Promise<User>`", "`async function loadUser(id: string): Promise<User>`"],
         ["`async function loadUser(id: string): Async<User>`", "`async function loadUser(id: string): Async<User>`"],
         ["Async functions can't have a return type", "Асинхронним функціям не можна вказати тип результату"],
         ["`async function loadUser(id: string): User`", "`async function loadUser(id: string): User`"],
       ],
       "a",
+      ["`async function loadUser(id: string): Promise<User>`: an async function always returns a promise", "`async function loadUser(id: string): Promise<User>`: асинхронна функція завжди повертає проміс"],
     ),
     question(
       "dynamic-keys",
@@ -420,13 +433,14 @@ export const top2027TypescriptQuiz: SlideDef = {
       [
         ["It can't be done in TypeScript", "У TypeScript це неможливо"],
         ["`type Private = { [key: string & '_']: unknown }`", "`type Private = { [key: string & '_']: unknown }`"],
-        [
-          "Use a template literal pattern in an index signature: `` type Private = { [key: `_${string}`]: unknown } ``; to turn the keys of an existing type into such keys, remap them: `` { [K in keyof T as `_${K & string}`]: T[K] } ``",
-          "Використати шаблон із шаблонного літерального типу в індексній сигнатурі: `` type Private = { [key: `_${string}`]: unknown } ``; щоб перетворити ключі наявного типу на такі, переназвати їх: `` { [K in keyof T as `_${K & string}`]: T[K] } ``",
-        ],
+        ["Use a template literal pattern in an index signature", "Використати шаблон із шаблонного літерального типу в індексній сигнатурі"],
         ["`type Private = Record<RegExp, unknown>`", "`type Private = Record<RegExp, unknown>`"],
       ],
       "c",
+      [
+          "Use a template literal pattern in an index signature: `` type Private = { [key: `_${string}`]: unknown } ``; to turn the keys of an existing type into such keys, remap them: `` { [K in keyof T as `_${K & string}`]: T[K] } ``",
+          "Використати шаблон із шаблонного літерального типу в індексній сигнатурі: `` type Private = { [key: `_${string}`]: unknown } ``; щоб перетворити ключі наявного типу на такі, переназвати їх: `` { [K in keyof T as `_${K & string}`]: T[K] } ``",
+        ],
     ),
   ],
 };

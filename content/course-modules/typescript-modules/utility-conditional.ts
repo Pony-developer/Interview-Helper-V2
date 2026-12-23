@@ -177,11 +177,12 @@ console.log(countBy(all, (a) => (a.revenue >= 1_000_000 ? "large" : "small")));
         L("What does `infer` do in `T extends Promise<infer U> ? U : T`?", "Що робить `infer` у `T extends Promise<infer U> ? U : T`?"),
         [
           L("Awaits the promise", "Очікує проміс"),
-          L("Declares `U` and captures the type found in that position", "Оголошує `U` і захоплює тип, знайдений на цій позиції"),
+          L("Captures the type found there", "Захоплює знайдений там тип"),
           L("Makes `U` optional", "Робить `U` необов'язковим"),
           L("Checks the type at run time", "Перевіряє тип під час виконання"),
         ],
         "b",
+        L("Declares `U` and captures the type found in that position", "Оголошує `U` і захоплює тип, знайдений на цій позиції"),
       ),
     ]),
   ],

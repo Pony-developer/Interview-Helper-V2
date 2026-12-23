@@ -73,32 +73,35 @@ export const languageBasicsModule: ModuleDef = {
         [
           ["Throws `OverflowException`", "Кидає `OverflowException`"],
           ["Leaves `x` at `int.MaxValue`", "Залишає `x` рівним `int.MaxValue`"],
-          ["Silently wraps around to `int.MinValue`; use `checked` to get an exception", "Тихо перекочується в `int.MinValue`; щоб отримати виняток, потрібен `checked`"],
+          ["Silently wraps around to `int.MinValue`", "Тихо перекочується в `int.MinValue`"],
           ["Promotes `x` to `long`", "Перетворює `x` на `long`"],
         ],
         "c",
+        ["Silently wraps around to `int.MinValue`; use `checked` to get an exception", "Тихо перекочується в `int.MinValue`; щоб отримати виняток, потрібен `checked`"],
       ),
       question(
         "decimal",
         ["Why does `0.1 + 0.2 == 0.3` evaluate to `false` for `double` but `true` for `decimal`?", "Чому `0.1 + 0.2 == 0.3` дає `false` для `double`, але `true` для `decimal`?"],
         [
-          ["`double` is base-2 and can't represent 0.1 exactly; `decimal` is base-10 and can", "`double` двійковий і не може точно подати 0.1; `decimal` десятковий і може"],
+          ["`double` can't store 0.1 exactly", "`double` не може точно зберегти 0.1"],
           ["`decimal` is a 128-bit integer", "`decimal` — це 128-бітне ціле"],
           ["`double` rounds to 2 decimal places", "`double` округлює до 2 знаків"],
           ["It is a compiler bug", "Це помилка компілятора"],
         ],
         "a",
+        ["`double` is base-2 and can't represent 0.1 exactly; `decimal` is base-10 and can", "`double` двійковий і не може точно подати 0.1; `decimal` десятковий і може"],
       ),
       question(
         "jagged",
         ["What is the difference between `int[,]` and `int[][]`?", "Чим відрізняються `int[,]` та `int[][]`?"],
         [
           ["There is none", "Нічим"],
-          ["`int[,]` is a single rectangular block; `int[][]` is an array of separate arrays whose lengths may differ", "`int[,]` — один прямокутний блок; `int[][]` — масив окремих масивів, довжини яких можуть відрізнятися"],
+          ["`int[][]` rows can differ in length", "Рядки `int[][]` можуть мати різну довжину"],
           ["`int[][]` cannot be indexed", "`int[][]` не можна індексувати"],
           ["`int[,]` is stored on the stack", "`int[,]` зберігається в стеку"],
         ],
         "b",
+        ["`int[,]` is a single rectangular block; `int[][]` is an array of separate arrays whose lengths may differ", "`int[,]` — один прямокутний блок; `int[][]` — масив окремих масивів, довжини яких можуть відрізнятися"],
       ),
       question(
         "out-in",
@@ -139,10 +142,11 @@ export const languageBasicsModule: ModuleDef = {
         [
           ["It returns `default`", "Повертає `default`"],
           ["It returns null", "Повертає null"],
-          ["A `SwitchExpressionException` is thrown at run time (and the compiler warns that the switch is not exhaustive)", "Під час виконання кидається `SwitchExpressionException` (а компілятор попереджає, що switch не вичерпний)"],
+          ["It throws an exception", "Кидається виняток"],
           ["The first arm is used", "Використовується перша гілка"],
         ],
         "c",
+        ["A `SwitchExpressionException` is thrown at run time (and the compiler warns that the switch is not exhaustive)", "Під час виконання кидається `SwitchExpressionException` (а компілятор попереджає, що switch не вичерпний)"],
       ),
       question(
         "file-scoped",

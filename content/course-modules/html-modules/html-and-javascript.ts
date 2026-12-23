@@ -90,11 +90,12 @@ export const htmlAndJavascriptModule: ModuleDef = {
         L("What will this print?\n\n```html\n<script src=\"app.js\">console.log(\"Hi\")</script>\n```", "Що це надрукує?\n\n```html\n<script src=\"app.js\">console.log(\"Hi\")</script>\n```"),
         [
           L("`Hi`, then `app.js`", "`Hi`, потім `app.js`"),
-          L("Only what `app.js` prints: the code inside is ignored", "Лише те, що друкує `app.js`: код усередині ігнорується"),
+          L("Only `app.js` output", "Лише вивід `app.js`"),
           L("`Hi`", "`Hi`"),
           L("A syntax error", "Синтаксичну помилку"),
         ],
         "b",
+        L("Only what `app.js` prints: the code inside is ignored", "Лише те, що друкує `app.js`: код усередині ігнорується"),
       ),
       q(
         "2",
@@ -102,10 +103,11 @@ export const htmlAndJavascriptModule: ModuleDef = {
         [
           L("The quotes are wrong", "Неправильні лапки"),
           L("`nav` can't have an id", "`nav` не може мати id"),
-          L("The script runs before the menu is read: `defer` is needed", "Скрипт виконується до того, як прочитано меню: потрібен `defer`"),
+          L("The script runs before the menu is read", "Скрипт виконується до меню"),
           L("`id` can't be found with `querySelector`", "`querySelector` не шукає за `id`"),
         ],
         "c",
+        L("The script runs before the menu is read: `defer` is needed", "Скрипт виконується до того, як прочитано меню: потрібен `defer`"),
       ),
       q(
         "3",
@@ -123,11 +125,12 @@ export const htmlAndJavascriptModule: ModuleDef = {
         L("What is progressive enhancement?", "Що таке progressive enhancement?"),
         [
           L("New features for new browsers only", "Нові можливості лише для нових браузерів"),
-          L("First it works without JavaScript, then JavaScript improves it", "Спершу працює без JavaScript, потім JavaScript покращує"),
+          L("It works without JavaScript first", "Спершу все працює без JavaScript"),
           L("The page loads gradually", "Сторінка завантажується поступово"),
           L("Gradual growth of prices", "Поступове зростання цін"),
         ],
         "b",
+        L("First it works without JavaScript, then JavaScript improves it", "Спершу працює без JavaScript, потім JavaScript покращує"),
       ),
       q(
         "5",

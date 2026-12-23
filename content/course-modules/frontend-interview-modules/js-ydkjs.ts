@@ -16,41 +16,44 @@ export const jsYdkjsQuiz: SlideDef = {
       [
         ["One shared counter, because `count` is global", "Один спільний лічильник, бо `count` глобальний"],
         ["Nothing: `count` is gone once `createCounter` returns", "Нічого: `count` зникає, щойно `createCounter` повертає значення"],
-        [
-          "Two independent modules: each call gets its own private `count` that only the returned methods can reach through closure; an ES module, by contrast, is a file evaluated once and shared by everyone who imports it",
-          "Два незалежні модулі: кожен виклик отримує власний приватний `count`, до якого через замикання мають доступ лише повернуті методи; ES-модуль натомість — це файл, що виконується один раз і спільний для всіх, хто його імпортує",
-        ],
+        ["Two independent modules", "Два незалежні модулі"],
         ["Two counters that always have the same value", "Два лічильники, що завжди мають однакове значення"],
       ],
       "c",
+      [
+          "Two independent modules: each call gets its own private `count` that only the returned methods can reach through closure; an ES module, by contrast, is a file evaluated once and shared by everyone who imports it",
+          "Два незалежні модулі: кожен виклик отримує власний приватний `count`, до якого через замикання мають доступ лише повернуті методи; ES-модуль натомість — це файл, що виконується один раз і спільний для всіх, хто його імпортує",
+        ],
     ),
     question(
       "this-rules",
       ["Which statement about the rules for `this` is true?", "Яке твердження про правила визначення `this` правильне?"],
       [
         ["`this` always refers to the function it is written in", "`this` завжди вказує на функцію, у якій його написано"],
-        [
-          "It depends on the call site, with four rules from strongest to weakest: `new` binding, explicit binding (`call`, `apply`, `bind`), implicit binding (`obj.method()`), and the default (`undefined` in strict mode, the global object otherwise); arrow functions skip these rules and use the enclosing `this`",
-          "Він залежить від місця виклику, і є чотири правила від найсильнішого до найслабшого: прив'язка `new`, явна прив'язка (`call`, `apply`, `bind`), неявна прив'язка (`obj.method()`) і правило за замовчуванням (`undefined` у строгому режимі, інакше глобальний об'єкт); стрілкові функції не підкоряються цим правилам і беруть зовнішній `this`",
-        ],
+        ["`this` depends on how the function is called", "`this` залежить від того, як викликано функцію"],
         ["`this` is fixed when the function is defined", "`this` фіксується в момент оголошення функції"],
         ["Implicit binding always beats `bind`", "Неявна прив'язка завжди сильніша за `bind`"],
       ],
       "b",
+      [
+          "It depends on the call site, with four rules from strongest to weakest: `new` binding, explicit binding (`call`, `apply`, `bind`), implicit binding (`obj.method()`), and the default (`undefined` in strict mode, the global object otherwise); arrow functions skip these rules and use the enclosing `this`",
+          "Він залежить від місця виклику, і є чотири правила від найсильнішого до найслабшого: прив'язка `new`, явна прив'язка (`call`, `apply`, `bind`), неявна прив'язка (`obj.method()`) і правило за замовчуванням (`undefined` у строгому режимі, інакше глобальний об'єкт); стрілкові функції не підкоряються цим правилам і беруть зовнішній `this`",
+        ],
     ),
     question(
       "behavior-delegation",
       ["What is behavior delegation (OLOO, \"objects linked to other objects\")?", "Що таке делегування поведінки (OLOO, «objects linked to other objects»)?"],
       [
-        [
-          "Objects are linked with `Object.create(proto)`, and a missing property is looked up on the linked object through the `[[Prototype]]` chain instead of being copied; JavaScript `class` syntax is a layer over this same linkage, not class-based copying as in Java",
-          "Об'єкти пов'язують через `Object.create(proto)`, і властивість, якої немає, шукають у пов'язаному об'єкті ланцюжком `[[Prototype]]`, а не копіюють; синтаксис `class` у JavaScript — надбудова над тим самим зв'язком, а не копіювання, як у класах Java",
-        ],
+        ["Linking objects so that lookups go up the prototype chain", "Зв'язування об'єктів, щоб пошук ішов ланцюжком прототипів"],
         ["Copying every method from a parent class into each instance", "Копіювання кожного методу батьківського класу в кожен екземпляр"],
         ["Sending work to a Web Worker", "Передавання роботи у Web Worker"],
         ["A design pattern that requires TypeScript", "Патерн проєктування, що потребує TypeScript"],
       ],
       "a",
+      [
+          "Objects are linked with `Object.create(proto)`, and a missing property is looked up on the linked object through the `[[Prototype]]` chain instead of being copied; JavaScript `class` syntax is a layer over this same linkage, not class-based copying as in Java",
+          "Об'єкти пов'язують через `Object.create(proto)`, і властивість, якої немає, шукають у пов'язаному об'єкті ланцюжком `[[Prototype]]`, а не копіюють; синтаксис `class` у JavaScript — надбудова над тим самим зв'язком, а не копіювання, як у класах Java",
+        ],
     ),
     question(
       "async-concurrent-parallel",
@@ -59,12 +62,13 @@ export const jsYdkjsQuiz: SlideDef = {
         ["They are three names for the same thing", "Це три назви однієї речі"],
         ["Parallel means one task waits for another", "Паралельність означає, що одна задача чекає на іншу"],
         ["JavaScript's event loop runs callbacks in parallel on many threads", "Event loop у JavaScript виконує колбеки паралельно в багатьох потоках"],
-        [
+        ["Asynchronous means part of the work finishes later", "Асинхронність означає, що частина роботи завершується пізніше"],
+      ],
+      "d",
+      [
           "Asynchronous means part of the work finishes later; concurrent means several tasks make progress in overlapping time, as the event loop interleaves them on one thread; parallel means they literally run at the same moment, on separate threads such as Web Workers",
           "Асинхронність означає, що частина роботи завершується пізніше; конкурентність — кілька задач просуваються в часі, що перекривається, як-от коли event loop чергує їх в одному потоці; паралельність — вони справді виконуються в той самий момент в окремих потоках, як-от у Web Workers",
         ],
-      ],
-      "d",
     ),
     question(
       "callbacks-ioc",
@@ -97,27 +101,29 @@ export const jsYdkjsQuiz: SlideDef = {
       [
         ["`Date.now()` doesn't exist in browsers", "`Date.now()` не існує в браузерах"],
         ["Benchmarks always give exact results", "Бенчмарки завжди дають точні результати"],
-        [
-          "The JIT warms up and optimizes over time and may even remove code whose result isn't used, and one run is mostly noise; run many iterations with `performance.now()` or a benchmarking library, look at the statistics, and prefer profiling real code under realistic conditions",
-          "JIT поступово «прогрівається» й оптимізує код і навіть може прибрати код, результат якого не використовується, а один запуск — це здебільшого шум; запускайте багато ітерацій через `performance.now()` чи бібліотеку для бенчмарків, дивіться на статистику й надавайте перевагу профілюванню справжнього коду в реальних умовах",
-        ],
+        ["One run is mostly noise, and the JIT warms up", "Один запуск — переважно шум, а JIT ще розігрівається"],
         ["It is fine as long as the snippet is short", "Це нормально, якщо фрагмент короткий"],
       ],
       "c",
+      [
+          "The JIT warms up and optimizes over time and may even remove code whose result isn't used, and one run is mostly noise; run many iterations with `performance.now()` or a benchmarking library, look at the statistics, and prefer profiling real code under realistic conditions",
+          "JIT поступово «прогрівається» й оптимізує код і навіть може прибрати код, результат якого не використовується, а один запуск — це здебільшого шум; запускайте багато ітерацій через `performance.now()` чи бібліотеку для бенчмарків, дивіться на статистику й надавайте перевагу профілюванню справжнього коду в реальних умовах",
+        ],
     ),
     question(
       "asmjs-simd",
       ["Older books recommend asm.js and SIMD.js for performance. What is true today?", "Старі книжки радять asm.js і SIMD.js для продуктивності. Що правильно сьогодні?"],
       [
-        [
-          "Both were superseded by WebAssembly: SIMD.js was dropped from JavaScript, and WebAssembly (with its own SIMD support) is now how languages like C++ or Rust run near-native code in the browser",
-          "Обидва витіснила WebAssembly: SIMD.js прибрали з JavaScript, а WebAssembly (з власною підтримкою SIMD) — це тепер спосіб, у який мови на кшталт C++ чи Rust виконують майже нативний код у браузері",
-        ],
+        ["Both were superseded by WebAssembly", "Обидва витіснила WebAssembly"],
         ["They are the recommended way to speed up React apps", "Це рекомендований спосіб пришвидшити React-застосунки"],
         ["asm.js replaced WebAssembly", "asm.js замінив WebAssembly"],
         ["SIMD.js is part of ES2025", "SIMD.js входить до ES2025"],
       ],
       "a",
+      [
+          "Both were superseded by WebAssembly: SIMD.js was dropped from JavaScript, and WebAssembly (with its own SIMD support) is now how languages like C++ or Rust run near-native code in the browser",
+          "Обидва витіснила WebAssembly: SIMD.js прибрали з JavaScript, а WebAssembly (з власною підтримкою SIMD) — це тепер спосіб, у який мови на кшталт C++ чи Rust виконують майже нативний код у браузері",
+        ],
     ),
     question(
       "proxy",
@@ -126,12 +132,13 @@ export const jsYdkjsQuiz: SlideDef = {
         ["A network proxy server for `fetch`", "Мережевий проксі-сервер для `fetch`"],
         ["A copy of an object that can't change", "Копія об'єкта, яку не можна змінити"],
         ["Another name for a getter", "Інша назва гетера"],
-        [
+        ["A wrapper that intercepts operations on an object", "Обгортка, що перехоплює операції над об'єктом"],
+      ],
+      "d",
+      [
           "`new Proxy(target, handler)` wraps an object so that \"traps\" in the handler (`get`, `set`, `has`, `deleteProperty`) intercept operations on it, often forwarding to `Reflect`; it powers Vue 3 reactivity and is used for validation and logging",
           "`new Proxy(target, handler)` обгортає об'єкт так, що «пастки» в обробнику (`get`, `set`, `has`, `deleteProperty`) перехоплюють операції з ним, часто передаючи їх далі в `Reflect`; на ньому побудована реактивність Vue 3, а ще його використовують для валідації й логування",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -169,12 +176,13 @@ export const jsYdkjsScopeQuiz: SlideDef = {
         ["`1 2`", "`1 2`"],
         ["A ReferenceError", "ReferenceError"],
         ["`1 undefined`", "`1 undefined`"],
-        [
+        ["`1 3`", "`1 3`"],
+      ],
+      "d",
+      [
           "`1 3`: the `var b` inside the evaluated string is declared in `foo`'s scope and shadows the global `b`; in strict mode `eval` gets its own scope, so declarations don't leak out (and `let`/`const` inside `eval` never leak)",
           "`1 3`: `var b` у виконаному рядку оголошується в області видимості `foo` і затіняє глобальний `b`; у строгому режимі `eval` отримує власну область видимості, тож оголошення не виходять назовні (а `let`/`const` усередині `eval` не виходять ніколи)",
         ],
-      ],
-      "d",
     ),
     question(
       "with-statement",
@@ -184,14 +192,15 @@ export const jsYdkjsScopeQuiz: SlideDef = {
       ],
       [
         ["`2`, `2`, ReferenceError", "`2`, `2`, ReferenceError"],
-        [
-          "`2`, `undefined`, `2`: `with` turns the object into a temporary scope; `o2` has no `a`, so the assignment falls through to normal lookup and creates a global `a`; `with` is a SyntaxError in strict mode",
-          "`2`, `undefined`, `2`: `with` перетворює об'єкт на тимчасову область видимості; в `o2` немає `a`, тож присвоєння йде звичайним пошуком і створює глобальну `a`; у строгому режимі `with` — це SyntaxError",
-        ],
+        ["`2`, `undefined`, `2`", "`2`, `undefined`, `2`"],
         ["`3`, `undefined`, `undefined`", "`3`, `undefined`, `undefined`"],
         ["`2`, `2`, `2`", "`2`, `2`, `2`"],
       ],
       "b",
+      [
+          "`2`, `undefined`, `2`: `with` turns the object into a temporary scope; `o2` has no `a`, so the assignment falls through to normal lookup and creates a global `a`; `with` is a SyntaxError in strict mode",
+          "`2`, `undefined`, `2`: `with` перетворює об'єкт на тимчасову область видимості; в `o2` немає `a`, тож присвоєння йде звичайним пошуком і створює глобальну `a`; у строгому режимі `with` — це SyntaxError",
+        ],
     ),
     question(
       "eval-performance",
@@ -225,25 +234,55 @@ export const jsYdkjsBlockScopeQuiz: SlideDef = {
       [
         ["It always behaves exactly the same, just with more code", "Воно завжди поводиться точно так само, просто коду більше"],
         ["An IIFE can't contain `var` declarations", "IIFE не може містити оголошення `var`"],
-        [
-          "A function boundary changes the meaning of the code inside: `return` now leaves the IIFE instead of the outer function, `break` and `continue` can't reach an outer loop (a SyntaxError), and `this` and `arguments` refer to the IIFE (an arrow IIFE keeps `this`, but not `return` or `break`)",
-          "Межа функції змінює зміст коду всередині: `return` тепер виходить з IIFE, а не із зовнішньої функції, `break` і `continue` не можуть дістатися зовнішнього циклу (SyntaxError), а `this` і `arguments` стосуються IIFE (стрілковий IIFE зберігає `this`, але не `return` чи `break`)",
-        ],
+        ["A function boundary changes the meaning of the code inside", "Межа функції змінює зміст коду всередині"],
         ["IIFEs only work in strict mode", "IIFE працюють лише в строгому режимі"],
       ],
       "c",
+      [
+          "A function boundary changes the meaning of the code inside: `return` now leaves the IIFE instead of the outer function, `break` and `continue` can't reach an outer loop (a SyntaxError), and `this` and `arguments` refer to the IIFE (an arrow IIFE keeps `this`, but not `return` or `break`)",
+          "Межа функції змінює зміст коду всередині: `return` тепер виходить з IIFE, а не із зовнішньої функції, `break` і `continue` не можуть дістатися зовнішнього циклу (SyntaxError), а `this` і `arguments` стосуються IIFE (стрілковий IIFE зберігає `this`, але не `return` чи `break`)",
+        ],
     ),
     question(
       "transpile-let",
       ["How do transpilers make `let` work in engines that only understand ES5?", "Як транспілятори змушують `let` працювати в рушіях, що розуміють лише ES5?"],
       [
-        [
-          "Babel turns `let` into `var`, renaming the variable when it would clash with an outer one, and wraps a loop body in a function when closures capture the loop variable, so each iteration gets its own copy; the book's older trick (used by Traceur) put the variable in a `catch (x)` clause, because `catch` parameters have always been block-scoped",
-          "Babel перетворює `let` на `var`, перейменовуючи змінну, якщо вона конфліктувала б із зовнішньою, і обгортає тіло циклу у функцію, коли замикання захоплюють змінну циклу, тож кожна ітерація отримує власну копію; старіший прийом із книжки (його використовував Traceur) клав змінну в `catch (x)`, бо параметри `catch` завжди мали блокову область видимості",
-        ],
+        ["They turn `let` into `var`, renaming it where needed", "Перетворюють `let` на `var`, за потреби перейменовуючи"],
         ["They can't: `let` code never runs in old engines", "Ніяк: код із `let` ніколи не працює в старих рушіях"],
         ["They load a polyfill script that adds the `let` keyword to the browser", "Вони завантажують поліфіл, що додає ключове слово `let` у браузер"],
         ["They replace `let` with `const`", "Вони замінюють `let` на `const`"],
+      ],
+      "a",
+      [
+          "Babel turns `let` into `var`, renaming the variable when it would clash with an outer one, and wraps a loop body in a function when closures capture the loop variable, so each iteration gets its own copy; the book's older trick (used by Traceur) put the variable in a `catch (x)` clause, because `catch` parameters have always been block-scoped",
+          "Babel перетворює `let` на `var`, перейменовуючи змінну, якщо вона конфліктувала б із зовнішньою, і обгортає тіло циклу у функцію, коли замикання захоплюють змінну циклу, тож кожна ітерація отримує власну копію; старіший прийом із книжки (його використовував Traceur) клав змінну в `catch (x)`, бо параметри `catch` завжди мали блокову область видимості",
+        ],
+    ),
+    question(
+      "block-leak",
+      [
+        "What does this print?\n\n```js\n{\n  var a = 1;\n  let b = 2;\n}\nconsole.log(typeof a, typeof b);\n```",
+        "Що виведе цей код?\n\n```js\n{\n  var a = 1;\n  let b = 2;\n}\nconsole.log(typeof a, typeof b);\n```",
+      ],
+      [
+        ["`number number`", "`number number`"],
+        ["`undefined undefined`", "`undefined undefined`"],
+        ["`number undefined`", "`number undefined`"],
+        ["A ReferenceError", "ReferenceError"],
+      ],
+      "c",
+    ),
+    question(
+      "const-in-for",
+      [
+        "What happens with a `const` counter?\n\n```js\nfor (const i = 0; i < 2; i++) {\n  console.log(i);\n}\n```",
+        "Що станеться з лічильником `const`?\n\n```js\nfor (const i = 0; i < 2; i++) {\n  console.log(i);\n}\n```",
+      ],
+      [
+        ["It prints `0`, then throws a TypeError at `i++`", "Виведе `0`, а потім кине TypeError на `i++`"],
+        ["It prints `0` and `1`: each iteration has its own `i`", "Виведе `0` і `1`: кожна ітерація має власну `i`"],
+        ["It prints `0` forever, because `i` can't change", "Нескінченно виводитиме `0`, бо `i` не може змінитися"],
+        ["It prints nothing: this is a SyntaxError", "Нічого не виведе: це SyntaxError"],
       ],
       "a",
     ),
@@ -264,14 +303,15 @@ export const jsYdkjsThisQuiz: SlideDef = {
       ],
       [
         ["`4`", "`4`"],
-        [
-          "`0`: `this` isn't the function itself; in a plain call it is the global object, so `this.count++` turns a global `count` into `NaN`; to count on the function, call `foo.call(foo)` or write `foo.count++` (a named function, or a named function expression, can refer to itself by name; `arguments.callee` is deprecated)",
-          "`0`: `this` — це не сама функція; у звичайному виклику це глобальний об'єкт, тож `this.count++` перетворює глобальну змінну `count` на `NaN`; щоб рахувати на функції, викликайте `foo.call(foo)` чи пишіть `foo.count++` (іменована функція чи іменований функціональний вираз може звертатися до себе за назвою; `arguments.callee` застарів)",
-        ],
+        ["`0`", "`0`"],
         ["A TypeError", "TypeError"],
         ["`NaN`", "`NaN`"],
       ],
       "b",
+      [
+          "`0`: `this` isn't the function itself; in a plain call it is the global object, so `this.count++` turns a global `count` into `NaN`; to count on the function, call `foo.call(foo)` or write `foo.count++` (a named function, or a named function expression, can refer to itself by name; `arguments.callee` is deprecated)",
+          "`0`: `this` — це не сама функція; у звичайному виклику це глобальний об'єкт, тож `this.count++` перетворює глобальну змінну `count` на `NaN`; щоб рахувати на функції, викликайте `foo.call(foo)` чи пишіть `foo.count++` (іменована функція чи іменований функціональний вираз може звертатися до себе за назвою; `arguments.callee` застарів)",
+        ],
     ),
     question(
       "this-not-scope",
@@ -283,10 +323,39 @@ export const jsYdkjsThisQuiz: SlideDef = {
         ["`2`, because `bar` runs with `foo`'s scope", "`2`, бо `bar` виконується з областю видимості `foo`"],
         ["A ReferenceError", "ReferenceError"],
         ["`a`", "`a`"],
-        [
+        ["`undefined`", "`undefined`"],
+      ],
+      "d",
+      [
           "`undefined`: `this` never points to a function's lexical scope, so it can't reach the local `a`; scope isn't an object your code can access, while `this` is a binding set at call time from how the function was called, stored in that call's execution context",
           "`undefined`: `this` ніколи не вказує на лексичну область видимості функції, тож не може дістатися локальної `a`; область видимості — не об'єкт, доступний коду, а `this` — прив'язка, що встановлюється під час виклику залежно від того, як функцію викликали, і зберігається в контексті виконання цього виклику",
         ],
+    ),
+    question(
+      "lost-method",
+      [
+        "The code runs as a module. What does this print?\n\n```js\nconst user = {\n  name: 'Ann',\n  getName() { return this?.name; },\n};\nconst { getName } = user;\nconsole.log(user.getName(), getName());\n```",
+        "Код виконується як модуль. Що він виведе?\n\n```js\nconst user = {\n  name: 'Ann',\n  getName() { return this?.name; },\n};\nconst { getName } = user;\nconsole.log(user.getName(), getName());\n```",
+      ],
+      [
+        ["`Ann Ann`", "`Ann Ann`"],
+        ["`Ann undefined`", "`Ann undefined`"],
+        ["`undefined undefined`", "`undefined undefined`"],
+        ["A TypeError", "TypeError"],
+      ],
+      "b",
+    ),
+    question(
+      "arrow-in-object",
+      [
+        "The code runs as a module. Why does this print `undefined`?\n\n```js\nconst cart = {\n  total: 10,\n  show: () => this?.total,\n};\nconsole.log(cart.show());\n```",
+        "Код виконується як модуль. Чому він виводить `undefined`?\n\n```js\nconst cart = {\n  total: 10,\n  show: () => this?.total,\n};\nconsole.log(cart.show());\n```",
+      ],
+      [
+        ["An object literal can't contain functions", "Літерал об'єкта не може містити функцій"],
+        ["`total` is created after `show` is called", "`total` створюється після виклику `show`"],
+        ["An arrow function always returns `undefined`", "Стрілкова функція завжди повертає `undefined`"],
+        ["The arrow takes `this` from the module, not from `cart`", "Стрілка бере `this` з модуля, а не з `cart`"],
       ],
       "d",
     ),
@@ -307,14 +376,15 @@ export const jsYdkjsObjectsQuiz: SlideDef = {
       ],
       [
         ["`3 ['a']`", "`3 ['a']`"],
-        [
-          "`2 []` in sloppy mode: attributes left out of `defineProperty` default to `false`, so `a` is not writable, not enumerable and not configurable; the assignment fails silently (a TypeError in strict mode), while properties created by normal assignment default to `true`",
-          "`2 []` у нестрогому режимі: атрибути, не вказані в `defineProperty`, за замовчуванням `false`, тож `a` не записувана, не перелічувана й не налаштовувана; присвоєння мовчки не спрацьовує (у строгому режимі — TypeError), а властивості, створені звичайним присвоєнням, за замовчуванням мають `true`",
-        ],
+        ["`2 []` in sloppy mode", "`2 []` у нестрогому режимі"],
         ["A TypeError on `defineProperty`", "TypeError на `defineProperty`"],
         ["`undefined []`", "`undefined []`"],
       ],
       "b",
+      [
+          "`2 []` in sloppy mode: attributes left out of `defineProperty` default to `false`, so `a` is not writable, not enumerable and not configurable; the assignment fails silently (a TypeError in strict mode), while properties created by normal assignment default to `true`",
+          "`2 []` у нестрогому режимі: атрибути, не вказані в `defineProperty`, за замовчуванням `false`, тож `a` не записувана, не перелічувана й не налаштовувана; присвоєння мовчки не спрацьовує (у строгому режимі — TypeError), а властивості, створені звичайним присвоєнням, за замовчуванням мають `true`",
+        ],
     ),
     question(
       "configurable",
@@ -337,12 +407,13 @@ export const jsYdkjsObjectsQuiz: SlideDef = {
         ["`3` and `2`", "`3` і `2`"],
         ["`2` and `2`", "`2` і `2`"],
         ["`3` and `4`", "`3` і `4`"],
-        [
+        ["`2` and `4`", "`2` і `4`"],
+      ],
+      "d",
+      [
           "`2` and `4`: with only a getter, the assignment is ignored (a TypeError in strict mode), and a setter decides what is stored; an accessor descriptor has `get`/`set` instead of `value`/`writable`, so mixing them throws",
           "`2` і `4`: коли є лише гетер, присвоєння ігнорується (у строгому режимі — TypeError), а сетер сам вирішує, що зберегти; дескриптор доступу має `get`/`set` замість `value`/`writable`, тож їх поєднання кидає помилку",
         ],
-      ],
-      "d",
     ),
     question(
       "existence-enumeration",
@@ -370,13 +441,14 @@ export const jsYdkjsObjectsQuiz: SlideDef = {
       [
         ["`4`, then `5`", "`4`, потім `5`"],
         ["`3`, then `3`", "`3`, потім `3`"],
-        [
-          "`3`, then `4`: a named property like `baz` doesn't change `length`, but a string that looks like a number, `'3'`, is treated as an index; keep key/value data in objects and numeric lists in arrays",
-          "`3`, потім `4`: іменована властивість на кшталт `baz` не змінює `length`, але рядок, схожий на число, `'3'`, вважається індексом; дані ключ/значення тримайте в об'єктах, а нумеровані списки — в масивах",
-        ],
+        ["`3`, then `4`", "`3`, потім `4`"],
         ["A TypeError: arrays can't have named properties", "TypeError: масиви не можуть мати іменованих властивостей"],
       ],
       "c",
+      [
+          "`3`, then `4`: a named property like `baz` doesn't change `length`, but a string that looks like a number, `'3'`, is treated as an index; keep key/value data in objects and numeric lists in arrays",
+          "`3`, потім `4`: іменована властивість на кшталт `baz` не змінює `length`, але рядок, схожий на число, `'3'`, вважається індексом; дані ключ/значення тримайте в об'єктах, а нумеровані списки — в масивах",
+        ],
     ),
   ],
 };
@@ -402,16 +474,17 @@ export const jsYdkjsPrototypesQuiz: SlideDef = {
           "All three change the properties on `p`, so every object linked to `p` sees the new values",
           "Усі три змінюють властивості на `p`, тож нові значення бачать усі об'єкти, пов'язані з `p`",
         ],
-        [
-          "`w` becomes an own property of `o`; the `ro` assignment is silently ignored (a TypeError in strict mode); the setter on `p` runs and `o` gets no own `s`",
-          "`w` стає власною властивістю `o`; присвоєння `ro` мовчки ігнорується (у строгому режимі — TypeError); виконується сетер на `p`, а власної `s` в `o` не з'являється",
-        ],
+        ["`w` becomes an own property of `o`; the `ro` assignment is silently ignored", "`w` стає власною властивістю `o`; присвоєння `ro` мовчки ігнорується"],
         [
           "`w` and `ro` become own properties of `o`; only the setter is called on `p`",
           "`w` і `ro` стають власними властивостями `o`; лише сетер викликається на `p`",
         ],
       ],
       "c",
+      [
+          "`w` becomes an own property of `o`; the `ro` assignment is silently ignored (a TypeError in strict mode); the setter on `p` runs and `o` gets no own `s`",
+          "`w` стає власною властивістю `o`; присвоєння `ro` мовчки ігнорується (у строгому режимі — TypeError); виконується сетер на `p`, а власної `s` в `o` не з'являється",
+        ],
     ),
     question(
       "implicit-shadowing",
@@ -438,10 +511,7 @@ export const jsYdkjsPrototypesQuiz: SlideDef = {
           "`true false true`: `new` always sets `a.constructor` to the function that created it",
           "`true false true`: `new` завжди записує в `a.constructor` функцію, яка його створила",
         ],
-        [
-          "`false true true`: `a` has no own `constructor`; it is looked up on the prototype chain, and the replaced `Foo.prototype` doesn't have one, so the lookup reaches `Object.prototype.constructor`",
-          "`false true true`: `a` не має власного `constructor`; його шукають у ланцюжку прототипів, а в заміненому `Foo.prototype` його немає, тож пошук доходить до `Object.prototype.constructor`",
-        ],
+        ["`false true true`: `a` has no own `constructor`", "`false true true`: `a` не має власного `constructor`"],
         [
           "`false true false`: replacing `Foo.prototype` breaks `instanceof` as well",
           "`false true false`: заміна `Foo.prototype` ламає й `instanceof`",
@@ -452,6 +522,10 @@ export const jsYdkjsPrototypesQuiz: SlideDef = {
         ],
       ],
       "b",
+      [
+          "`false true true`: `a` has no own `constructor`; it is looked up on the prototype chain, and the replaced `Foo.prototype` doesn't have one, so the lookup reaches `Object.prototype.constructor`",
+          "`false true true`: `a` не має власного `constructor`; його шукають у ланцюжку прототипів, а в заміненому `Foo.prototype` його немає, тож пошук доходить до `Object.prototype.constructor`",
+        ],
     ),
     question(
       "prototype-wiring",
@@ -488,16 +562,17 @@ export const jsYdkjsPrototypesQuiz: SlideDef = {
       [
         ["`['a', 'b', 'c'] 2 3`", "`['a', 'b', 'c'] 2 3`"],
         ["`['b', 'c'] undefined 3`", "`['b', 'c'] undefined 3`"],
-        [
-          "`['c'] 2 3`: the second argument holds property descriptors, so `b` is non-enumerable by default, and `a` is inherited",
-          "`['c'] 2 3`: другий аргумент містить дескриптори властивостей, тож `b` за замовчуванням неперелічувана, а `a` успадкована",
-        ],
+        ["`['c'] 2 3`: the second argument holds property descriptors", "`['c'] 2 3`: другий аргумент містить дескриптори властивостей"],
         [
           "`['c'] 2 undefined`: a descriptor without `writable: true` has no value",
           "`['c'] 2 undefined`: дескриптор без `writable: true` не має значення",
         ],
       ],
       "c",
+      [
+          "`['c'] 2 3`: the second argument holds property descriptors, so `b` is non-enumerable by default, and `a` is inherited",
+          "`['c'] 2 3`: другий аргумент містить дескриптори властивостей, тож `b` за замовчуванням неперелічувана, а `a` успадкована",
+        ],
     ),
   ],
 };
@@ -517,13 +592,14 @@ export const jsYdkjsTypesQuiz: SlideDef = {
       [
         ["`undefined undefined undefined`: functions have no `length`", "`undefined undefined undefined`: функції не мають `length`"],
         ["`2 3 2`: `length` counts every parameter", "`2 3 2`: `length` рахує всі параметри"],
-        [
-          "`2 1 1`: `length` counts the declared parameters before the first one with a default value or a rest parameter",
-          "`2 1 1`: `length` рахує оголошені параметри до першого параметра зі значенням за замовчуванням або rest-параметра",
-        ],
+        ["`2 1 1`", "`2 1 1`"],
         ["`0 0 0`: `length` counts the arguments of the last call", "`0 0 0`: `length` рахує аргументи останнього виклику"],
       ],
       "c",
+      [
+          "`2 1 1`: `length` counts the declared parameters before the first one with a default value or a rest parameter",
+          "`2 1 1`: `length` рахує оголошені параметри до першого параметра зі значенням за замовчуванням або rest-параметра",
+        ],
     ),
     question(
       "typeof-guard",
@@ -551,6 +627,34 @@ export const jsYdkjsTypesQuiz: SlideDef = {
       ],
       ["a", "b", "d"],
     ),
+    question(
+      "typeof-list",
+      [
+        "What does this print?\n\n```js\nconsole.log(typeof null, typeof [], typeof NaN, typeof class {});\n```",
+        "Що виведе цей код?\n\n```js\nconsole.log(typeof null, typeof [], typeof NaN, typeof class {});\n```",
+      ],
+      [
+        ["`null array NaN class`", "`null array NaN class`"],
+        ["`object object number function`", "`object object number function`"],
+        ["`object array number object`", "`object array number object`"],
+        ["`undefined object undefined function`", "`undefined object undefined function`"],
+      ],
+      "b",
+    ),
+    question(
+      "values-have-types",
+      [
+        "Which statement about types in JavaScript is true?\n\n```js\nlet x = 42;\nx = 'text';\n```",
+        "Яке твердження про типи в JavaScript правильне?\n\n```js\nlet x = 42;\nx = 'text';\n```",
+      ],
+      [
+        ["The second line converts the number to a string", "Другий рядок перетворює число на рядок"],
+        ["The variable `x` changes its type to `string` forever", "Змінна `x` назавжди змінює свій тип на `string`"],
+        ["Values have types, and a variable can hold any value", "Тип має саме значення, а змінна може тримати будь-яке значення"],
+        ["The second line fails in strict mode", "Другий рядок не працює в строгому режимі"],
+      ],
+      "c",
+    ),
   ],
 };
 
@@ -569,13 +673,14 @@ export const jsYdkjsNativesQuiz: SlideDef = {
       [
         ["`'null'`, `'1,2'`-style output and `'a'`: it calls each value's own `toString`", "`'null'`, вивід на кшталт `'1,2'` і `'a'`: він викликає власний `toString` кожного значення"],
         ["A TypeError for `null`, `'[object Object]'` for the rest", "TypeError для `null`, `'[object Object]'` для решти"],
-        [
-          "`'[object Null]'`, `'[object Array]'`, `'[object String]'`: it reports the internal type tag, which an object can customize with `Symbol.toStringTag`",
-          "`'[object Null]'`, `'[object Array]'`, `'[object String]'`: він повідомляє внутрішній тег типу, який об'єкт може змінити через `Symbol.toStringTag`",
-        ],
+        ["`'[object Null]'`, `'[object Array]'`, `'[object String]'`", "`'[object Null]'`, `'[object Array]'`, `'[object String]'`"],
         ["`'object'` three times, like `typeof`", "Тричі `'object'`, як `typeof`"],
       ],
       "c",
+      [
+          "`'[object Null]'`, `'[object Array]'`, `'[object String]'`: it reports the internal type tag, which an object can customize with `Symbol.toStringTag`",
+          "`'[object Null]'`, `'[object Array]'`, `'[object String]'`: він повідомляє внутрішній тег типу, який об'єкт може змінити через `Symbol.toStringTag`",
+        ],
     ),
     question(
       "array-constructor",
@@ -585,14 +690,15 @@ export const jsYdkjsNativesQuiz: SlideDef = {
       ],
       [
         ["`[3, 4]`, `[0, 1, 2]`, `[0, 1, 2]`", "`[3, 4]`, `[0, 1, 2]`, `[0, 1, 2]`"],
-        [
-          "`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`: a single number makes an array of that length with empty slots, and `map` skips empty slots",
-          "`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`: одне число створює масив такої довжини з порожніми слотами, а `map` пропускає порожні слоти",
-        ],
+        ["`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`", "`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`"],
         ["`[ <3 empty items>, 4 ]`, `[undefined, undefined, undefined]`, `[0, 1, 2]`", "`[ <3 empty items>, 4 ]`, `[undefined, undefined, undefined]`, `[0, 1, 2]`"],
         ["A TypeError, because `Array` must be called with `new`", "TypeError, бо `Array` треба викликати з `new`"],
       ],
       "b",
+      [
+          "`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`: a single number makes an array of that length with empty slots, and `map` skips empty slots",
+          "`[3, 4]`, `[ <3 empty items> ]`, `[0, 1, 2]`: одне число створює масив такої довжини з порожніми слотами, а `map` пропускає порожні слоти",
+        ],
     ),
     question(
       "natives-with-without-new",
@@ -663,14 +769,15 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
       ],
       [
         ["`\"undefined\"`: both `a` and `b` are local variables", "`\"undefined\"`: і `a`, і `b` — локальні змінні"],
-        [
-          "`\"number\"`: an assignment is an expression that returns the assigned value, but only `a` is declared, so `b = 42` creates a global (in strict mode it throws a ReferenceError)",
-          "`\"number\"`: присвоєння — це вираз, що повертає присвоєне значення, але оголошено лише `a`, тож `b = 42` створює глобальну змінну (у строгому режимі — ReferenceError)",
-        ],
+        ["`\"number\"`", "`\"number\"`"],
         ["A SyntaxError: assignments can't be chained", "SyntaxError: присвоєння не можна об'єднувати в ланцюжок"],
         ["`\"boolean\"`: `b = 42` returns `true`", "`\"boolean\"`: `b = 42` повертає `true`"],
       ],
       "b",
+      [
+          "`\"number\"`: an assignment is an expression that returns the assigned value, but only `a` is declared, so `b = 42` creates a global (in strict mode it throws a ReferenceError)",
+          "`\"number\"`: присвоєння — це вираз, що повертає присвоєне значення, але оголошено лише `a`, тож `b = 42` створює глобальну змінну (у строгому режимі — ReferenceError)",
+        ],
     ),
     question(
       "braces-context",
@@ -680,14 +787,15 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
       ],
       [
         ["`+` isn't commutative for objects, so the order of operands changes the result", "`+` не комутативний для об'єктів, тож порядок операндів змінює результат"],
-        [
-          "At the start of a statement `{}` is parsed as an empty block, not an object literal, so what's left is the unary `+[]`, which is `0`",
-          "На початку інструкції `{}` розбирається як порожній блок, а не літерал об'єкта, тож залишається унарний `+[]`, тобто `0`",
-        ],
+        ["At the start of a statement `{}` is parsed as an empty block, not an object literal", "На початку інструкції `{}` розбирається як порожній блок, а не літерал об'єкта"],
         ["`{}` is converted to `0` before `[]` is", "`{}` перетворюється на `0` раніше за `[]`"],
         ["It's a bug in older engines; both give `'[object Object]'` today", "Це помилка старих рушіїв; сьогодні обидва дають `'[object Object]'`"],
       ],
       "b",
+      [
+          "At the start of a statement `{}` is parsed as an empty block, not an object literal, so what's left is the unary `+[]`, which is `0`",
+          "На початку інструкції `{}` розбирається як порожній блок, а не літерал об'єкта, тож залишається унарний `+[]`, тобто `0`",
+        ],
     ),
     question(
       "labels",
@@ -698,13 +806,14 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
       [
         ["A SyntaxError: `outer:` is an object key", "SyntaxError: `outer:` — це ключ об'єкта"],
         ["`0 0`, `0 2`, `1 0`, `1 2`", "`0 0`, `0 2`, `1 0`, `1 2`"],
-        [
-          "`0 0` and `1 0`: `continue outer` jumps to the next iteration of the labeled outer loop, and `break outer` leaves both loops",
-          "`0 0` і `1 0`: `continue outer` переходить до наступної ітерації позначеного зовнішнього циклу, а `break outer` виходить з обох циклів",
-        ],
+        ["`0 0` and `1 0`", "`0 0` і `1 0`"],
         ["`0 0`, `1 0`, `2 0`", "`0 0`, `1 0`, `2 0`"],
       ],
       "c",
+      [
+          "`0 0` and `1 0`: `continue outer` jumps to the next iteration of the labeled outer loop, and `break outer` leaves both loops",
+          "`0 0` і `1 0`: `continue outer` переходить до наступної ітерації позначеного зовнішнього циклу, а `break outer` виходить з обох циклів",
+        ],
     ),
     question(
       "precedence",
@@ -713,15 +822,16 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
         "Чому дорівнюють `true || false && false`, `(1, 2, 3)` і `false ? 1 : true ? 2 : 3`?",
       ],
       [
-        [
-          "`true`, `3`, `2`: `&&` binds tighter than `||`, the comma operator returns its last operand, and `? :` groups from the right",
-          "`true`, `3`, `2`: `&&` має вищий пріоритет, ніж `||`, оператор кома повертає останній операнд, а `? :` групується справа",
-        ],
+        ["`true`, `3`, `2`", "`true`, `3`, `2`"],
         ["`false`, `1`, `2`", "`false`, `1`, `2`"],
         ["`true`, `[1, 2, 3]`, `3`", "`true`, `[1, 2, 3]`, `3`"],
         ["`false`, `3`, `1`: operators are evaluated strictly left to right", "`false`, `3`, `1`: оператори обчислюються суворо зліва направо"],
       ],
       "a",
+      [
+          "`true`, `3`, `2`: `&&` binds tighter than `||`, the comma operator returns its last operand, and `? :` groups from the right",
+          "`true`, `3`, `2`: `&&` має вищий пріоритет, ніж `||`, оператор кома повертає останній операнд, а `? :` групується справа",
+        ],
     ),
     question(
       "asi-return",
@@ -732,13 +842,14 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
       [
         ["`{ ok: true }`", "`{ ok: true }`"],
         ["A SyntaxError", "SyntaxError"],
-        [
-          "`undefined`: automatic semicolon insertion puts a `;` right after `return`, and the object on the next line becomes unreachable code",
-          "`undefined`: автоматична вставка крапки з комою ставить `;` одразу після `return`, а об'єкт на наступному рядку стає недосяжним кодом",
-        ],
+        ["`undefined`", "`undefined`"],
         ["`true`", "`true`"],
       ],
       "c",
+      [
+          "`undefined`: automatic semicolon insertion puts a `;` right after `return`, and the object on the next line becomes unreachable code",
+          "`undefined`: автоматична вставка крапки з комою ставить `;` одразу після `return`, а об'єкт на наступному рядку стає недосяжним кодом",
+        ],
     ),
     question(
       "try-finally",
@@ -748,14 +859,15 @@ export const jsYdkjsGrammarQuiz: SlideDef = {
       ],
       [
         ["`a()` returns `1` without logging; `b()` returns `1`", "`a()` повертає `1` без виводу; `b()` повертає `1`"],
-        [
-          "`a()` logs `'fin'` and then returns `1`; `b()` returns `2`, because a `return` inside `finally` overrides the earlier one",
-          "`a()` виводить `'fin'`, а потім повертає `1`; `b()` повертає `2`, бо `return` у `finally` перекриває попередній",
-        ],
+        ["`a()` logs `'fin'` and returns `1`; `b()` returns `2`", "`a()` виводить `'fin'` і повертає `1`; `b()` повертає `2`"],
         ["`a()` returns `undefined`; `b()` returns `2`", "`a()` повертає `undefined`; `b()` повертає `2`"],
         ["A SyntaxError: `finally` can't contain `return`", "SyntaxError: `finally` не може містити `return`"],
       ],
       "b",
+      [
+          "`a()` logs `'fin'` and then returns `1`; `b()` returns `2`, because a `return` inside `finally` overrides the earlier one",
+          "`a()` виводить `'fin'`, а потім повертає `1`; `b()` повертає `2`, бо `return` у `finally` перекриває попередній",
+        ],
     ),
     question(
       "default-params-arguments",
@@ -801,13 +913,14 @@ export const jsYdkjsCallbacksQuiz: SlideDef = {
       [
         ["`0` both times", "`0` обидва рази"],
         ["`1` both times", "`1` обидва рази"],
-        [
-          "`1` the first time and `0` when cached: a callback that is sometimes synchronous and sometimes asynchronous (\"releasing Zalgo\") makes the order unpredictable, so always call it asynchronously (or return a promise)",
-          "`1` першого разу і `0`, коли значення в кеші: колбек, який іноді синхронний, а іноді асинхронний («випустити Zalgo»), робить порядок непередбачуваним, тож його слід завжди викликати асинхронно (або повертати проміс)",
-        ],
+        ["`1` the first time and `0` when cached", "`1` першого разу і `0`, коли значення в кеші"],
         ["`0` the first time and `1` when cached", "`0` першого разу і `1`, коли значення в кеші"],
       ],
       "c",
+      [
+          "`1` the first time and `0` when cached: a callback that is sometimes synchronous and sometimes asynchronous (\"releasing Zalgo\") makes the order unpredictable, so always call it asynchronously (or return a promise)",
+          "`1` першого разу і `0`, коли значення в кеші: колбек, який іноді синхронний, а іноді асинхронний («випустити Zalgo»), робить порядок непередбачуваним, тож його слід завжди викликати асинхронно (або повертати проміс)",
+        ],
     ),
     question(
       "error-first-callbacks",
@@ -843,14 +956,29 @@ export const jsYdkjsCallbacksQuiz: SlideDef = {
       ],
       [
         ["You can't; this is only solvable with Web Workers", "Ніяк; це можна розв'язати лише через Web Workers"],
-        [
-          "Wrap it: start a timer that reports a timeout error if the callback hasn't run in time, and keep a flag so only the first call goes through. Promises give you both guarantees built in (settle once, `Promise.race` with a timeout)",
-          "Обгорнути його: запустити таймер, який повідомить про помилку тайм-ауту, якщо колбек не виконався вчасно, і тримати прапорець, щоб пройшов лише перший виклик. Проміси дають обидві гарантії вбудовано (завершуються один раз, `Promise.race` із тайм-аутом)",
-        ],
+        ["Wrap it with a timeout and a flag that allows one call", "Обгорнути його таймаутом і прапорцем на один виклик"],
         ["Call the callback yourself right after passing it to the library", "Самому викликати колбек одразу після передавання бібліотеці"],
         ["Mark the callback `async`, which makes it run exactly once", "Позначити колбек як `async`, після чого він виконається рівно один раз"],
       ],
       "b",
+      [
+          "Wrap it: start a timer that reports a timeout error if the callback hasn't run in time, and keep a flag so only the first call goes through. Promises give you both guarantees built in (settle once, `Promise.race` with a timeout)",
+          "Обгорнути його: запустити таймер, який повідомить про помилку тайм-ауту, якщо колбек не виконався вчасно, і тримати прапорець, щоб пройшов лише перший виклик. Проміси дають обидві гарантії вбудовано (завершуються один раз, `Promise.race` із тайм-аутом)",
+        ],
+    ),
+    question(
+      "callback-order",
+      [
+        "In what order are the numbers printed?\n\n```js\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);\n```",
+        "У якому порядку виведуться числа?\n\n```js\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);\n```",
+      ],
+      [
+        ["`1 2 3 4`", "`1 2 3 4`"],
+        ["`1 4 2 3`", "`1 4 2 3`"],
+        ["`1 3 4 2`", "`1 3 4 2`"],
+        ["`1 4 3 2`", "`1 4 3 2`"],
+      ],
+      "d",
     ),
   ],
 };
@@ -869,14 +997,15 @@ export const jsYdkjsGeneratorsQuiz: SlideDef = {
       ],
       [
         ["`{ value: 594, done: false }` and `{ value: 42, done: true }`", "`{ value: 594, done: false }` і `{ value: 42, done: true }`"],
-        [
-          "`{ value: 'ask', done: false }` and `{ value: 42, done: true }`: the first `next` starts the generator and its argument is ignored; the value passed to the second `next` becomes the result of the paused `yield`",
-          "`{ value: 'ask', done: false }` і `{ value: 42, done: true }`: перший `next` запускає генератор, і його аргумент ігнорується; значення, передане другому `next`, стає результатом призупиненого `yield`",
-        ],
+        ["`{ value: 'ask', done: false }` and `{ value: 42, done: true }`", "`{ value: 'ask', done: false }` і `{ value: 42, done: true }`"],
         ["`{ value: 'ask', done: false }` and `{ value: NaN, done: true }`", "`{ value: 'ask', done: false }` і `{ value: NaN, done: true }`"],
         ["`{ value: 'ask', done: false }` and `{ value: 42, done: false }`", "`{ value: 'ask', done: false }` і `{ value: 42, done: false }`"],
       ],
       "b",
+      [
+          "`{ value: 'ask', done: false }` and `{ value: 42, done: true }`: the first `next` starts the generator and its argument is ignored; the value passed to the second `next` becomes the result of the paused `yield`",
+          "`{ value: 'ask', done: false }` і `{ value: 42, done: true }`: перший `next` запускає генератор, і його аргумент ігнорується; значення, передане другому `next`, стає результатом призупиненого `yield`",
+        ],
     ),
     question(
       "generator-for-of-return",
@@ -886,14 +1015,15 @@ export const jsYdkjsGeneratorsQuiz: SlideDef = {
       ],
       [
         ["`1`, then `[1, 2, 3]`; `finally` never runs after `break`", "`1`, потім `[1, 2, 3]`; `finally` не виконується після `break`"],
-        [
-          "`1`, `cleanup`, then `cleanup` and `[1, 2]`: `break` calls the iterator's `return()`, which runs `finally`, and `for..of`/spread ignore the value of `return`",
-          "`1`, `cleanup`, потім `cleanup` і `[1, 2]`: `break` викликає метод `return()` ітератора, що виконує `finally`, а `for..of` і spread ігнорують значення з `return`",
-        ],
+        ["`1`, `cleanup`, then `cleanup` and `[1, 2]`", "`1`, `cleanup`, потім `cleanup` і `[1, 2]`"],
         ["`1`, then `cleanup` and `[1, 2, 3]`", "`1`, потім `cleanup` і `[1, 2, 3]`"],
         ["`1`, `2`, `cleanup`, then `[1, 2]`", "`1`, `2`, `cleanup`, потім `[1, 2]`"],
       ],
       "b",
+      [
+          "`1`, `cleanup`, then `cleanup` and `[1, 2]`: `break` calls the iterator's `return()`, which runs `finally`, and `for..of`/spread ignore the value of `return`",
+          "`1`, `cleanup`, потім `cleanup` і `[1, 2]`: `break` викликає метод `return()` ітератора, що виконує `finally`, а `for..of` і spread ігнорують значення з `return`",
+        ],
     ),
     question(
       "generator-throw",
@@ -929,14 +1059,15 @@ export const jsYdkjsGeneratorsQuiz: SlideDef = {
       ],
       [
         ["They are unrelated: `async` functions use threads", "Вони не пов'язані: функції `async` використовують потоки"],
-        [
-          "A runner calls the generator, waits for each yielded promise, then resumes it with `next(value)` or `throw(error)`. That gives synchronous-looking async code, and `async/await` is that pattern built into the language",
-          "Виконавець запускає генератор, чекає на кожен проміс, який той повертає через `yield`, а потім відновлює його через `next(value)` чи `throw(error)`. Так асинхронний код виглядає синхронним, а `async/await` — це той самий патерн, вбудований у мову",
-        ],
+        ["A runner resumes the generator; `async/await` builds that in", "Runner відновлює генератор; `async/await` має це вбудованим"],
         ["Yielding a promise from a generator automatically waits for it, without any runner", "`yield` проміса в генераторі автоматично чекає на нього без жодного виконавця"],
         ["Generators replace promises: `async/await` can't be used with them", "Генератори замінюють проміси: `async/await` з ними використовувати не можна"],
       ],
       "b",
+      [
+          "A runner calls the generator, waits for each yielded promise, then resumes it with `next(value)` or `throw(error)`. That gives synchronous-looking async code, and `async/await` is that pattern built into the language",
+          "Виконавець запускає генератор, чекає на кожен проміс, який той повертає через `yield`, а потім відновлює його через `next(value)` чи `throw(error)`. Так асинхронний код виглядає синхронним, а `async/await` — це той самий патерн, вбудований у мову",
+        ],
     ),
     question(
       "yield-delegation",
@@ -945,15 +1076,16 @@ export const jsYdkjsGeneratorsQuiz: SlideDef = {
         "Що виведе цей код?\n\n```js\nfunction* inner() {\n  const m = yield 'a';\n  console.log('inner got', m);\n  return 'r';\n}\nfunction* outer() {\n  const r = yield* inner();\n  yield r;\n  yield* [8, 9];\n}\nconst o = outer();\nconsole.log(o.next().value, o.next('msg').value, [...o]);\n```",
       ],
       [
-        [
-          "`inner got msg`, then `a r [8, 9]`: `yield*` passes values and messages straight through to the inner generator, evaluates to its `return` value, and works with any iterable",
-          "`inner got msg`, потім `a r [8, 9]`: `yield*` передає значення й повідомлення безпосередньо внутрішньому генератору, повертає значення його `return` і працює з будь-яким ітерованим об'єктом",
-        ],
+        ["`inner got msg`, then `a r [8, 9]`", "`inner got msg`, потім `a r [8, 9]`"],
         ["`inner got undefined`, then `a r [8, 9]`", "`inner got undefined`, потім `a r [8, 9]`"],
         ["`inner got msg`, then `a undefined [[8, 9]]`", "`inner got msg`, потім `a undefined [[8, 9]]`"],
         ["A TypeError: `yield*` only accepts generators", "TypeError: `yield*` приймає лише генератори"],
       ],
       "a",
+      [
+          "`inner got msg`, then `a r [8, 9]`: `yield*` passes values and messages straight through to the inner generator, evaluates to its `return` value, and works with any iterable",
+          "`inner got msg`, потім `a r [8, 9]`: `yield*` передає значення й повідомлення безпосередньо внутрішньому генератору, повертає значення його `return` і працює з будь-яким ітерованим об'єктом",
+        ],
     ),
   ],
 };
@@ -972,14 +1104,15 @@ export const jsYdkjsTuningQuiz: SlideDef = {
       ],
       [
         ["Nothing: the faster one should be used", "Нічого: варто використовувати швидший"],
-        [
-          "It isn't a fair comparison: without a comparator `sort` compares numbers as strings (`[10, 9, 1]` becomes `[1, 10, 9]`), so the two cases don't do the same job",
-          "Це нечесне порівняння: без функції порівняння `sort` порівнює числа як рядки (`[10, 9, 1]` стає `[1, 10, 9]`), тож два варіанти виконують різну роботу",
-        ],
+        ["The two calls don't do the same job", "Ці два виклики роблять різну роботу"],
         ["`sort` can't be benchmarked because it changes the array", "`sort` не можна заміряти, бо він змінює масив"],
         ["Arrow functions are always slower, so the test is pointless", "Стрілкові функції завжди повільніші, тож тест не має сенсу"],
       ],
       "b",
+      [
+          "It isn't a fair comparison: without a comparator `sort` compares numbers as strings (`[10, 9, 1]` becomes `[1, 10, 9]`), so the two cases don't do the same job",
+          "Це нечесне порівняння: без функції порівняння `sort` порівнює числа як рядки (`[10, 9, 1]` стає `[1, 10, 9]`), тож два варіанти виконують різну роботу",
+        ],
     ),
     question(
       "critical-path",
@@ -1018,12 +1151,27 @@ export const jsYdkjsTuningQuiz: SlideDef = {
           "It returns `500000500000`: ES2015 requires tail call optimization, so every engine reuses the stack frame",
           "Повертає `500000500000`: ES2015 вимагає оптимізації хвостових викликів, тож кожен рушій повторно використовує кадр стека",
         ],
-        [
+        ["A RangeError (maximum call stack size exceeded)", "RangeError (перевищено максимальний розмір стека викликів)"],
+        ["A SyntaxError: default parameters can't be used in recursion", "SyntaxError: параметри за замовчуванням не можна використовувати в рекурсії"],
+        ["It returns `Infinity`", "Повертає `Infinity`"],
+      ],
+      "b",
+      [
           "A RangeError (maximum call stack size exceeded): ES2015 specified proper tail calls, but only Safari implements them, so for deep recursion use a loop or a trampoline",
           "RangeError (перевищено максимальний розмір стека викликів): ES2015 описав правильні хвостові виклики, але реалізує їх лише Safari, тож для глибокої рекурсії використовуйте цикл чи trampoline",
         ],
-        ["A SyntaxError: default parameters can't be used in recursion", "SyntaxError: параметри за замовчуванням не можна використовувати в рекурсії"],
-        ["It returns `Infinity`", "Повертає `Infinity`"],
+    ),
+    question(
+      "measure-first",
+      [
+        "A page feels slow while scrolling. What is the best first step?",
+        "Сторінка гальмує під час прокручування. Який перший крок найкращий?",
+      ],
+      [
+        ["Replace `forEach` with `for` in the whole project", "Замінити `forEach` на `for` в усьому проєкті"],
+        ["Record a profile in the Performance panel and find the long tasks", "Записати профіль у панелі Performance і знайти довгі задачі"],
+        ["Wrap every component in `memo` and every function in `useCallback`", "Обгорнути кожен компонент у `memo`, а кожну функцію в `useCallback`"],
+        ["Move all the calculations to a Web Worker at once", "Одразу перенести всі обчислення у Web Worker"],
       ],
       "b",
     ),
@@ -1044,14 +1192,15 @@ export const jsYdkjsEs6SyntaxQuiz: SlideDef = {
       ],
       [
         ["`[1] [1, 2] [1, 2, 3]`: the default array is created once and shared between calls", "`[1] [1, 2] [1, 2, 3]`: масив за замовчуванням створюється один раз і спільний для всіх викликів"],
-        [
-          "`[1] [2] [1, 2, 3]`: default expressions are evaluated lazily on every call that needs them, and a default can use earlier parameters",
-          "`[1] [2] [1, 2, 3]`: вирази за замовчуванням обчислюються ліниво під час кожного виклику, якому вони потрібні, і можуть використовувати попередні параметри",
-        ],
+        ["`[1] [2] [1, 2, 3]`", "`[1] [2] [1, 2, 3]`"],
         ["`[1] [1] [1, NaN, NaN]`: defaults can't refer to other parameters", "`[1] [1] [1, NaN, NaN]`: значення за замовчуванням не можуть посилатися на інші параметри"],
         ["A SyntaxError: a default value must be a constant", "SyntaxError: значення за замовчуванням має бути константою"],
       ],
       "b",
+      [
+          "`[1] [2] [1, 2, 3]`: default expressions are evaluated lazily on every call that needs them, and a default can use earlier parameters",
+          "`[1] [2] [1, 2, 3]`: вирази за замовчуванням обчислюються ліниво під час кожного виклику, якому вони потрібні, і можуть використовувати попередні параметри",
+        ],
     ),
     question(
       "destructuring-defaults",
@@ -1062,13 +1211,14 @@ export const jsYdkjsEs6SyntaxQuiz: SlideDef = {
       [
         ["A TypeError, because `a` is missing", "TypeError, бо `a` немає"],
         ["`undefined`, `5`, `1`: defaults apply to any missing or empty value", "`undefined`, `5`, `1`: значення за замовчуванням застосовуються до будь-якого відсутнього чи порожнього значення"],
-        [
-          "`undefined`, `null`, `1`: the `= {}` default stops the nested pattern from throwing, `d: e` renames `d` to `e`, and defaults apply only to `undefined`, not `null`",
-          "`undefined`, `null`, `1`: значення `= {}` не дає вкладеному шаблону кинути помилку, `d: e` перейменовує `d` на `e`, а значення за замовчуванням застосовуються лише для `undefined`, не для `null`",
-        ],
+        ["`undefined`, `null`, `1`", "`undefined`, `null`, `1`"],
         ["`{}`, `null`, `undefined`", "`{}`, `null`, `undefined`"],
       ],
       "c",
+      [
+          "`undefined`, `null`, `1`: the `= {}` default stops the nested pattern from throwing, `d: e` renames `d` to `e`, and defaults apply only to `undefined`, not `null`",
+          "`undefined`, `null`, `1`: значення `= {}` не дає вкладеному шаблону кинути помилку, `d: e` перейменовує `d` на `e`, а значення за замовчуванням застосовуються лише для `undefined`, не для `null`",
+        ],
     ),
     question(
       "destructuring-assignment",
@@ -1105,13 +1255,14 @@ export const jsYdkjsEs6SyntaxQuiz: SlideDef = {
       [
         ["A SyntaxError: `super` works only inside classes", "SyntaxError: `super` працює лише в класах"],
         ["`undefined 'hi!' ['__proto__', 'k1', 'hi']`", "`undefined 'hi!' ['__proto__', 'k1', 'hi']`"],
-        [
-          "`1 'hi!' ['k1', 'hi']`: `__proto__` in a literal sets the prototype, `[expr]` computes the key, and concise methods can call `super`",
-          "`1 'hi!' ['k1', 'hi']`: `__proto__` у літералі задає прототип, `[expr]` обчислює ключ, а короткі методи можуть викликати `super`",
-        ],
+        ["`1 'hi!' ['k1', 'hi']`", "`1 'hi!' ['k1', 'hi']`"],
         ["`1 'hi' ['k1', 'hi']`: `super.hi()` calls the method itself", "`1 'hi' ['k1', 'hi']`: `super.hi()` викликає сам цей метод"],
       ],
       "c",
+      [
+          "`1 'hi!' ['k1', 'hi']`: `__proto__` in a literal sets the prototype, `[expr]` computes the key, and concise methods can call `super`",
+          "`1 'hi!' ['k1', 'hi']`: `__proto__` у літералі задає прототип, `[expr]` обчислює ключ, а короткі методи можуть викликати `super`",
+        ],
     ),
     question(
       "unicode-strings",
@@ -1173,14 +1324,15 @@ export const jsYdkjsEs6SyntaxQuiz: SlideDef = {
       ],
       [
         ["`true 2`, then `true 2 'y'`", "`true 2`, потім `true 2 'y'`"],
-        [
-          "`false 0`, then `true 2 'y'`: a sticky regex matches only exactly at `lastIndex` and doesn't search ahead; a failed match resets `lastIndex` to `0`",
-          "`false 0`, потім `true 2 'y'`: «липкий» (sticky) регулярний вираз шукає збіг лише точно в позиції `lastIndex` і не шукає далі; невдалий пошук скидає `lastIndex` до `0`",
-        ],
+        ["`false 0`, then `true 2 'y'`", "`false 0`, потім `true 2 'y'`"],
         ["`true 2`, then `false 0 'y'`", "`true 2`, потім `false 0 'y'`"],
         ["A SyntaxError: there is no `y` flag", "SyntaxError: прапорця `y` не існує"],
       ],
       "b",
+      [
+          "`false 0`, then `true 2 'y'`: a sticky regex matches only exactly at `lastIndex` and doesn't search ahead; a failed match resets `lastIndex` to `0`",
+          "`false 0`, потім `true 2 'y'`: «липкий» (sticky) регулярний вираз шукає збіг лише точно в позиції `lastIndex` і не шукає далі; невдалий пошук скидає `lastIndex` до `0`",
+        ],
     ),
   ],
 };
@@ -1199,14 +1351,15 @@ export const jsYdkjsApiAdditionsQuiz: SlideDef = {
       ],
       [
         ["`[ <3 empty items> ]`, `['ABC']`, `[1, 2, 3, 4, 5]`", "`[ <3 empty items> ]`, `['ABC']`, `[1, 2, 3, 4, 5]`"],
-        [
-          "`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`: `Array.of` always treats its arguments as elements, `Array.from` takes a map function, and `copyWithin` copies a part of the array over another part in place",
-          "`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`: `Array.of` завжди вважає аргументи елементами, `Array.from` приймає функцію перетворення, а `copyWithin` копіює частину масиву поверх іншої частини на місці",
-        ],
+        ["`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`", "`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`"],
         ["`[3]`, `['A', 'B', 'C']`, `[4, 5]`", "`[3]`, `['A', 'B', 'C']`, `[4, 5]`"],
         ["`[3]`, `['a', 'b', 'c']`, `[1, 2, 3, 1, 2]`", "`[3]`, `['a', 'b', 'c']`, `[1, 2, 3, 1, 2]`"],
       ],
       "b",
+      [
+          "`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`: `Array.of` always treats its arguments as elements, `Array.from` takes a map function, and `copyWithin` copies a part of the array over another part in place",
+          "`[3]`, `['A', 'B', 'C']`, `[4, 5, 3, 4, 5]`: `Array.of` завжди вважає аргументи елементами, `Array.from` приймає функцію перетворення, а `copyWithin` копіює частину масиву поверх іншої частини на місці",
+        ],
     ),
     question(
       "number-isfinite",
@@ -1216,14 +1369,15 @@ export const jsYdkjsApiAdditionsQuiz: SlideDef = {
       ],
       [
         ["`true`, `true`, `false`", "`true`, `true`, `false`"],
-        [
-          "`true`, `false`, `false`: the global `isFinite` converts its argument to a number first, while `Number.isFinite` returns `true` only for actual finite numbers",
-          "`true`, `false`, `false`: глобальна `isFinite` спершу перетворює аргумент на число, а `Number.isFinite` повертає `true` лише для справжніх скінченних чисел",
-        ],
+        ["`true`, `false`, `false`", "`true`, `false`, `false`"],
         ["`false`, `false`, `true`", "`false`, `false`, `true`"],
         ["A TypeError for the string arguments", "TypeError для рядкових аргументів"],
       ],
       "b",
+      [
+          "`true`, `false`, `false`: the global `isFinite` converts its argument to a number first, while `Number.isFinite` returns `true` only for actual finite numbers",
+          "`true`, `false`, `false`: глобальна `isFinite` спершу перетворює аргумент на число, а `Number.isFinite` повертає `true` лише для справжніх скінченних чисел",
+        ],
     ),
     question(
       "object-assign-details",
@@ -1259,14 +1413,15 @@ export const jsYdkjsApiAdditionsQuiz: SlideDef = {
       ],
       [
         ["`3`, `'ab3'`, a string with a tab and a newline in it", "`3`, `'ab3'`, рядок із табуляцією та переходом на новий рядок"],
-        [
-          "`4`, `'ababab'`, `'C:\\temp\\new'`: `String.raw` is a built-in template tag that keeps backslashes as they are instead of processing escapes",
-          "`4`, `'ababab'`, `'C:\\temp\\new'`: `String.raw` — вбудований тег шаблонів, який залишає зворотні скісні риски як є замість обробки escape-послідовностей",
-        ],
+        ["`4`, `'ababab'`, `'C:\\temp\\new'`", "`4`, `'ababab'`, `'C:\\temp\\new'`"],
         ["`3`, `'ababab'`, `'C:\\temp\\new'`", "`3`, `'ababab'`, `'C:\\temp\\new'`"],
         ["A SyntaxError: `String.raw` must be called with parentheses", "SyntaxError: `String.raw` треба викликати з дужками"],
       ],
       "b",
+      [
+          "`4`, `'ababab'`, `'C:\\temp\\new'`: `String.raw` is a built-in template tag that keeps backslashes as they are instead of processing escapes",
+          "`4`, `'ababab'`, `'C:\\temp\\new'`: `String.raw` — вбудований тег шаблонів, який залишає зворотні скісні риски як є замість обробки escape-послідовностей",
+        ],
     ),
     question(
       "array-iterators",
@@ -1276,14 +1431,15 @@ export const jsYdkjsApiAdditionsQuiz: SlideDef = {
       ],
       [
         ["`['1']`, `['1']`, `['a', 'b']`", "`['1']`, `['1']`, `['a', 'b']`"],
-        [
-          "`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`: the array iterators `keys()`, `values()` and `entries()` go over every index up to `length`, including holes, while `Object.keys` lists only existing string keys",
-          "`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`: ітератори масиву `keys()`, `values()` і `entries()` проходять кожен індекс до `length`, включно з порожніми, а `Object.keys` повертає лише наявні рядкові ключі",
-        ],
+        ["`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`", "`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`"],
         ["`[0, 1]`, `[0, 1]`, `{ 0: 'a', 1: 'b' }`", "`[0, 1]`, `[0, 1]`, `{ 0: 'a', 1: 'b' }`"],
         ["`[1]`, `['1']`, `[['a', 0], ['b', 1]]`", "`[1]`, `['1']`, `[['a', 0], ['b', 1]]`"],
       ],
       "b",
+      [
+          "`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`: the array iterators `keys()`, `values()` and `entries()` go over every index up to `length`, including holes, while `Object.keys` lists only existing string keys",
+          "`[0, 1]`, `['1']`, `[[0, 'a'], [1, 'b']]`: ітератори масиву `keys()`, `values()` і `entries()` проходять кожен індекс до `length`, включно з порожніми, а `Object.keys` повертає лише наявні рядкові ключі",
+        ],
     ),
   ],
 };
@@ -1329,13 +1485,14 @@ export const jsYdkjsBeyondEs6Quiz: SlideDef = {
       [
         ["`64` and `4`", "`64` і `4`"],
         ["`512` and `-4`", "`512` і `-4`"],
-        [
-          "`512` and a SyntaxError: `**` groups from the right (`2 ** 9`), and a unary minus directly before the base is not allowed, so write `(-2) ** 2` or `-(2 ** 2)`",
-          "`512` і SyntaxError: `**` групується справа (`2 ** 9`), а унарний мінус безпосередньо перед основою заборонений, тож пишіть `(-2) ** 2` чи `-(2 ** 2)`",
-        ],
+        ["`512` and a SyntaxError", "`512` і SyntaxError"],
         ["`64` and a SyntaxError", "`64` і SyntaxError"],
       ],
       "c",
+      [
+          "`512` and a SyntaxError: `**` groups from the right (`2 ** 9`), and a unary minus directly before the base is not allowed, so write `(-2) ** 2` or `-(2 ** 2)`",
+          "`512` і SyntaxError: `**` групується справа (`2 ** 9`), а унарний мінус безпосередньо перед основою заборонений, тож пишіть `(-2) ** 2` чи `-(2 ** 2)`",
+        ],
     ),
     question(
       "object-observe",
@@ -1345,14 +1502,29 @@ export const jsYdkjsBeyondEs6Quiz: SlideDef = {
       ],
       [
         ["`Object.observe`: it is part of ES2016", "`Object.observe`: він є частиною ES2016"],
-        [
-          "It was withdrawn and never became part of the language; use a `Proxy` or setters for objects (or a reactive library), and `MutationObserver` for DOM changes",
-          "Його відкликали, і він так і не став частиною мови; для об'єктів використовуйте `Proxy` чи сетери (або реактивну бібліотеку), а для змін DOM — `MutationObserver`",
-        ],
+        ["It was withdrawn and never became part of the language", "Його відкликали, і він так і не став частиною мови"],
         ["`Object.watch`, its standard replacement", "`Object.watch`, його стандартну заміну"],
         ["Polling the object with `setInterval` is the only option", "Опитування об'єкта через `setInterval` — єдиний варіант"],
       ],
       "b",
+      [
+          "It was withdrawn and never became part of the language; use a `Proxy` or setters for objects (or a reactive library), and `MutationObserver` for DOM changes",
+          "Його відкликали, і він так і не став частиною мови; для об'єктів використовуйте `Proxy` чи сетери (або реактивну бібліотеку), а для змін DOM — `MutationObserver`",
+        ],
+    ),
+    question(
+      "includes-nan",
+      [
+        "What does this print?\n\n```js\nconst list = [1, NaN];\nconsole.log(list.includes(NaN), list.indexOf(NaN));\n```",
+        "Що виведе цей код?\n\n```js\nconst list = [1, NaN];\nconsole.log(list.includes(NaN), list.indexOf(NaN));\n```",
+      ],
+      [
+        ["`true 1`", "`true 1`"],
+        ["`false -1`", "`false -1`"],
+        ["`true -1`", "`true -1`"],
+        ["`false 1`", "`false 1`"],
+      ],
+      "c",
     ),
   ],
 };
@@ -1369,13 +1541,14 @@ export const jsYdkjsHoistingQuiz: SlideDef = {
       [
         ["`undefined`, because `var a` resets the value", "`undefined`, бо `var a` скидає значення"],
         ["A ReferenceError", "ReferenceError"],
-        [
-          "`2`: `var a = 2` is really a declaration handled before execution plus an assignment left in place, so the declaration doesn't reset anything; hoisting is per scope, so a `var` inside a function moves to the top of that function, not of the file",
-          "`2`: `var a = 2` насправді складається з оголошення, яке обробляється до виконання, і присвоєння, що лишається на місці, тож оголошення нічого не скидає; hoisting діє в межах області видимості, тож `var` усередині функції піднімається на початок цієї функції, а не файлу",
-        ],
+        ["`2`", "`2`"],
         ["A SyntaxError", "SyntaxError"],
       ],
       "c",
+      [
+          "`2`: `var a = 2` is really a declaration handled before execution plus an assignment left in place, so the declaration doesn't reset anything; hoisting is per scope, so a `var` inside a function moves to the top of that function, not of the file",
+          "`2`: `var a = 2` насправді складається з оголошення, яке обробляється до виконання, і присвоєння, що лишається на місці, тож оголошення нічого не скидає; hoisting діє в межах області видимості, тож `var` усередині функції піднімається на початок цієї функції, а не файлу",
+        ],
     ),
     question(
       "named-function-expression",
@@ -1385,14 +1558,15 @@ export const jsYdkjsHoistingQuiz: SlideDef = {
       ],
       [
         ["Both run without errors", "Обидва виконуються без помилок"],
-        [
-          "`foo()` throws a TypeError, because `foo` is hoisted as `undefined`; `bar()` would throw a ReferenceError, because the name of a named function expression exists only inside that function",
-          "`foo()` кидає TypeError, бо `foo` піднімається як `undefined`; `bar()` кинув би ReferenceError, бо назва іменованого функціонального виразу існує лише всередині цієї функції",
-        ],
+        ["`foo()` throws a TypeError, `bar()` a ReferenceError", "`foo()` кидає TypeError, `bar()` — ReferenceError"],
         ["Both throw a ReferenceError", "Обидва кидають ReferenceError"],
         ["`foo()` throws a ReferenceError, `bar()` runs", "`foo()` кидає ReferenceError, а `bar()` виконується"],
       ],
       "b",
+      [
+          "`foo()` throws a TypeError, because `foo` is hoisted as `undefined`; `bar()` would throw a ReferenceError, because the name of a named function expression exists only inside that function",
+          "`foo()` кидає TypeError, бо `foo` піднімається як `undefined`; `bar()` кинув би ReferenceError, бо назва іменованого функціонального виразу існує лише всередині цієї функції",
+        ],
     ),
     question(
       "functions-first",
@@ -1401,15 +1575,16 @@ export const jsYdkjsHoistingQuiz: SlideDef = {
         "Що виведе цей код?\n\n```js\nfoo();\nvar foo;\nfunction foo() { console.log(1); }\nfoo = function () { console.log(2); };\n```",
       ],
       [
-        [
-          "`1`: function declarations are hoisted first, the duplicate `var foo` is ignored, and the assignment of the second function only happens after the call",
-          "`1`: оголошення функцій піднімаються першими, повторний `var foo` ігнорується, а присвоєння другої функції відбувається лише після виклику",
-        ],
+        ["`1`", "`1`"],
         ["`2`", "`2`"],
         ["A TypeError, because `var foo` makes it `undefined`", "TypeError, бо `var foo` робить його `undefined`"],
         ["Nothing", "Нічого"],
       ],
       "a",
+      [
+          "`1`: function declarations are hoisted first, the duplicate `var foo` is ignored, and the assignment of the second function only happens after the call",
+          "`1`: оголошення функцій піднімаються першими, повторний `var foo` ігнорується, а присвоєння другої функції відбувається лише після виклику",
+        ],
     ),
     question(
       "duplicate-functions",
@@ -1421,12 +1596,13 @@ export const jsYdkjsHoistingQuiz: SlideDef = {
         ["`1`", "`1`"],
         ["`2`", "`2`"],
         ["A SyntaxError, because `foo` is declared twice", "SyntaxError, бо `foo` оголошено двічі"],
-        [
+        ["`3`", "`3`"],
+      ],
+      "d",
+      [
           "`3`: the later function declaration overrides the earlier one during hoisting, and the `var` assignment runs only after the call; duplicate declarations in one scope are a source of bugs to avoid",
           "`3`: пізніше оголошення функції під час hoisting перезаписує раніше, а присвоєння через `var` виконується лише після виклику; повторні оголошення в одній області видимості — джерело багів, якого варто уникати",
         ],
-      ],
-      "d",
     ),
     question(
       "block-functions",
@@ -1437,13 +1613,14 @@ export const jsYdkjsHoistingQuiz: SlideDef = {
       [
         ["It prints `\"b\"`", "Виводиться `\"b\"`"],
         ["It prints `\"a\"`", "Виводиться `\"a\"`"],
-        [
-          "It throws \"TypeError: foo is not a function\": since ES2015 only the name `foo` is hoisted, as `undefined`, and it gets a function when its block runs (calling `foo()` after the `if` would print `\"a\"`); in strict mode the function is block-scoped, so the early call is a ReferenceError; either way, avoid declaring functions in blocks",
-          "Кидається «TypeError: foo is not a function»: починаючи з ES2015 піднімається лише назва `foo` зі значенням `undefined`, а функцію вона отримує, коли виконується її блок (виклик `foo()` після `if` вивів би `\"a\"`); у строгому режимі функція має блокову область видимості, тож ранній виклик дає ReferenceError; так чи інакше, функцій у блоках краще не оголошувати",
-        ],
+        ["It throws a TypeError", "Кидає TypeError"],
         ["It prints both `\"a\"` and `\"b\"`", "Виводяться і `\"a\"`, і `\"b\"`"],
       ],
       "c",
+      [
+          "It throws \"TypeError: foo is not a function\": since ES2015 only the name `foo` is hoisted, as `undefined`, and it gets a function when its block runs (calling `foo()` after the `if` would print `\"a\"`); in strict mode the function is block-scoped, so the early call is a ReferenceError; either way, avoid declaring functions in blocks",
+          "Кидається «TypeError: foo is not a function»: починаючи з ES2015 піднімається лише назва `foo` зі значенням `undefined`, а функцію вона отримує, коли виконується її блок (виклик `foo()` після `if` вивів би `\"a\"`); у строгому режимі функція має блокову область видимості, тож ранній виклик дає ReferenceError; так чи інакше, функцій у блоках краще не оголошувати",
+        ],
     ),
   ],
 };
@@ -1462,14 +1639,15 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
       ],
       [
         ["It does log the response: `ajax` waits for the server before returning", "Виводить: `ajax` чекає на сервер, перш ніж повернути значення"],
-        [
-          "The program runs in chunks: the code \"now\" finishes before the response arrives \"later\", so the response has to be handled in a function that runs later (a callback or a promise handler); a synchronous request would freeze the page (clicks, scrolling, rendering) until it completes",
-          "Програма виконується частинами: код «зараз» завершується раніше, ніж «пізніше» прийде відповідь, тож обробляти її треба у функції, яка виконається пізніше (колбек чи обробник проміса); синхронний запит заморозив би сторінку (кліки, прокручування, рендеринг), доки він не завершиться",
-        ],
+        ["The callback runs later than the `console.log`", "Колбек виконується пізніше за `console.log`"],
         ["`console.log` runs first because console calls are hoisted", "`console.log` виконується першим, бо виклики консолі піднімаються (hoisting)"],
         ["A synchronous request is the recommended fix, because it keeps the code linear", "Синхронний запит — рекомендований вихід, бо код лишається лінійним"],
       ],
       "b",
+      [
+          "The program runs in chunks: the code \"now\" finishes before the response arrives \"later\", so the response has to be handled in a function that runs later (a callback or a promise handler); a synchronous request would freeze the page (clicks, scrolling, rendering) until it completes",
+          "Програма виконується частинами: код «зараз» завершується раніше, ніж «пізніше» прийде відповідь, тож обробляти її треба у функції, яка виконається пізніше (колбек чи обробник проміса); синхронний запит заморозив би сторінку (кліки, прокручування, рендеринг), доки він не завершиться",
+        ],
     ),
     question(
       "async-console",
@@ -1481,12 +1659,13 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
         ["`a.index++` is hoisted above `console.log`", "`a.index++` піднімається вище за `console.log`"],
         ["`console.log` always copies objects, so this can never happen", "`console.log` завжди копіює об'єкти, тож такого не буває"],
         ["Objects are passed to `console.log` by value", "Об'єкти передаються в `console.log` за значенням"],
-        [
+        ["The console may show a live reference to the object", "Консоль може показувати живе посилання на об'єкт"],
+      ],
+      "d",
+      [
           "`console` isn't part of the language spec, and the host may defer its output or show a live reference to the object, so you can see a later state; use a breakpoint, or log a snapshot such as `JSON.stringify(a)`",
           "`console` не входить до специфікації мови, і середовище може відкласти виведення або показати живе посилання на об'єкт, тож видно пізніший стан; поставте точку зупинки або виведіть знімок, як-от `JSON.stringify(a)`",
         ],
-      ],
-      "d",
     ),
     question(
       "run-to-completion",
@@ -1495,15 +1674,16 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
         "`foo` і `bar` — колбеки двох запитів, які можуть завершитися в будь-якому порядку. Що може бути виведено наприкінці?\n\n```js\nvar a = 1, b = 2;\nfunction foo() { a++; b = b * a; a = b + 3; }\nfunction bar() { b--; a = 8 + b; b = a * 2; }\najax(url1, foo);\najax(url2, bar);\n// пізніше, після обох: console.log(a, b);\n```",
       ],
       [
-        [
-          "Only `11 22` (`foo` first) or `183 180` (`bar` first): JavaScript is single-threaded and each function runs to completion, so their statements never interleave; the order of whole functions is still a race condition",
-          "Лише `11 22` (першою `foo`) або `183 180` (першою `bar`): JavaScript однопотоковий і кожна функція виконується до кінця, тож їхні інструкції ніколи не перемішуються; але порядок цілих функцій — усе одно стан гонитви (race condition)",
-        ],
+        ["Only `11 22` (`foo` first) or `183 180` (`bar` first)", "Лише `11 22` (першою `foo`) або `183 180` (першою `bar`)"],
         ["Always `11 22`, because callbacks run in the order they were registered", "Завжди `11 22`, бо колбеки виконуються в порядку реєстрації"],
         ["Many different results, because the two callbacks run on separate threads and their statements interleave", "Багато різних результатів, бо колбеки виконуються в окремих потоках і їхні інструкції перемішуються"],
         ["`NaN NaN`, because the callbacks share variables", "`NaN NaN`, бо колбеки спільно використовують змінні"],
       ],
       "a",
+      [
+          "Only `11 22` (`foo` first) or `183 180` (`bar` first): JavaScript is single-threaded and each function runs to completion, so their statements never interleave; the order of whole functions is still a race condition",
+          "Лише `11 22` (першою `foo`) або `183 180` (першою `bar`): JavaScript однопотоковий і кожна функція виконується до кінця, тож їхні інструкції ніколи не перемішуються; але порядок цілих функцій — усе одно стан гонитви (race condition)",
+        ],
     ),
     question(
       "response-order",
@@ -1514,13 +1694,14 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
       [
         ["Nothing: `/a` was requested first, so its response always arrives first", "Нічого: `/a` запитали першим, тож його відповідь завжди приходить першою"],
         ["`push` isn't safe when two callbacks call it at the same moment, so use a lock", "`push` небезпечний, коли два колбеки викликають його одночасно, тож потрібне блокування"],
-        [
-          "Responses can arrive in either order, so `res[0]` may hold `/b`'s data, even if `/b` \"usually\" answers slower; store each result by what it is (for example `if (data.url === '/a') res[0] = data; else res[1] = data;`), or use `Promise.all`, which keeps the input order",
-          "Відповіді можуть прийти в будь-якому порядку, тож у `res[0]` можуть опинитися дані `/b`, навіть якщо `/b` «зазвичай» відповідає повільніше; зберігайте кожен результат за тим, що він означає (наприклад, `if (data.url === '/a') res[0] = data; else res[1] = data;`), або скористайтеся `Promise.all`, який зберігає порядок вхідних даних",
-        ],
+        ["Responses can arrive in either order", "Відповіді можуть прийти в будь-якому порядку"],
         ["Use `unshift` instead of `push`", "Використати `unshift` замість `push`"],
       ],
       "c",
+      [
+          "Responses can arrive in either order, so `res[0]` may hold `/b`'s data, even if `/b` \"usually\" answers slower; store each result by what it is (for example `if (data.url === '/a') res[0] = data; else res[1] = data;`), or use `Promise.all`, which keeps the input order",
+          "Відповіді можуть прийти в будь-якому порядку, тож у `res[0]` можуть опинитися дані `/b`, навіть якщо `/b` «зазвичай» відповідає повільніше; зберігайте кожен результат за тим, що він означає (наприклад, `if (data.url === '/a') res[0] = data; else res[1] = data;`), або скористайтеся `Promise.all`, який зберігає порядок вхідних даних",
+        ],
     ),
     question(
       "gate-and-latch",
@@ -1552,12 +1733,13 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
         ["It runs the batches in parallel on several threads", "Виконує порції паралельно в кількох потоках"],
         ["`setTimeout(..., 0)` runs the next batch immediately, before anything else", "`setTimeout(..., 0)` запускає наступну порцію негайно, раніше за все інше"],
         ["It makes the total work faster", "Пришвидшує загальну роботу"],
-        [
+        ["Cooperative concurrency", "Кооперативна конкурентність"],
+      ],
+      "d",
+      [
           "Cooperative concurrency: each batch is a short task, and scheduling the rest with `setTimeout(..., 0)` lets clicks, rendering and other responses run in between; the total work isn't faster, and if another response can interleave, the order of results must be coordinated",
           "Кооперативна конкурентність: кожна порція — коротка задача, а планування решти через `setTimeout(..., 0)` дає виконатися між ними клікам, рендерингу й іншим відповідям; загальна робота не стає швидшою, а якщо можуть втрутитися інші відповіді, порядок результатів треба координувати",
         ],
-      ],
-      "d",
     ),
     question(
       "job-queue",
@@ -1568,13 +1750,14 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
       [
         ["`A B C D`; endless promise callbacks are fine, because the timer still gets its turn", "`A B C D`; нескінченні колбеки промісів не страшні, бо таймер усе одно отримає свою чергу"],
         ["`A C B D`, because `D` was queued after the timer", "`A C B D`, бо `D` поставлено в чергу після таймера"],
-        [
-          "`A C D B`: promise callbacks go to the job (microtask) queue, which is drained at the end of the current tick, including jobs added while draining it; so endlessly queued jobs starve the event loop and freeze the page, unlike a recursive `setTimeout`, which yields between tasks",
-          "`A C D B`: колбеки промісів потрапляють у чергу завдань (мікрозадач), яку спорожнюють наприкінці поточного тіку разом із завданнями, доданими під час цього; тож нескінченні завдання «заморюють» event loop і заморожують сторінку, на відміну від рекурсивного `setTimeout`, який поступається між задачами",
-        ],
+        ["`A C D B`; endless promise callbacks freeze the page", "`A C D B`; нескінченні колбеки промісів заморожують сторінку"],
         ["`A D C B`, because nested callbacks run first", "`A D C B`, бо вкладені колбеки виконуються першими"],
       ],
       "c",
+      [
+          "`A C D B`: promise callbacks go to the job (microtask) queue, which is drained at the end of the current tick, including jobs added while draining it; so endlessly queued jobs starve the event loop and freeze the page, unlike a recursive `setTimeout`, which yields between tasks",
+          "`A C D B`: колбеки промісів потрапляють у чергу завдань (мікрозадач), яку спорожнюють наприкінці поточного тіку разом із завданнями, доданими під час цього; тож нескінченні завдання «заморюють» event loop і заморожують сторінку, на відміну від рекурсивного `setTimeout`, який поступається між задачами",
+        ],
     ),
     question(
       "statement-ordering",
@@ -1584,14 +1767,15 @@ export const jsYdkjsAsyncQuiz: SlideDef = {
       ],
       [
         ["No: statements always run exactly in source order", "Ні: інструкції завжди виконуються точно в порядку коду"],
-        [
-          "Yes: the engine may reorder or fold statements as long as the result can't be observed; side effects such as function calls, getters or a `Proxy` limit what it can do, so if code seems to run out of order, suspect a race condition in your own code first",
-          "Так: рушій може переставляти чи згортати інструкції, доки результат неможливо помітити; побічні ефекти, як-от виклики функцій, гетери чи `Proxy`, обмежують його свободу, тож якщо здається, що код виконується не по порядку, спершу шукайте стан гонитви у власному коді",
-        ],
+        ["Yes, as long as the result can't be observed to differ", "Так, якщо різницю в результаті неможливо помітити"],
         ["Yes, and the reordering can change what your program prints", "Так, і перестановка може змінити те, що виводить програма"],
         ["Only in strict mode", "Лише в строгому режимі"],
       ],
       "b",
+      [
+          "Yes: the engine may reorder or fold statements as long as the result can't be observed; side effects such as function calls, getters or a `Proxy` limit what it can do, so if code seems to run out of order, suspect a race condition in your own code first",
+          "Так: рушій може переставляти чи згортати інструкції, доки результат неможливо помітити; побічні ефекти, як-от виклики функцій, гетери чи `Proxy`, обмежують його свободу, тож якщо здається, що код виконується не по порядку, спершу шукайте стан гонитви у власному коді",
+        ],
     ),
   ],
 };
@@ -1608,13 +1792,14 @@ export const jsYdkjsEsVersionsQuiz: SlideDef = {
       [
         ["ES2015 is an early draft of ES6, and ES6 was finalized in 2016", "ES2015 — ранній чернетковий варіант ES6, а ES6 затвердили 2016 року"],
         ["ES6 and ES2015 are different languages, and browsers support only one of them", "ES6 і ES2015 — різні мови, і браузери підтримують лише одну з них"],
-        [
-          "They are the same edition (the 6th, finalized in 2015); since then a new edition comes out every year and is named by year (ES2016, ES2017, ...), and ES4 was abandoned; engines ship features one by one, often before the edition is final, so check support feature by feature (for example on caniuse or with a Browserslist target) rather than labeling a codebase \"ES6\"",
-          "Це одне й те саме видання (шосте, затверджене 2015 року); відтоді нове видання виходить щороку й називається за роком (ES2016, ES2017, ...), а ES4 так і не вийшов; рушії додають можливості по одній, часто ще до затвердження видання, тож підтримку варто перевіряти для кожної можливості окремо (наприклад, на caniuse чи через ціль Browserslist), а не називати кодову базу «ES6»",
-        ],
+        ["They are the same edition; check support per feature", "Це те саме видання; підтримку перевіряють для кожної можливості"],
         ["A browser either supports all of an edition or none of it, so you only need to know the edition number", "Браузер підтримує або все видання, або нічого з нього, тож досить знати номер видання"],
       ],
       "c",
+      [
+          "They are the same edition (the 6th, finalized in 2015); since then a new edition comes out every year and is named by year (ES2016, ES2017, ...), and ES4 was abandoned; engines ship features one by one, often before the edition is final, so check support feature by feature (for example on caniuse or with a Browserslist target) rather than labeling a codebase \"ES6\"",
+          "Це одне й те саме видання (шосте, затверджене 2015 року); відтоді нове видання виходить щороку й називається за роком (ES2016, ES2017, ...), а ES4 так і не вийшов; рушії додають можливості по одній, часто ще до затвердження видання, тож підтримку варто перевіряти для кожної можливості окремо (наприклад, на caniuse чи через ціль Browserslist), а не називати кодову базу «ES6»",
+        ],
     ),
     question(
       "object-is-polyfill",
@@ -1623,15 +1808,16 @@ export const jsYdkjsEsVersionsQuiz: SlideDef = {
         "Як цей поліфіл обробляє два випадки, у яких `Object.is` відрізняється від `===`?\n\n```js\nif (!Object.is) {\n  Object.is = function (v1, v2) {\n    if (v1 === 0 && v2 === 0) return 1 / v1 === 1 / v2;\n    if (v1 !== v1) return v2 !== v2;\n    return v1 === v2;\n  };\n}\n```",
       ],
       [
-        [
-          "For two zeros, `1 / 0` is `Infinity` and `1 / -0` is `-Infinity`, so `0` and `-0` come out different; `NaN` is the only value not equal to itself, so `v1 !== v1` spots it and two `NaN`s come out equal; the `if (!Object.is)` guard keeps the native version where it exists",
-          "Для двох нулів `1 / 0` дає `Infinity`, а `1 / -0` дає `-Infinity`, тож `0` і `-0` виходять різними; `NaN` — єдине значення, що не дорівнює собі, тож `v1 !== v1` його виявляє, і два `NaN` виходять рівними; перевірка `if (!Object.is)` залишає вбудовану версію там, де вона є",
-        ],
+        ["`1 / 0` differs from `1 / -0`, and only `NaN` isn't equal to itself", "`1 / 0` відрізняється від `1 / -0`, і лише `NaN` не дорівнює собі"],
         ["It doesn't: `1 / v1` throws for zero, so the polyfill only works for non-zero numbers", "Ніяк: `1 / v1` кидає помилку для нуля, тож поліфіл працює лише для ненульових чисел"],
         ["`v1 !== v1` is always `false`, so that line is dead code", "`v1 !== v1` завжди `false`, тож цей рядок — мертвий код"],
         ["The guard is pointless, because a polyfill should always replace the built-in version", "Перевірка не потрібна, бо поліфіл завжди має замінювати вбудовану версію"],
       ],
       "a",
+      [
+          "For two zeros, `1 / 0` is `Infinity` and `1 / -0` is `-Infinity`, so `0` and `-0` come out different; `NaN` is the only value not equal to itself, so `v1 !== v1` spots it and two `NaN`s come out equal; the `if (!Object.is)` guard keeps the native version where it exists",
+          "Для двох нулів `1 / 0` дає `Infinity`, а `1 / -0` дає `-Infinity`, тож `0` і `-0` виходять різними; `NaN` — єдине значення, що не дорівнює собі, тож `v1 !== v1` його виявляє, і два `NaN` виходять рівними; перевірка `if (!Object.is)` залишає вбудовану версію там, де вона є",
+        ],
     ),
     question(
       "adopting-new-features",
@@ -1655,6 +1841,20 @@ export const jsYdkjsEsVersionsQuiz: SlideDef = {
         ],
       ],
       ["a", "b", "c"],
+    ),
+    question(
+      "transpile-or-polyfill",
+      [
+        "An old browser knows neither `a?.b` nor `Array.prototype.at`. What does each of them need?",
+        "Старий браузер не знає ні `a?.b`, ні `Array.prototype.at`. Що потрібно для кожного?",
+      ],
+      [
+        ["Both need a polyfill", "Для обох потрібен поліфіл"],
+        ["Both are handled by a transpiler alone", "З обома впорається сам транспілятор"],
+        ["`?.` needs a transpiler (syntax), `at` needs a polyfill (a missing method)", "Для `?.` — транспілятор (синтаксис), для `at` — поліфіл (відсутній метод)"],
+        ["`?.` needs a polyfill, `at` needs a transpiler, because arrays are built in", "Для `?.` — поліфіл, для `at` — транспілятор, бо масиви вбудовані в мову"],
+      ],
+      "c",
     ),
   ],
 };
@@ -1684,14 +1884,15 @@ export const jsYdkjsMetaQuiz: SlideDef = {
       ],
       [
         ["`\"1,2,3,4,510\"` and `true`: `Symbol.toPrimitive` is ignored on arrays", "`\"1,2,3,4,510\"` і `true`: на масивах `Symbol.toPrimitive` ігнорується"],
-        [
-          "`25` and `false`: `+` calls `Symbol.toPrimitive` with the hint `'default'` (`*` would pass `'number'`, `String(x)` passes `'string'`), but `==` between two objects compares references and never converts them",
-          "`25` і `false`: `+` викликає `Symbol.toPrimitive` з підказкою `'default'` (`*` передав би `'number'`, а `String(x)` передає `'string'`), але `==` між двома об'єктами порівнює посилання й нічого не перетворює",
-        ],
+        ["`25` and `false`", "`25` і `false`"],
         ["`25` and `true`, because both sides convert to `15`", "`25` і `true`, бо обидві сторони перетворюються на `15`"],
         ["`15` and `false`", "`15` і `false`"],
       ],
       "b",
+      [
+          "`25` and `false`: `+` calls `Symbol.toPrimitive` with the hint `'default'` (`*` would pass `'number'`, `String(x)` passes `'string'`), but `==` between two objects compares references and never converts them",
+          "`25` і `false`: `+` викликає `Symbol.toPrimitive` з підказкою `'default'` (`*` передав би `'number'`, а `String(x)` передає `'string'`), але `==` між двома об'єктами порівнює посилання й нічого не перетворює",
+        ],
     ),
     question(
       "well-known-symbols",
@@ -1743,26 +1944,28 @@ export const jsYdkjsMetaQuiz: SlideDef = {
         ["Both lines throw, because every read goes through the proxy", "Обидва рядки кидають помилку, бо кожне читання проходить через проксі"],
         ["Neither throws: proxies can't be prototypes", "Жоден не кидає: проксі не може бути прототипом"],
         ["`obj.b` returns `undefined`, because the `get` trap only runs for own properties", "`obj.b` повертає `undefined`, бо пастка `get` спрацьовує лише для власних властивостей"],
-        [
+        ["`obj.a` returns `1` without touching the proxy, while `obj.b` isn't found on `obj`", "`obj.a` повертає `1`, не торкаючись проксі, а `obj.b` на `obj` немає"],
+      ],
+      "d",
+      [
           "`obj.a` returns `1` without touching the proxy, while `obj.b` isn't found on `obj`, so the lookup reaches the proxy on the prototype chain and throws; this \"proxy last\" pattern catches only missing properties, while \"proxy first\" code works with the proxy directly and sees every access",
           "`obj.a` повертає `1`, не торкаючись проксі, а `obj.b` на `obj` немає, тож пошук доходить до проксі в ланцюжку прототипів і кидає помилку; патерн «проксі останнім» ловить лише відсутні властивості, тоді як із «проксі першим» код працює безпосередньо з проксі й бачить кожен доступ",
         ],
-      ],
-      "d",
     ),
     question(
       "reflect-api",
       ["How do `Reflect` methods differ from the similar `Object` methods?", "Чим методи `Reflect` відрізняються від схожих методів `Object`?"],
       [
-        [
-          "`Reflect` is a plain namespace (like `Math`) with one method per proxy trap; `Reflect.defineProperty` returns `true` or `false` where `Object.defineProperty` throws, `Reflect.getPrototypeOf(1)` throws where `Object.getPrototypeOf(1)` boxes the number, and `Reflect.apply` and `Reflect.construct` call a function or `new` it with an array of arguments",
-          "`Reflect` — звичайний простір імен (як `Math`) з одним методом на кожну пастку проксі; `Reflect.defineProperty` повертає `true` чи `false` там, де `Object.defineProperty` кидає помилку, `Reflect.getPrototypeOf(1)` кидає помилку там, де `Object.getPrototypeOf(1)` загортає число в об'єкт, а `Reflect.apply` і `Reflect.construct` викликають функцію чи `new` з масивом аргументів",
-        ],
+        ["`Reflect` has one method per proxy trap, and some results differ", "`Reflect` має по методу на кожну пастку проксі, і деякі результати інші"],
         ["`Reflect` is a constructor: you create a reflector with `new Reflect(obj)`", "`Reflect` — конструктор: рефлектор створюють через `new Reflect(obj)`"],
         ["They are exact aliases with identical behavior", "Це точні псевдоніми з однаковою поведінкою"],
         ["`Reflect` methods only work inside proxy traps", "Методи `Reflect` працюють лише всередині пасток проксі"],
       ],
       "a",
+      [
+          "`Reflect` is a plain namespace (like `Math`) with one method per proxy trap; `Reflect.defineProperty` returns `true` or `false` where `Object.defineProperty` throws, `Reflect.getPrototypeOf(1)` throws where `Object.getPrototypeOf(1)` boxes the number, and `Reflect.apply` and `Reflect.construct` call a function or `new` it with an array of arguments",
+          "`Reflect` — звичайний простір імен (як `Math`) з одним методом на кожну пастку проксі; `Reflect.defineProperty` повертає `true` чи `false` там, де `Object.defineProperty` кидає помилку, `Reflect.getPrototypeOf(1)` кидає помилку там, де `Object.getPrototypeOf(1)` загортає число в об'єкт, а `Reflect.apply` і `Reflect.construct` викликають функцію чи `new` з масивом аргументів",
+        ],
     ),
     question(
       "property-order",
@@ -1773,13 +1976,14 @@ export const jsYdkjsMetaQuiz: SlideDef = {
       [
         ["`[Symbol(c), '2', '1', 'b', 'a']` (creation order) and `['d', '1', '2', 'b', 'a']`", "`[Symbol(c), '2', '1', 'b', 'a']` (порядок створення) і `['d', '1', '2', 'b', 'a']`"],
         ["`['a', 'b', '1', '2']` (alphabetical) and `['d']`", "`['a', 'b', '1', '2']` (за абеткою) і `['d']`"],
-        [
-          "`['1', '2', 'b', 'a', Symbol(c)]` and `['d']`: own keys come as integer-like keys ascending, then string keys in creation order, then symbols in creation order; `Object.keys` and `JSON.stringify` list only own enumerable string keys, while `for..in` also walks inherited ones",
-          "`['1', '2', 'b', 'a', Symbol(c)]` і `['d']`: власні ключі йдуть так — ключі-цілі числа за зростанням, потім рядкові ключі в порядку створення, потім символи в порядку створення; `Object.keys` і `JSON.stringify` повертають лише власні перелічувані рядкові ключі, а `for..in` проходить і успадковані",
-        ],
+        ["`['1', '2', 'b', 'a', Symbol(c)]` and `['d']`", "`['1', '2', 'b', 'a', Symbol(c)]` і `['d']`"],
         ["The order is random, so neither result can be predicted", "Порядок випадковий, тож жоден результат не передбачити"],
       ],
       "c",
+      [
+          "`['1', '2', 'b', 'a', Symbol(c)]` and `['d']`: own keys come as integer-like keys ascending, then string keys in creation order, then symbols in creation order; `Object.keys` and `JSON.stringify` list only own enumerable string keys, while `for..in` also walks inherited ones",
+          "`['1', '2', 'b', 'a', Symbol(c)]` і `['d']`: власні ключі йдуть так — ключі-цілі числа за зростанням, потім рядкові ключі в порядку створення, потім символи в порядку створення; `Object.keys` і `JSON.stringify` повертають лише власні перелічувані рядкові ключі, а `for..in` проходить і успадковані",
+        ],
     ),
     question(
       "syntax-feature-test",
@@ -1791,12 +1995,13 @@ export const jsYdkjsMetaQuiz: SlideDef = {
         ["`try { var f = () => {}; } catch (e) { /* not supported */ }`", "`try { var f = () => {}; } catch (e) { /* не підтримується */ }`"],
         ["`if (typeof ArrowFunction !== 'undefined')`", "`if (typeof ArrowFunction !== 'undefined')`"],
         ["`if (window.arrowFunctions)`", "`if (window.arrowFunctions)`"],
-        [
+        ["`try { new Function('(() => {})'); } catch (e) { /* not supported */ }`", "`try { new Function('(() => {})'); } catch (e) { /* не підтримується */ }`"],
+      ],
+      "d",
+      [
           "`try { new Function('(() => {})'); } catch (e) { /* not supported */ }`: an unsupported syntax in the file itself is a SyntaxError for the whole script, before any `try` runs, so the new syntax has to be in a string compiled at runtime",
           "`try { new Function('(() => {})'); } catch (e) { /* не підтримується */ }`: непідтримуваний синтаксис у самому файлі дає SyntaxError для всього скрипту ще до запуску будь-якого `try`, тож новий синтаксис треба тримати в рядку, який компілюється під час виконання",
         ],
-      ],
-      "d",
     ),
   ],
 };

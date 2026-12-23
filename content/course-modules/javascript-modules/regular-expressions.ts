@@ -129,11 +129,12 @@ console.log(render("{{ a.b.c }}|{{ user.name | lower }}", data));
         L("What is ReDoS?", "Що таке ReDoS?"),
         [
           L("Replacing text with a regex on a server", "Заміна тексту виразом на сервері"),
-          L("An attack with text that makes a bad regex backtrack for a very long time", "Атака текстом, на якому невдалий вираз дуже довго перебирає варіанти"),
+          L("An attack with text slow for a regex", "Атака повільним для виразу текстом"),
           L("An error in the syntax of a regex", "Помилка в синтаксисі виразу"),
           L("A way to speed up regexes", "Спосіб прискорити вирази"),
         ],
         "b",
+        L("An attack with text that makes a bad regex backtrack for a very long time", "Атака текстом, на якому невдалий вираз дуже довго перебирає варіанти"),
       ),
       q(
         "matchall",

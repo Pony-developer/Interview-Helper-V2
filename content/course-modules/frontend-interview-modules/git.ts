@@ -12,14 +12,15 @@ export const gitQuiz: SlideDef = {
       ["What is a version control system for?", "Для чого потрібна система контролю версій?"],
       [
         ["Only for backing up images", "Лише для резервних копій зображень"],
-        [
-          "Keeping the history of every change, comparing and restoring versions, and letting several people work on the same code in parallel",
-          "Зберігати історію кожної зміни, порівнювати й відновлювати версії та давати кільком людям паралельно працювати з тим самим кодом",
-        ],
+        ["Keeping the history of changes", "Щоб зберігати історію змін"],
         ["Compiling the code", "Компілювати код"],
         ["Hosting the website", "Хостити вебсайт"],
       ],
       "b",
+      [
+          "Keeping the history of every change, comparing and restoring versions, and letting several people work on the same code in parallel",
+          "Зберігати історію кожної зміни, порівнювати й відновлювати версії та давати кільком людям паралельно працювати з тим самим кодом",
+        ],
     ),
     question(
       "git-commands",
@@ -39,12 +40,13 @@ export const gitQuiz: SlideDef = {
         ["There is no difference", "Різниці немає"],
         ["`rebase` deletes the other branch", "`rebase` видаляє іншу гілку"],
         ["`merge` works only locally", "`merge` працює лише локально"],
-        [
+        ["`rebase` rewrites commits, `merge` doesn't", "`rebase` переписує коміти, а `merge` — ні"],
+      ],
+      "d",
+      [
           "`merge` joins branches with a merge commit and keeps the history as it was; `rebase` replays your commits on top of the other branch, giving a linear history but new commit hashes, so you don't rebase commits others already use",
           "`merge` об'єднує гілки комітом злиття і зберігає історію як є; `rebase` переносить ваші коміти поверх іншої гілки, даючи лінійну історію, але з новими хешами комітів, тож коміти, якими вже користуються інші, не ребейзять",
         ],
-      ],
-      "d",
     ),
     question(
       "commit",
@@ -66,27 +68,29 @@ export const gitQuiz: SlideDef = {
       [
         ["`git reset --hard` and then `git push --force`", "`git reset --hard`, а потім `git push --force`"],
         ["Delete the repository and create it again", "Видалити репозиторій і створити його знову"],
-        [
-          "`git revert <hash>`: it creates a new commit that undoes the change without rewriting history",
-          "`git revert <hash>`: він створює новий коміт, що скасовує зміну, не переписуючи історію",
-        ],
+        ["`git revert <hash>`", "`git revert <hash>`"],
         ["`git commit --amend` and a force push", "`git commit --amend` і force push"],
       ],
       "c",
+      [
+          "`git revert <hash>`: it creates a new commit that undoes the change without rewriting history",
+          "`git revert <hash>`: він створює новий коміт, що скасовує зміну, не переписуючи історію",
+        ],
     ),
     question(
       "branches",
       ["What is a branch in Git?", "Що таке гілка в Git?"],
       [
-        [
-          "A movable pointer to a commit, so work on a feature can go on in isolation and be merged later",
-          "Рухомий вказівник на коміт, завдяки якому роботу над функцією можна вести ізольовано й злити пізніше",
-        ],
+        ["A movable pointer to a commit", "Рухомий вказівник на коміт"],
         ["A full copy of the repository folder", "Повна копія теки репозиторію"],
         ["A backup stored on the server", "Резервна копія на сервері"],
         ["Another name for a tag", "Інша назва тегу"],
       ],
       "a",
+      [
+          "A movable pointer to a commit, so work on a feature can go on in isolation and be merged later",
+          "Рухомий вказівник на коміт, завдяки якому роботу над функцією можна вести ізольовано й злити пізніше",
+        ],
     ),
     question(
       "create-branch",
@@ -104,28 +108,30 @@ export const gitQuiz: SlideDef = {
       ["What sets Git Flow apart from trunk-based development?", "Чим Git Flow відрізняється від trunk-based development?"],
       [
         ["Git Flow forbids branches", "Git Flow забороняє гілки"],
-        [
-          "Git Flow keeps long-lived `main` and `develop` branches plus feature, release and hotfix branches; trunk-based development merges small, short-lived branches into `main` often, usually behind feature flags",
-          "Git Flow тримає довготривалі гілки `main` і `develop`, а також гілки feature, release і hotfix; у trunk-based development малі короткоживучі гілки часто зливають у `main`, зазвичай під feature flags",
-        ],
+        ["Git Flow keeps several long-lived branches", "Git Flow тримає кілька довгоживучих гілок"],
         ["Trunk-based development has no `main` branch", "У trunk-based development немає гілки `main`"],
         ["They are the same strategy", "Це та сама стратегія"],
       ],
       "b",
+      [
+          "Git Flow keeps long-lived `main` and `develop` branches plus feature, release and hotfix branches; trunk-based development merges small, short-lived branches into `main` often, usually behind feature flags",
+          "Git Flow тримає довготривалі гілки `main` і `develop`, а також гілки feature, release і hotfix; у trunk-based development малі короткоживучі гілки часто зливають у `main`, зазвичай під feature flags",
+        ],
     ),
     question(
       "tags",
       ["What are tags usually used for in Git?", "Для чого зазвичай використовують теги в Git?"],
       [
-        [
-          "Marking release points, for example `git tag -a v1.2.0 -m \"Release 1.2.0\"`, then `git push origin v1.2.0`",
-          "Позначати точки релізів, наприклад `git tag -a v1.2.0 -m \"Release 1.2.0\"`, а потім `git push origin v1.2.0`",
-        ],
+        ["Marking release points", "Позначати точки релізів"],
         ["Labeling issues in the tracker", "Позначати задачі в трекері"],
         ["As branches you keep committing to", "Як гілки, в які продовжують комітити"],
         ["Deleting old commits", "Видаляти старі коміти"],
       ],
       "a",
+      [
+          "Marking release points, for example `git tag -a v1.2.0 -m \"Release 1.2.0\"`, then `git push origin v1.2.0`",
+          "Позначати точки релізів, наприклад `git tag -a v1.2.0 -m \"Release 1.2.0\"`, а потім `git push origin v1.2.0`",
+        ],
     ),
     question(
       "merge-conflict",
@@ -133,13 +139,14 @@ export const gitQuiz: SlideDef = {
       [
         ["When two people use Git at the same time; you restart Git", "Коли двоє людей одночасно користуються Git; треба перезапустити Git"],
         ["Only when files are deleted, and it cannot be resolved", "Лише коли видаляють файли, і його неможливо вирішити"],
-        [
-          "When both branches changed the same lines; you edit the file to the correct version, remove the `<<<<<<<`, `=======` and `>>>>>>>` markers, then `git add` and finish the merge",
-          "Коли обидві гілки змінили ті самі рядки; треба виправити файл до правильної версії, прибрати маркери `<<<<<<<`, `=======` і `>>>>>>>`, потім `git add` і завершити злиття",
-        ],
+        ["When both branches changed the same lines", "Коли обидві гілки змінили ті самі рядки"],
         ["Git always resolves conflicts automatically", "Git завжди вирішує конфлікти автоматично"],
       ],
       "c",
+      [
+          "When both branches changed the same lines; you edit the file to the correct version, remove the `<<<<<<<`, `=======` and `>>>>>>>` markers, then `git add` and finish the merge",
+          "Коли обидві гілки змінили ті самі рядки; треба виправити файл до правильної версії, прибрати маркери `<<<<<<<`, `=======` і `>>>>>>>`, потім `git add` і завершити злиття",
+        ],
     ),
     question(
       "remote-practices",
@@ -162,12 +169,13 @@ export const gitQuiz: SlideDef = {
         ["Git deletes it from the whole history", "Git видаляє його з усієї історії"],
         ["Git stops tracking it immediately", "Git одразу перестає його відстежувати"],
         ["Git reports an error", "Git видає помилку"],
-        [
+        ["Git keeps tracking it", "Git і далі його відстежує"],
+      ],
+      "d",
+      [
           "Git keeps tracking it: `.gitignore` applies only to untracked files, so you need `git rm --cached .env` (and should rotate any leaked secrets)",
           "Git і далі його відстежує: `.gitignore` діє лише на невідстежувані файли, тож потрібен `git rm --cached .env` (а секрети, що потрапили в репозиторій, варто замінити)",
         ],
-      ],
-      "d",
     ),
   ],
 };

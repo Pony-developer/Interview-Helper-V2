@@ -143,9 +143,10 @@ console.log(diff({ a: 1, b: 2, n: NaN }, { a: 1, b: 3, c: 4, n: NaN }));
           L("It freezes all nested objects too", "Воно заморожує й усі вкладені об'єкти"),
           L("It makes the variable constant", "Воно робить змінну константою"),
           L("It returns a frozen copy", "Воно повертає заморожену копію"),
-          L("It is shallow: nested objects can still be changed", "Воно поверхневе: вкладені об'єкти й далі можна змінювати"),
+          L("It is shallow", "Воно поверхневе"),
         ],
         "d",
+        L("It is shallow: nested objects can still be changed", "Воно поверхневе: вкладені об'єкти й далі можна змінювати"),
       ),
       q(
         "obj-key",

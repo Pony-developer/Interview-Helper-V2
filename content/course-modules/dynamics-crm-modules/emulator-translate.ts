@@ -113,25 +113,25 @@ export const emulatorTranslateModule: ModuleDef = {
         L("`name eq '*ski*'`", "`name eq '*ski*'`"),
       ], "a"),
       q("link", L("`<link-entity>` to a parent record (N:1) in OData is…", "`<link-entity>` до батьківського запису (N:1) в OData — це…"), [
-        L("`$expand` of the lookup's navigation property", "`$expand` навігаційної властивості lookup"),
+        L("`$expand`", "`$expand`"),
         L("`$join`", "`$join`"),
         L("Impossible", "Неможливо"),
-      ], "a"),
+      ], "a", L("`$expand` of the lookup's navigation property", "`$expand` навігаційної властивості lookup")),
       q("children", L("Filtering parents by their children (`any`) in FetchXML is…", "Фільтр батьків за дочірніми (`any`) у FetchXML — це…"), [
-        L("A `link-entity` from the children, usually with `link-type=\"exists\"` or an inner join plus `distinct`", "`link-entity` до дочірніх, зазвичай із `link-type=\"exists\"` або inner join плюс `distinct`"),
+        L("A `link-entity`", "`link-entity`"),
         L("An `<any>` element", "Елемент `<any>`"),
         L("Impossible", "Неможливо"),
-      ], "a"),
+      ], "a", L("A `link-entity` from the children, usually with `link-type=\"exists\"` or an inner join plus `distinct`", "`link-entity` до дочірніх, зазвичай із `link-type=\"exists\"` або inner join плюс `distinct`")),
       q("sql-tds", L("Where can you run real SQL against Dataverse?", "Де можна виконати справжній SQL проти Dataverse?"), [
         L("Nowhere", "Ніде"),
-        L("Read-only, through the TDS (SQL Server) endpoint, for example from SQL Server Management Studio", "Лише для читання, через TDS-ендпоінт (SQL Server), наприклад із SQL Server Management Studio"),
+        L("Read-only, through the TDS endpoint", "Лише для читання, через TDS-ендпоінт"),
         L("In a plug-in, with full write access", "У плагіні, з повним доступом на запис"),
-      ], "b"),
+      ], "b", L("Read-only, through the TDS (SQL Server) endpoint, for example from SQL Server Management Studio", "Лише для читання, через TDS-ендпоінт (SQL Server), наприклад із SQL Server Management Studio")),
       q("having", L("*Emails that occur more than once.* What can't FetchXML do here that SQL does with `HAVING`?", "*Пошти, що трапляються більше ніж раз.* Чого тут не може FetchXML, що SQL робить через `HAVING`?"), [
         L("Group by email", "Групувати за поштою"),
-        L("Filter on the aggregated count: you get every group and pick them yourself", "Фільтрувати за агрегованою кількістю: ви отримуєте всі групи й обираєте самі"),
+        L("Filter on the count", "Фільтрувати за кількістю"),
         L("Count", "Рахувати"),
-      ], "b"),
+      ], "b", L("Filter on the aggregated count: you get every group and pick them yourself", "Фільтрувати за агрегованою кількістю: ви отримуєте всі групи й обираєте самі")),
       q("qe", L("Which of these speak to Dataverse in queries?", "Що з цього вміє ставити запити до Dataverse?"), [
         L("FetchXML", "FetchXML"),
         L("OData (Web API)", "OData (Web API)"),
@@ -139,10 +139,10 @@ export const emulatorTranslateModule: ModuleDef = {
         L("GraphQL", "GraphQL"),
       ], ["a", "b", "c"]),
       q("same-security", L("Does the same question return the same rows in FetchXML and in OData?", "Чи повертає те саме питання ті самі рядки у FetchXML та OData?"), [
-        L("Yes, if asked as the same user: both go through the same security", "Так, якщо питає той самий користувач: обидва проходять ту саму безпеку"),
+        L("Yes, if asked as the same user", "Так, якщо питає той самий користувач"),
         L("No, OData ignores security", "Ні, OData ігнорує безпеку"),
         L("No, FetchXML sees deleted records", "Ні, FetchXML бачить видалені записи"),
-      ], "a"),
+      ], "a", L("Yes, if asked as the same user: both go through the same security", "Так, якщо питає той самий користувач: обидва проходять ту саму безпеку")),
     ]),
   ],
 };

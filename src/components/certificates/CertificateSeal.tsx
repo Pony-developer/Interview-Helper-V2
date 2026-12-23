@@ -1,3 +1,6 @@
+/** Length of the circle the ring text runs along (radius 78). */
+const RING_LENGTH = Math.floor(2 * Math.PI * 78);
+
 /**
  * Gold hallmark: a faceted hexagonal ingot stamped with the score, inside a ring of repeated text,
  * like an assay office's punch mark.
@@ -16,8 +19,9 @@ export function CertificateSeal({ percent, ringText, id }: { percent: number; ri
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="#c9a227" strokeWidth="1.5" />
       <circle cx="100" cy="100" r="88" fill="none" stroke="#c9a227" strokeWidth="0.75" strokeDasharray="2 3" />
-      <text fill="#7a5e0e" fontSize="10.5" fontWeight="700" letterSpacing="2.2" style={{ textTransform: "uppercase" }}>
-        <textPath href={`#seal-ring-${id}`} startOffset="0">
+      <text fill="#7a5e0e" fontSize="10.5" fontWeight="700" style={{ textTransform: "uppercase" }}>
+        {/* Letter spacing is stretched or squeezed so the text closes the ring in every language. */}
+        <textPath href={`#seal-ring-${id}`} startOffset="0" textLength={RING_LENGTH} lengthAdjust="spacing">
           {ring}
         </textPath>
       </text>
@@ -25,7 +29,7 @@ export function CertificateSeal({ percent, ringText, id }: { percent: number; ri
       <polygon points="100,38 154,69 100,100" fill="#fff" opacity="0.22" />
       <polygon points="100,100 154,131 100,162" fill="#000" opacity="0.12" />
       <polygon points="100,50 143,75 143,125 100,150 57,125 57,75" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
-      <text x="100" y="108" textAnchor="middle" fill="#04241c" fontSize="30" fontWeight="800" style={{ fontFamily: "var(--font-display)" }}>
+      <text x="100" y="108" textAnchor="middle" fill="#04241c" fontSize={percent === 100 ? 25 : 30} fontWeight="800" style={{ fontFamily: "var(--font-display)" }}>
         {percent}%
       </text>
     </svg>

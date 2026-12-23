@@ -25,11 +25,12 @@ export const webApiModule: ModuleDef = {
             uk: "Як задати батьківський акаунт нового контакту в тілі POST-запиту Web API?",
           },
           options: [
-            { id: "a", text: { en: "\"parentcustomerid_account@odata.bind\": \"/accounts(<guid>)\"", uk: "\"parentcustomerid_account@odata.bind\": \"/accounts(<guid>)\"" } },
+            { id: "a", text: { en: "\"parentcustomerid_account@odata.bind\"", uk: "\"parentcustomerid_account@odata.bind\"" } },
             { id: "b", text: { en: "\"parentcustomerid\": \"<guid>\"", uk: "\"parentcustomerid\": \"<guid>\"" } },
             { id: "c", text: { en: "\"_parentcustomerid_value\": \"<guid>\"", uk: "\"_parentcustomerid_value\": \"<guid>\"" } },
           ],
           correct: ["a"],
+          note: { en: "\"parentcustomerid_account@odata.bind\": \"/accounts(<guid>)\"", uk: "\"parentcustomerid_account@odata.bind\": \"/accounts(<guid>)\"" },
         },
         {
           id: "lookup-read",
@@ -53,11 +54,12 @@ export const webApiModule: ModuleDef = {
             uk: "Як отримати у відповіді підписи choice і назви lookup-записів?",
           },
           options: [
-            { id: "a", text: { en: "Send Prefer: odata.include-annotations=\"*\" and read the @OData.Community.Display.V1.FormattedValue annotations", uk: "Надіслати Prefer: odata.include-annotations=\"*\" і читати анотації @OData.Community.Display.V1.FormattedValue" } },
+            { id: "a", text: { en: "Send Prefer: odata.include-annotations", uk: "Надіслати odata.include-annotations" } },
             { id: "b", text: { en: "Add $format=labels to the URL", uk: "Додати $format=labels до URL" } },
             { id: "c", text: { en: "They are always included", uk: "Вони завжди є" } },
           ],
           correct: ["a"],
+          note: { en: "Send Prefer: odata.include-annotations=\"*\" and read the @OData.Community.Display.V1.FormattedValue annotations", uk: "Надіслати Prefer: odata.include-annotations=\"*\" і читати анотації @OData.Community.Display.V1.FormattedValue" },
         },
         {
           id: "paging",
@@ -67,11 +69,12 @@ export const webApiModule: ModuleDef = {
             uk: "Як прочитати всі сторінки великого запиту Web API?",
           },
           options: [
-            { id: "a", text: { en: "Set Prefer: odata.maxpagesize and follow @odata.nextLink until it is absent", uk: "Задати Prefer: odata.maxpagesize і переходити за @odata.nextLink, доки він є" } },
+            { id: "a", text: { en: "Follow @odata.nextLink to the end", uk: "Іти за @odata.nextLink до кінця" } },
             { id: "b", text: { en: "Use $skip with increasing offsets", uk: "Використати $skip зі зростаючими зсувами" } },
             { id: "c", text: { en: "Set $top=100000", uk: "Задати $top=100000" } },
           ],
           correct: ["a"],
+          note: { en: "Set Prefer: odata.maxpagesize and follow @odata.nextLink until it is absent", uk: "Задати Prefer: odata.maxpagesize і переходити за @odata.nextLink, доки він є" },
         },
         {
           id: "batch",

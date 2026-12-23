@@ -25,26 +25,28 @@ export const seniorGeneralQuiz: SlideDef = {
         ["Talking only through tickets, never directly", "Спілкуватися лише через тікети й ніколи напряму"],
         ["Each developer owns code that nobody else may touch", "Кожен розробник володіє кодом, якого ніхто інший не може торкатися"],
         ["Hiding problems until the release", "Приховувати проблеми до релізу"],
-        [
+        ["Clear agreements and transparency", "Чіткі домовленості та прозорість"],
+      ],
+      "d",
+      [
           "Clear agreements and transparency: small pull requests with constructive review, written decisions (for example ADRs) and raising risks early",
           "Чіткі домовленості та прозорість: невеликі pull requests із конструктивним рев'ю, записані рішення (наприклад, ADR) і раннє повідомлення про ризики",
         ],
-      ],
-      "d",
     ),
     question(
       "estimation",
       ["Which estimation approach is the most reliable?", "Який підхід до оцінювання найнадійніший?"],
       [
         ["One number for the whole project at kickoff, never revisited", "Одне число на весь проєкт на старті, яке ніколи не переглядають"],
-        [
-          "Break the work into small tasks, estimate them relatively (story points, planning poker) or as ranges, account for unknowns with a buffer, and compare with past velocity",
-          "Розбити роботу на невеликі задачі, оцінювати їх відносно (story points, planning poker) чи діапазонами, закладати буфер на невідоме й звірятися з минулою швидкістю команди",
-        ],
+        ["Split the work into small tasks and estimate them relatively", "Розбити роботу на малі задачі й оцінити їх відносно"],
         ["Let the manager decide alone", "Нехай менеджер вирішує сам"],
         ["Double your first guess and stop there", "Подвоїти першу здогадку й на цьому зупинитися"],
       ],
       "b",
+      [
+          "Break the work into small tasks, estimate them relatively (story points, planning poker) or as ranges, account for unknowns with a buffer, and compare with past velocity",
+          "Розбити роботу на невеликі задачі, оцінювати їх відносно (story points, planning poker) чи діапазонами, закладати буфер на невідоме й звірятися з минулою швидкістю команди",
+        ],
     ),
     question(
       "tech-choice",
@@ -63,27 +65,29 @@ export const seniorGeneralQuiz: SlideDef = {
       [
         ["Fix their code yourself, so it gets done faster", "Самому виправляти їхній код, щоб було швидше"],
         ["Leave them alone to figure everything out", "Залишити їх розбиратися з усім самостійно"],
-        [
-          "Pair on tasks, ask guiding questions instead of handing out answers, give gradually harder tasks and regular feedback",
-          "Працювати в парі, ставити навідні запитання замість готових відповідей, давати поступово складніші задачі та регулярний фідбек",
-        ],
+        ["Ask guiding questions and give regular feedback", "Ставити навідні запитання й регулярно давати відгук"],
         ["Give feedback only at the end of the quarter", "Давати фідбек лише наприкінці кварталу"],
       ],
       "c",
+      [
+          "Pair on tasks, ask guiding questions instead of handing out answers, give gradually harder tasks and regular feedback",
+          "Працювати в парі, ставити навідні запитання замість готових відповідей, давати поступово складніші задачі та регулярний фідбек",
+        ],
     ),
     question(
       "introduce-practices",
       ["How do you introduce a new technology or practice into a team?", "Як впровадити в команду нову технологію чи практику?"],
       [
-        [
-          "Explain the problem it solves, try it in a small pilot, measure the result, document it and adopt it gradually with the team's agreement",
-          "Пояснити, яку проблему вона розв'язує, спробувати в невеликому пілоті, виміряти результат, задокументувати й поступово впроваджувати за згодою команди",
-        ],
+        ["Try it in a small pilot and measure the result", "Спробувати в невеликому пілоті й виміряти результат"],
         ["Rewrite the whole project over a weekend", "Переписати весь проєкт за вихідні"],
         ["Make it mandatory without explanation", "Зробити обов'язковою без пояснень"],
         ["Wait until the team finds it on its own", "Чекати, доки команда сама її знайде"],
       ],
       "a",
+      [
+          "Explain the problem it solves, try it in a small pilot, measure the result, document it and adopt it gradually with the team's agreement",
+          "Пояснити, яку проблему вона розв'язує, спробувати в невеликому пілоті, виміряти результат, задокументувати й поступово впроваджувати за згодою команди",
+        ],
     ),
     question(
       "conflicts",
@@ -92,12 +96,13 @@ export const seniorGeneralQuiz: SlideDef = {
         ["Always side with the more senior person", "Завжди ставати на бік старшого за посадою"],
         ["Ignore it, and it will pass", "Ігнорувати, і все минеться"],
         ["Escalate to HR straight away", "Одразу ескалювати до HR"],
-        [
+        ["Focus on facts and goals", "Зосередитися на фактах і цілях"],
+      ],
+      "d",
+      [
           "Focus on facts and goals: list the trade-offs, prototype or measure if possible, decide and record why, and keep it about the work rather than people",
           "Зосередитися на фактах і цілях: перелічити компроміси, за можливості зробити прототип чи виміряти, ухвалити рішення й записати чому, і говорити про роботу, а не про людей",
         ],
-      ],
-      "d",
     ),
     question(
       "frontend-future",
@@ -125,29 +130,31 @@ export const seniorGeneralQuiz: SlideDef = {
       "pet-projects",
       ["What makes a pet project or open-source contribution worth mentioning in an interview?", "Що робить пет-проєкт чи внесок в опенсорс вартим згадки на співбесіді?"],
       [
-        [
-          "You can explain the problem, your decisions and what you learned, and show the code",
-          "Ви можете пояснити задачу, свої рішення й те, чого навчилися, і показати код",
-        ],
+        ["You can explain its problem and decisions", "Ви можете пояснити задачу й свої рішення"],
         ["Only the number of GitHub stars", "Лише кількість зірок на GitHub"],
         ["It repeats a tutorial step by step", "Він крок за кроком повторює туторіал"],
         ["It is never finished", "Він ніколи не завершений"],
       ],
       "a",
+      [
+          "You can explain the problem, your decisions and what you learned, and show the code",
+          "Ви можете пояснити задачу, свої рішення й те, чого навчилися, і показати код",
+        ],
     ),
     question(
       "talks",
       ["Why can speaking at meetups be valuable for a Senior developer?", "Чому виступи на мітапах можуть бути цінними для Senior-розробника?"],
       [
         ["It replaces writing code", "Це замінює написання коду"],
-        [
-          "Preparing a talk deepens your understanding, builds your reputation and shares knowledge with the community",
-          "Підготовка доповіді поглиблює розуміння, будує репутацію й ділиться знаннями зі спільнотою",
-        ],
+        ["Preparing a talk deepens your own understanding", "Підготовка доповіді поглиблює власне розуміння"],
         ["Every company requires it", "Цього вимагає кожна компанія"],
         ["It has no value", "Це не має цінності"],
       ],
       "b",
+      [
+          "Preparing a talk deepens your understanding, builds your reputation and shares knowledge with the community",
+          "Підготовка доповіді поглиблює розуміння, будує репутацію й ділиться знаннями зі спільнотою",
+        ],
     ),
     question(
       "communities",
@@ -155,13 +162,14 @@ export const seniorGeneralQuiz: SlideDef = {
       [
         ["Keep knowledge to yourself to stay irreplaceable", "Тримати знання при собі, щоб лишатися незамінним"],
         ["Only comment on other people's mistakes", "Лише коментувати чужі помилки"],
-        [
-          "Write posts or internal tech notes, answer questions in communities, and give internal talks or demos",
-          "Писати дописи чи внутрішні технічні нотатки, відповідати на запитання в спільнотах і робити внутрішні доповіді чи демо",
-        ],
+        ["Write posts or tech notes and give internal talks", "Писати пости чи технічні нотатки й робити внутрішні доповіді"],
         ["There is no need to share anything", "Ділитися нічим не потрібно"],
       ],
       "c",
+      [
+          "Write posts or internal tech notes, answer questions in communities, and give internal talks or demos",
+          "Писати дописи чи внутрішні технічні нотатки, відповідати на запитання в спільнотах і робити внутрішні доповіді чи демо",
+        ],
     ),
     question(
       "learning-sources",
@@ -180,13 +188,14 @@ export const seniorGeneralQuiz: SlideDef = {
       [
         ["Only whether it is new", "Лише те, чи він новий"],
         ["How many stars it has on GitHub", "Скільки в нього зірок на GitHub"],
-        [
-          "Which concrete problem it solves, how mature and maintained it is, the cost of migrating, and how it fits the existing stack",
-          "Яку конкретну проблему він розв'язує, наскільки він зрілий і підтримуваний, яка ціна переходу і як він вписується в наявний стек",
-        ],
+        ["Which problem it solves and what migration costs", "Яку задачу він розв'язує і скільки коштує міграція"],
         ["Whether its logo looks nice", "Чи гарний у нього логотип"],
       ],
       "c",
+      [
+          "Which concrete problem it solves, how mature and maintained it is, the cost of migrating, and how it fits the existing stack",
+          "Яку конкретну проблему він розв'язує, наскільки він зрілий і підтримуваний, яка ціна переходу і як він вписується в наявний стек",
+        ],
     ),
   ],
 };

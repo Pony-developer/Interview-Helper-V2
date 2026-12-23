@@ -70,11 +70,12 @@ exit 1
         L("What does `chmod 640 app.conf` allow?", "Що дозволяє `chmod 640 app.conf`?"),
         [
           L("Everyone may read it", "Усі можуть читати"),
-          L("The owner reads and writes, the group reads, others get nothing", "Власник читає й пише, група читає, інші не мають доступу"),
+          L("The group may only read it", "Група може лише читати"),
           L("The owner may execute it", "Власник може виконувати"),
           L("The group may write it", "Група може писати"),
         ],
         "b",
+        L("The owner reads and writes, the group reads, others get nothing", "Власник читає й пише, група читає, інші не мають доступу"),
       ),
       q(
         "refused",
@@ -82,10 +83,11 @@ exit 1
         [
           L("DNS can't resolve `db`", "DNS не знає імені `db`"),
           L("A firewall silently drops the packets", "Фаєрвол мовчки відкидає пакети"),
-          L("The host is reachable, but nothing listens on that port", "Хост досяжний, але цей порт ніхто не слухає"),
+          L("Nothing listens on that port", "На цьому порту ніхто не слухає"),
           L("The password is wrong", "Неправильний пароль"),
         ],
         "c",
+        L("The host is reachable, but nothing listens on that port", "Хост досяжний, але цей порт ніхто не слухає"),
       ),
       q(
         "pipefail",
@@ -97,20 +99,22 @@ exit 1
           L("`tee` hides the output", "`tee` ховає вивід"),
           L("`npm test` always returns 0", "`npm test` завжди повертає 0"),
           L("Logs are written too late", "Логи пишуться запізно"),
-          L("Without `pipefail`, a pipeline's exit code is the last command's, and `tee` succeeded", "Без `pipefail` код конвеєра — це код останньої команди, а `tee` завершився успішно"),
+          L("The exit code is `tee`'s", "Код завершення — від `tee`"),
         ],
         "d",
+        L("Without `pipefail`, a pipeline's exit code is the last command's, and `tee` succeeded", "Без `pipefail` код конвеєра — це код останньої команди, а `tee` завершився успішно"),
       ),
       q(
         "sigterm",
         L("How should a service react to SIGTERM?", "Як сервіс має реагувати на SIGTERM?"),
         [
-          L("Stop taking new requests, finish current ones and exit", "Не приймати нових запитів, завершити поточні й вийти"),
+          L("Finish current requests and exit", "Завершити поточні запити й вийти"),
           L("Ignore it and wait for SIGKILL", "Ігнорувати й чекати SIGKILL"),
           L("Restart itself", "Перезапустити себе"),
           L("Exit at once, dropping connections", "Вийти негайно, обірвавши з'єднання"),
         ],
         "a",
+        L("Stop taking new requests, finish current ones and exit", "Не приймати нових запитів, завершити поточні й вийти"),
       ),
       q(
         "disk",
@@ -128,11 +132,12 @@ exit 1
         L("The load balancer returns 504 while the app process is running. What do you suspect first?", "Балансувальник повертає 504, а процес застосунку працює. Що підозрюємо насамперед?"),
         [
           L("The certificate has expired", "Сертифікат прострочений"),
-          L("The app is too slow, for example waiting for the database", "Застосунок надто повільний, наприклад чекає на базу"),
+          L("The app answers too slowly", "Застосунок відповідає надто повільно"),
           L("DNS points to the wrong address", "DNS вказує на хибну адресу"),
           L("The URL doesn't exist", "Такого URL немає"),
         ],
         "b",
+        L("The app is too slow, for example waiting for the database", "Застосунок надто повільний, наприклад чекає на базу"),
       ),
       q(
         "idempotent",
@@ -140,10 +145,11 @@ exit 1
         [
           L("`echo 'x=1' >> app.conf`", "`echo 'x=1' >> app.conf`"),
           L("`mkdir /opt/app`", "`mkdir /opt/app`"),
-          L("`ln -sfn /opt/app/v2 /opt/app/current`", "`ln -sfn /opt/app/v2 /opt/app/current`"),
+          L("`ln -sfn /opt/v2 /opt/current`", "`ln -sfn /opt/v2 /opt/current`"),
           L("`useradd deploy`", "`useradd deploy`"),
         ],
         "c",
+        L("`ln -sfn /opt/app/v2 /opt/app/current`", "`ln -sfn /opt/app/v2 /opt/app/current`"),
       ),
     ]),
   ],

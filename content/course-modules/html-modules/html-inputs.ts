@@ -143,9 +143,10 @@ export const htmlInputsModule: ModuleDef = {
           L("`card`", "`card`"),
           L("`range`", "`range`"),
           L("`number`", "`number`"),
-          L("`text` with `inputmode=\"numeric\"`", "`text` з `inputmode=\"numeric\"`"),
+          L("`text`", "`text`"),
         ],
         "d",
+        L("`text` with `inputmode=\"numeric\"`", "`text` з `inputmode=\"numeric\"`"),
       ),
       q(
         "2",
@@ -186,10 +187,11 @@ export const htmlInputsModule: ModuleDef = {
         [
           L("That the file is small", "Що файл малий"),
           L("That the file is a PDF", "Що файл — PDF"),
-          L("Nothing: the server must check the file anyway", "Нічого: сервер однаково має перевірити файл"),
+          L("Nothing", "Нічого"),
           L("That the file has no viruses", "Що у файлі немає вірусів"),
         ],
         "c",
+        L("Nothing: the server must check the file anyway", "Нічого: сервер однаково має перевірити файл"),
       ),
       q(
         "6",

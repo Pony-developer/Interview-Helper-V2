@@ -30,11 +30,12 @@ export const extraQuestionsModule: ModuleDef = {
         ["`struct Node { int Value; Node Next; }` doesn't compile. Why?", "`struct Node { int Value; Node Next; }` не компілюється. Чому?"],
         [
           ["Structs can't have fields of a user-defined type", "Структури не можуть мати полів користувацького типу"],
-          ["A struct is stored inline, so a field of its own type would make its size infinite", "Структура зберігається вбудовано, тож поле власного типу зробило б її розмір нескінченним"],
+          ["A struct is stored inline", "Структура зберігається вбудовано"],
           ["Structs can't have more than one field", "Структури не можуть мати більше одного поля"],
           ["The field has to be declared `Node? Next`, and then it compiles", "Поле треба оголосити як `Node? Next`, і тоді все скомпілюється"],
         ],
         "b",
+        ["A struct is stored inline, so a field of its own type would make its size infinite", "Структура зберігається вбудовано, тож поле власного типу зробило б її розмір нескінченним"],
       ),
       question(
         "x-init-order",
@@ -46,20 +47,22 @@ export const extraQuestionsModule: ModuleDef = {
           ["The `Base` static constructor", "Статичний конструктор `Base`"],
           ["The `Base` constructor body", "Тіло конструктора `Base`"],
           ["The `Derived` instance field initializers", "Ініціалізатори полів екземпляра `Derived`"],
-          ["The `Derived` static field initializers and static constructor", "Ініціалізатори статичних полів і статичний конструктор `Derived`"],
+          ["The `Derived` static members", "Статичні члени `Derived`"],
         ],
         "d",
+        ["The `Derived` static field initializers and static constructor", "Ініціалізатори статичних полів і статичний конструктор `Derived`"],
       ),
       question(
         "x-delegate-namespace",
         ["Can you declare `delegate int GetValue();` directly in a namespace, outside any class?", "Чи можна оголосити `delegate int GetValue();` прямо в просторі імен, поза будь-яким класом?"],
         [
-          ["Yes: a delegate declaration declares a type (a class derived from `MulticastDelegate`), and types can live in a namespace", "Так: оголошення делегата оголошує тип (клас, похідний від `MulticastDelegate`), а типи можуть жити в просторі імен"],
+          ["Yes: a delegate declaration declares a type", "Так: оголошення делегата оголошує тип"],
           ["No: a delegate is a member, like a method or an event", "Ні: делегат — це член, як метод чи подія"],
           ["Only inside a static class", "Лише всередині статичного класу"],
           ["Only since C# 10, with file-scoped namespaces", "Лише починаючи з C# 10, з просторами імен на рівні файлу"],
         ],
         "a",
+        ["Yes: a delegate declaration declares a type (a class derived from `MulticastDelegate`), and types can live in a namespace", "Так: оголошення делегата оголошує тип (клас, похідний від `MulticastDelegate`), а типи можуть жити в просторі імен"],
       ),
       question(
         "x-closure-display-class",
@@ -67,10 +70,11 @@ export const extraQuestionsModule: ModuleDef = {
         [
           ["They are copied into the delegate's parameters", "Вони копіюються в параметри делегата"],
           ["The lambda reads the creating method's stack frame", "Лямбда читає кадр стека методу, що її створив"],
-          ["The compiler moves them into fields of a generated class; the lambda becomes a method of that class", "Компілятор переносить їх у поля згенерованого класу; лямбда стає методом цього класу"],
+          ["The compiler moves them into fields of a generated class", "Компілятор переносить їх у поля згенерованого класу"],
           ["They are passed through the `state` (`obj`) argument of the callback", "Вони передаються через аргумент `state` (`obj`) зворотного виклику"],
         ],
         "c",
+        ["The compiler moves them into fields of a generated class; the lambda becomes a method of that class", "Компілятор переносить їх у поля згенерованого класу; лямбда стає методом цього класу"],
       ),
       question(
         "x-bitwise-complement",
@@ -91,11 +95,12 @@ export const extraQuestionsModule: ModuleDef = {
         ],
         [
           ["To the type object of the base class", "На об'єкт-тип базового класу"],
-          ["To the type object of `System.Type` (`RuntimeType`), whose own pointer points to itself", "На об'єкт-тип `System.Type` (`RuntimeType`), чий власний вказівник указує сам на себе"],
+          ["To the type object of `System.Type`", "На об'єкт-тип `System.Type`"],
           ["It is always `null`", "Він завжди `null`"],
           ["To the sync block table", "На таблицю блоків синхронізації"],
         ],
         "b",
+        ["To the type object of `System.Type` (`RuntimeType`), whose own pointer points to itself", "На об'єкт-тип `System.Type` (`RuntimeType`), чий власний вказівник указує сам на себе"],
       ),
       question(
         "x-appdomains",
@@ -138,10 +143,11 @@ export const extraQuestionsModule: ModuleDef = {
         [
           ["A process stuck in an endless loop that uses 100% CPU", "Процес, що застряг у нескінченному циклі й використовує 100% CPU"],
           ["A process that ignores `SIGTERM`", "Процес, що ігнорує `SIGTERM`"],
-          ["An exited process whose parent hasn't read its exit status, so it still holds a PID", "Завершений процес, код завершення якого батько ще не прочитав, тож він досі тримає PID"],
+          ["An exited process whose parent hasn't read its exit status", "Завершений процес, код завершення якого батько ще не прочитав"],
           ["A child process whose parent has died", "Дочірній процес, батько якого помер"],
         ],
         "c",
+        ["An exited process whose parent hasn't read its exit status, so it still holds a PID", "Завершений процес, код завершення якого батько ще не прочитав, тож він досі тримає PID"],
       ),
       question(
         "x-ip-routing",
@@ -170,11 +176,12 @@ export const extraQuestionsModule: ModuleDef = {
         ["Which PostgreSQL lock conflicts even with a plain `SELECT`?", "Яке блокування PostgreSQL конфліктує навіть зі звичайним `SELECT`?"],
         [
           ["`ROW EXCLUSIVE`, taken by `UPDATE`", "`ROW EXCLUSIVE`, яке бере `UPDATE`"],
-          ["`ACCESS EXCLUSIVE`, taken by `DROP`, `TRUNCATE` and most `ALTER TABLE`", "`ACCESS EXCLUSIVE`, яке беруть `DROP`, `TRUNCATE` і більшість `ALTER TABLE`"],
+          ["`ACCESS EXCLUSIVE`, taken by `DROP`", "`ACCESS EXCLUSIVE`, яке бере `DROP`"],
           ["`SHARE UPDATE EXCLUSIVE`, taken by `VACUUM`", "`SHARE UPDATE EXCLUSIVE`, яке бере `VACUUM`"],
           ["`FOR SHARE`, taken on rows", "`FOR SHARE`, яке береться на рядки"],
         ],
         "b",
+        ["`ACCESS EXCLUSIVE`, taken by `DROP`, `TRUNCATE` and most `ALTER TABLE`", "`ACCESS EXCLUSIVE`, яке беруть `DROP`, `TRUNCATE` і більшість `ALTER TABLE`"],
       ),
     ]),
     quiz("extra-process-quiz", "Testing, process and teamwork", "Тестування, процес і робота в команді", [
@@ -262,11 +269,12 @@ export const extraQuestionsModule: ModuleDef = {
         ["How does Prometheus usually collect metrics from a service?", "Як Prometheus зазвичай збирає метрики із сервісу?"],
         [
           ["It reads the service's log files", "Він читає файли логів сервісу"],
-          ["It scrapes the service's `/metrics` HTTP endpoint at a fixed interval", "Він забирає дані з HTTP-кінцевої точки `/metrics` сервісу з фіксованим інтервалом"],
+          ["It scrapes an HTTP endpoint", "Опитує HTTP-ендпоінт"],
           ["The service writes directly to Grafana", "Сервіс пише безпосередньо в Grafana"],
           ["It attaches a debugger to the process", "Він підключає налагоджувач до процесу"],
         ],
         "b",
+        ["It scrapes the service's `/metrics` HTTP endpoint at a fixed interval", "Він забирає дані з HTTP-кінцевої точки `/metrics` сервісу з фіксованим інтервалом"],
       ),
       question(
         "x-rand3",
@@ -275,9 +283,10 @@ export const extraQuestionsModule: ModuleDef = {
           ["`return Rand2() + Rand2();`", "`return Rand2() + Rand2();`"],
           ["`return (2 * Rand2() + Rand2()) % 3;`", "`return (2 * Rand2() + Rand2()) % 3;`"],
           ["`return Rand2() * 2;`", "`return Rand2() * 2;`"],
-          ["Compute `r = 2 * Rand2() + Rand2()` and retry while `r == 3`", "Обчислити `r = 2 * Rand2() + Rand2()` і повторювати, поки `r == 3`"],
+          ["`2 * Rand2() + Rand2()`, retried on 3", "`2 * Rand2() + Rand2()` з повтором на 3"],
         ],
         "d",
+        ["Compute `r = 2 * Rand2() + Rand2()` and retry while `r == 3`", "Обчислити `r = 2 * Rand2() + Rand2()` і повторювати, поки `r == 3`"],
       ),
       question(
         "x-reverse-list",

@@ -75,11 +75,12 @@ function estimate(s) {
         ),
         [
           L("Draw the microservices and the Kafka topics", "Намалювати мікросервіси та топіки Kafka"),
-          L("Ask about the scope, the users, the scale and the most important features", "Розпитати про обсяг задачі, користувачів, масштаб і найважливіші функції"),
+          L("Ask about the scope and the scale", "Спитати про обсяг і масштаб"),
           L("Choose the database", "Обрати базу даних"),
           L("Write the code of the hashing function", "Написати код функції хешування"),
         ],
         "b",
+        L("Ask about the scope, the users, the scale and the most important features", "Розпитати про обсяг задачі, користувачів, масштаб і найважливіші функції"),
       ),
       q(
         "nfr",
@@ -135,10 +136,11 @@ function estimate(s) {
         [
           L("Naming as many technologies as possible", "Назвати якомога більше технологій"),
           L("A single \"correct\" architecture", "Єдину «правильну» архітектуру"),
-          L("Clear reasoning about trade-offs tied to the requirements", "Чітке обґрунтування компромісів, прив'язане до вимог"),
+          L("Reasoned trade-offs", "Обґрунтовані компроміси"),
           L("A design that never needs to change", "Дизайн, який ніколи не доведеться змінювати"),
         ],
         "c",
+        L("Clear reasoning about trade-offs tied to the requirements", "Чітке обґрунтування компромісів, прив'язане до вимог"),
       ),
       q(
         "storage",

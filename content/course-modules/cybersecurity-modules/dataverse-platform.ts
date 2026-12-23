@@ -69,11 +69,12 @@ function review(principals, roles) {
         L("Can a System Administrator read a column protected by column security without a field security profile?", "Чи може System Administrator читати стовпець, захищений безпекою стовпців, без профілю безпеки полів?"),
         [
           L("No, nobody can without a profile", "Ні, без профілю — ніхто"),
-          L("Yes: system administrators always have full access to secured columns", "Так: системні адміністратори завжди мають повний доступ до захищених стовпців"),
+          L("Yes", "Так"),
           L("Only through the Web API", "Лише через Web API"),
           L("Only in the default business unit", "Лише в кореневому бізнес-підрозділі"),
         ],
         "b",
+        L("Yes: system administrators always have full access to secured columns", "Так: системні адміністратори завжди мають повний доступ до захищених стовпців"),
       ),
       q(
         "entra-group-team",
@@ -83,11 +84,12 @@ function review(principals, roles) {
         ),
         [
           L("It bypasses security roles", "Вона обходить ролі безпеки"),
-          L("Membership is managed in Entra ID, so joiners and leavers get or lose access automatically", "Членство керується в Entra ID, тож нові й звільнені працівники отримують чи втрачають доступ автоматично"),
+          L("Membership is managed in Entra ID", "Членство керується в Entra ID"),
           L("It removes the need for licences", "Вона скасовує потребу в ліцензіях"),
           L("It encrypts the team's records", "Вона шифрує записи команди"),
         ],
         "b",
+        L("Membership is managed in Entra ID, so joiners and leavers get or lose access automatically", "Членство керується в Entra ID, тож нові й звільнені працівники отримують чи втрачають доступ автоматично"),
       ),
       q(
         "dlp",
@@ -97,22 +99,24 @@ function review(principals, roles) {
         ),
         [
           L("A security role", "Роль безпеки"),
-          L("A data loss prevention (DLP) policy that keeps Dataverse and Dropbox in different groups or blocks Dropbox", "Політика запобігання втраті даних (DLP), що тримає Dataverse і Dropbox у різних групах чи блокує Dropbox"),
+          L("A DLP policy", "Політика DLP"),
           L("Column security", "Безпека стовпців"),
           L("The IP firewall", "IP-брандмауер"),
         ],
         "b",
+        L("A data loss prevention (DLP) policy that keeps Dataverse and Dropbox in different groups or blocks Dropbox", "Політика запобігання втраті даних (DLP), що тримає Dataverse і Dropbox у різних групах чи блокує Dropbox"),
       ),
       q(
         "security-group",
         L("What does assigning a security group to an environment do?", "Що робить призначення групи безпеки середовищу?"),
         [
-          L("Only members of the group can be added as users of that environment", "Додати користувачами цього середовища можна лише членів групи"),
+          L("Limits who can be added as a user", "Обмежує, кого можна додати"),
           L("Members become system administrators", "Члени стають системними адміністраторами"),
           L("It encrypts the environment", "Шифрує середовище"),
           L("It disables auditing", "Вимикає аудит"),
         ],
         "a",
+        L("Only members of the group can be added as users of that environment", "Додати користувачами цього середовища можна лише членів групи"),
       ),
       q(
         "governance-controls",

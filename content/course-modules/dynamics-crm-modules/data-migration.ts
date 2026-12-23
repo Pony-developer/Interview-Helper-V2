@@ -142,11 +142,12 @@ export const dataMigrationModule: ModuleDef = {
             uk: "Мігровані звернення мають зберегти початкову дату створення зі старої системи. Як?",
           },
           options: [
-            { id: "a", text: { en: "Set overriddencreatedon on Create; the platform stores it in createdon", uk: "Задати overriddencreatedon під час Create; платформа збереже його в createdon" } },
+            { id: "a", text: { en: "Set overriddencreatedon on Create", uk: "Задати overriddencreatedon під час Create" } },
             { id: "b", text: { en: "Update createdon after the record is created", uk: "Оновити createdon після створення запису" } },
             { id: "c", text: { en: "It is impossible; keep the date in a custom column only", uk: "Це неможливо; зберігайте дату лише у власному стовпці" } },
           ],
           correct: ["a"],
+          note: { en: "Set overriddencreatedon on Create; the platform stores it in createdon", uk: "Задати overriddencreatedon під час Create; платформа збереже його в createdon" },
         },
         {
           id: "order",
@@ -156,11 +157,12 @@ export const dataMigrationModule: ModuleDef = {
             uk: "account.primarycontactid вказує на contact, а contact.parentcustomerid — на account. Як їх завантажити?",
           },
           options: [
-            { id: "a", text: { en: "Create accounts without the primary contact, then contacts, then update accounts' primarycontactid in a second pass", uk: "Створити акаунти без основного контакту, потім контакти, потім другим проходом оновити primarycontactid акаунтів" } },
+            { id: "a", text: { en: "Fill primarycontactid in a second pass", uk: "Заповнити primarycontactid другим проходом" } },
             { id: "b", text: { en: "Load both tables in parallel and let the platform resolve the links", uk: "Завантажити обидві таблиці паралельно, і платформа сама розв'яже зв'язки" } },
             { id: "c", text: { en: "Turn off the relationship during the migration", uk: "Вимкнути зв'язок на час міграції" } },
           ],
           correct: ["a"],
+          note: { en: "Create accounts without the primary contact, then contacts, then update accounts' primarycontactid in a second pass", uk: "Створити акаунти без основного контакту, потім контакти, потім другим проходом оновити primarycontactid акаунтів" },
         },
         {
           id: "rerun",
@@ -170,11 +172,12 @@ export const dataMigrationModule: ModuleDef = {
             uk: "Запуск міграції падає на півдорозі. Що робить безпечним просто запустити все завантаження знову?",
           },
           options: [
-            { id: "a", text: { en: "An alternate key on the legacy id and Upsert instead of Create", uk: "Альтернативний ключ на legacy id і Upsert замість Create" } },
+            { id: "a", text: { en: "Upsert by an alternate key", uk: "Upsert за альтернативним ключем" } },
             { id: "b", text: { en: "Deleting all migrated rows before every run", uk: "Видалення всіх мігрованих рядків перед кожним запуском" } },
             { id: "c", text: { en: "ExecuteMultiple with ContinueOnError = true", uk: "ExecuteMultiple з ContinueOnError = true" } },
           ],
           correct: ["a"],
+          note: { en: "An alternate key on the legacy id and Upsert instead of Create", uk: "Альтернативний ключ на legacy id і Upsert замість Create" },
         },
         {
           id: "bypass",
@@ -184,11 +187,12 @@ export const dataMigrationModule: ModuleDef = {
             uk: "Під час початкового завантаження не мають виконуватися синхронні плагіни, що надсилають листи й перераховують суми. Що використати?",
           },
           options: [
-            { id: "a", text: { en: "The BypassBusinessLogicExecution (or BypassCustomPluginExecution) optional parameter, by a user with the bypass privilege", uk: "Необов'язковий параметр BypassBusinessLogicExecution (або BypassCustomPluginExecution) від користувача з привілеєм обходу" } },
+            { id: "a", text: { en: "The BypassBusinessLogicExecution parameter", uk: "Параметр BypassBusinessLogicExecution" } },
             { id: "b", text: { en: "Unregister the plug-in steps in production for the migration weekend", uk: "Скасувати реєстрацію кроків плагінів у продакшні на вихідні міграції" } },
             { id: "c", text: { en: "Set depth = 2 on every request", uk: "Задати depth = 2 у кожному запиті" } },
           ],
           correct: ["a"],
+          note: { en: "The BypassBusinessLogicExecution (or BypassCustomPluginExecution) optional parameter, by a user with the bypass privilege", uk: "Необов'язковий параметр BypassBusinessLogicExecution (або BypassCustomPluginExecution) від користувача з привілеєм обходу" },
         },
         {
           id: "multiple",
@@ -198,11 +202,12 @@ export const dataMigrationModule: ModuleDef = {
             uk: "Який API дає найкращу пропускну здатність для створення сотень тисяч рядків однієї таблиці?",
           },
           options: [
-            { id: "a", text: { en: "CreateMultiple (or UpsertMultiple) in batches, sent from several threads", uk: "CreateMultiple (або UpsertMultiple) пакетами з кількох потоків" } },
+            { id: "a", text: { en: "CreateMultiple", uk: "CreateMultiple" } },
             { id: "b", text: { en: "One Create per row from a single thread", uk: "Один Create на рядок з одного потоку" } },
             { id: "c", text: { en: "A cloud flow with Apply to each", uk: "Хмарний потік з Apply to each" } },
           ],
           correct: ["a"],
+          note: { en: "CreateMultiple (or UpsertMultiple) in batches, sent from several threads", uk: "CreateMultiple (або UpsertMultiple) пакетами з кількох потоків" },
         },
         {
           id: "reconcile",

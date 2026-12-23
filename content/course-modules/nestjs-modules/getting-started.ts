@@ -94,11 +94,12 @@ for (const path of ["/", "/about", "/missing"]) {
         L("What does NestJS run on when you handle HTTP requests with the default setup?", "На чому працює NestJS, коли ви обробляєте HTTP-запити зі стандартним налаштуванням?"),
         [
           L("Its own HTTP server written from scratch", "На власному HTTP-сервері, написаному з нуля"),
-          L("Express, through the @nestjs/platform-express adapter", "На Express, через адаптер @nestjs/platform-express"),
+          L("Express, through an adapter", "Express, через адаптер"),
           L("Deno's built-in server", "На вбудованому сервері Deno"),
           L("A browser Service Worker", "На Service Worker у браузері"),
         ],
         "b",
+        L("Express, through the @nestjs/platform-express adapter", "На Express, через адаптер @nestjs/platform-express"),
       ),
       q(
         "building-blocks",
@@ -127,11 +128,12 @@ for (const path of ["/", "/about", "/missing"]) {
         L("Why does a Nest project enable `emitDecoratorMetadata` in tsconfig.json?", "Навіщо в проєкті Nest увімкнено `emitDecoratorMetadata` у tsconfig.json?"),
         [
           L("To make the JavaScript bundle smaller", "Щоб зменшити бандл JavaScript"),
-          L("So Nest can read the constructor parameter types and inject the right providers", "Щоб Nest міг прочитати типи параметрів конструктора й впровадити потрібні провайдери"),
+          L("So Nest can read constructor types", "Щоб Nest міг прочитати типи конструктора"),
           L("To check types at run time", "Щоб перевіряти типи під час виконання"),
           L("It is required by Express", "Цього вимагає Express"),
         ],
         "b",
+        L("So Nest can read the constructor parameter types and inject the right providers", "Щоб Nest міг прочитати типи параметрів конструктора й впровадити потрібні провайдери"),
       ),
       q(
         "post-status",
@@ -143,12 +145,13 @@ for (const path of ["/", "/about", "/missing"]) {
         "cli",
         L("What does `nest generate resource cats` do?", "Що робить `nest generate resource cats`?"),
         [
-          L("Creates a cats module, controller, service, DTOs and entity, and registers the module", "Створює модуль, контролер, сервіс, DTO та сутність cats і реєструє модуль"),
+          L("Creates a module, controller and service", "Створює модуль, контролер і сервіс"),
           L("Downloads a cats database", "Завантажує базу даних cats"),
           L("Deploys the application", "Розгортає застосунок"),
           L("Runs the tests of the cats folder", "Запускає тести теки cats"),
         ],
         "a",
+        L("Creates a cats module, controller, service, DTOs and entity, and registers the module", "Створює модуль, контролер, сервіс, DTO та сутність cats і реєструє модуль"),
       ),
     ]),
   ],

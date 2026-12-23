@@ -166,7 +166,7 @@ console.log(difference((a, b, c) => (a && b) || (a && !b && c), (a, b, c) => a &
     ["After the line `if (!list) return;` what can the code below rely on?", "The list isn't empty", "*The list exists", "The list is an array of the right type", "Nothing"],
     ["`if (a) { if (b) x(); } else y();` is rewritten as `if (a && b) x(); else y();`. In which case does the behaviour change?", "a true, b true", "*a true, b false", "a false, b true", "a false, b false"],
     ["A table has rows with `age` 15, 30 and NULL. How many rows does `WHERE NOT (age >= 18)` return?", "0", "*1", "2", "3"],
-    ["Why can `x NOT IN (SELECT …)` return nothing at all?", "The subquery is executed first", "*The subquery contains a NULL, so the condition is never true", "NOT IN works only with numbers"],
+    ["Why can `x NOT IN (SELECT …)` return nothing at all?", "The subquery is executed first", "*The subquery contains a NULL ¦ The subquery contains a NULL, so the condition is never true", "NOT IN works only with numbers"],
     ["Which refactorings are always safe if `f` and `g` have no side effects and never throw? Choose all.", "*`f() && g()` → `g() && f()`", "*`!f() || !g()` → `!(f() && g())`", "`f() || g()` → `f() && g()`", "`!(f() || g())` → `!f() || !g()`"],
   ]),
 ]);

@@ -120,11 +120,12 @@ export const htmlSvgMathModule: ModuleDef = {
         L("What does `viewBox` set?", "Що задає `viewBox`?"),
         [
           L("The size on the page", "Розмір на сторінці"),
-          L("The coordinates inside the picture", "Координати всередині картинки"),
+          L("The inner coordinates", "Внутрішні координати"),
           L("The background", "Тло"),
           L("The place on the page", "Місце на сторінці"),
         ],
         "b",
+        L("The coordinates inside the picture", "Координати всередині картинки"),
       ),
       q(
         "2",

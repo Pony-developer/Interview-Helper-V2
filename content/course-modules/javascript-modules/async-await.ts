@@ -204,10 +204,11 @@ console.log("balance:", balance);
         [
           L("`undefined`", "`undefined`"),
           L("`5`", "`5`"),
-          L("A promise fulfilled with `5`", "Проміс, виконаний зі значенням `5`"),
+          L("A promise", "Проміс"),
           L("A function", "Функцію"),
         ],
         "c",
+        L("A promise fulfilled with `5`", "Проміс, виконаний зі значенням `5`"),
       ),
       q(
         "await-order",
@@ -247,22 +248,24 @@ console.log("balance:", balance);
         L("Why write `return await risky()` inside `try`?", "Навіщо всередині `try` писати `return await risky()`?"),
         [
           L("It is faster", "Так швидше"),
-          L("So that a rejection is caught by this function's `catch`", "Щоб відхилення зловив `catch` цієї функції"),
+          L("So that this `catch` gets the rejection", "Щоб цей `catch` зловив відхилення"),
           L("It isn't allowed", "Так писати не можна"),
           L("Without it the function returns `undefined`", "Без нього функція поверне `undefined`"),
         ],
         "b",
+        L("So that a rejection is caught by this function's `catch`", "Щоб відхилення зловив `catch` цієї функції"),
       ),
       q(
         "abort",
         L("What does `controller.abort()` do to a `fetch` that received its signal?", "Що зробить `controller.abort()` із `fetch`, який отримав його сигнал?"),
         [
-          L("Interrupts the request and rejects the promise with `AbortError`", "Перерве запит і відхилить проміс з `AbortError`"),
+          L("Interrupts it with `AbortError`", "Перерве його з `AbortError`"),
           L("Fulfils the promise with `null`", "Виконає проміс зі значенням `null`"),
           L("Only hides the result", "Лише приховає результат"),
           L("Restarts the request", "Почне запит заново"),
         ],
         "a",
+        L("Interrupts the request and rejects the promise with `AbortError`", "Перерве запит і відхилить проміс з `AbortError`"),
       ),
       q(
         "race-fix",
@@ -280,11 +283,12 @@ console.log("balance:", balance);
         L("You have 500 URLs. Why is `Promise.all(urls.map(fetch))` risky?", "Є 500 адрес. Чим ризикований `Promise.all(urls.map(fetch))`?"),
         [
           L("The results come in random order", "Результати надходять у випадковому порядку"),
-          L("It starts all 500 requests at once and one failure loses everything", "Він одразу запускає всі 500 запитів, і одна невдача губить усе"),
+          L("All 500 requests start at once", "Усі 500 запитів підуть одразу"),
           L("`Promise.all` accepts at most 100 promises", "`Promise.all` приймає щонайбільше 100 промісів"),
           L("It runs them one by one, too slowly", "Він виконує їх по одному, надто повільно"),
         ],
         "b",
+        L("It starts all 500 requests at once and one failure loses everything", "Він одразу запускає всі 500 запитів, і одна невдача губить усе"),
       ),
     ]),
   ],

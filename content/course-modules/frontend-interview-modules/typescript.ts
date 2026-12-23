@@ -12,14 +12,15 @@ export const typescriptQuiz: SlideDef = {
       ["What is the main difference between TypeScript and JavaScript?", "Яка головна відмінність між TypeScript і JavaScript?"],
       [
         ["TypeScript is a separate runtime that browsers run instead of JS", "TypeScript — окреме середовище виконання, яке браузери запускають замість JS"],
-        [
-          "TypeScript is a superset of JavaScript with static types that are checked at compile time and then erased: the output is plain JS",
-          "TypeScript — надмножина JavaScript зі статичними типами, які перевіряються під час компіляції, а потім стираються: на виході звичайний JS",
-        ],
+        ["TypeScript adds static types that are erased at compile time", "TypeScript додає статичні типи, які зникають після компіляції"],
         ["TypeScript is a UI framework like React", "TypeScript — UI-фреймворк, як React"],
         ["TypeScript code runs faster in the browser", "Код на TypeScript швидше виконується в браузері"],
       ],
       "b",
+      [
+          "TypeScript is a superset of JavaScript with static types that are checked at compile time and then erased: the output is plain JS",
+          "TypeScript — надмножина JavaScript зі статичними типами, які перевіряються під час компіляції, а потім стираються: на виході звичайний JS",
+        ],
     ),
     question(
       "ts-pros-cons",
@@ -38,13 +39,14 @@ export const typescriptQuiz: SlideDef = {
       [
         ["There is no difference", "Різниці немає"],
         ["`unknown` can hold only `undefined`", "`unknown` може містити лише `undefined`"],
-        [
-          "`any` switches type checking off; `unknown` accepts any value but must be narrowed (for example with `typeof`) before it is used",
-          "`any` вимикає перевірку типів; `unknown` приймає будь-яке значення, але перед використанням його треба звузити (наприклад, через `typeof`)",
-        ],
+        ["`any` switches type checking off", "`any` вимикає перевірку типів"],
         ["`any` is stricter than `unknown`", "`any` суворіший за `unknown`"],
       ],
       "c",
+      [
+          "`any` switches type checking off; `unknown` accepts any value but must be narrowed (for example with `typeof`) before it is used",
+          "`any` вимикає перевірку типів; `unknown` приймає будь-яке значення, але перед використанням його треба звузити (наприклад, через `typeof`)",
+        ],
     ),
     question(
       "interfaces",
@@ -70,12 +72,13 @@ export const typescriptQuiz: SlideDef = {
         ["Nothing: the two are equivalent", "Нічого: вони рівнозначні"],
         ["The generic version runs faster", "Узагальнена версія швидше виконується"],
         ["The generic version accepts only arrays of numbers", "Узагальнена версія приймає лише масиви чисел"],
-        [
+        ["The return type follows the argument", "Тип результату залежить від аргументу"],
+      ],
+      "d",
+      [
           "The return type follows the argument: `first([1, 2])` is `number | undefined`, `first(['a'])` is `string | undefined`, so no type information is lost",
           "Тип результату залежить від аргументу: `first([1, 2])` має тип `number | undefined`, `first(['a'])` — `string | undefined`, тож інформація про тип не губиться",
         ],
-      ],
-      "d",
     ),
     question(
       "enums",
@@ -95,15 +98,16 @@ export const typescriptQuiz: SlideDef = {
         "Яку помилку TypeScript ловить під час компіляції, тоді як звичайний JavaScript покаже її лише під час виконання, якщо взагалі покаже?",
       ],
       [
-        [
-          "A typo like `user.nmae` when the type has `name`, or a string passed where a number is expected",
-          "Одруківку на кшталт `user.nmae`, коли в типі є `name`, або рядок, переданий туди, де очікують число",
-        ],
+        ["A typo such as `user.nmae`", "Одруківку на зразок `user.nmae`"],
         ["The server returning a 500 error", "Відповідь сервера з помилкою 500"],
         ["A slow network", "Повільну мережу"],
         ["An infinite loop", "Нескінченний цикл"],
       ],
       "a",
+      [
+          "A typo like `user.nmae` when the type has `name`, or a string passed where a number is expected",
+          "Одруківку на кшталт `user.nmae`, коли в типі є `name`, або рядок, переданий туди, де очікують число",
+        ],
     ),
     question(
       "refactoring",
@@ -122,13 +126,14 @@ export const typescriptQuiz: SlideDef = {
       [
         ["A CSS feature for styling components", "Можливість CSS для стилізації компонентів"],
         ["A type that makes every property readonly", "Тип, що робить усі властивості readonly"],
-        [
-          "A function applied with `@` to a class, method, property or parameter to add metadata or change behavior, like Angular's `@Component`",
-          "Функція, яку застосовують через `@` до класу, методу, властивості чи параметра, щоб додати метадані або змінити поведінку, як `@Component` в Angular",
-        ],
+        ["A function applied with `@` to a class or its member", "Функція, яку через `@` застосовують до класу чи його члена"],
         ["A special comment format for documentation", "Особливий формат коментарів для документації"],
       ],
       "c",
+      [
+          "A function applied with `@` to a class, method, property or parameter to add metadata or change behavior, like Angular's `@Component`",
+          "Функція, яку застосовують через `@` до класу, методу, властивості чи параметра, щоб додати метадані або змінити поведінку, як `@Component` в Angular",
+        ],
     ),
     question(
       "modules-namespaces",
@@ -137,12 +142,13 @@ export const typescriptQuiz: SlideDef = {
         ["Only with `namespace` blocks", "Лише через блоки `namespace`"],
         ["Global scripts that share variables through `window`", "Глобальні скрипти, що обмінюються змінними через `window`"],
         ["Only with `require()`", "Лише через `require()`"],
-        [
+        ["ES modules with `import` and `export`", "ES-модулі з `import` та `export`"],
+      ],
+      "d",
+      [
           "ES modules with `import` and `export`; `namespace` is mostly legacy, still seen in global type declarations",
           "ES-модулі з `import` та `export`; `namespace` здебільшого застарілий і трапляється в глобальних оголошеннях типів",
         ],
-      ],
-      "d",
     ),
     question(
       "migration",

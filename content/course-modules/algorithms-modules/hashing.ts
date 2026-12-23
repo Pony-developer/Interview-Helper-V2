@@ -115,26 +115,28 @@ export const hashingModule: ModuleDef = {
         "lookup",
         L("What is the cost of `dict.ContainsKey(k)` on a `Dictionary` with n entries?", "Скільки коштує `dict.ContainsKey(k)` для `Dictionary` з n записів?"),
         [
-          L("O(1) on average, O(n) in the worst case when many keys land in the same bucket", "O(1) у середньому, O(n) у найгіршому випадку, коли багато ключів потрапляє в один кошик"),
+          L("O(1) on average, O(n) at worst", "O(1) у середньому, O(n) у найгіршому випадку"),
           L("O(log n) always", "Завжди O(log n)"),
           L("O(n) always", "Завжди O(n)"),
           L("O(1) always, collisions are impossible", "Завжди O(1), колізії неможливі"),
         ],
         "a",
+        L("O(1) on average, O(n) in the worst case when many keys land in the same bucket", "O(1) у середньому, O(n) у найгіршому випадку, коли багато ключів потрапляє в один кошик"),
       ),
       q(
         "contract",
         L("Which rule of `Equals` and `GetHashCode` must a dictionary key follow?", "Якого правила для `Equals` і `GetHashCode` мусить дотримуватися ключ словника?"),
         [
           L("Different objects must have different hash codes", "Різні об'єкти мусять мати різні хеш-коди"),
-          L(
-            "If two keys are equal, their hash codes must be equal. Unequal keys may share a hash code (a collision)",
-            "Якщо два ключі рівні, їхні хеш-коди мусять збігатися. Нерівні ключі можуть мати однаковий хеш-код (колізія)",
-          ),
+          L("If two keys are equal, their hash codes must be equal", "Якщо два ключі рівні, їхні хеш-коди мусять збігатися"),
           L("The hash code must be the memory address", "Хеш-код мусить бути адресою в пам'яті"),
           L("Only `Equals` matters; the dictionary never calls `GetHashCode`", "Важить лише `Equals`; словник ніколи не викликає `GetHashCode`"),
         ],
         "b",
+        L(
+            "If two keys are equal, their hash codes must be equal. Unequal keys may share a hash code (a collision)",
+            "Якщо два ключі рівні, їхні хеш-коди мусять збігатися. Нерівні ключі можуть мати однаковий хеш-код (колізія)",
+          ),
       ),
       q(
         "mutable-key",
@@ -144,28 +146,30 @@ export const hashingModule: ModuleDef = {
         ),
         [
           L("The set moves it to the right bucket automatically", "Множина автоматично перенесе його в правильний кошик"),
-          L(
-            "It stays in the old bucket, so `Contains` usually can't find it anymore: keys must not change while in a hash table",
-            "Він лишається в старому кошику, тож `Contains` зазвичай більше його не знаходить: ключі не мають змінюватися, поки вони в хеш-таблиці",
-          ),
+          L("It stays in the old bucket and can't be found", "Він лишається в старому кошику, і його не знайти"),
           L("An exception is thrown", "Буде викинуто виняток"),
           L("Nothing, hashing is done only once when the program starts", "Нічого, хешування виконується лише раз на старті програми"),
         ],
         "b",
+        L(
+            "It stays in the old bucket, so `Contains` usually can't find it anymore: keys must not change while in a hash table",
+            "Він лишається в старому кошику, тож `Contains` зазвичай більше його не знаходить: ключі не мають змінюватися, поки вони в хеш-таблиці",
+          ),
       ),
       q(
         "load-factor",
         L("Why does a hash table grow (rehash) when it gets fuller?", "Навіщо хеш-таблиця збільшується (рехешує), коли заповнюється?"),
         [
           L("To keep the keys sorted", "Щоб ключі лишалися відсортованими"),
-          L(
-            "To keep the load factor (entries per bucket) low, so the chains stay short and lookups stay O(1). Rehashing is O(n) but rare, so inserts are O(1) amortized",
-            "Щоб коефіцієнт заповнення (записів на кошик) лишався низьким, ланцюжки короткими, а пошук — O(1). Рехешування коштує O(n), але рідкісне, тож вставка O(1) амортизовано",
-          ),
+          L("To keep its chains short", "Щоб ланцюжки лишалися короткими"),
           L("To free memory", "Щоб звільнити пам'ять"),
           L("Because the hash function changes every second", "Бо хеш-функція змінюється щосекунди"),
         ],
         "b",
+        L(
+            "To keep the load factor (entries per bucket) low, so the chains stay short and lookups stay O(1). Rehashing is O(n) but rare, so inserts are O(1) amortized",
+            "Щоб коефіцієнт заповнення (записів на кошик) лишався низьким, ланцюжки короткими, а пошук — O(1). Рехешування коштує O(n), але рідкісне, тож вставка O(1) амортизовано",
+          ),
       ),
       q(
         "sorted",
@@ -184,13 +188,14 @@ export const hashingModule: ModuleDef = {
         [
           L("The word's length", "Довжина слова"),
           L("The first letter", "Перша літера"),
-          L(
-            "Its letters sorted (`\"tea\"` → `\"aet\"`), or its 26 letter counts: all anagrams map to the same key",
-            "Його відсортовані літери (`\"tea\"` → `\"aet\"`) або 26 лічильників літер: усі анаграми мають той самий ключ",
-          ),
+          L("Its letters sorted", "Його відсортовані літери"),
           L("`word.GetHashCode()`", "`word.GetHashCode()`"),
         ],
         "c",
+        L(
+            "Its letters sorted (`\"tea\"` → `\"aet\"`), or its 26 letter counts: all anagrams map to the same key",
+            "Його відсортовані літери (`\"tea\"` → `\"aet\"`) або 26 лічильників літер: усі анаграми мають той самий ключ",
+          ),
       ),
       q(
         "ignore-case",
@@ -201,10 +206,11 @@ export const hashingModule: ModuleDef = {
         [
           L("It's impossible", "Це неможливо"),
           L("Override `string.GetHashCode`", "Перевизначити `string.GetHashCode`"),
-          L("Pass a comparer: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`", "Передати компаратор: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`"),
+          L("Pass a comparer", "Передати компаратор"),
           L("Call `ToUpper()` on the dictionary", "Викликати `ToUpper()` у словника"),
         ],
         "c",
+        L("Pass a comparer: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`", "Передати компаратор: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`"),
       ),
     ]),
     csPractice({

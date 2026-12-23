@@ -172,22 +172,24 @@ export const htmlChoicesModule: ModuleDef = {
         L("One of 60 countries. What do you take?", "Одна з 60 країн. Що візьмете?"),
         [
           L("60 checkboxes", "60 прапорців"),
-          L("`<select>` (or a field with hints)", "`<select>` (або поле з підказками)"),
+          L("`<select>`", "`<select>`"),
           L("60 radios", "60 радіокнопок"),
           L("A slider", "Повзунок"),
         ],
         "b",
+        L("`<select>` (or a field with hints)", "`<select>` (або поле з підказками)"),
       ),
       q(
         "5",
         L("How does `<datalist>` differ from `<select>`?", "Чим `<datalist>` відрізняється від `<select>`?"),
         [
-          L("You can type a value that isn't in the list", "Можна ввести значення, якого немає у списку"),
+          L("You can type your own value", "Можна ввести своє значення"),
           L("It's prettier", "Він гарніший"),
           L("It allows several values", "Він дозволяє кілька значень"),
           L("It isn't sent", "Він не надсилається"),
         ],
         "a",
+        L("You can type a value that isn't in the list", "Можна ввести значення, якого немає у списку"),
       ),
       q(
         "6",

@@ -318,21 +318,23 @@ spec:
         [
           L("The container is restarted", "Контейнер перезапустять"),
           L("The pod is moved to another node", "Под перенесуть на інший вузол"),
-          L("The pod stops receiving traffic but keeps running", "Под перестане отримувати трафік, але працюватиме"),
+          L("The pod stops receiving traffic", "Под перестає отримувати трафік"),
           L("The Deployment is rolled back", "Deployment відкотиться"),
         ],
         "c",
+        L("The pod stops receiving traffic but keeps running", "Под перестане отримувати трафік, але працюватиме"),
       ),
       q(
         "liveness-db",
         L("Why is it dangerous to check the database in a liveness probe?", "Чому небезпечно перевіряти базу в liveness-пробі?"),
         [
-          L("A short database problem restarts all pods at once", "Коротка проблема з базою перезапустить усі поди одразу"),
+          L("A short outage restarts all pods", "Короткий збій перезапустить усі поди"),
           L("It is slower than the readiness probe", "Вона повільніша за readiness"),
           L("Probes can't use the network", "Проби не можуть користуватися мережею"),
           L("It overloads etcd", "Вона перевантажує etcd"),
         ],
         "a",
+        L("A short database problem restarts all pods at once", "Коротка проблема з базою перезапустить усі поди одразу"),
       ),
       q(
         "limits",
@@ -350,11 +352,12 @@ spec:
         L("Is a Kubernetes Secret encrypted?", "Чи зашифрований Secret у Kubernetes?"),
         [
           L("Yes, with the cluster's certificate", "Так, сертифікатом кластера"),
-          L("No, it is only base64; you need RBAC and encryption at rest", "Ні, це лише base64; потрібні RBAC і шифрування на диску"),
+          L("No, it is only base64", "Ні, це лише base64"),
           L("Yes, with SHA-256", "Так, за допомогою SHA-256"),
           L("Only in the `default` namespace", "Лише в просторі `default`"),
         ],
         "b",
+        L("No, it is only base64; you need RBAC and encryption at rest", "Ні, це лише base64; потрібні RBAC і шифрування на диску"),
       ),
       q(
         "configmap-env",
@@ -362,10 +365,11 @@ spec:
         [
           L("ConfigMaps are immutable", "ConfigMap незмінні"),
           L("The scheduler caches them", "Планувальник їх кешує"),
-          L("Variables are read once at start: restart the pods", "Змінні читаються раз на старті: перезапустіть поди"),
+          L("Variables are read once at start", "Змінні читаються раз на старті"),
           L("Only Secrets can be changed", "Змінювати можна лише Secret"),
         ],
         "c",
+        L("Variables are read once at start: restart the pods", "Змінні читаються раз на старті: перезапустіть поди"),
       ),
       q(
         "hpa",

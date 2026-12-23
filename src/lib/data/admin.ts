@@ -7,6 +7,7 @@ import { practiceTemplate } from "@/lib/admin/templates";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/content/schema";
 import { isOutputPractice, outputPracticeFile, type Framework, type PracticePayload, type TaskPractice } from "@/lib/playground/frameworks";
 import type { ContentSource, Json } from "@/lib/supabase/database.types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 
 /** Admin-panel reads. Callers must run `requireAdmin()` first; RLS and the admin RPCs enforce it again. */
@@ -31,13 +32,16 @@ export type AdminTaskRow = {
 
 export async function listTasks(): Promise<AdminTaskRow[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("tasks")
-    .select(
-      "slug, kind, complexity, published, source, updated_at, title, framework:practice->>framework, language:practice->>language, task_skills(weight, skills(slug))",
-    )
-    .order("updated_at", { ascending: false });
-  if (error) throw error;
+  const data = await fetchAll((from, to) =>
+    supabase
+      .from("tasks")
+      .select(
+        "slug, kind, complexity, published, source, updated_at, title, framework:practice->>framework, language:practice->>language, task_skills(weight, skills(slug))",
+      )
+      .order("updated_at", { ascending: false })
+      .order("slug")
+      .range(from, to),
+  );
   type Row = {
     slug: string;
     kind: "quiz" | "practice";

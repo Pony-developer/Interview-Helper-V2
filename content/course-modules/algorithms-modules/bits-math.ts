@@ -114,40 +114,43 @@ export const bitsMathModule: ModuleDef = {
         "xor",
         L("Why does XOR-ing all numbers find the one that appears once when every other appears twice?", "Чому XOR усіх чисел знаходить те, що трапляється один раз, коли решта трапляються двічі?"),
         [
-          L("`x ^ x = 0` and `x ^ 0 = x`, and XOR is commutative, so the pairs cancel out", "`x ^ x = 0` і `x ^ 0 = x`, а XOR комутативний, тож пари взаємно знищуються"),
+          L("Pairs cancel out: `x ^ x = 0`", "Пари взаємно знищуються: `x ^ x = 0`"),
           L("XOR sorts the numbers", "XOR сортує числа"),
           L("It only works for positive numbers", "Це працює лише для додатних чисел"),
           L("XOR counts occurrences", "XOR рахує входження"),
         ],
         "a",
+        L("`x ^ x = 0` and `x ^ 0 = x`, and XOR is commutative, so the pairs cancel out", "`x ^ x = 0` і `x ^ 0 = x`, а XOR комутативний, тож пари взаємно знищуються"),
       ),
       q(
         "power-two",
         L("Why does `x > 0 && (x & (x - 1)) == 0` test for a power of two?", "Чому `x > 0 && (x & (x - 1)) == 0` перевіряє, чи є число степенем двійки?"),
         [
-          L(
-            "`x − 1` flips the lowest set bit and every bit below it; the AND is 0 only when that lowest bit was the only one",
-            "`x − 1` інвертує наймолодший встановлений біт і всі біти під ним; AND дає 0 лише тоді, коли цей біт був єдиним",
-          ),
+          L("`x − 1` flips the lowest set bit and every bit below it", "`x − 1` інвертує наймолодший встановлений біт і всі біти під ним"),
           L("It checks that x is even", "Перевіряє, що x парне"),
           L("It divides by two until 1", "Ділить на два до 1"),
           L("It's a random trick that doesn't always work", "Це випадковий трюк, що не завжди працює"),
         ],
         "a",
+        L(
+            "`x − 1` flips the lowest set bit and every bit below it; the AND is 0 only when that lowest bit was the only one",
+            "`x − 1` інвертує наймолодший встановлений біт і всі біти під ним; AND дає 0 лише тоді, коли цей біт був єдиним",
+          ),
       ),
       q(
         "shift",
         L("In C#, what is `-8 >> 1` and what is `1 << 31` for an `int`?", "Чому в C# дорівнюють `-8 >> 1` і `1 << 31` для `int`?"),
         [
-          L(
-            "−4 (arithmetic shift keeps the sign) and int.MinValue (the bit lands in the sign position)",
-            "−4 (арифметичний зсув зберігає знак) і int.MinValue (біт потрапляє в позицію знака)",
-          ),
+          L("−4 and int.MinValue", "−4 та int.MinValue"),
           L("4 and 2147483648", "4 і 2147483648"),
           L("Both throw OverflowException", "Обидва кидають OverflowException"),
           L("−4 and 0", "−4 і 0"),
         ],
         "a",
+        L(
+            "−4 (arithmetic shift keeps the sign) and int.MinValue (the bit lands in the sign position)",
+            "−4 (арифметичний зсув зберігає знак) і int.MinValue (біт потрапляє в позицію знака)",
+          ),
       ),
       q(
         "sieve",
@@ -165,29 +168,31 @@ export const bitsMathModule: ModuleDef = {
         "overflow",
         L("`int x = int.MaxValue; x++;` in a default C# project. What happens?", "`int x = int.MaxValue; x++;` у звичайному проєкті C#. Що станеться?"),
         [
-          L(
-            "It silently wraps to int.MinValue (unchecked by default); wrap the code in `checked` to get an OverflowException",
-            "Мовчки перейде в int.MinValue (за замовчуванням unchecked); обгорніть код у `checked`, щоб отримати OverflowException",
-          ),
+          L("It silently wraps to int.MinValue", "Мовчки перейде в int.MinValue"),
           L("It throws OverflowException", "Кине OverflowException"),
           L("x becomes long automatically", "x автоматично стає long"),
           L("x stays int.MaxValue", "x лишиться int.MaxValue"),
         ],
         "a",
+        L(
+            "It silently wraps to int.MinValue (unchecked by default); wrap the code in `checked` to get an OverflowException",
+            "Мовчки перейде в int.MinValue (за замовчуванням unchecked); обгорніть код у `checked`, щоб отримати OverflowException",
+          ),
       ),
       q(
         "mod",
         L("Why do problems ask for the answer modulo 1 000 000 007?", "Чому задачі просять відповідь за модулем 1 000 000 007?"),
         [
-          L(
-            "The true answer is huge; 10⁹ + 7 is prime and small enough that the product of two remainders fits in a long",
-            "Справжня відповідь величезна; 10⁹ + 7 — просте число, досить мале, щоб добуток двох остач уміщався в long",
-          ),
+          L("The true answer is huge", "Справжня відповідь величезна"),
           L("It's a lucky number", "Це щасливе число"),
           L("To make the answer negative", "Щоб відповідь була від'ємною"),
           L("Because int has 1 000 000 007 values", "Бо int має 1 000 000 007 значень"),
         ],
         "a",
+        L(
+            "The true answer is huge; 10⁹ + 7 is prime and small enough that the product of two remainders fits in a long",
+            "Справжня відповідь величезна; 10⁹ + 7 — просте число, досить мале, щоб добуток двох остач уміщався в long",
+          ),
       ),
       q(
         "mod-negative",

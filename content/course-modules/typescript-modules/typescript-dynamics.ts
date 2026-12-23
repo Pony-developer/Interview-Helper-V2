@@ -181,22 +181,24 @@ console.log(JSON.stringify(box.text));
         L("What does Dynamics 365 load as a form script web resource?", "Що Dynamics 365 завантажує як веб-ресурс скрипту форми?"),
         [
           L("The `.ts` file, compiled by the platform", "Файл `.ts`, який компілює платформа"),
-          L("A JavaScript file produced by your build, exposing the handler functions", "JavaScript-файл, створений вашим збиранням, що відкриває функції-обробники"),
+          L("A JavaScript file made by your build", "JavaScript-файл із вашого збирання"),
           L("A `.d.ts` file", "Файл `.d.ts`"),
           L("A NuGet package", "NuGet-пакет"),
         ],
         "b",
+        L("A JavaScript file produced by your build, exposing the handler functions", "JavaScript-файл, створений вашим збиранням, що відкриває функції-обробники"),
       ),
       q(
         "get-attribute-null",
         L("Why check the result of `formContext.getAttribute(\"revenue\")` before using it?", "Навіщо перевіряти результат `formContext.getAttribute(\"revenue\")` перед використанням?"),
         [
           L("It always returns a promise", "Він завжди повертає проміс"),
-          L("The column may not be on the form, and then the call returns null", "Стовпця може не бути на формі, і тоді виклик поверне null"),
+          L("The column may not be there", "Стовпця може не бути на формі"),
           L("Attributes are read-only", "Атрибути доступні лише для читання"),
           L("It isn't necessary", "Це не потрібно"),
         ],
         "b",
+        L("The column may not be on the form, and then the call returns null", "Стовпця може не бути на формі, і тоді виклик поверне null"),
       ),
       q(
         "pcf-lifecycle",
@@ -214,11 +216,12 @@ console.log(JSON.stringify(box.text));
         L("How does a PCF control tell the form that its value changed?", "Як PCF-контрол повідомляє формі, що його значення змінилося?"),
         [
           L("It writes to the attribute directly", "Записує в атрибут напряму"),
-          L("It calls `notifyOutputChanged()`; the framework then calls `getOutputs()`", "Викликає `notifyOutputChanged()`; далі фреймворк викликає `getOutputs()`"),
+          L("It calls `notifyOutputChanged()`", "Викликає `notifyOutputChanged()`"),
           L("It dispatches a DOM event", "Надсилає DOM-подію"),
           L("It returns the value from `updateView`", "Повертає значення з `updateView`"),
         ],
         "b",
+        L("It calls `notifyOutputChanged()`; the framework then calls `getOutputs()`", "Викликає `notifyOutputChanged()`; далі фреймворк викликає `getOutputs()`"),
       ),
       q(
         "manifest-types",

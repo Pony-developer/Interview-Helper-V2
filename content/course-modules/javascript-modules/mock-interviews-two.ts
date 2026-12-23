@@ -407,11 +407,12 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
         L("A page with an infinite feed becomes slower the longer a user scrolls. What do you check first?", "Сторінка з нескінченною стрічкою гальмує дедалі більше, що довше прокручують. Що перевірити насамперед?"),
         [
           L("The number of `console.log` calls in production", "Кількість `console.log` у продакшні"),
-          L("The number of DOM nodes and listeners: virtualise the list and remove listeners of rows that left", "Кількість вузлів DOM і обробників: віртуалізувати список і знімати обробники рядків, що зникли"),
+          L("The number of DOM nodes and listeners", "Кількість вузлів DOM і обробників"),
           L("The version of TypeScript", "Версію TypeScript"),
           L("The size of the CSS file", "Розмір CSS-файлу"),
         ],
         "b",
+        L("The number of DOM nodes and listeners: virtualise the list and remove listeners of rows that left", "Кількість вузлів DOM і обробників: віртуалізувати список і знімати обробники рядків, що зникли"),
       ),
       q(
         "s2",
@@ -420,9 +421,10 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
           L("Reload both tabs every second", "Перезавантажувати обидві вкладки щосекунди"),
           L("Use `sessionStorage`", "Узяти `sessionStorage`"),
           L("It isn't possible", "Це неможливо"),
-          L("Listen to the `storage` event (or use `BroadcastChannel`) and re-read the cart", "Слухати подію `storage` (або взяти `BroadcastChannel`) і перечитувати кошик"),
+          L("Listen to the `storage` event", "Слухати подію `storage`"),
         ],
         "d",
+        L("Listen to the `storage` event (or use `BroadcastChannel`) and re-read the cart", "Слухати подію `storage` (або взяти `BroadcastChannel`) і перечитувати кошик"),
       ),
       q(
         "s3",
@@ -452,10 +454,11 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
         [
           L("Replace `let` with `var`", "Замінити `let` на `var`"),
           L("Remove comments", "Прибрати коментарі"),
-          L("Split the code by routes and load heavy parts with `import()`", "Поділити код за маршрутами й завантажувати важкі частини через `import()`"),
+          L("Split the code by routes", "Поділити код за маршрутами"),
           L("Rename variables to one letter by hand", "Вручну перейменувати змінні на одну літеру"),
         ],
         "c",
+        L("Split the code by routes and load heavy parts with `import()`", "Поділити код за маршрутами й завантажувати важкі частини через `import()`"),
       ),
       q(
         "s6",
@@ -464,9 +467,10 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
           L("Increase the timeout", "Збільшити тайм-аут"),
           L("Use `Promise.all`", "Узяти `Promise.all`"),
           L("Add `await` before `fetch`", "Додати `await` перед `fetch`"),
-          L("Abort the previous request or ignore answers that aren't for the latest input", "Скасовувати попередній запит або ігнорувати відповіді не на останній ввід"),
+          L("Abort the previous request", "Скасовувати попередній запит"),
         ],
         "d",
+        L("Abort the previous request or ignore answers that aren't for the latest input", "Скасовувати попередній запит або ігнорувати відповіді не на останній ввід"),
       ),
       q(
         "s7",
@@ -484,11 +488,12 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
         L("A library must support both `import` and `require`. What is the usual approach?", "Бібліотека має підтримувати й `import`, і `require`. Який звичний підхід?"),
         [
           L("Put everything into one global variable", "Покласти все в одну глобальну змінну"),
-          L("Build both formats and describe them in the `exports` field of `package.json`", "Зібрати обидва формати й описати їх у полі `exports` у `package.json`"),
+          L("Build both and list them in `exports`", "Зібрати обидва, описати в `exports`"),
           L("Write the code twice by hand", "Написати код двічі вручну"),
           L("Support only `require`", "Підтримувати лише `require`"),
         ],
         "b",
+        L("Build both formats and describe them in the `exports` field of `package.json`", "Зібрати обидва формати й описати їх у полі `exports` у `package.json`"),
       ),
       q(
         "s9",
@@ -506,11 +511,12 @@ console.log(ok, multiply(big, big) === String(BigInt(big) ** 2n));
         L("How do you find out what holds a leaked component in memory?", "Як дізнатися, що тримає в пам'яті компонент, який витікає?"),
         [
           L("Restart the browser", "Перезапустити браузер"),
-          L("Compare two heap snapshots in DevTools and look at its Retainers", "Порівняти два знімки купи в DevTools і подивитися його Retainers"),
+          L("Compare two heap snapshots", "Порівняти два знімки купи"),
           L("Count `console.log` calls", "Порахувати виклики `console.log`"),
           L("Read the CSS", "Прочитати CSS"),
         ],
         "b",
+        L("Compare two heap snapshots in DevTools and look at its Retainers", "Порівняти два знімки купи в DevTools і подивитися його Retainers"),
       ),
     ]),
   ],

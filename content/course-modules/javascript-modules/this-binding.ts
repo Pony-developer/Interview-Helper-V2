@@ -233,9 +233,10 @@ move("d");
           L("Arrows can't have parameters", "Стрілки не можуть мати параметрів"),
           L("Arrows can't be stored in objects", "Стрілки не можна зберігати в об'єктах"),
           L("It runs slower", "Вона працює повільніше"),
-          L("The arrow takes `this` from the surrounding code, not from the object before the dot", "Стрілка бере `this` з навколишнього коду, а не з об'єкта перед крапкою"),
+          L("It takes `this` from outside", "Вона бере `this` ззовні"),
         ],
         "d",
+        L("The arrow takes `this` from the surrounding code, not from the object before the dot", "Стрілка бере `this` з навколишнього коду, а не з об'єкта перед крапкою"),
       ),
       q(
         "bind-twice",
@@ -253,11 +254,12 @@ move("d");
         L("What is the difference between `call` and `apply`?", "Яка різниця між `call` і `apply`?"),
         [
           L("`call` is asynchronous", "`call` асинхронний"),
-          L("`call` takes the arguments one by one, `apply` takes an array", "`call` приймає аргументи поштучно, `apply` — масивом"),
+          L("`apply` takes an array", "`apply` приймає масив"),
           L("`apply` returns a new function", "`apply` повертає нову функцію"),
           L("`apply` can't set `this`", "`apply` не може задати `this`"),
         ],
         "b",
+        L("`call` takes the arguments one by one, `apply` takes an array", "`call` приймає аргументи поштучно, `apply` — масивом"),
       ),
       q(
         "debounce-use",

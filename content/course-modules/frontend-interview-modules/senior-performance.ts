@@ -29,14 +29,15 @@ export const seniorPerformanceQuiz: SlideDef = {
       ],
       [
         ["Rewrite the frontend in React", "Переписати фронтенд на React"],
-        [
-          "Measure first (Lighthouse, WebPageTest, field data), then pick the cheapest high-impact fixes: compression and cache headers, image optimization and lazy loading, deferring scripts, removing unused third-party code",
-          "Спершу виміряти (Lighthouse, WebPageTest, польові дані), а потім узяти найдешевші виправлення з найбільшим ефектом: стиснення й заголовки кешування, оптимізація та ліниве завантаження зображень, відкладені скрипти, прибирання непотрібного стороннього коду",
-        ],
+        ["Measure first", "Спершу виміряти"],
         ["Upgrade the PHP framework to the latest version", "Оновити PHP-фреймворк до останньої версії"],
         ["Spend all 16 hours on one micro-optimization in the CSS", "Витратити всі 16 годин на одну мікрооптимізацію в CSS"],
       ],
       "b",
+      [
+          "Measure first (Lighthouse, WebPageTest, field data), then pick the cheapest high-impact fixes: compression and cache headers, image optimization and lazy loading, deferring scripts, removing unused third-party code",
+          "Спершу виміряти (Lighthouse, WebPageTest, польові дані), а потім узяти найдешевші виправлення з найбільшим ефектом: стиснення й заголовки кешування, оптимізація та ліниве завантаження зображень, відкладені скрипти, прибирання непотрібного стороннього коду",
+        ],
     ),
     question(
       "http1-vs-http2",
@@ -44,13 +45,14 @@ export const seniorPerformanceQuiz: SlideDef = {
       [
         ["HTTP/2 needs everything in one single file", "HTTP/2 потребує, щоб усе було в одному файлі"],
         ["Nothing changes", "Нічого не змінюється"],
-        [
-          "With HTTP/1.1 you bundled aggressively and used sprites and domain sharding to save connections; HTTP/2 multiplexes many requests over one connection, so smaller cacheable chunks are fine and sharding becomes harmful",
-          "За HTTP/1.1 агресивно об'єднували файли, використовували спрайти й шардинг доменів, щоб заощадити з'єднання; HTTP/2 мультиплексує багато запитів в одному з'єднанні, тож дрібніші чанки, що добре кешуються, — це нормально, а шардинг стає шкідливим",
-        ],
+        ["Many small files are fine over one connection", "Багато малих файлів добре йдуть одним з'єднанням"],
         ["HTTP/2 forbids compressing files", "HTTP/2 забороняє стискати файли"],
       ],
       "c",
+      [
+          "With HTTP/1.1 you bundled aggressively and used sprites and domain sharding to save connections; HTTP/2 multiplexes many requests over one connection, so smaller cacheable chunks are fine and sharding becomes harmful",
+          "За HTTP/1.1 агресивно об'єднували файли, використовували спрайти й шардинг доменів, щоб заощадити з'єднання; HTTP/2 мультиплексує багато запитів в одному з'єднанні, тож дрібніші чанки, що добре кешуються, — це нормально, а шардинг стає шкідливим",
+        ],
     ),
     question(
       "perf-budget",
@@ -59,26 +61,28 @@ export const seniorPerformanceQuiz: SlideDef = {
         ["The money spent on servers", "Гроші, витрачені на сервери"],
         ["The maximum number of hours for optimization", "Максимальна кількість годин на оптимізацію"],
         ["A list of performance tools", "Перелік інструментів для продуктивності"],
-        [
+        ["Agreed limits on metrics", "Узгоджені межі для метрик"],
+      ],
+      "d",
+      [
           "Agreed limits on metrics (for example LCP under 2.5 s, JavaScript under a set size) checked automatically in CI, so regressions are caught before release",
           "Узгоджені межі для метрик (наприклад, LCP менше 2,5 с, JavaScript не більше заданого обсягу), які автоматично перевіряються в CI, щоб ловити регресії до релізу",
         ],
-      ],
-      "d",
     ),
     question(
       "reflow-repaint",
       ["Which statement about reflow (layout), repaint and composite is correct?", "Яке твердження про reflow (layout), repaint і composite правильне?"],
       [
-        [
-          "Changing `width` triggers layout, then paint and composite; changing `color` skips layout but repaints; changing `transform` or `opacity` can be handled in composite alone, which is the cheapest",
-          "Зміна `width` запускає layout, потім paint і composite; зміна `color` пропускає layout, але перемальовує; зміну `transform` чи `opacity` можна обробити лише на етапі composite, і це найдешевше",
-        ],
+        ["Changing `width` triggers layout, then paint and composite", "Зміна `width` запускає layout, потім paint і composite"],
         ["`transform` triggers a full reflow of the page", "`transform` запускає повний reflow сторінки"],
         ["All changes cost the same", "Усі зміни коштують однаково"],
         ["Changing `color` triggers layout", "Зміна `color` запускає layout"],
       ],
       "a",
+      [
+          "Changing `width` triggers layout, then paint and composite; changing `color` skips layout but repaints; changing `transform` or `opacity` can be handled in composite alone, which is the cheapest",
+          "Зміна `width` запускає layout, потім paint і composite; зміна `color` пропускає layout, але перемальовує; зміну `transform` чи `opacity` можна обробити лише на етапі composite, і це найдешевше",
+        ],
     ),
   ],
 };

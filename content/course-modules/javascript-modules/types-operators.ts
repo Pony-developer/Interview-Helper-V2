@@ -141,23 +141,25 @@ console.log(withDefault(parsePrice("0"), 99), withDefault(parsePrice("x"), 99));
         "string-compare",
         L("What is `\"10\" < \"9\"` and why?", "Чому дорівнює `\"10\" < \"9\"` і чому?"),
         [
-          L("`true`: both are strings, so characters are compared and `\"1\"` comes before `\"9\"`", "`true`: обидва — рядки, тож порівнюються символи, а `\"1\"` іде перед `\"9\"`"),
+          L("`true`: both are strings", "`true`: обидва — рядки"),
           L("`false`: the longer string is always greater", "`false`: довший рядок завжди більший"),
           L("`false`: both are converted to numbers", "`false`: обидва перетворюються на числа"),
           L("A TypeError", "TypeError"),
         ],
         "a",
+        L("`true`: both are strings, so characters are compared and `\"1\"` comes before `\"9\"`", "`true`: обидва — рядки, тож порівнюються символи, а `\"1\"` іде перед `\"9\"`"),
       ),
       q(
         "bigint",
         L("What happens on `10n + 5`?", "Що станеться на `10n + 5`?"),
         [
           L("`15n`", "`15n`"),
-          L("A TypeError: BigInt and Number can't be mixed", "TypeError: BigInt і Number змішувати не можна"),
+          L("A TypeError", "TypeError"),
           L("`15`", "`15`"),
           L("`\"10n5\"`", "`\"10n5\"`"),
         ],
         "b",
+        L("A TypeError: BigInt and Number can't be mixed", "TypeError: BigInt і Number змішувати не можна"),
       ),
       q(
         "and-value",

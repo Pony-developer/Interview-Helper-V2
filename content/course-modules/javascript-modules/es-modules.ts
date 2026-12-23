@@ -121,12 +121,13 @@ try {
         "treeshake",
         L("Why does tree shaking work well with ES modules?", "Чому tree shaking добре працює з ES-модулями?"),
         [
-          L("Imports and exports are static, so unused code is visible without running it", "Імпорти й експорти статичні, тож невжитий код видно без запуску"),
+          L("Imports and exports are static", "Імпорти й експорти статичні"),
           L("They are always minified", "Вони завжди мініфіковані"),
           L("ES modules are smaller", "ES-модулі менші"),
           L("Modules are loaded in parallel", "Модулі завантажуються паралельно"),
         ],
         "a",
+        L("Imports and exports are static, so unused code is visible without running it", "Імпорти й експорти статичні, тож невжитий код видно без запуску"),
       ),
       q(
         "dynamic",
@@ -155,11 +156,12 @@ try {
         L("Why commit `package-lock.json`?", "Навіщо комітити `package-lock.json`?"),
         [
           L("It makes the bundle smaller", "Він зменшує збірку"),
-          L("So that everyone and the CI install exactly the same versions", "Щоб усі й CI встановлювали однакові версії"),
+          L("For identical versions", "Для однакових версій"),
           L("Git requires it", "Цього вимагає Git"),
           L("It contains your passwords", "Він містить ваші паролі"),
         ],
         "b",
+        L("So that everyone and the CI install exactly the same versions", "Щоб усі й CI встановлювали однакові версії"),
       ),
       q(
         "assign-import",
@@ -167,10 +169,11 @@ try {
         [
           L("`x` changes only here", "`x` зміниться лише тут"),
           L("Nothing at all", "Зовсім нічого"),
-          L("An error: imports are read-only for the importer", "Помилка: для імпортера імпорти лише для читання"),
+          L("An error", "Помилка"),
           L("`x` changes in both files", "`x` зміниться в обох файлах"),
         ],
         "c",
+        L("An error: imports are read-only for the importer", "Помилка: для імпортера імпорти лише для читання"),
       ),
     ]),
   ],

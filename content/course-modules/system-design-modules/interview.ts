@@ -80,11 +80,12 @@ export const interviewModule: ModuleDef = {
         L("What should the first five minutes of a design interview mostly be about?", "Чому мають бути присвячені перші п'ять хвилин співбесіди з проєктування?"),
         [
           L("Drawing the full architecture", "Малюванню повної архітектури"),
-          L("Clarifying scope, users, scale and the most important non-functional requirements", "Уточненню обсягу, користувачів, масштабу й найважливіших нефункціональних вимог"),
+          L("Clarifying scope and scale", "Уточненню обсягу й масштабу"),
           L("Writing code", "Написанню коду"),
           L("Listing every technology you know", "Переліку всіх технологій, які ви знаєте"),
         ],
         "b",
+        L("Clarifying scope, users, scale and the most important non-functional requirements", "Уточненню обсягу, користувачів, масштабу й найважливіших нефункціональних вимог"),
       ),
       q(
         "unknown",
@@ -94,11 +95,12 @@ export const interviewModule: ModuleDef = {
         ),
         [
           L("Pretend you know it well", "Вдати, що добре її знаєте"),
-          L("Say so honestly and reason from first principles about what such a component must do", "Чесно сказати про це й міркувати з базових принципів, що такий компонент має робити"),
+          L("Admit it and reason aloud", "Визнати й міркувати вголос"),
           L("Change the subject", "Змінити тему"),
           L("Refuse to answer", "Відмовитися відповідати"),
         ],
         "b",
+        L("Say so honestly and reason from first principles about what such a component must do", "Чесно сказати про це й міркувати з базових принципів, що такий компонент має робити"),
       ),
       q(
         "overengineering",
@@ -108,11 +110,12 @@ export const interviewModule: ModuleDef = {
         ),
         [
           L("Nothing: more components means more scalable", "Жодної: більше компонентів — більше масштабованості"),
-          L("Over-engineering: complexity without a requirement that justifies it", "Переускладнення: складність без вимоги, що її виправдовує"),
+          L("Over-engineering", "Переускладнення"),
           L("Kafka can't handle 200 requests per second", "Kafka не витримає 200 запитів за секунду"),
           L("Microservices are always wrong", "Мікросервіси — це завжди помилка"),
         ],
         "b",
+        L("Over-engineering: complexity without a requirement that justifies it", "Переускладнення: складність без вимоги, що її виправдовує"),
       ),
       q(
         "senior",
@@ -133,11 +136,12 @@ export const interviewModule: ModuleDef = {
         ),
         [
           L("SELECT COUNT(*) WHERE score > ? on every request", "SELECT COUNT(*) WHERE score > ? на кожен запит"),
-          L("A Redis sorted set (ZINCRBY, ZREVRANK, ZREVRANGE), sharded if needed", "Впорядкована множина Redis (ZINCRBY, ZREVRANK, ZREVRANGE), за потреби шардована"),
+          L("A Redis sorted set", "Впорядкована множина Redis"),
           L("A Bloom filter", "Фільтр Блума"),
           L("Object storage", "Об'єктне сховище"),
         ],
         "b",
+        L("A Redis sorted set (ZINCRBY, ZREVRANK, ZREVRANGE), sharded if needed", "Впорядкована множина Redis (ZINCRBY, ZREVRANK, ZREVRANGE), за потреби шардована"),
       ),
       q(
         "cache-design",
@@ -161,22 +165,24 @@ export const interviewModule: ModuleDef = {
         ),
         [
           L("A row per point in a single relational table with many indexes", "Рядок на точку в одній реляційній таблиці з багатьма індексами"),
-          L("A time-series store: append-only, compressed, partitioned by series and time, with downsampling", "Сховище часових рядів: лише для додавання, стиснуте, партиціоноване за рядом і часом, із проріджуванням"),
+          L("A time-series store", "Сховище часових рядів"),
           L("A graph database", "Графова база"),
           L("A cache only", "Лише кеш"),
         ],
         "b",
+        L("A time-series store: append-only, compressed, partitioned by series and time, with downsampling", "Сховище часових рядів: лише для додавання, стиснуте, партиціоноване за рядом і часом, із проріджуванням"),
       ),
       q(
         "wrap-up",
         L("What belongs in a strong wrap-up at the end of the interview?", "Що має бути в сильному підсумку наприкінці співбесіди?"),
         [
-          L("A summary, the main bottlenecks, failure handling, monitoring and what you'd improve next", "Підсумок, головні вузькі місця, обробка відмов, моніторинг і що б ви покращили далі"),
+          L("A summary and the main bottlenecks", "Підсумок і головні вузькі місця"),
           L("An apology for not finishing", "Вибачення, що не встигли"),
           L("A list of technologies used", "Список використаних технологій"),
           L("Nothing: stop when time is up", "Нічого: зупинитися, коли час вийшов"),
         ],
         "a",
+        L("A summary, the main bottlenecks, failure handling, monitoring and what you'd improve next", "Підсумок, головні вузькі місця, обробка відмов, моніторинг і що б ви покращили далі"),
       ),
       q(
         "estimate-use",
@@ -186,11 +192,12 @@ export const interviewModule: ModuleDef = {
         ),
         [
           L("Shard the database across 100 nodes immediately", "Негайно шардувати базу на 100 вузлів"),
-          L("One primary handles the writes easily; add a cache and read replicas for reads", "Один основний вузол легко витримає записи; для читань додати кеш і репліки"),
+          L("One primary handles the writes easily", "Один основний вузол легко витримає записи"),
           L("Use a multi-leader setup across five regions", "Зробити схему з кількома лідерами в п'яти регіонах"),
           L("Writes need Kafka", "Записам потрібна Kafka"),
         ],
         "b",
+        L("One primary handles the writes easily; add a cache and read replicas for reads", "Один основний вузол легко витримає записи; для читань додати кеш і репліки"),
       ),
     ]),
   ],

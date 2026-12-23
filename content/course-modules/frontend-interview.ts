@@ -1,6 +1,7 @@
 import { angularModule } from "./frontend-interview-modules/angular";
 import { designPatternsModule } from "./frontend-interview-modules/design-patterns";
 import { authSecurityModule } from "./frontend-interview-modules/auth-security";
+import { liveCodingModule } from "./frontend-interview-modules/live-coding";
 import { microFrontendsModule } from "./frontend-interview-modules/micro-frontends";
 import { stateManagementModule } from "./frontend-interview-modules/state-management";
 import { ydkjsIntoJsModule } from "./frontend-interview-modules/ydkjs-into-js";
@@ -22,7 +23,7 @@ import type { ModuleDef } from "./types";
 /**
  * The "Frontend Interview Preparation" course: typical frontend interview questions by level
  * (Junior, Middle, Senior), additional questions from another list, topic modules (JavaScript, TypeScript,
- * CSS, HTML, frameworks…), and quizzes on them.
+ * CSS, HTML, frameworks…), quizzes on them, and a live coding module with practices.
  * Lecture texts live in content/course-modules/frontend-interview/<slide>.<en|uk>.md.
  */
-export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, typescriptQuestionsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule, top2027Module];
+export const frontendInterviewModules: ModuleDef[] = [questionsModule, middleModule, seniorModule, extraModule, jsModule, typescriptQuestionsModule, cssTopicsModule, htmlTopicsModule, reactTopicsModule, angularModule, tailwindModule, vueModule, systemDesignModule, designPatternsModule, authSecurityModule, microFrontendsModule, stateManagementModule, ydkjsIntoJsModule, top2027Module, liveCodingModule];

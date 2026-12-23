@@ -98,7 +98,7 @@ describe("runSql", () => {
 describe("course content", () => {
   it("loads without validation errors", () => {
     expect(loadCourseModules().errors).toEqual([]);
-  });
+  }, 30_000); // Reads every course file: about 4 s even on an idle machine.
 });
 
 const sqlPractices = Object.entries(courseModules).flatMap(([course, modules]) =>

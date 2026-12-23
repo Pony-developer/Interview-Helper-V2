@@ -235,9 +235,10 @@ console.log("sync end");
           L("Arrays are compared by contents", "Масиви порівнюються за вмістом"),
           L("An empty array is falsy", "Порожній масив хибний"),
           L("It is an engine bug", "Це баг рушія"),
-          L("The right side is `false`, and then both sides become the number `0`", "Права частина — `false`, а далі обидві стають числом `0`"),
+          L("Both sides become the number `0`", "Обидві частини стають числом `0`"),
         ],
         "d",
+        L("The right side is `false`, and then both sides become the number `0`", "Права частина — `false`, а далі обидві стають числом `0`"),
       ),
       q(
         "null-ge",
@@ -277,11 +278,12 @@ console.log("sync end");
         L("What is deoptimisation?", "Що таке деоптимізація?"),
         [
           L("An error in the syntax", "Синтаксична помилка"),
-          L("The engine drops fast machine code because its guess about types was wrong", "Рушій відмовляється від швидкого коду, бо його припущення про типи хибне"),
+          L("Dropping fast code", "Скидання швидкого коду"),
           L("Removing comments", "Вилучення коментарів"),
           L("Clearing the memory", "Очищення пам'яті"),
         ],
         "b",
+        L("The engine drops fast machine code because its guess about types was wrong", "Рушій відмовляється від швидкого коду, бо його припущення про типи хибне"),
       ),
       q(
         "thenable",
@@ -300,10 +302,11 @@ console.log("sync end");
         [
           L("Functions are asynchronous", "Функції асинхронні"),
           L("The engine physically moves lines up", "Рушій фізично переміщує рядки вгору"),
-          L("Declarations are registered when the context is created, before any line runs", "Оголошення реєструються під час створення контексту, перед виконанням рядків"),
+          L("Declarations are registered first", "Оголошення реєструються першими"),
           L("The code runs twice", "Код виконується двічі"),
         ],
         "c",
+        L("Declarations are registered when the context is created, before any line runs", "Оголошення реєструються під час створення контексту, перед виконанням рядків"),
       ),
       q(
         "banana",

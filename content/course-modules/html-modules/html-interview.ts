@@ -259,11 +259,12 @@ export const htmlInterviewModule: ModuleDef = {
         L("Why does hydration in React break on this?\n\n```html\n<p><div>Text</div></p>\n```", "Чому на цьому ламається гідратація в React?\n\n```html\n<p><div>Text</div></p>\n```"),
         [
           L("React doesn't know `<p>`", "React не знає `<p>`"),
-          L("The browser repairs the tree, and it differs from what the server sent", "Браузер лагодить дерево, і воно відрізняється від серверного"),
+          L("The browser fixes the tree", "Браузер змінює дерево"),
           L("The text is too short", "Текст закороткий"),
           L("There's no `key`", "Немає `key`"),
         ],
         "b",
+        L("The browser repairs the tree, and it differs from what the server sent", "Браузер лагодить дерево, і воно відрізняється від серверного"),
       ),
       q(
         "3",
@@ -271,10 +272,11 @@ export const htmlInterviewModule: ModuleDef = {
         [
           L("A tool of Lighthouse", "Інструмент Lighthouse"),
           L("An antivirus", "Антивірус"),
-          L("A part of the browser that looks for files ahead while the parser waits", "Частина браузера, що шукає файли наперед, поки парсер чекає"),
+          L("It finds files ahead of the parser", "Шукає файли наперед"),
           L("The `<link rel=\"preload\">` tag", "Тег `<link rel=\"preload\">`"),
         ],
         "c",
+        L("A part of the browser that looks for files ahead while the parser waits", "Частина браузера, що шукає файли наперед, поки парсер чекає"),
       ),
       q(
         "4",
@@ -294,9 +296,10 @@ export const htmlInterviewModule: ModuleDef = {
           L("It requires a server", "Потрібен сервер"),
           L("It can't have forms", "Не може бути форм"),
           L("There are no links", "Немає посилань"),
-          L("The first HTML is empty: slow start and weak SEO", "Перший HTML порожній: повільний старт і слабке SEO"),
+          L("The first HTML is empty", "Перший HTML порожній"),
         ],
         "d",
+        L("The first HTML is empty: slow start and weak SEO", "Перший HTML порожній: повільний старт і слабке SEO"),
       ),
       q(
         "6",
@@ -326,10 +329,11 @@ export const htmlInterviewModule: ModuleDef = {
         [
           L("Ask the designer", "Запитати дизайнера"),
           L("Look at it in two browsers", "Подивитися у двох браузерах"),
-          L("Go through the page with Tab and run axe", "Пройти сторінку через Tab і запустити axe"),
+          L("Use Tab and run axe", "Пройти Tab і запустити axe"),
           L("Check the colors only", "Перевірити лише кольори"),
         ],
         "c",
+        L("Go through the page with Tab and run axe", "Пройти сторінку через Tab і запустити axe"),
       ),
     ]),
   ],

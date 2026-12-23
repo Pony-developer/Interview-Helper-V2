@@ -108,9 +108,9 @@ assign "Roman Petrenko"`,
     quiz("emulator-security-quiz", L("Security in action check", "Перевірка: безпека в дії"), [
       q("deep", L("Viktor manages the unit Sales, above Sales Kyiv and Sales Lviv. His role reads accounts at the depth *Parent: Child Business Units* (`deep`). Which accounts does he see?", "Viktor керує підрозділом Sales, над Sales Kyiv і Sales Lviv. Його роль читає акаунти на глибині *Parent: Child Business Units* (`deep`). Які акаунти він бачить?"), [
         L("Only those of Sales", "Лише підрозділу Sales"),
-        L("Those of Sales, Sales Kyiv and Sales Lviv", "Підрозділів Sales, Sales Kyiv і Sales Lviv"),
+        L("Those of all three", "Усіх трьох"),
         L("Everyone's", "Усі"),
-      ], "b"),
+      ], "b", L("Those of Sales, Sales Kyiv and Sales Lviv", "Підрозділів Sales, Sales Kyiv і Sales Lviv")),
       q("two-roles", L("One role gives a user Read at User depth, another at Organization depth. What can they read?", "Одна роль дає користувачу Read на рівні User, інша — Organization. Що він може читати?"), [
         L("Everything: privileges add up, the widest wins", "Усе: привілеї додаються, перемагає найширший"),
         L("Only their own records: the strictest wins", "Лише власні записи: перемагає найсуворіший"),
@@ -118,9 +118,9 @@ assign "Roman Petrenko"`,
       ], "a"),
       q("share-needs", L("Contoso was shared with Yulia for writing, but none of her roles has Write on account. Can she change it?", "Contoso поділилися з Yulia на запис, але жодна її роль не має Write на account. Чи може вона його змінити?"), [
         L("Yes, sharing is stronger than roles", "Так, спільний доступ сильніший за ролі"),
-        L("No: sharing only widens a privilege the user already has at some depth", "Ні: спільний доступ лише розширює привілей, який користувач уже має"),
+        L("No", "Ні"),
         L("Yes, but only on the form", "Так, але лише на формі"),
-      ], "b"),
+      ], "b", L("No: sharing only widens a privilege the user already has at some depth", "Ні: спільний доступ лише розширює привілей, який користувач уже має")),
       q("append", L("Roman sets the lookup Customer of a case to an account. Which privileges does that take?", "Roman встановлює у зверненні lookup Customer на акаунт. Які привілеї для цього потрібні?"), [
         L("Append on case and Append To on account", "Append на case і Append To на account"),
         L("Append To on case and Append on account", "Append To на case і Append на account"),
@@ -132,10 +132,10 @@ assign "Roman Petrenko"`,
         L("null", "null"),
       ], "c"),
       q("assign-unit", L("An opportunity is assigned from Kateryna (Sales Lviv) to Roman (Sales Kyiv). What else changes?", "Угоду призначено від Kateryna (Sales Lviv) до Roman (Sales Kyiv). Що ще зміниться?"), [
-        L("Its owning business unit, so other people in Kyiv may now see it", "Її бізнес-підрозділ-власник, тож її можуть побачити інші в Києві"),
+        L("Its owning business unit", "Її бізнес-підрозділ-власник"),
         L("Nothing but the owner", "Нічого, крім власника"),
         L("Kateryna keeps full access forever", "Kateryna назавжди зберігає повний доступ"),
-      ], "a"),
+      ], "a", L("Its owning business unit, so other people in Kyiv may now see it", "Її бізнес-підрозділ-власник, тож її можуть побачити інші в Києві")),
       q("new-table", L("You created the table `new_project`. A salesperson can't see it at all. Why?", "Ви створили таблицю `new_project`. Продавець її взагалі не бачить. Чому?"), [
         L("New tables are visible only to their author", "Нові таблиці бачить лише автор"),
         L("No role grants privileges on it yet", "Жодна роль ще не дає на неї привілеїв"),

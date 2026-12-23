@@ -118,33 +118,36 @@ export const architectureModule: ModuleDef = {
         ),
         [
           L("Twenty microservices from day one", "Двадцять мікросервісів із першого дня"),
-          L("A well-structured modular monolith, extracting services later where needed", "Добре структурований модульний моноліт, з виділенням сервісів пізніше, де це знадобиться"),
+          L("A well-structured modular monolith", "Добре структурований модульний моноліт"),
           L("Serverless functions for every endpoint", "Serverless-функції для кожного ендпоінта"),
           L("A shared database used by several services", "Спільна база, яку використовують кілька сервісів"),
         ],
         "b",
+        L("A well-structured modular monolith, extracting services later where needed", "Добре структурований модульний моноліт, з виділенням сервісів пізніше, де це знадобиться"),
       ),
       q(
         "shared-db",
         L("Why is a database shared by several microservices considered an anti-pattern?", "Чому база, спільна для кількох мікросервісів, вважається антипатерном?"),
         [
           L("Databases can't handle several connections", "Бази не витримують кількох підключень"),
-          L("Services become coupled through the schema and can't change or deploy independently", "Сервіси стають зв'язаними через схему й не можуть незалежно змінюватися та розгортатися"),
+          L("It couples them through the schema", "Зв'язує їх через схему"),
           L("It is always slower", "Це завжди повільніше"),
           L("It breaks TLS", "Це ламає TLS"),
         ],
         "b",
+        L("Services become coupled through the schema and can't change or deploy independently", "Сервіси стають зв'язаними через схему й не можуть незалежно змінюватися та розгортатися"),
       ),
       q(
         "bff",
         L("What is a Backend for Frontend (BFF)?", "Що таке Backend for Frontend (BFF)?"),
         [
           L("A database for front-end teams", "База даних для фронтенд-команд"),
-          L("A server-side layer tailored to one client type (web, mobile) that aggregates and shapes calls to services", "Серверний шар під один тип клієнта (веб, мобільний), що агрегує й формує виклики до сервісів"),
+          L("An API layer for one client type", "Шар API для одного типу клієнта"),
           L("A CDN feature", "Функція CDN"),
           L("A testing framework", "Фреймворк для тестування"),
         ],
         "b",
+        L("A server-side layer tailored to one client type (web, mobile) that aggregates and shapes calls to services", "Серверний шар під один тип клієнта (веб, мобільний), що агрегує й формує виклики до сервісів"),
       ),
       q(
         "mesh",
@@ -162,11 +165,12 @@ export const architectureModule: ModuleDef = {
         L("What is the core idea of CQRS?", "У чому головна ідея CQRS?"),
         [
           L("Use only NoSQL databases", "Використовувати лише NoSQL-бази"),
-          L("Separate the write model (commands) from read models optimised for queries", "Відокремити модель запису (команди) від моделей читання, оптимізованих під запити"),
+          L("Separate write and read models", "Розділити моделі запису й читання"),
           L("Encrypt queries", "Шифрувати запити"),
           L("Replace REST with GraphQL", "Замінити REST на GraphQL"),
         ],
         "b",
+        L("Separate the write model (commands) from read models optimised for queries", "Відокремити модель запису (команди) від моделей читання, оптимізованих під запити"),
       ),
       q(
         "event-sourcing",

@@ -11,11 +11,12 @@ export const cssMarathonModule: ModuleDef = {
         L("Which color will the text be?\n\n```css\n.box p { color: red; }\np.text { color: blue; }\n```", "Якого кольору буде текст?\n\n```css\n.box p { color: red; }\np.text { color: blue; }\n```"),
         [
           L("Purple", "Фіолетового"),
-          L("Blue, if `p.text` is inside `.box`: equal weight, the last one wins", "Синього, якщо `p.text` усередині `.box`: вага рівна, перемагає останнє"),
+          L("Blue, if `p.text` is inside `.box`", "Синього, якщо `p.text` усередині `.box`"),
           L("Black", "Чорного"),
           L("Red: the descendant selector is stronger", "Червоного: селектор нащадка сильніший"),
         ],
         "b",
+        L("Blue, if `p.text` is inside `.box`: equal weight, the last one wins", "Синього, якщо `p.text` усередині `.box`: вага рівна, перемагає останнє"),
       ),
       q(
         "2",
@@ -44,22 +45,24 @@ export const cssMarathonModule: ModuleDef = {
         L("A link inside `.box`. Which color?\n\n```css\n.box { color: red; }\n```", "Посилання всередині `.box`. Якого кольору?\n\n```css\n.box { color: red; }\n```"),
         [
           L("Black", "Чорного"),
-          L("The browser's blue: it has its own rule for links", "Синього: у браузера є власне правило для посилань"),
+          L("The browser's blue", "Синього, від браузера"),
           L("White", "Білого"),
           L("Red: it's inherited", "Червоного: успадковано"),
         ],
         "b",
+        L("The browser's blue: it has its own rule for links", "Синього: у браузера є власне правило для посилань"),
       ),
       q(
         "5",
         L("Which background?\n\n```css\n@layer base { .x { background: red !important; } }\n.x { background: blue !important; }\n```", "Яке тло?\n\n```css\n@layer base { .x { background: red !important; } }\n.x { background: blue !important; }\n```"),
         [
-          L("Red: for `!important` layers work in reverse", "Червоне: для `!important` шари працюють навпаки"),
+          L("Red: the order is reversed", "Червоне: порядок обернений"),
           L("Purple", "Фіолетове"),
           L("Blue: it isn't in a layer", "Синє: воно поза шаром"),
           L("None", "Жодне"),
         ],
         "a",
+        L("Red: for `!important` layers work in reverse", "Червоне: для `!important` шари працюють навпаки"),
       ),
       q(
         "6",
@@ -100,10 +103,11 @@ export const cssMarathonModule: ModuleDef = {
         [
           L("No", "Ні"),
           L("Only on hover", "Лише під час наведення"),
-          L("Yes: a child can become visible again", "Так: дитина може знову стати видимою"),
+          L("Yes", "Так"),
           L("Only with `z-index`", "Лише з `z-index`"),
         ],
         "c",
+        L("Yes: a child can become visible again", "Так: дитина може знову стати видимою"),
       ),
       q(
         "10",

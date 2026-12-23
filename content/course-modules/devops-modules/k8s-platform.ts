@@ -169,12 +169,13 @@ git push
         "rolebinding",
         L("What does a RoleBinding do?", "Що робить RoleBinding?"),
         [
-          L("Grants the permissions of a Role to a user, group or service account", "Надає дозволи з Role користувачу, групі чи сервісному акаунту"),
+          L("Grants a Role to someone", "Надає комусь Role"),
           L("Lists permissions", "Перелічує дозволи"),
           L("Connects a Service to pods", "З'єднує Service із подами"),
           L("Forbids an action", "Забороняє дію"),
         ],
         "a",
+        L("Grants the permissions of a Role to a user, group or service account", "Надає дозволи з Role користувачу, групі чи сервісному акаунту"),
       ),
       q(
         "egress-dns",
@@ -191,12 +192,13 @@ git push
         "helm-atomic",
         L("What does `helm upgrade --install --atomic` do?", "Що робить `helm upgrade --install --atomic`?"),
         [
-          L("Installs or updates the release and rolls back if it fails", "Встановлює або оновлює реліз і відкочує його в разі невдачі"),
+          L("Rolls back if it fails", "Відкочує в разі збою"),
           L("Deletes the release first", "Спершу видаляє реліз"),
           L("Updates all charts of the cluster", "Оновлює всі charts кластера"),
           L("Only prints the YAML", "Лише виводить YAML"),
         ],
         "a",
+        L("Installs or updates the release and rolls back if it fails", "Встановлює або оновлює реліз і відкочує його в разі невдачі"),
       ),
       q(
         "kustomize",
@@ -205,9 +207,10 @@ git push
           L("It works only in the cloud", "Він працює лише у хмарі"),
           L("It needs a server in the cluster", "Йому потрібен сервер у кластері"),
           L("It supports only Deployments", "Він підтримує лише Deployment"),
-          L("It patches plain YAML instead of filling templates", "Він накладає латки на звичайний YAML, а не заповнює шаблони"),
+          L("It patches plain YAML", "Накладає зміни на звичайний YAML"),
         ],
         "d",
+        L("It patches plain YAML instead of filling templates", "Він накладає латки на звичайний YAML, а не заповнює шаблони"),
       ),
       q(
         "gitops-pull",

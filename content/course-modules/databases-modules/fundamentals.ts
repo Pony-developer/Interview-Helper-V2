@@ -18,22 +18,24 @@ export const fundamentalsModule: ModuleDef = {
           mode: "single",
           prompt: { en: "What does a DBMS give you that a folder of CSV files does not?", uk: "Що дає СУБД, чого не дає тека з CSV-файлами?" },
           options: [
-            { id: "a", text: { en: "Concurrent access, transactions, constraints and a query language over the same data", uk: "Одночасний доступ, транзакції, обмеження та мову запитів над тими самими даними" } },
+            { id: "a", text: { en: "Transactions, constraints and queries", uk: "Транзакції, обмеження й запити" } },
             { id: "b", text: { en: "Only a smaller file size", uk: "Лише менший розмір файлів" } },
             { id: "c", text: { en: "Nothing: it is the same, only slower", uk: "Нічого: це те саме, лише повільніше" } },
           ],
           correct: ["a"],
+          note: { en: "Concurrent access, transactions, constraints and a query language over the same data", uk: "Одночасний доступ, транзакції, обмеження та мову запитів над тими самими даними" },
         },
         {
           id: "primary-key",
           mode: "single",
           prompt: { en: "What is a primary key?", uk: "Що таке первинний ключ?" },
           options: [
-            { id: "a", text: { en: "A column (or columns) whose value is unique and not NULL for every row, and identifies the row", uk: "Стовпець (або стовпці), значення якого унікальне й не NULL для кожного рядка та ідентифікує рядок" } },
+            { id: "a", text: { en: "The unique, non-null identifier of a row", uk: "Унікальний не-NULL ідентифікатор" } },
             { id: "b", text: { en: "The first column of a table", uk: "Перший стовпець таблиці" } },
             { id: "c", text: { en: "A password that protects the table", uk: "Пароль, що захищає таблицю" } },
           ],
           correct: ["a"],
+          note: { en: "A column (or columns) whose value is unique and not NULL for every row, and identifies the row", uk: "Стовпець (або стовпці), значення якого унікальне й не NULL для кожного рядка та ідентифікує рядок" },
         },
         {
           id: "foreign-key",
@@ -51,11 +53,12 @@ export const fundamentalsModule: ModuleDef = {
           mode: "single",
           prompt: { en: "In which order does `SELECT * FROM products` return rows?", uk: "У якому порядку `SELECT * FROM products` повертає рядки?" },
           options: [
-            { id: "a", text: { en: "In no guaranteed order: only ORDER BY guarantees one", uk: "У жодному гарантованому порядку: порядок гарантує лише ORDER BY" } },
+            { id: "a", text: { en: "In no guaranteed order", uk: "У жодному гарантованому порядку" } },
             { id: "b", text: { en: "Always by primary key", uk: "Завжди за первинним ключем" } },
             { id: "c", text: { en: "Always in insertion order", uk: "Завжди в порядку вставлення" } },
           ],
           correct: ["a"],
+          note: { en: "In no guaranteed order: only ORDER BY guarantees one", uk: "У жодному гарантованому порядку: порядок гарантує лише ORDER BY" },
         },
         {
           id: "sql-parts",

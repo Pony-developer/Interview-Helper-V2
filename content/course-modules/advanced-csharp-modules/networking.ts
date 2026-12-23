@@ -148,11 +148,12 @@ export const networkingModule: ModuleDef = {
         ["What goes wrong when a busy server creates and disposes a new `HttpClient` for every request?", "Що йде не так, коли навантажений сервер створює й звільняє новий `HttpClient` на кожен запит?"],
         [
           ["Nothing, that's the recommended pattern", "Нічого, це рекомендований патерн"],
-          ["Closed connections linger in TIME_WAIT, so sockets can be exhausted; and no connection reuse", "Закриті з'єднання висять у TIME_WAIT, тож сокети можуть вичерпатися; і немає повторного використання з'єднань"],
+          ["Closed connections linger in TIME_WAIT", "Закриті з'єднання висять у TIME_WAIT"],
           ["Requests are sent twice", "Запити надсилаються двічі"],
           ["HTTPS stops working", "HTTPS перестає працювати"],
         ],
         "b",
+        ["Closed connections linger in TIME_WAIT, so sockets can be exhausted; and no connection reuse", "Закриті з'єднання висять у TIME_WAIT, тож сокети можуть вичерпатися; і немає повторного використання з'єднань"],
       ),
       question(
         "dns-singleton",
@@ -160,21 +161,23 @@ export const networkingModule: ModuleDef = {
         [
           ["It isn't thread-safe", "Він не потокобезпечний"],
           ["It leaks memory", "Він спричиняє витік пам'яті"],
-          ["Pooled connections are never recreated, so DNS changes (e.g. a failover) aren't picked up", "З'єднання в пулі ніколи не перестворюються, тож зміни DNS (наприклад, перемикання на резерв) не підхоплюються"],
+          ["Pooled connections are never recreated", "З'єднання в пулі ніколи не перестворюються"],
           ["It can send only GET requests", "Він може надсилати лише GET-запити"],
         ],
         "c",
+        ["Pooled connections are never recreated, so DNS changes (e.g. a failover) aren't picked up", "З'єднання в пулі ніколи не перестворюються, тож зміни DNS (наприклад, перемикання на резерв) не підхоплюються"],
       ),
       question(
         "status",
         ["`await client.GetAsync(url)` returns a 404 response. What happens?", "`await client.GetAsync(url)` повертає відповідь 404. Що станеться?"],
         [
-          ["Nothing throws: you get an HttpResponseMessage; call EnsureSuccessStatusCode() or check IsSuccessStatusCode", "Нічого не кидається: ви отримуєте HttpResponseMessage; викличте EnsureSuccessStatusCode() або перевірте IsSuccessStatusCode"],
+          ["Nothing throws", "Нічого не кидається"],
           ["It throws HttpRequestException immediately", "Одразу кидається HttpRequestException"],
           ["It returns null", "Повертається null"],
           ["It retries automatically", "Автоматично повторює спробу"],
         ],
         "a",
+        ["Nothing throws: you get an HttpResponseMessage; call EnsureSuccessStatusCode() or check IsSuccessStatusCode", "Нічого не кидається: ви отримуєте HttpResponseMessage; викличте EnsureSuccessStatusCode() або перевірте IsSuccessStatusCode"],
       ),
       question(
         "tcp-messages",
@@ -183,9 +186,10 @@ export const networkingModule: ModuleDef = {
           ["TCP encrypts data", "TCP шифрує дані"],
           ["TCP drops messages", "TCP губить повідомлення"],
           ["TCP is message-based", "TCP базується на повідомленнях"],
-          ["TCP is a byte stream: one Write may arrive as several Reads, and several Writes may arrive in one Read", "TCP — потік байтів: один Write може прийти кількома Read, а кілька Write — одним Read"],
+          ["TCP is a byte stream", "TCP — потік байтів"],
         ],
         "d",
+        ["TCP is a byte stream: one Write may arrive as several Reads, and several Writes may arrive in one Read", "TCP — потік байтів: один Write може прийти кількома Read, а кілька Write — одним Read"],
       ),
       question(
         "udp",
@@ -214,11 +218,12 @@ export const networkingModule: ModuleDef = {
         ["What does `IHttpClientFactory` give you in ASP.NET Core?", "Що дає `IHttpClientFactory` в ASP.NET Core?"],
         [
           ["A new TCP connection per request", "Нове TCP-з'єднання на кожен запит"],
-          ["Pooled, periodically recycled handlers, plus named/typed clients and a place to plug in resilience handlers (retries, timeouts)", "Пул обробників, що періодично перестворюються, плюс іменовані/типізовані клієнти й місце для обробників стійкості (повтори, тайм-аути)"],
+          ["Pooled handlers that are recycled", "Обробники в пулі, що оновлюються"],
           ["Automatic caching of every response", "Автоматичне кешування кожної відповіді"],
           ["A built-in HTTP server", "Вбудований HTTP-сервер"],
         ],
         "b",
+        ["Pooled, periodically recycled handlers, plus named/typed clients and a place to plug in resilience handlers (retries, timeouts)", "Пул обробників, що періодично перестворюються, плюс іменовані/типізовані клієнти й місце для обробників стійкості (повтори, тайм-аути)"],
       ),
       question(
         "smtp",
@@ -226,10 +231,11 @@ export const networkingModule: ModuleDef = {
         [
           ["`WebClient`", "`WebClient`"],
           ["`TcpClient` with hand-written SMTP", "`TcpClient` з вручну написаним SMTP"],
-          ["A library such as MailKit, or an email provider's HTTP API", "Бібліотеку на кшталт MailKit або HTTP API поштового провайдера"],
+          ["A library such as MailKit", "Бібліотеку, як-от MailKit"],
           ["`HttpListener`", "`HttpListener`"],
         ],
         "c",
+        ["A library such as MailKit, or an email provider's HTTP API", "Бібліотеку на кшталт MailKit або HTTP API поштового провайдера"],
       ),
     ]),
     practice("query-string-practice", "Building and parsing query strings", "Побудова й розбір рядків запиту", {

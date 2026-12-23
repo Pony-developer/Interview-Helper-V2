@@ -13,24 +13,26 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["CSS4 is the latest version, released as one big specification", "CSS4 — остання версія, випущена однією великою специфікацією"],
         ["CSS3 was the last release, and CSS hasn't changed since", "CSS3 був останнім релізом, і відтоді CSS не змінювався"],
-        [
-          "After CSS 2.1, CSS was split into separate modules (Selectors, Color, Grid and so on) that each advance in their own levels, so there is no single \"CSS4\"",
-          "Після CSS 2.1 CSS розділили на окремі модулі (Selectors, Color, Grid тощо), кожен із яких розвивається своїми рівнями, тож єдиного «CSS4» немає",
-        ],
+        ["After CSS 2.1, CSS was split into separate modules", "Після CSS 2.1 CSS розділили на окремі модулі"],
         ["Each browser has its own CSS version", "Кожен браузер має власну версію CSS"],
       ],
       "c",
+      [
+          "After CSS 2.1, CSS was split into separate modules (Selectors, Color, Grid and so on) that each advance in their own levels, so there is no single \"CSS4\"",
+          "Після CSS 2.1 CSS розділили на окремі модулі (Selectors, Color, Grid тощо), кожен із яких розвивається своїми рівнями, тож єдиного «CSS4» немає",
+        ],
     ),
     question(
       "css-syntax",
       ["Which of these is valid CSS?", "Що з цього — валідний CSS?"],
       [
-        ["`p { color: red; font-size: 16px; } /* a comment */`", "`p { color: red; font-size: 16px; } /* коментар */`"],
+        ["`p { color: red; font-size: 16px; }`", "`p { color: red; font-size: 16px; }`"],
         ["`p ( color = red ) // a comment`", "`p ( color = red ) // коментар`"],
         ["`p: { color: red, font-size: 16px }`", "`p: { color: red, font-size: 16px }`"],
         ["`<p> color: red; </p>`", "`<p> color: red; </p>`"],
       ],
       "a",
+      ["`p { color: red; font-size: 16px; } /* a comment */`", "`p { color: red; font-size: 16px; } /* коментар */`"],
     ),
     question(
       "style-priority",
@@ -42,40 +44,43 @@ export const cssTopicsQuiz: SlideDef = {
         ["Always the `<style>` block, because internal styles beat external ones", "Завжди блок `<style>`, бо внутрішні стилі сильніші за зовнішні"],
         ["Always the external stylesheet", "Завжди зовнішня таблиця стилів"],
         ["Neither: the text becomes black", "Жоден: текст стане чорним"],
-        [
+        ["Whichever comes later in the document", "Той, що йде пізніше в документі"],
+      ],
+      "d",
+      [
           "Whichever comes later in the document: both are author styles with the same specificity, so source order decides; only an inline `style` attribute beats them (unless `!important` is involved)",
           "Той, що йде пізніше в документі: обидва — авторські стилі з однаковою специфічністю, тож вирішує порядок у коді; сильніший за них лише inline-атрибут `style` (якщо не втручається `!important`)",
         ],
-      ],
-      "d",
     ),
     question(
       "skip-link",
       ["How should a \"Skip to content\" link be hidden until it gets focus?", "Як приховати посилання «Перейти до вмісту», доки воно не отримає фокус?"],
       [
         ["With `display: none`, shown on hover", "Через `display: none`, з показом на hover"],
-        [
-          "With a visually-hidden class (a 1px clipped box, `clip-path: inset(50%)`) that keeps it in the tab order and the accessibility tree, and undo it on `:focus`",
-          "Класом visually-hidden (обрізаний блок 1px, `clip-path: inset(50%)`), що лишає його в порядку табуляції та в дереві доступності, і скасовувати це на `:focus`",
-        ],
+        ["With a visually-hidden class", "Класом visually-hidden"],
         ["With `visibility: hidden`", "Через `visibility: hidden`"],
         ["With `aria-hidden=\"true\"`", "Через `aria-hidden=\"true\"`"],
       ],
       "b",
+      [
+          "With a visually-hidden class (a 1px clipped box, `clip-path: inset(50%)`) that keeps it in the tab order and the accessibility tree, and undo it on `:focus`",
+          "Класом visually-hidden (обрізаний блок 1px, `clip-path: inset(50%)`), що лишає його в порядку табуляції та в дереві доступності, і скасовувати це на `:focus`",
+        ],
     ),
     question(
       "reset-normalize",
       ["How does a CSS reset differ from Normalize.css?", "Чим CSS reset відрізняється від Normalize.css?"],
       [
-        [
-          "A reset removes most browser defaults (margins, list styles, heading sizes) so you style everything yourself; a normalizer keeps useful defaults and only fixes differences between browsers",
-          "Reset прибирає більшість стилів браузера за замовчуванням (відступи, стилі списків, розміри заголовків), тож усе стилізуєте самі; нормалізатор зберігає корисні стилі й лише виправляє відмінності між браузерами",
-        ],
+        ["A reset removes most browser defaults", "Reset прибирає більшість стилів браузера за замовчуванням"],
         ["They are the same thing", "Це одне й те саме"],
         ["A normalizer removes all styles, a reset keeps them", "Нормалізатор прибирає всі стилі, а reset їх зберігає"],
         ["A reset is JavaScript, a normalizer is CSS", "Reset — це JavaScript, а нормалізатор — CSS"],
       ],
       "a",
+      [
+          "A reset removes most browser defaults (margins, list styles, heading sizes) so you style everything yourself; a normalizer keeps useful defaults and only fixes differences between browsers",
+          "Reset прибирає більшість стилів браузера за замовчуванням (відступи, стилі списків, розміри заголовків), тож усе стилізуєте самі; нормалізатор зберігає корисні стилі й лише виправляє відмінності між браузерами",
+        ],
     ),
     question(
       "backgrounds",
@@ -83,13 +88,14 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["`background-color` accepts gradients", "`background-color` приймає градієнти"],
         ["`background-image` can only show one image", "`background-image` може показати лише одне зображення"],
-        [
-          "`background-size: cover` fills the box and may crop the image, `contain` fits the whole image; `background-repeat`, `background-position` and `background-attachment: fixed` control tiling, placement and scrolling",
-          "`background-size: cover` заповнює блок і може обрізати зображення, `contain` вміщує його цілком; `background-repeat`, `background-position` і `background-attachment: fixed` керують повторенням, розміщенням і прокруткою",
-        ],
+        ["`background-size: cover` may crop the image", "`background-size: cover` може обрізати зображення"],
         ["A background image is repeated only if you set `background-repeat: repeat`", "Фонове зображення повторюється, лише якщо задати `background-repeat: repeat`"],
       ],
       "c",
+      [
+          "`background-size: cover` fills the box and may crop the image, `contain` fits the whole image; `background-repeat`, `background-position` and `background-attachment: fixed` control tiling, placement and scrolling",
+          "`background-size: cover` заповнює блок і може обрізати зображення, `contain` вміщує його цілком; `background-repeat`, `background-position` і `background-attachment: fixed` керують повторенням, розміщенням і прокруткою",
+        ],
     ),
     question(
       "border-style",
@@ -98,34 +104,37 @@ export const cssTopicsQuiz: SlideDef = {
         ["Because `red` is not a valid border color", "Бо `red` — неприпустимий колір рамки"],
         ["Because borders need `display: block`", "Бо рамкам потрібен `display: block`"],
         ["Because `2px` is too thin", "Бо `2px` — це надто тонко"],
-        ["Because `border-style` is missing: it defaults to `none`, so add `solid`, `dashed` or another style", "Бо бракує `border-style`: за замовчуванням він `none`, тож треба додати `solid`, `dashed` чи інший стиль"],
+        ["Because `border-style` is missing", "Бо бракує `border-style`"],
       ],
       "d",
+      ["Because `border-style` is missing: it defaults to `none`, so add `solid`, `dashed` or another style", "Бо бракує `border-style`: за замовчуванням він `none`, тож треба додати `solid`, `dashed` чи інший стиль"],
     ),
     question(
       "margin-shorthand",
       ["What does `margin: 40px 100px 120px 80px` set?", "Що задає `margin: 40px 100px 120px 80px`?"],
       [
         ["Left 40px, top 100px, right 120px, bottom 80px", "Ліворуч 40px, згори 100px, праворуч 120px, знизу 80px"],
-        ["Top 40px, right 100px, bottom 120px, left 80px (clockwise from the top)", "Згори 40px, праворуч 100px, знизу 120px, ліворуч 80px (за годинниковою стрілкою від верху)"],
+        ["Top 40px, right 100px, bottom 120px, left 80px", "Згори 40px, праворуч 100px, знизу 120px, ліворуч 80px"],
         ["Top 40px, bottom 100px, left 120px, right 80px", "Згори 40px, знизу 100px, ліворуч 120px, праворуч 80px"],
         ["It is invalid: `margin` takes at most two values", "Це невалідно: `margin` приймає щонайбільше два значення"],
       ],
       "b",
+      ["Top 40px, right 100px, bottom 120px, left 80px (clockwise from the top)", "Згори 40px, праворуч 100px, знизу 120px, ліворуч 80px (за годинниковою стрілкою від верху)"],
     ),
     question(
       "border-outline",
       ["How does `outline` differ from `border`?", "Чим `outline` відрізняється від `border`?"],
       [
-        [
-          "An outline takes no space in the layout and can't differ per side; it's drawn outside the border (and can be moved with `outline-offset`), which is why it's used for focus indicators",
-          "Outline не займає місця в макеті й не може відрізнятися з різних боків; він малюється поза рамкою (і зсувається через `outline-offset`), тому його використовують для індикаторів фокуса",
-        ],
+        ["An outline takes no space in the layout", "Outline не займає місця в розташуванні"],
         ["An outline adds to the element's size", "Outline додається до розміру елемента"],
         ["An outline is drawn inside the padding", "Outline малюється всередині padding"],
         ["They are identical", "Вони однакові"],
       ],
       "a",
+      [
+          "An outline takes no space in the layout and can't differ per side; it's drawn outside the border (and can be moved with `outline-offset`), which is why it's used for focus indicators",
+          "Outline не займає місця в макеті й не може відрізнятися з різних боків; він малюється поза рамкою (і зсувається через `outline-offset`), тому його використовують для індикаторів фокуса",
+        ],
     ),
     question(
       "text-transform",
@@ -133,13 +142,14 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["Changes the text in the HTML to capitals", "Змінює текст у HTML на великі літери"],
         ["Makes the text bold", "Робить текст жирним"],
-        [
-          "Shows the text in capitals without changing the source text, so the content in the HTML stays as it was written",
-          "Показує текст великими літерами, не змінюючи вихідного тексту, тож вміст у HTML лишається таким, як його написано",
-        ],
+        ["Shows capitals without changing the HTML", "Показує великі літери, не змінюючи HTML"],
         ["Increases the font size", "Збільшує розмір шрифту"],
       ],
       "c",
+      [
+          "Shows the text in capitals without changing the source text, so the content in the HTML stays as it was written",
+          "Показує текст великими літерами, не змінюючи вихідного тексту, тож вміст у HTML лишається таким, як його написано",
+        ],
     ),
     question(
       "link-states",
@@ -148,12 +158,13 @@ export const cssTopicsQuiz: SlideDef = {
         ["`:hover`, `:active`, `:link`, `:visited`", "`:hover`, `:active`, `:link`, `:visited`"],
         ["`:active`, `:hover`, `:visited`, `:link`", "`:active`, `:hover`, `:visited`, `:link`"],
         ["Order doesn't matter", "Порядок не має значення"],
-        [
+        ["`:link`, `:visited`, `:hover`, `:active`", "`:link`, `:visited`, `:hover`, `:active`"],
+      ],
+      "d",
+      [
           "`:link`, `:visited`, `:hover`, `:active` (\"LoVe HAte\"): they have the same specificity, so later rules win",
           "`:link`, `:visited`, `:hover`, `:active` («LoVe HAte»): у них однакова специфічність, тож перемагають пізніші правила",
         ],
-      ],
-      "d",
     ),
     question(
       "list-marker-image",
@@ -170,29 +181,31 @@ export const cssTopicsQuiz: SlideDef = {
       "overflow",
       ["Which statement about `overflow` is true?", "Яке твердження про `overflow` правильне?"],
       [
-        [
-          "`auto` shows scrollbars only when the content doesn't fit, `scroll` always shows them, `hidden` clips without scrollbars, and `visible` (the default) lets content spill out",
-          "`auto` показує смуги прокрутки лише тоді, коли вміст не вміщується, `scroll` показує їх завжди, `hidden` обрізає без смуг, а `visible` (за замовчуванням) дає вмісту вилазити назовні",
-        ],
+        ["`auto` shows scrollbars only when needed", "`auto` показує смуги прокрутки лише за потреби"],
         ["`overflow` works only on images", "`overflow` працює лише із зображеннями"],
         ["`hidden` deletes the overflowing content from the DOM", "`hidden` видаляє вміст, що не вмістився, з DOM"],
         ["`scroll` shows scrollbars only when needed", "`scroll` показує смуги прокрутки лише за потреби"],
       ],
       "a",
+      [
+          "`auto` shows scrollbars only when the content doesn't fit, `scroll` always shows them, `hidden` clips without scrollbars, and `visible` (the default) lets content spill out",
+          "`auto` показує смуги прокрутки лише тоді, коли вміст не вміщується, `scroll` показує їх завжди, `hidden` обрізає без смуг, а `visible` (за замовчуванням) дає вмісту вилазити назовні",
+        ],
     ),
     question(
       "combinators",
       ["What do `h2 + p` and `h2 ~ p` select?", "Що вибирають `h2 + p` і `h2 ~ p`?"],
       [
         ["Both select every `p` inside an `h2`", "Обидва вибирають кожен `p` усередині `h2`"],
-        [
-          "`h2 + p` selects only the `p` immediately after an `h2`; `h2 ~ p` selects every `p` sibling that follows the `h2`",
-          "`h2 + p` вибирає лише `p`, що йде одразу після `h2`; `h2 ~ p` вибирає кожен сусідній `p`, що йде після `h2`",
-        ],
+        ["`+` selects the next sibling `p`, `~` all later ones", "`+` обирає сусідній `p`, `~` — усі наступні"],
         ["`h2 + p` selects both `h2` and `p`", "`h2 + p` вибирає і `h2`, і `p`"],
         ["They select the `p` before the `h2`", "Вони вибирають `p` перед `h2`"],
       ],
       "b",
+      [
+          "`h2 + p` selects only the `p` immediately after an `h2`; `h2 ~ p` selects every `p` sibling that follows the `h2`",
+          "`h2 + p` вибирає лише `p`, що йде одразу після `h2`; `h2 ~ p` вибирає кожен сусідній `p`, що йде після `h2`",
+        ],
     ),
     question(
       "gradients",
@@ -200,13 +213,14 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["Gradients are set with `background-color`", "Градієнти задаються через `background-color`"],
         ["CSS supports only linear gradients", "CSS підтримує лише лінійні градієнти"],
-        [
-          "Gradients are images, so they go in `background-image` (or `background`): `linear-gradient(to right, red, blue)`, `radial-gradient(...)`, `conic-gradient(...)` and their `repeating-` versions",
-          "Градієнти — це зображення, тож їх задають у `background-image` (чи `background`): `linear-gradient(to right, red, blue)`, `radial-gradient(...)`, `conic-gradient(...)` та їхні версії `repeating-`",
-        ],
+        ["Gradients are images", "Градієнти — це зображення"],
         ["Gradients need an SVG file", "Для градієнтів потрібен SVG-файл"],
       ],
       "c",
+      [
+          "Gradients are images, so they go in `background-image` (or `background`): `linear-gradient(to right, red, blue)`, `radial-gradient(...)`, `conic-gradient(...)` and their `repeating-` versions",
+          "Градієнти — це зображення, тож їх задають у `background-image` (чи `background`): `linear-gradient(to right, red, blue)`, `radial-gradient(...)`, `conic-gradient(...)` та їхні версії `repeating-`",
+        ],
     ),
     question(
       "transforms",
@@ -226,26 +240,28 @@ export const cssTopicsQuiz: SlideDef = {
         ["Property names, such as `COLOR` vs `color`", "Назви властивостей, як-от `COLOR` і `color`"],
         ["Keywords, such as `RED` vs `red`", "Ключові слова, як-от `RED` і `red`"],
         ["Nothing in CSS is case-sensitive", "У CSS ніщо не чутливе до регістру"],
-        [
+        ["Class names, ids and URLs", "Назви класів, id та URL"],
+      ],
+      "d",
+      [
           "Things that come from outside CSS: class and id names (`.Card` doesn't match `class=\"card\"`), attribute values and URLs",
           "Те, що приходить ззовні CSS: назви класів та id (`.Card` не збігається з `class=\"card\"`), значення атрибутів і URL",
         ],
-      ],
-      "d",
     ),
     question(
       "counters",
       ["How do CSS counters number headings automatically?", "Як CSS-лічильники автоматично нумерують заголовки?"],
       [
-        [
-          "`counter-reset: section` on a parent, `counter-increment: section` on each heading, and `content: counter(section) \". \"` in its `::before`",
-          "`counter-reset: section` на батьківському елементі, `counter-increment: section` на кожному заголовку й `content: counter(section) \". \"` у його `::before`",
-        ],
+        ["With `counter-increment` and `counter()`", "Через `counter-increment` і `counter()`"],
         ["With JavaScript only", "Лише за допомогою JavaScript"],
         ["By putting every heading inside an `<ol>`", "Розмістивши кожен заголовок усередині `<ol>`"],
         ["With the `number` property", "Через властивість `number`"],
       ],
       "a",
+      [
+          "`counter-reset: section` on a parent, `counter-increment: section` on each heading, and `content: counter(section) \". \"` in its `::before`",
+          "`counter-reset: section` на батьківському елементі, `counter-increment: section` на кожному заголовку й `content: counter(section) \". \"` у його `::before`",
+        ],
     ),
     question(
       "pagination",
@@ -253,27 +269,29 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["A row of `<div>`s with click handlers", "Ряд `<div>` з обробниками кліку"],
         ["Numbers in a single `<p>`", "Числа в одному `<p>`"],
-        [
-          "A `<nav aria-label=\"Pagination\">` with a list of links, `aria-current=\"page\"` on the current page, and Flexbox for the layout",
-          "`<nav aria-label=\"Pagination\">` зі списком посилань, `aria-current=\"page\"` на поточній сторінці та Flexbox для розташування",
-        ],
+        ["A `<nav>` with a list of links", "`<nav>` зі списком посилань"],
         ["A `<select>` with every page number", "`<select>` з усіма номерами сторінок"],
       ],
       "c",
+      [
+          "A `<nav aria-label=\"Pagination\">` with a list of links, `aria-current=\"page\"` on the current page, and Flexbox for the layout",
+          "`<nav aria-label=\"Pagination\">` зі списком посилань, `aria-current=\"page\"` на поточній сторінці та Flexbox для розташування",
+        ],
     ),
     question(
       "box-reflect",
       ["What is true about `-webkit-box-reflect`?", "Що правильно про `-webkit-box-reflect`?"],
       [
         ["It is standard CSS supported in every browser", "Це стандартний CSS, що підтримується в усіх браузерах"],
-        [
-          "It reflects an element (below, above, left or right) but is non-standard: it works in Chromium and Safari, not Firefox, so a portable alternative is a flipped copy with `transform: scaleY(-1)` and a fading `mask-image`",
-          "Він віддзеркалює елемент (знизу, згори, ліворуч чи праворуч), але нестандартний: працює в Chromium і Safari, але не у Firefox, тож переносима альтернатива — перевернута копія з `transform: scaleY(-1)` і `mask-image`, що згасає",
-        ],
+        ["It reflects an element", "Він віддзеркалює елемент"],
         ["It only works on text", "Він працює лише з текстом"],
         ["It creates a reflection with JavaScript", "Він створює віддзеркалення за допомогою JavaScript"],
       ],
       "b",
+      [
+          "It reflects an element (below, above, left or right) but is non-standard: it works in Chromium and Safari, not Firefox, so a portable alternative is a flipped copy with `transform: scaleY(-1)` and a fading `mask-image`",
+          "Він віддзеркалює елемент (знизу, згори, ліворуч чи праворуч), але нестандартний: працює в Chromium і Safari, але не у Firefox, тож переносима альтернатива — перевернута копія з `transform: scaleY(-1)` і `mask-image`, що згасає",
+        ],
     ),
     question(
       "multi-column",
@@ -293,23 +311,25 @@ export const cssTopicsQuiz: SlideDef = {
         ["It takes a spread value and `inset`, like `box-shadow`", "Він приймає значення spread і `inset`, як `box-shadow`"],
         ["It only works with black", "Він працює лише з чорним кольором"],
         ["It needs JavaScript", "Йому потрібен JavaScript"],
-        [
+        ["It takes `offset-x offset-y blur color`", "Приймає `offset-x offset-y blur color`"],
+      ],
+      "d",
+      [
           "It takes `offset-x offset-y blur color`, for example `2px 2px 4px rgb(0 0 0 / 40%)`, and several shadows can be comma-separated; unlike `box-shadow`, it has no spread or `inset`",
           "Він приймає `offset-x offset-y blur color`, наприклад `2px 2px 4px rgb(0 0 0 / 40%)`, і кілька тіней можна перелічити через кому; на відміну від `box-shadow`, у нього немає spread та `inset`",
         ],
-      ],
-      "d",
     ),
     question(
       "attribute-selectors",
       ["Which selector matches links that point to PDF files?", "Який селектор знаходить посилання на PDF-файли?"],
       [
         ["`a[href^=\".pdf\"]`", "`a[href^=\".pdf\"]`"],
-        ["`a[href$=\".pdf\"]`: `$=` means \"ends with\" (`^=` starts with, `*=` contains, `~=` a whole word in a list)", "`a[href$=\".pdf\"]`: `$=` означає «закінчується на» (`^=` — починається з, `*=` — містить, `~=` — ціле слово в списку)"],
+        ["`a[href$=\".pdf\"]`", "`a[href$=\".pdf\"]`"],
         ["`a.pdf`", "`a.pdf`"],
         ["`a:pdf`", "`a:pdf`"],
       ],
       "b",
+      ["`a[href$=\".pdf\"]`: `$=` means \"ends with\" (`^=` starts with, `*=` contains, `~=` a whole word in a list)", "`a[href$=\".pdf\"]`: `$=` означає «закінчується на» (`^=` — починається з, `*=` — містить, `~=` — ціле слово в списку)"],
     ),
     question(
       "layout-ownership",
@@ -317,13 +337,14 @@ export const cssTopicsQuiz: SlideDef = {
       [
         ["Every component sets its own outer `margin` and `position`, so it looks right on the first page that uses it", "Кожен компонент задає власні зовнішні `margin` і `position`, щоб добре виглядати на першій сторінці, де його використали"],
         ["All layout goes into one global stylesheet", "Усе розташування — в одній глобальній таблиці стилів"],
-        [
-          "Container components own the layout (Grid for the page shell, Flexbox inside a component, spacing with `gap`), while reusable components style only their own box and avoid outer margins, so they can be placed anywhere",
-          "Компоненти-контейнери відповідають за розташування (Grid для каркаса сторінки, Flexbox усередині компонента, відступи через `gap`), а повторно використовувані компоненти стилізують лише свій блок і уникають зовнішніх відступів, тож їх можна розмістити будь-де",
-        ],
+        ["Container components own the layout", "Компоненти-контейнери відповідають за розташування"],
         ["Layout should be computed in JavaScript and set with inline styles", "Розташування слід обчислювати в JavaScript і задавати inline-стилями"],
       ],
       "c",
+      [
+          "Container components own the layout (Grid for the page shell, Flexbox inside a component, spacing with `gap`), while reusable components style only their own box and avoid outer margins, so they can be placed anywhere",
+          "Компоненти-контейнери відповідають за розташування (Grid для каркаса сторінки, Flexbox усередині компонента, відступи через `gap`), а повторно використовувані компоненти стилізують лише свій блок і уникають зовнішніх відступів, тож їх можна розмістити будь-де",
+        ],
     ),
     question(
       "theming",

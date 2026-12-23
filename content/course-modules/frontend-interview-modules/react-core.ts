@@ -12,14 +12,15 @@ export const reactCoreQuiz: SlideDef = {
       ["How do you give a function component a default prop value in modern React?", "Як задати значення prop за замовчуванням у функціональному компоненті в сучасному React?"],
       [
         ["`this.props.defaultValue = 'Guest'`", "`this.props.defaultValue = 'Guest'`"],
-        [
-          "With a default parameter: `function Greeting({ name = 'Guest' })`; `Component.defaultProps` is legacy and no longer supported for function components in React 19",
-          "Параметром за замовчуванням: `function Greeting({ name = 'Guest' })`; `Component.defaultProps` — застарілий підхід, і в React 19 його більше не підтримують для функціональних компонентів",
-        ],
+        ["With a default parameter", "Параметром за замовчуванням"],
         ["Props can't have defaults", "Props не можуть мати значень за замовчуванням"],
         ["`useState(props.name || 'Guest')` in every component", "`useState(props.name || 'Guest')` у кожному компоненті"],
       ],
       "b",
+      [
+          "With a default parameter: `function Greeting({ name = 'Guest' })`; `Component.defaultProps` is legacy and no longer supported for function components in React 19",
+          "Параметром за замовчуванням: `function Greeting({ name = 'Guest' })`; `Component.defaultProps` — застарілий підхід, і в React 19 його більше не підтримують для функціональних компонентів",
+        ],
     ),
     question(
       "functional-update",
@@ -30,27 +31,29 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["`2`", "`2`"],
         ["`0`", "`0`"],
-        [
-          "`1`: both calls use the same `count` from this render; `setCount(prev => prev + 1)` twice would give `2`",
-          "`1`: обидва виклики беруть той самий `count` з цього рендеру; двічі `setCount(prev => prev + 1)` дало б `2`",
-        ],
+        ["`1`", "`1`"],
         ["An error", "Помилка"],
       ],
       "c",
+      [
+          "`1`: both calls use the same `count` from this render; `setCount(prev => prev + 1)` twice would give `2`",
+          "`1`: обидва виклики беруть той самий `count` з цього рендеру; двічі `setCount(prev => prev + 1)` дало б `2`",
+        ],
     ),
     question(
       "fragments",
       ["Which statement about fragments is true?", "Яке твердження про фрагменти правильне?"],
       [
-        [
-          "They group several elements without adding a DOM node; the short `<>...</>` form can't take attributes, so in a list you write `<Fragment key={id}>`",
-          "Вони групують кілька елементів, не додаючи DOM-вузла; коротка форма `<>...</>` не приймає атрибутів, тож у списку пишуть `<Fragment key={id}>`",
-        ],
+        ["They group elements without a DOM node", "Групують елементи без вузла в DOM"],
         ["They render as a `<div>`", "Вони рендеряться як `<div>`"],
         ["They can only hold text", "Вони можуть містити лише текст"],
         ["The short form `<>` accepts a `key`", "Коротка форма `<>` приймає `key`"],
       ],
       "a",
+      [
+          "They group several elements without adding a DOM node; the short `<>...</>` form can't take attributes, so in a list you write `<Fragment key={id}>`",
+          "Вони групують кілька елементів, не додаючи DOM-вузла; коротка форма `<>...</>` не приймає атрибутів, тож у списку пишуть `<Fragment key={id}>`",
+        ],
     ),
     question(
       "react-vs-reactdom",
@@ -59,26 +62,28 @@ export const reactCoreQuiz: SlideDef = {
         ["`React.render(<App />)`", "`React.render(<App />)`"],
         ["`ReactDOM.render(<App />, el)`, which is still the recommended API", "`ReactDOM.render(<App />, el)`, що досі рекомендований API"],
         ["`document.body.appendChild(<App />)`", "`document.body.appendChild(<App />)`"],
-        [
+        ["`createRoot(el).render(<App />)` from `react-dom/client`", "`createRoot(el).render(<App />)` із `react-dom/client`"],
+      ],
+      "d",
+      [
           "`createRoot(el).render(<App />)` from `react-dom/client` (`hydrateRoot` for server-rendered HTML): `react` defines components, `react-dom` renders them into the browser DOM",
           "`createRoot(el).render(<App />)` із `react-dom/client` (`hydrateRoot` для HTML, відрендереного на сервері): `react` описує компоненти, а `react-dom` рендерить їх у DOM браузера",
         ],
-      ],
-      "d",
     ),
     question(
       "and-pitfall",
       ["`const count = 0;` What does `{count && <p>New messages</p>}` render?", "`const count = 0;` Що рендерить `{count && <p>New messages</p>}`?"],
       [
         ["Nothing", "Нічого"],
-        [
-          "The text `0`: `&&` returns its left side when it is falsy, and React renders the number; use `count > 0 && ...` or a ternary",
-          "Текст `0`: `&&` повертає ліву частину, якщо вона falsy, і React рендерить число; пишіть `count > 0 && ...` або тернарний оператор",
-        ],
+        ["The text `0`", "Текст `0`"],
         ["`<p>New messages</p>`", "`<p>New messages</p>`"],
         ["`false`", "`false`"],
       ],
       "b",
+      [
+          "The text `0`: `&&` returns its left side when it is falsy, and React renders the number; use `count > 0 && ...` or a ternary",
+          "Текст `0`: `&&` повертає ліву частину, якщо вона falsy, і React рендерить число; пишіть `count > 0 && ...` або тернарний оператор",
+        ],
     ),
     question(
       "keys",
@@ -97,13 +102,14 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["Inheriting one component class from another", "Успадкування одного класу компонента від іншого"],
         ["Putting all components in one file", "Розміщення всіх компонентів в одному файлі"],
-        [
-          "Building components from other components and passing content in, through `children` or other props (for example `<Card header={...}>body</Card>`); React prefers it to inheritance",
-          "Побудова компонентів з інших компонентів і передача вмісту всередину через `children` чи інші пропси (наприклад, `<Card header={...}>body</Card>`); React надає їй перевагу над успадкуванням",
-        ],
+        ["Passing content into components as `children`", "Передавання вмісту в компоненти через `children`"],
         ["Merging two components at runtime", "Злиття двох компонентів під час виконання"],
       ],
       "c",
+      [
+          "Building components from other components and passing content in, through `children` or other props (for example `<Card header={...}>body</Card>`); React prefers it to inheritance",
+          "Побудова компонентів з інших компонентів і передача вмісту всередину через `children` чи інші пропси (наприклад, `<Card header={...}>body</Card>`); React надає їй перевагу над успадкуванням",
+        ],
     ),
     question(
       "usestate-args",
@@ -112,40 +118,43 @@ export const reactCoreQuiz: SlideDef = {
         ["The initial value", "Початкове значення"],
         ["A callback that runs after the state updates", "Колбек, що виконується після оновлення стану"],
         ["A dependency array", "Масив залежностей"],
-        [
+        ["There isn't one", "Його немає"],
+      ],
+      "d",
+      [
           "There isn't one: `useState(initial)` takes a single argument and returns a pair, `[value, setValue]`; the setter is the second element of that array",
           "Його немає: `useState(initial)` приймає один аргумент і повертає пару `[value, setValue]`; сеттер — це другий елемент цього масиву",
         ],
-      ],
-      "d",
     ),
     question(
       "lazy-init",
       ["Why write `useState(() => parseBigData())` instead of `useState(parseBigData())`?", "Навіщо писати `useState(() => parseBigData())` замість `useState(parseBigData())`?"],
       [
-        [
-          "With a function, React calls it only on the first render; `useState(parseBigData())` calls the expensive function on every render and throws the result away",
-          "Функцію React викликає лише на першому рендері; `useState(parseBigData())` викликає дорогу функцію на кожному рендері й відкидає результат",
-        ],
+        ["With a function, React calls it only on the first render", "Функцію React викликає лише на першому рендері"],
         ["The function version stores a function in state", "Версія з функцією зберігає в стані саму функцію"],
         ["There is no difference", "Різниці немає"],
         ["It makes the state asynchronous", "Це робить стан асинхронним"],
       ],
       "a",
+      [
+          "With a function, React calls it only on the first render; `useState(parseBigData())` calls the expensive function on every render and throws the result away",
+          "Функцію React викликає лише на першому рендері; `useState(parseBigData())` викликає дорогу функцію на кожному рендері й відкидає результат",
+        ],
     ),
     question(
       "class-binding",
       ["Why does `onClick={this.handleClick}` lose `this` in a class component, and how do you fix it?", "Чому `onClick={this.handleClick}` губить `this` у класовому компоненті і як це виправити?"],
       [
         ["React removes `this` from all methods", "React прибирає `this` з усіх методів"],
-        [
-          "The method is passed as a plain function, so `this` is unset when it's called; define it as a class field arrow function `handleClick = () => {}` or bind it once in the constructor",
-          "Метод передається як звичайна функція, тож під час виклику `this` не задано; оголосіть його як стрілкову функцію-поле класу `handleClick = () => {}` або один раз прив'яжіть у конструкторі",
-        ],
+        ["The method is passed as a plain function", "Метод передається як звичайна функція"],
         ["Class components cannot handle events", "Класові компоненти не можуть обробляти події"],
         ["Call `this.forceUpdate()` first", "Спершу викликати `this.forceUpdate()`"],
       ],
       "b",
+      [
+          "The method is passed as a plain function, so `this` is unset when it's called; define it as a class field arrow function `handleClick = () => {}` or bind it once in the constructor",
+          "Метод передається як звичайна функція, тож під час виклику `this` не задано; оголосіть його як стрілкову функцію-поле класу `handleClick = () => {}` або один раз прив'яжіть у конструкторі",
+        ],
     ),
     question(
       "useref-createref",
@@ -153,27 +162,29 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["They are identical", "Вони однакові"],
         ["`createRef` keeps the same object across renders, `useRef` creates a new one", "`createRef` зберігає той самий об'єкт між рендерами, а `useRef` створює новий"],
-        [
-          "`useRef` returns the same object on every render, so it can also hold mutable values that don't trigger re-renders; `createRef` makes a new ref each time it's called and belongs in class components",
-          "`useRef` повертає той самий об'єкт на кожному рендері, тож у ньому можна тримати й змінні значення, що не викликають перерендеру; `createRef` створює новий ref щоразу, коли його викликають, і призначений для класових компонентів",
-        ],
+        ["`useRef` returns the same object on every render", "`useRef` повертає той самий об'єкт на кожному рендері"],
         ["Changing `ref.current` re-renders the component", "Зміна `ref.current` перерендерює компонент"],
       ],
       "c",
+      [
+          "`useRef` returns the same object on every render, so it can also hold mutable values that don't trigger re-renders; `createRef` makes a new ref each time it's called and belongs in class components",
+          "`useRef` повертає той самий об'єкт на кожному рендері, тож у ньому можна тримати й змінні значення, що не викликають перерендеру; `createRef` створює новий ref щоразу, коли його викликають, і призначений для класових компонентів",
+        ],
     ),
     question(
       "derived-state",
       ["A component receives `items` and needs the number of selected ones. What is the right approach?", "Компонент отримує `items`, і йому потрібна кількість обраних. Як правильно?"],
       [
-        [
-          "Compute it during render, `const selected = items.filter(i => i.selected).length`, wrapping it in `useMemo` only if it's expensive; copying it into state risks it going out of sync",
-          "Обчислювати під час рендеру: `const selected = items.filter(i => i.selected).length`, обгортаючи в `useMemo` лише тоді, коли це дорого; копія в стані ризикує розійтися з даними",
-        ],
+        ["Compute it from `items` during render", "Обчислити його з `items` під час рендеру"],
         ["Store it in state and sync it with a `useEffect`", "Зберігати в стані й синхронізувати через `useEffect`"],
         ["Keep it in a global store", "Тримати в глобальному сховищі"],
         ["Save it in localStorage", "Зберігати в localStorage"],
       ],
       "a",
+      [
+          "Compute it during render, `const selected = items.filter(i => i.selected).length`, wrapping it in `useMemo` only if it's expensive; copying it into state risks it going out of sync",
+          "Обчислювати під час рендеру: `const selected = items.filter(i => i.selected).length`, обгортаючи в `useMemo` лише тоді, коли це дорого; копія в стані ризикує розійтися з даними",
+        ],
     ),
     question(
       "persistent-state",
@@ -193,40 +204,43 @@ export const reactCoreQuiz: SlideDef = {
         ["It makes the app faster in production", "Пришвидшує застосунок у продакшні"],
         ["It enables JavaScript strict mode", "Вмикає строгий режим JavaScript"],
         ["It blocks third-party scripts", "Блокує сторонні скрипти"],
-        [
+        ["In development, it renders components twice", "У розробці рендерить компоненти двічі"],
+      ],
+      "d",
+      [
           "In development only, it renders components twice and runs effects as mount, unmount, mount, to expose impure rendering and missing cleanup, and warns about deprecated APIs",
           "Лише в розробці рендерить компоненти двічі й запускає ефекти як монтування, демонтування, монтування, щоб виявити нечистий рендеринг і відсутнє очищення, а також попереджає про застарілі API",
         ],
-      ],
-      "d",
     ),
     question(
       "pure-component",
       ["How does `React.PureComponent` differ from `React.Component`?", "Чим `React.PureComponent` відрізняється від `React.Component`?"],
       [
-        [
-          "It skips re-rendering when a shallow comparison of props and state finds no change, so mutating an array in place won't trigger an update",
-          "Він пропускає перерендер, коли поверхневе порівняння props і state не знаходить змін, тож мутація масиву на місці не запустить оновлення",
-        ],
+        ["It compares props and state shallowly", "Він поверхнево порівнює props і стан"],
         ["It compares props deeply", "Він порівнює props глибоко"],
         ["It cannot have state", "Він не може мати стану"],
         ["It renders on the server only", "Він рендериться лише на сервері"],
       ],
       "a",
+      [
+          "It skips re-rendering when a shallow comparison of props and state finds no change, so mutating an array in place won't trigger an update",
+          "Він пропускає перерендер, коли поверхневе порівняння props і state не знаходить змін, тож мутація масиву на місці не запустить оновлення",
+        ],
     ),
     question(
       "multiple-inputs",
       ["How can one `onChange` handler update several inputs in a form state object?", "Як один обробник `onChange` може оновлювати кілька полів в об'єкті стану форми?"],
       [
         ["You need a separate state and handler for every field", "Для кожного поля потрібен окремий стан і обробник"],
-        [
-          "Give each input a `name` and use a computed key: `setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))`",
-          "Дати кожному полю `name` і використати обчислюваний ключ: `setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))`",
-        ],
+        ["Give each input a `name` and use a computed key", "Дати кожному полю `name` і використати обчислюваний ключ"],
         ["`form[e.target.name] = e.target.value` without calling the setter", "`form[e.target.name] = e.target.value` без виклику сеттера"],
         ["Read every field with `document.querySelector` on submit", "Читати кожне поле через `document.querySelector` під час надсилання"],
       ],
       "b",
+      [
+          "Give each input a `name` and use a computed key: `setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))`",
+          "Дати кожному полю `name` і використати обчислюваний ключ: `setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))`",
+        ],
     ),
     question(
       "imperative-handle",
@@ -234,13 +248,14 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["Handling form submissions", "Обробка надсилання форм"],
         ["Running effects before paint", "Запуск ефектів до відмальовування"],
-        [
-          "Choosing what a parent gets through a `ref`: instead of the raw DOM node, the child exposes a small API such as `{ focus, clear }` (with `forwardRef`, or `ref` as a prop in React 19)",
-          "Вибір того, що батько отримує через `ref`: замість сирого DOM-вузла дочірній компонент надає невеликий API на кшталт `{ focus, clear }` (через `forwardRef` або `ref` як prop у React 19)",
-        ],
+        ["Choosing what a parent gets by `ref`", "Щоб обрати, що батько отримає через `ref`"],
         ["Making state immutable", "Робити стан незмінним"],
       ],
       "c",
+      [
+          "Choosing what a parent gets through a `ref`: instead of the raw DOM node, the child exposes a small API such as `{ focus, clear }` (with `forwardRef`, or `ref` as a prop in React 19)",
+          "Вибір того, що батько отримує через `ref`: замість сирого DOM-вузла дочірній компонент надає невеликий API на кшталт `{ focus, clear }` (через `forwardRef` або `ref` як prop у React 19)",
+        ],
     ),
     question(
       "axios-vs-fetch",
@@ -249,26 +264,28 @@ export const reactCoreQuiz: SlideDef = {
         ["Both reject the promise on a 404 response", "Обидва відхиляють проміс у разі відповіді 404"],
         ["`fetch` needs a library to be installed", "`fetch` треба встановлювати як бібліотеку"],
         ["Axios can't send JSON", "Axios не вміє надсилати JSON"],
-        [
+        ["Axios rejects on 4xx and 5xx, `fetch` doesn't", "Axios відхиляє проміс на 4xx і 5xx, `fetch` — ні"],
+      ],
+      "d",
+      [
           "Axios rejects on 4xx/5xx statuses, parses JSON automatically and has interceptors and timeouts; `fetch` is built in, resolves on any HTTP status (so you check `res.ok`) and needs `res.json()`",
           "Axios відхиляє проміс за статусів 4xx/5xx, автоматично розбирає JSON і має перехоплювачі та таймаути; `fetch` вбудований, виконується за будь-якого HTTP-статусу (тож перевіряють `res.ok`) і потребує `res.json()`",
         ],
-      ],
-      "d",
     ),
     question(
       "react-vs-vue",
       ["How does reactivity in React differ from Vue?", "Чим реактивність у React відрізняється від Vue?"],
       [
         ["They work the same way", "Вони працюють однаково"],
-        [
-          "In React you replace state through a setter, and the component function runs again and its output is diffed; Vue tracks which components read which reactive values (Proxies behind `ref`/`reactive`), so you can mutate state and only the dependent components update; React uses JSX and one-way data flow, Vue compiles HTML templates and adds `v-model` as two-way sugar",
-          "У React стан замінюють через сеттер, і функція компонента виконується знову, а її результат порівнюється; Vue відстежує, які компоненти читають які реактивні значення (Proxy за `ref`/`reactive`), тож стан можна мутувати, і оновлюються лише залежні компоненти; React використовує JSX і односпрямований потік даних, а Vue компілює HTML-шаблони й додає `v-model` як двосторонній синтаксичний цукор",
-        ],
+        ["React re-runs the component, Vue tracks what reads each value", "React перезапускає компонент, Vue відстежує, хто читає значення"],
         ["Vue has no virtual DOM and no components", "У Vue немає віртуального DOM і компонентів"],
         ["React tracks dependencies with Proxies, Vue re-runs every component on each change", "React відстежує залежності через Proxy, а Vue перезапускає кожен компонент на кожну зміну"],
       ],
       "b",
+      [
+          "In React you replace state through a setter, and the component function runs again and its output is diffed; Vue tracks which components read which reactive values (Proxies behind `ref`/`reactive`), so you can mutate state and only the dependent components update; React uses JSX and one-way data flow, Vue compiles HTML templates and adds `v-model` as two-way sugar",
+          "У React стан замінюють через сеттер, і функція компонента виконується знову, а її результат порівнюється; Vue відстежує, які компоненти читають які реактивні значення (Proxy за `ref`/`reactive`), тож стан можна мутувати, і оновлюються лише залежні компоненти; React використовує JSX і односпрямований потік даних, а Vue компілює HTML-шаблони й додає `v-model` як двосторонній синтаксичний цукор",
+        ],
     ),
     question(
       "class-to-hooks",
@@ -293,13 +310,14 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["It is kept, because `Counter` is still the same component", "Він зберігається, бо `Counter` — той самий компонент"],
         ["React throws an error", "React кидає помилку"],
-        [
-          "It is reset: when an element's type changes at the same position, reconciliation tears down the whole subtree and mounts a new one (changing a `key` does the same on purpose); Fiber splits this work into units that can be paused and prioritized, then commits the DOM changes in one go",
-          "Він скидається: коли тип елемента на тій самій позиції змінюється, reconciliation знищує все піддерево й монтує нове (зміна `key` робить те саме навмисно); Fiber ділить цю роботу на частини, які можна призупиняти й пріоритизувати, а потім застосовує зміни до DOM за один раз",
-        ],
+        ["It is reset, because the element's type changed", "Скидається, бо змінився тип елемента"],
         ["Only the text inside `Counter` is reset", "Скидається лише текст усередині `Counter`"],
       ],
       "c",
+      [
+          "It is reset: when an element's type changes at the same position, reconciliation tears down the whole subtree and mounts a new one (changing a `key` does the same on purpose); Fiber splits this work into units that can be paused and prioritized, then commits the DOM changes in one go",
+          "Він скидається: коли тип елемента на тій самій позиції змінюється, reconciliation знищує все піддерево й монтує нове (зміна `key` робить те саме навмисно); Fiber ділить цю роботу на частини, які можна призупиняти й пріоритизувати, а потім застосовує зміни до DOM за один раз",
+        ],
     ),
     question(
       "synthetic-events",
@@ -308,12 +326,13 @@ export const reactCoreQuiz: SlideDef = {
         ["It calls `addEventListener` on every element that has `onClick`", "Він викликає `addEventListener` на кожному елементі з `onClick`"],
         ["It polls the mouse position", "Він опитує позицію миші"],
         ["It listens on `window` and ignores bubbling", "Він слухає на `window` та ігнорує спливання"],
-        [
+        ["It uses event delegation", "Він використовує делегування подій"],
+      ],
+      "d",
+      [
           "It uses event delegation: one listener per event type on the root container (on `document` before React 17), and it passes a `SyntheticEvent` up the React component tree, which is why a click inside a portal reaches the portal's React parent even though the DOM node lives elsewhere",
           "Він використовує делегування подій: один обробник на кожен тип події на кореневому контейнері (до React 17 — на `document`), і передає `SyntheticEvent` вгору деревом React-компонентів, тому клік усередині порталу доходить до React-батька порталу, хоча DOM-вузол розташований деінде",
         ],
-      ],
-      "d",
     ),
     question(
       "debug-rerenders",
@@ -324,13 +343,14 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["Context always re-renders everything; nothing can be done", "Контекст завжди перерендерює все; нічого не вдієш"],
         ["`setUser` is called on every keystroke", "`setUser` викликається на кожне натискання клавіші"],
-        [
-          "The `value` object is created anew on every render of the provider's component, so every consumer sees a changed value; confirm it with the React DevTools Profiler (\"why did this render?\"), then wrap the value in `useMemo` or move the input's state into its own component",
-          "Об'єкт `value` створюється заново на кожному рендері компонента-провайдера, тож кожен споживач бачить змінене значення; підтвердити це можна в React DevTools Profiler («why did this render?»), а потім обгорнути значення в `useMemo` або винести стан поля в окремий компонент",
-        ],
+        ["The `value` object is new on every render", "Об'єкт `value` новий на кожному рендері"],
         ["The consumers are missing `key` props", "Споживачам бракує пропа `key`"],
       ],
       "c",
+      [
+          "The `value` object is created anew on every render of the provider's component, so every consumer sees a changed value; confirm it with the React DevTools Profiler (\"why did this render?\"), then wrap the value in `useMemo` or move the input's state into its own component",
+          "Об'єкт `value` створюється заново на кожному рендері компонента-провайдера, тож кожен споживач бачить змінене значення; підтвердити це можна в React DevTools Profiler («why did this render?»), а потім обгорнути значення в `useMemo` або винести стан поля в окремий компонент",
+        ],
     ),
     question(
       "memory-leak",
@@ -354,14 +374,15 @@ export const reactCoreQuiz: SlideDef = {
       ],
       [
         ["List every optimization technique you know", "Перелічити всі прийоми оптимізації, які знаєте"],
-        [
-          "Tell one real case with a structure like STAR: the situation and symptom, how you measured it (Profiler, Lighthouse, field data), the cause you found, what you changed and why, and the result in numbers (for example, render time from 800 ms to 100 ms), plus the trade-offs",
-          "Розповісти один реальний випадок за структурою на кшталт STAR: ситуація й симптом, як ви це виміряли (Profiler, Lighthouse, польові дані), яку причину знайшли, що змінили й чому, і результат у цифрах (наприклад, час рендеру з 800 мс до 100 мс), а також компроміси",
-        ],
+        ["Tell one real case with numbers, using STAR", "Розповісти один реальний випадок із цифрами за STAR"],
         ["Say that you've never had performance problems", "Сказати, що проблем із продуктивністю у вас ніколи не було"],
         ["Describe a fix without saying how you measured anything", "Описати виправлення, не кажучи, як ви щось вимірювали"],
       ],
       "b",
+      [
+          "Tell one real case with a structure like STAR: the situation and symptom, how you measured it (Profiler, Lighthouse, field data), the cause you found, what you changed and why, and the result in numbers (for example, render time from 800 ms to 100 ms), plus the trade-offs",
+          "Розповісти один реальний випадок за структурою на кшталт STAR: ситуація й симптом, як ви це виміряли (Profiler, Lighthouse, польові дані), яку причину знайшли, що змінили й чому, і результат у цифрах (наприклад, час рендеру з 800 мс до 100 мс), а також компроміси",
+        ],
     ),
     question(
       "rtl-queries",
@@ -383,13 +404,14 @@ export const reactCoreQuiz: SlideDef = {
       [
         ["Call the real production API from the test", "Викликати справжній продакшн-API з тесту"],
         ["Wait with `setTimeout(3000)` before every assertion", "Чекати `setTimeout(3000)` перед кожною перевіркою"],
-        [
-          "Mock the network with MSW so the component's real fetching code runs, check the loading state, `await findByText(...)` for the data, and override the handler in one test (`server.use(...)` returning a 500) to check the error message",
-          "Імітувати мережу через MSW, щоб виконувався справжній код завантаження компонента, перевірити стан завантаження, `await findByText(...)` для даних, а в окремому тесті перевизначити обробник (`server.use(...)`, що повертає 500), щоб перевірити повідомлення про помилку",
-        ],
+        ["Mock the network with MSW and await the result", "Замокати мережу через MSW і дочекатися результату"],
         ["Test only the success state", "Тестувати лише стан успіху"],
       ],
       "c",
+      [
+          "Mock the network with MSW so the component's real fetching code runs, check the loading state, `await findByText(...)` for the data, and override the handler in one test (`server.use(...)` returning a 500) to check the error message",
+          "Імітувати мережу через MSW, щоб виконувався справжній код завантаження компонента, перевірити стан завантаження, `await findByText(...)` для даних, а в окремому тесті перевизначити обробник (`server.use(...)`, що повертає 500), щоб перевірити повідомлення про помилку",
+        ],
     ),
     question(
       "e2e-roles",
@@ -429,12 +451,13 @@ export const reactCoreQuiz: SlideDef = {
         ["If axe reports no violations, the app is fully WCAG-compliant", "Якщо axe не знаходить порушень, застосунок повністю відповідає WCAG"],
         ["`jest-axe` in jsdom checks color contrast reliably", "`jest-axe` у jsdom надійно перевіряє контраст кольорів"],
         ["Automated tools replace manual testing with a screen reader", "Автоматичні інструменти замінюють ручне тестування зі скринрідером"],
-        [
+        ["Tools like axe find only part of the WCAG issues", "Інструменти на кшталт axe знаходять лише частину проблем WCAG"],
+      ],
+      "d",
+      [
           "Tools like axe, `jest-axe` (`expect(await axe(container)).toHaveNoViolations()`) and Lighthouse catch rule-based issues such as missing labels, missing `alt` or invalid ARIA, but only part of WCAG: they can't judge whether `alt` text is meaningful, whether focus order makes sense or how a screen reader sounds (and jsdom can't render colors to check contrast), so keyboard and screen reader testing is still needed",
           "Інструменти на кшталт axe, `jest-axe` (`expect(await axe(container)).toHaveNoViolations()`) і Lighthouse ловлять проблеми, що перевіряються правилами, як-от відсутні підписи, відсутній `alt` чи неправильна ARIA, але лише частину WCAG: вони не оцінять, чи змістовний текст `alt`, чи логічний порядок фокуса й як звучить скринрідер (а jsdom не рендерить кольори, тож контраст не перевірить), тож тестування з клавіатури та зі скринрідером досі потрібне",
         ],
-      ],
-      "d",
     ),
   ],
 };

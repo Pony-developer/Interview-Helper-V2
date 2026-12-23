@@ -72,7 +72,7 @@ export default async function CertificatePage({ params }: Params) {
             id={cert.id}
             holderName={cert.holderName}
             courseTitle={cert.courseTitle}
-            issuedOn={format.dateTime(issued, { dateStyle: "long" })}
+            issuedOn={format.dateTime(issued, { dateStyle: "long", timeZone: "UTC" })}
             percent={cert.scorePercent}
             verifyUrl={url.replace(/^https?:\/\//, "")}
             labels={{
@@ -87,7 +87,7 @@ export default async function CertificatePage({ params }: Params) {
             }}
           />
 
-          <div className="mt-10">
+          <div className="mt-10 print:hidden">
             <CertificateActions url={url} linkedInUrl={linkedIn.toString()} />
           </div>
         </div>

@@ -82,11 +82,12 @@ export const identityModule: ModuleDef = {
         L("What is the ID token of OpenID Connect for?", "Для чого потрібен ID-токен OpenID Connect?"),
         [
           L("To call APIs", "Щоб викликати API"),
-          L("To tell the client app who signed in; it isn't sent to APIs", "Щоб повідомити клієнтському застосунку, хто увійшов; в API його не надсилають"),
+          L("To tell the client app who signed in", "Щоб повідомити застосунку, хто увійшов"),
           L("To refresh access tokens", "Щоб оновлювати токени доступу"),
           L("To encrypt the session cookie", "Щоб шифрувати сесійну cookie"),
         ],
         "b",
+        L("To tell the client app who signed in; it isn't sent to APIs", "Щоб повідомити клієнтському застосунку, хто увійшов; в API його не надсилають"),
       ),
       q(
         "aud",
@@ -96,11 +97,12 @@ export const identityModule: ModuleDef = {
         ),
         [
           L("Accept it: the signature is valid", "Прийняти: підпис чинний"),
-          L("Reject it: the token was issued for another resource", "Відхилити: токен видано для іншого ресурсу"),
+          L("Reject it", "Відхилити"),
           L("Accept it if the user is an admin", "Прийняти, якщо користувач — адміністратор"),
           L("Forward it to Dataverse to check", "Переслати в Dataverse для перевірки"),
         ],
         "b",
+        L("Reject it: the token was issued for another resource", "Відхилити: токен видано для іншого ресурсу"),
       ),
       q(
         "s2s",
@@ -123,12 +125,13 @@ export const identityModule: ModuleDef = {
           "Токен має твердження `roles` і не має `scp`. Що це зазвичай означає в Entra ID?",
         ),
         [
-          L("The app called with its own identity (application permissions)", "Застосунок викликав від власного імені (дозволи застосунку)"),
+          L("The app called with its own identity", "Застосунок діяв від свого імені"),
           L("A user signed in with MFA", "Користувач увійшов з MFA"),
           L("The token is broken", "Токен зламаний"),
           L("The token is an ID token", "Це ID-токен"),
         ],
         "a",
+        L("The app called with its own identity (application permissions)", "Застосунок викликав від власного імені (дозволи застосунку)"),
       ),
     ]),
   ],

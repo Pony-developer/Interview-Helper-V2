@@ -106,9 +106,10 @@ circle { fill: none; stroke-width: 12; }
           L("`.icon` must be an id", "`.icon` має бути id"),
           L("You need `color: red`", "Потрібен `color: red`"),
           L("SVG doesn't support red", "SVG не підтримує червоного"),
-          L("The page's CSS can't get inside an `<img>`", "CSS сторінки не потрапляє всередину `<img>`"),
+          L("CSS can't get inside it", "CSS не потрапляє всередину"),
         ],
         "d",
+        L("The page's CSS can't get inside an `<img>`", "CSS сторінки не потрапляє всередину `<img>`"),
       ),
       q(
         "viewbox",

@@ -21,26 +21,28 @@ export const inPracticeModule: ModuleDef = {
           "stream",
           ["`new GZipStream(new BufferedStream(new FileStream(path, FileMode.Open)), CompressionMode.Decompress)` shows which pattern?", "`new GZipStream(new BufferedStream(new FileStream(path, FileMode.Open)), CompressionMode.Decompress)` — який це патерн?"],
           [
-            ["Decorator: each stream wraps another `Stream` and adds one ability", "Decorator: кожен потік обгортає інший `Stream` і додає одну можливість"],
+            ["Decorator", "Decorator"],
             ["Composite", "Composite"],
             ["Builder", "Builder"],
             ["Memento", "Memento"],
           ],
           "a",
+          ["Decorator: each stream wraps another `Stream` and adds one ability", "Decorator: кожен потік обгортає інший `Stream` і додає одну можливість"],
         ),
         question(
           "di",
           ["What does Dependency Injection mean in plain words?", "Що означає Dependency Injection простими словами?"],
           [
             ["A class creates everything it needs with `new` inside its methods", "Клас сам створює все потрібне через `new` усередині методів"],
-            [
-              "A class gets what it needs (`IEmailSender`, `IRepository`) from outside, usually through its constructor, instead of creating it itself, so the parts can be replaced, for example with fakes in tests",
-              "Клас отримує потрібне (`IEmailSender`, `IRepository`) ззовні, зазвичай через конструктор, а не створює сам, тож частини можна замінити, наприклад підробками в тестах",
-            ],
+            ["A class gets its dependencies from outside", "Клас отримує залежності ззовні"],
             ["All services are made static", "Усі сервіси робляться статичними"],
             ["Code is injected into a running process", "Код впроваджується в запущений процес"],
           ],
           "b",
+          [
+              "A class gets what it needs (`IEmailSender`, `IRepository`) from outside, usually through its constructor, instead of creating it itself, so the parts can be replaced, for example with fakes in tests",
+              "Клас отримує потрібне (`IEmailSender`, `IRepository`) ззовні, зазвичай через конструктор, а не створює сам, тож частини можна замінити, наприклад підробками в тестах",
+            ],
         ),
         question(
           "plugin-pipeline",
@@ -51,10 +53,11 @@ export const inPracticeModule: ModuleDef = {
           [
             ["Singleton", "Singleton"],
             ["Prototype", "Prototype"],
-            ["Chain of Responsibility (a pipeline of handlers)", "Chain of Responsibility (конвеєр обробників)"],
+            ["Chain of Responsibility", "Chain of Responsibility"],
             ["Flyweight", "Flyweight"],
           ],
           "c",
+          ["Chain of Responsibility (a pipeline of handlers)", "Chain of Responsibility (конвеєр обробників)"],
         ),
         question(
           "execute",
@@ -64,11 +67,12 @@ export const inPracticeModule: ModuleDef = {
           ],
           [
             ["Observer", "Observer"],
-            ["Command: an action as an object that can be passed, batched and executed later", "Command: дія як об'єкт, який можна передати, зібрати в пакет і виконати пізніше"],
+            ["Command", "Command"],
             ["Adapter", "Adapter"],
             ["Bridge", "Bridge"],
           ],
           "b",
+          ["Command: an action as an object that can be passed, batched and executed later", "Command: дія як об'єкт, який можна передати, зібрати в пакет і виконати пізніше"],
         ),
         question(
           "anti",
@@ -88,12 +92,13 @@ export const inPracticeModule: ModuleDef = {
             ["A list of all 23 patterns by heart", "Перелік усіх 23 патернів напам'ять"],
             ["\"I don't use patterns, they are overengineering\"", "«Я не використовую патерни, це переускладнення»"],
             ["The UML diagram of each pattern", "UML-діаграма кожного патерну"],
-            [
+            ["Two or three real cases with the problem each solved", "Два-три реальні випадки із задачею, яку розв'язав кожен"],
+          ],
+          "d",
+          [
               "Two or three real cases: what the problem was, which pattern you chose, what it gave you and what it cost",
               "Два-три реальні випадки: яка була проблема, який патерн обрали, що він дав і чого коштував",
             ],
-          ],
-          "d",
         ),
       ],
     },

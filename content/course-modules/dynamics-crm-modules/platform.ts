@@ -258,11 +258,12 @@ export const platformModule: ModuleDef = {
             uk: "Як Dynamics 365 Sales і власний model-driven застосунок пов'язані з Dataverse?",
           },
           options: [
-            { id: "a", text: { en: "Both are model-driven apps on top of the same Dataverse platform: tables, security, API and plug-ins", uk: "Обидва є model-driven застосунками на тій самій платформі Dataverse: таблиці, безпека, API і плагіни" } },
+            { id: "a", text: { en: "Both are model-driven apps on top of the same Dataverse platform", uk: "Обидва є model-driven застосунками на тій самій платформі Dataverse" } },
             { id: "b", text: { en: "Dynamics 365 has its own database; only custom apps use Dataverse", uk: "Dynamics 365 має власну базу; Dataverse використовують лише власні застосунки" } },
             { id: "c", text: { en: "Dataverse is only a reporting copy of Dynamics data", uk: "Dataverse лише звітна копія даних Dynamics" } },
           ],
           correct: ["a"],
+          note: { en: "Both are model-driven apps on top of the same Dataverse platform: tables, security, API and plug-ins", uk: "Обидва є model-driven застосунками на тій самій платформі Dataverse: таблиці, безпека, API і плагіни" },
         },
         {
           id: "names",
@@ -272,11 +273,12 @@ export const platformModule: ModuleDef = {
             uk: "Яке ім'я використовує код для власного стовпця в SDK та FetchXML?",
           },
           options: [
-            { id: "a", text: { en: "The logical name, all lower case with the publisher prefix, such as new_creditscore", uk: "Логічне ім'я в нижньому регістрі з префіксом видавця, наприклад new_creditscore" } },
+            { id: "a", text: { en: "The logical name, such as new_creditscore", uk: "Логічне ім'я, наприклад new_creditscore" } },
             { id: "b", text: { en: "The display name shown on the form, such as Credit score", uk: "Відображуване ім'я з форми, наприклад Credit score" } },
             { id: "c", text: { en: "The column's GUID", uk: "GUID стовпця" } },
           ],
           correct: ["a"],
+          note: { en: "The logical name, all lower case with the publisher prefix, such as new_creditscore", uk: "Логічне ім'я в нижньому регістрі з префіксом видавця, наприклад new_creditscore" },
         },
         {
           id: "lookup",
@@ -286,11 +288,12 @@ export const platformModule: ModuleDef = {
             uk: "Де зберігається зв'язок у відношенні 1:N між account і contact?",
           },
           options: [
-            { id: "a", text: { en: "In a lookup column on contact that points to an account", uk: "У lookup-стовпці контакту, що вказує на акаунт" } },
+            { id: "a", text: { en: "In a lookup column on contact", uk: "У стовпці lookup на contact" } },
             { id: "b", text: { en: "In a list of contact ids on the account", uk: "У списку id контактів в акаунті" } },
             { id: "c", text: { en: "In an intersect table", uk: "У проміжній (intersect) таблиці" } },
           ],
           correct: ["a"],
+          note: { en: "In a lookup column on contact that points to an account", uk: "У lookup-стовпці контакту, що вказує на акаунт" },
         },
         {
           id: "cascade",
@@ -300,11 +303,12 @@ export const platformModule: ModuleDef = {
             uk: "Що визначають налаштування каскаду зв'язку?",
           },
           options: [
-            { id: "a", text: { en: "What happens to child records when the parent is assigned, shared, reparented or deleted", uk: "Що стається з дочірніми записами, коли батьківський призначають, надають у доступ, змінюють батька чи видаляють" } },
+            { id: "a", text: { en: "What happens to children of a changed parent", uk: "Що станеться з дочірніми, коли змінюють батька" } },
             { id: "b", text: { en: "The order in which records are shown in a subgrid", uk: "Порядок записів у підсітці" } },
             { id: "c", text: { en: "Which form opens when you click the lookup", uk: "Яка форма відкривається при кліку на lookup" } },
           ],
           correct: ["a"],
+          note: { en: "What happens to child records when the parent is assigned, shared, reparented or deleted", uk: "Що стається з дочірніми записами, коли батьківський призначають, надають у доступ, змінюють батька чи видаляють" },
         },
         {
           id: "types",
@@ -329,11 +333,12 @@ export const platformModule: ModuleDef = {
             uk: "ERP надсилає клієнтів зі своїм кодом клієнта. Як оновити потрібний акаунт, не шукаючи спершу його GUID?",
           },
           options: [
-            { id: "a", text: { en: "Define an alternate key on the code column and upsert by that key", uk: "Створити альтернативний ключ на стовпці коду й робити upsert за цим ключем" } },
+            { id: "a", text: { en: "Upsert by an alternate key", uk: "Upsert за альтернативним ключем" } },
             { id: "b", text: { en: "Store the ERP code in the primary key", uk: "Зберігати код ERP у первинному ключі" } },
             { id: "c", text: { en: "Use the account name as the key", uk: "Використати назву акаунта як ключ" } },
           ],
           correct: ["a"],
+          note: { en: "Define an alternate key on the code column and upsert by that key", uk: "Створити альтернативний ключ на стовпці коду й робити upsert за цим ключем" },
         },
       ],
     },
@@ -355,11 +360,12 @@ export const platformModule: ModuleDef = {
             uk: "Що SDK зберігає та повертає для стовпця choice?",
           },
           options: [
-            { id: "a", text: { en: "An integer value wrapped in OptionSetValue, such as 100000001", uk: "Ціле значення, обгорнуте в OptionSetValue, наприклад 100000001" } },
+            { id: "a", text: { en: "An integer in OptionSetValue", uk: "Ціле число в OptionSetValue" } },
             { id: "b", text: { en: "The label text in the user's language", uk: "Текст мітки мовою користувача" } },
             { id: "c", text: { en: "The GUID of the option", uk: "GUID варіанта" } },
           ],
           correct: ["a"],
+          note: { en: "An integer value wrapped in OptionSetValue, such as 100000001", uk: "Ціле значення, обгорнуте в OptionSetValue, наприклад 100000001" },
         },
         {
           id: "relabel",
@@ -383,11 +389,12 @@ export const platformModule: ModuleDef = {
             uk: "День народження контакту в користувачів у Нью-Йорку показується на день раніше, ніж у Києві. Яка поведінка стовпця це виправить?",
           },
           options: [
-            { id: "a", text: { en: "Date only: no time part and no time zone conversion", uk: "Date only: без часу й без перерахунку часових поясів" } },
+            { id: "a", text: { en: "Date only", uk: "Date only" } },
             { id: "b", text: { en: "User local", uk: "User local" } },
             { id: "c", text: { en: "Store the date as text", uk: "Зберігати дату як текст" } },
           ],
           correct: ["a"],
+          note: { en: "Date only: no time part and no time zone conversion", uk: "Date only: без часу й без перерахунку часових поясів" },
         },
         {
           id: "base",
@@ -411,11 +418,12 @@ export const platformModule: ModuleDef = {
             uk: "Rollup-стовпець на акаунті підсумовує його відкриті угоди. Користувач створює нову угоду. Коли зміниться сума на акаунті?",
           },
           options: [
-            { id: "a", text: { en: "When the rollup system job runs next, or when someone recalculates it (CalculateRollupFieldRequest)", uk: "Коли наступного разу спрацює системне завдання rollup або хтось перерахує його (CalculateRollupFieldRequest)" } },
+            { id: "a", text: { en: "When the rollup job runs or someone recalculates it", uk: "Коли спрацює завдання rollup або хтось перерахує" } },
             { id: "b", text: { en: "Immediately, in the same transaction as the create", uk: "Одразу, у тій самій транзакції, що й створення" } },
             { id: "c", text: { en: "Never: a rollup is calculated once when the column is created", uk: "Ніколи: rollup обчислюється один раз під час створення стовпця" } },
           ],
           correct: ["a"],
+          note: { en: "When the rollup system job runs next, or when someone recalculates it (CalculateRollupFieldRequest)", uk: "Коли наступного разу спрацює системне завдання rollup або хтось перерахує його (CalculateRollupFieldRequest)" },
         },
         {
           id: "computed",
@@ -471,11 +479,12 @@ ORDER BY pipeline_base DESC, account;
             uk: "Бізнес-користувачі мають самі додавати категорії товарів, і кожна категорія має менеджера. Як змоделювати категорію?",
           },
           options: [
-            { id: "a", text: { en: "A lookup to a custom organization-owned table", uk: "Lookup на власну таблицю у власності організації" } },
+            { id: "a", text: { en: "A lookup to a custom table", uk: "Lookup на власну таблицю" } },
             { id: "b", text: { en: "A global choice", uk: "Глобальний choice" } },
             { id: "c", text: { en: "A single line of text", uk: "Однорядковий текст" } },
           ],
           correct: ["a"],
+          note: { en: "A lookup to a custom organization-owned table", uk: "Lookup на власну таблицю у власності організації" },
         },
         {
           id: "manual-nn",
@@ -485,11 +494,12 @@ ORDER BY pipeline_base DESC, account;
             uk: "Кожне членство в проєкті потребує ролі й дати початку. Як пов'язати проєкти й контакти?",
           },
           options: [
-            { id: "a", text: { en: "A custom table with two lookups (a manual N:N) that holds the role and date", uk: "Власна таблиця з двома lookup (ручний N:N), що зберігає роль і дату" } },
+            { id: "a", text: { en: "A custom table with two lookups", uk: "Власна таблиця з двома lookup" } },
             { id: "b", text: { en: "A native N:N relationship", uk: "Нативний зв'язок N:N" } },
             { id: "c", text: { en: "A multi-select choice of contact names on the project", uk: "Choices (множинний вибір) з іменами контактів на проєкті" } },
           ],
           correct: ["a"],
+          note: { en: "A custom table with two lookups (a manual N:N) that holds the role and date", uk: "Власна таблиця з двома lookup (ручний N:N), що зберігає роль і дату" },
         },
         {
           id: "associate",
@@ -499,11 +509,12 @@ ORDER BY pipeline_base DESC, account;
             uk: "На яке повідомлення реєструють плагін, щоб реагувати на додавання контакту до проєкту через нативний зв'язок N:N?",
           },
           options: [
-            { id: "a", text: { en: "Associate (and Disassociate for removal)", uk: "Associate (і Disassociate для видалення)" } },
+            { id: "a", text: { en: "Associate", uk: "Associate" } },
             { id: "b", text: { en: "Create of the contact", uk: "Create контакту" } },
             { id: "c", text: { en: "Update of the project", uk: "Update проєкту" } },
           ],
           correct: ["a"],
+          note: { en: "Associate (and Disassociate for removal)", uk: "Associate (і Disassociate для видалення)" },
         },
         {
           id: "polymorphic",
@@ -527,11 +538,12 @@ ORDER BY pipeline_base DESC, account;
             uk: "Рахунки ніколи не мають зникати чи втрачати угоду, коли хтось видаляє угоду. Яку поведінку видалення задати для цього зв'язку?",
           },
           options: [
-            { id: "a", text: { en: "Restrict: the opportunity cannot be deleted while invoices point at it", uk: "Restrict: угоду не можна видалити, поки на неї посилаються рахунки" } },
+            { id: "a", text: { en: "Restrict", uk: "Restrict" } },
             { id: "b", text: { en: "Cascade (parental)", uk: "Cascade (батьківський)" } },
             { id: "c", text: { en: "Remove link", uk: "Remove link" } },
           ],
           correct: ["a"],
+          note: { en: "Restrict: the opportunity cannot be deleted while invoices point at it", uk: "Restrict: угоду не можна видалити, поки на неї посилаються рахунки" },
         },
         {
           id: "immutable",
@@ -618,11 +630,12 @@ ORDER BY project;
             uk: "Бізнес-правило задає значення за замовчуванням. Воно має діяти й для записів, створених через API та імпорт. Яку область дії обрати?",
           },
           options: [
-            { id: "a", text: { en: "Entity (table): the rule also runs on the server", uk: "Entity (таблиця): правило виконується й на сервері" } },
+            { id: "a", text: { en: "Entity (table)", uk: "Entity (таблиця)" } },
             { id: "b", text: { en: "All forms", uk: "All forms (усі форми)" } },
             { id: "c", text: { en: "The main form only", uk: "Лише основна форма" } },
           ],
           correct: ["a"],
+          note: { en: "Entity (table): the rule also runs on the server", uk: "Entity (таблиця): правило виконується й на сервері" },
         },
         {
           id: "server-rule",
@@ -646,11 +659,12 @@ ORDER BY project;
             uk: "Чим системне подання відрізняється від особистого?",
           },
           options: [
-            { id: "a", text: { en: "System views (savedquery) are solution components for everyone; personal views (userquery) are owned by a user and shared like records", uk: "Системні подання (savedquery) — компоненти рішень для всіх; особисті (userquery) належать користувачу й надаються в доступ як записи" } },
+            { id: "a", text: { en: "System views are for everyone, personal ones for their owner", uk: "Системні — для всіх, особисті — для власника" } },
             { id: "b", text: { en: "Personal views can query any table without security checks", uk: "Особисті подання можуть запитувати будь-яку таблицю без перевірки безпеки" } },
             { id: "c", text: { en: "System views are stored as SQL, personal views as FetchXML", uk: "Системні подання зберігаються як SQL, особисті — як FetchXML" } },
           ],
           correct: ["a"],
+          note: { en: "System views (savedquery) are solution components for everyone; personal views (userquery) are owned by a user and shared like records", uk: "Системні подання (savedquery) — компоненти рішень для всіх; особисті (userquery) належать користувачу й надаються в доступ як записи" },
         },
         {
           id: "duplicates",
@@ -660,11 +674,12 @@ ORDER BY project;
             uk: "Правила виявлення дублікатів опубліковані, але інтеграція далі створює дублікати контактів. Чому?",
           },
           options: [
-            { id: "a", text: { en: "API calls skip duplicate detection unless the request sets SuppressDuplicateDetection to false", uk: "Виклики API пропускають виявлення дублікатів, якщо запит не задає SuppressDuplicateDetection = false" } },
+            { id: "a", text: { en: "API calls skip duplicate detection by default", uk: "Виклики API типово оминають виявлення дублікатів" } },
             { id: "b", text: { en: "Duplicate detection works only together with Dataverse search", uk: "Виявлення дублікатів працює лише разом із пошуком Dataverse" } },
             { id: "c", text: { en: "Duplicate detection rules only run on Update", uk: "Правила виявлення дублікатів виконуються лише на Update" } },
           ],
           correct: ["a"],
+          note: { en: "API calls skip duplicate detection unless the request sets SuppressDuplicateDetection to false", uk: "Виклики API пропускають виявлення дублікатів, якщо запит не задає SuppressDuplicateDetection = false" },
         },
         {
           id: "delta",
@@ -674,11 +689,12 @@ ORDER BY project;
             uk: "Нічна синхронізація має отримувати лише акаунти, змінені чи видалені після попереднього запуску. Що використати?",
           },
           options: [
-            { id: "a", text: { en: "Change tracking on the table and a delta token (RetrieveEntityChangesRequest or Prefer: odata.track-changes)", uk: "Відстеження змін на таблиці й delta-токен (RetrieveEntityChangesRequest або Prefer: odata.track-changes)" } },
+            { id: "a", text: { en: "Change tracking on the table and a delta token", uk: "Відстеження змін на таблиці й delta-токен" } },
             { id: "b", text: { en: "Read every account and compare with yesterday's copy", uk: "Прочитати всі акаунти й порівняти з учорашньою копією" } },
             { id: "c", text: { en: "Filter on modifiedon only: it also reveals deleted rows", uk: "Фільтрувати лише за modifiedon: так видно й видалені рядки" } },
           ],
           correct: ["a"],
+          note: { en: "Change tracking on the table and a delta token (RetrieveEntityChangesRequest or Prefer: odata.track-changes)", uk: "Відстеження змін на таблиці й delta-токен (RetrieveEntityChangesRequest або Prefer: odata.track-changes)" },
         },
         {
           id: "capacity",

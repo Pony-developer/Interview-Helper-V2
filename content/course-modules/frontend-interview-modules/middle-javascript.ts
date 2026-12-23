@@ -13,13 +13,14 @@ export const middleJavascriptQuiz: SlideDef = {
       [
         ["Cookies are never sent to the server", "Cookies ніколи не надсилаються на сервер"],
         ["localStorage is sent to the server with every request", "localStorage надсилається на сервер із кожним запитом"],
-        [
-          "Cookies are sent to the server with every matching request, are small (about 4 KB), have an expiry and can be `HttpOnly` so scripts can't read them; Web Storage stays in the browser, holds about 5 MB and is always readable from JS",
-          "Cookies надсилаються на сервер із кожним відповідним запитом, малі (близько 4 КБ), мають термін дії й можуть бути `HttpOnly`, тож скрипти їх не прочитають; Web Storage лишається в браузері, вміщує близько 5 МБ і завжди доступний із JS",
-        ],
+        ["Cookies are sent to the server with every matching request", "Cookies надсилаються на сервер із кожним відповідним запитом"],
         ["Cookies have no size limit", "Cookies не мають обмеження розміру"],
       ],
       "c",
+      [
+          "Cookies are sent to the server with every matching request, are small (about 4 KB), have an expiry and can be `HttpOnly` so scripts can't read them; Web Storage stays in the browser, holds about 5 MB and is always readable from JS",
+          "Cookies надсилаються на сервер із кожним відповідним запитом, малі (близько 4 КБ), мають термін дії й можуть бути `HttpOnly`, тож скрипти їх не прочитають; Web Storage лишається в браузері, вміщує близько 5 МБ і завжди доступний із JS",
+        ],
     ),
     question(
       "map-set",
@@ -50,23 +51,25 @@ export const middleJavascriptQuiz: SlideDef = {
         ["A worker process on the server", "Робочий процес на сервері"],
         ["A Web Worker that has access to the DOM", "Web Worker, що має доступ до DOM"],
         ["A scheduler that runs tasks on a timer", "Планувальник, що запускає задачі за таймером"],
-        [
+        ["A background script that acts as a network proxy", "Фоновий скрипт, що діє як мережевий проксі"],
+      ],
+      "d",
+      [
           "A script that runs in the background, separately from the page, and acts as a network proxy: offline caching, push notifications, background sync; it requires HTTPS",
           "Скрипт, що працює у фоні, окремо від сторінки, і діє як мережевий проксі: офлайн-кешування, push-сповіщення, фонова синхронізація; потребує HTTPS",
         ],
-      ],
-      "d",
     ),
     question(
       "websockets",
       ["Which use case fits WebSockets better than polling the server with `fetch`?", "Для якого сценарію WebSockets кращі за опитування сервера через `fetch`?"],
       [
-        ["A multiplayer game or live trading prices, with frequent messages in both directions", "Мультиплеєрна гра чи ціни на біржі в реальному часі з частими повідомленнями в обидва боки"],
+        ["Live trading prices", "Біржові ціни наживо"],
         ["Loading a page once", "Одноразове завантаження сторінки"],
         ["Downloading a PDF", "Завантаження PDF"],
         ["Submitting a contact form", "Відправка контактної форми"],
       ],
       "a",
+      ["A multiplayer game or live trading prices, with frequent messages in both directions", "Мультиплеєрна гра чи ціни на біржі в реальному часі з частими повідомленнями в обидва боки"],
     ),
     question(
       "error-handling",
@@ -88,27 +91,29 @@ export const middleJavascriptQuiz: SlideDef = {
       [
         ["Runs JavaScript on several threads at once", "Виконує JavaScript у кількох потоках одночасно"],
         ["Runs timers before the synchronous code", "Виконує таймери раніше за синхронний код"],
-        [
-          "When the call stack is empty, it runs all queued microtasks (promise callbacks), then takes the next macrotask (a timer, I/O, an event), renders if needed, and repeats",
-          "Коли стек викликів порожній, він виконує всі мікрозадачі в черзі (колбеки промісів), потім бере наступну макрозадачу (таймер, I/O, подію), за потреби рендерить і повторює",
-        ],
+        ["Runs queued callbacks when the call stack is empty", "Виконує колбеки з черг, коли стек викликів порожній"],
         ["Checks the code for errors before it runs", "Перевіряє код на помилки перед запуском"],
       ],
       "c",
+      [
+          "When the call stack is empty, it runs all queued microtasks (promise callbacks), then takes the next macrotask (a timer, I/O, an event), renders if needed, and repeats",
+          "Коли стек викликів порожній, він виконує всі мікрозадачі в черзі (колбеки промісів), потім бере наступну макрозадачу (таймер, I/O, подію), за потреби рендерить і повторює",
+        ],
     ),
     question(
       "type-vs-interface",
       ["What is a real difference between `type` and `interface` in TypeScript?", "Яка справжня відмінність між `type` та `interface` у TypeScript?"],
       [
         ["Interfaces cannot describe objects", "Інтерфейси не можуть описувати об'єкти"],
-        [
-          "Only `type` can describe unions, tuples and mapped types; interfaces with the same name merge (declaration merging) and are extended with `extends`",
-          "Лише `type` може описувати union-и, кортежі та mapped types; однойменні інтерфейси зливаються (declaration merging) і розширюються через `extends`",
-        ],
+        ["Only `type` can describe unions, tuples and mapped types", "Лише `type` може описувати union-и, кортежі та mapped types"],
         ["A `type` exists at runtime, an interface doesn't", "`type` існує під час виконання, а інтерфейс ні"],
         ["There is no difference", "Різниці немає"],
       ],
       "b",
+      [
+          "Only `type` can describe unions, tuples and mapped types; interfaces with the same name merge (declaration merging) and are extended with `extends`",
+          "Лише `type` може описувати union-и, кортежі та mapped types; однойменні інтерфейси зливаються (declaration merging) і розширюються через `extends`",
+        ],
     ),
     question(
       "access-modifiers",
@@ -117,12 +122,13 @@ export const middleJavascriptQuiz: SlideDef = {
         ["`#field` is checked only by the compiler, `private` is private at runtime", "`#field` перевіряє лише компілятор, а `private` приватний під час виконання"],
         ["They are the same", "Вони однакові"],
         ["`private` makes the field readonly", "`private` робить поле readonly"],
-        [
+        ["`private` is checked only by the compiler and disappears in the JS output", "`private` перевіряє лише компілятор, і в JS він зникає"],
+      ],
+      "d",
+      [
           "`private` is checked only by the compiler and disappears in the JS output; `#field` is truly private at runtime",
           "`private` перевіряє лише компілятор, і в JS він зникає; `#field` справді приватне під час виконання",
         ],
-      ],
-      "d",
     ),
     question(
       "type-guard",
@@ -131,12 +137,13 @@ export const middleJavascriptQuiz: SlideDef = {
         "Що робить `a is Cat` тут?\n\n```ts\nfunction isCat(a: Cat | Dog): a is Cat {\n  return 'meow' in a;\n}\n```",
       ],
       [
-        ["Inside `if (isCat(pet)) { … }`, TypeScript narrows `pet` to `Cat`", "Усередині `if (isCat(pet)) { … }` TypeScript звужує тип `pet` до `Cat`"],
+        ["It narrows `pet` to `Cat` when it's true", "Звужує `pet` до `Cat`, якщо повернуто true"],
         ["It converts a `Dog` into a `Cat`", "Перетворює `Dog` на `Cat`"],
         ["It casts the value at runtime", "Приводить значення до типу під час виконання"],
         ["It is a syntax error", "Це синтаксична помилка"],
       ],
       "a",
+      ["Inside `if (isCat(pet)) { … }`, TypeScript narrows `pet` to `Cat`", "Усередині `if (isCat(pet)) { … }` TypeScript звужує тип `pet` до `Cat`"],
     ),
     question(
       "abstract-purpose",
@@ -144,27 +151,29 @@ export const middleJavascriptQuiz: SlideDef = {
       [
         ["To make all its fields private", "Щоб зробити всі його поля приватними"],
         ["To make the code run faster", "Щоб код швидше працював"],
-        [
-          "To share common code and a contract with subclasses while forbidding direct instantiation; every subclass must implement the abstract methods",
-          "Щоб дати нащадкам спільний код і контракт, заборонивши створювати екземпляр напряму; кожен нащадок має реалізувати абстрактні методи",
-        ],
+        ["To share code while forbidding `new` on it", "Щоб ділитися кодом, але заборонити `new` для нього"],
         ["To prevent inheritance", "Щоб заборонити успадкування"],
       ],
       "c",
+      [
+          "To share common code and a contract with subclasses while forbidding direct instantiation; every subclass must implement the abstract methods",
+          "Щоб дати нащадкам спільний код і контракт, заборонивши створювати екземпляр напряму; кожен нащадок має реалізувати абстрактні методи",
+        ],
     ),
     question(
       "object-models",
       ["Which set describes the browser's object models?", "Який набір описує об'єктні моделі браузера?"],
       [
         ["MVC, MVP and MVVM", "MVC, MVP і MVVM"],
-        [
-          "DOM (the document), BOM (`window`, `location`, `history`, `navigator`) and CSSOM (the styles)",
-          "DOM (документ), BOM (`window`, `location`, `history`, `navigator`) і CSSOM (стилі)",
-        ],
+        ["DOM, BOM and CSSOM", "DOM, BOM і CSSOM"],
         ["JSON, XML and YAML", "JSON, XML і YAML"],
         ["Only the DOM", "Лише DOM"],
       ],
       "b",
+      [
+          "DOM (the document), BOM (`window`, `location`, `history`, `navigator`) and CSSOM (the styles)",
+          "DOM (документ), BOM (`window`, `location`, `history`, `navigator`) і CSSOM (стилі)",
+        ],
     ),
     question(
       "polyfills",
@@ -173,12 +182,13 @@ export const middleJavascriptQuiz: SlideDef = {
         ["A CSS reset", "CSS-скидання стилів"],
         ["A font that fills in missing characters", "Шрифт, що доповнює відсутні символи"],
         ["A tool that turns new syntax, like arrow functions, into old syntax", "Інструмент, що перетворює новий синтаксис, як-от стрілкові функції, на старий"],
-        [
+        ["Code that adds a newer API to older browsers", "Код, що додає новіше API у старі браузери"],
+      ],
+      "d",
+      [
           "Code that implements a newer API missing in older browsers, such as `Array.prototype.at` or `fetch`, usually loaded only where needed",
           "Код, що реалізує новіший API, якого немає в старих браузерах, як-от `Array.prototype.at` чи `fetch`, і зазвичай завантажується лише там, де потрібно",
         ],
-      ],
-      "d",
     ),
     question(
       "anonymous-usage",
@@ -195,15 +205,16 @@ export const middleJavascriptQuiz: SlideDef = {
       "es-modules",
       ["What is true about ES modules?", "Що правильно про ES-модулі?"],
       [
-        [
-          "Each file has its own scope; `import` and `export` are static, so bundlers can remove unused code (tree shaking); in the browser, `<script type=\"module\">` is deferred by default",
-          "Кожен файл має власну область видимості; `import` і `export` статичні, тож бандлери можуть прибирати невикористаний код (tree shaking); у браузері `<script type=\"module\">` за замовчуванням відкладений",
-        ],
+        ["Each file has its own scope", "Кожен файл має власну область видимості"],
         ["They work like ordinary global scripts", "Вони працюють як звичайні глобальні скрипти"],
         ["They work only in Node.js", "Вони працюють лише в Node.js"],
         ["Imports can only be dynamic", "Імпорти можуть бути лише динамічними"],
       ],
       "a",
+      [
+          "Each file has its own scope; `import` and `export` are static, so bundlers can remove unused code (tree shaking); in the browser, `<script type=\"module\">` is deferred by default",
+          "Кожен файл має власну область видимості; `import` і `export` статичні, тож бандлери можуть прибирати невикористаний код (tree shaking); у браузері `<script type=\"module\">` за замовчуванням відкладений",
+        ],
     ),
     question(
       "modularity",
@@ -211,13 +222,14 @@ export const middleJavascriptQuiz: SlideDef = {
       [
         ["One huge `utils.js` for everything", "Один величезний `utils.js` на все"],
         ["Global variables on `window`", "Глобальні змінні на `window`"],
-        [
-          "Small modules with one responsibility and a clear public API (named exports, an `index.ts` per feature), without circular dependencies",
-          "Невеликі модулі з однією відповідальністю та чітким публічним API (іменовані експорти, `index.ts` на кожну функціональність), без циклічних залежностей",
-        ],
+        ["Small modules with one responsibility", "Невеликі модулі з однією відповідальністю"],
         ["Copying the needed code into each file", "Копіювати потрібний код у кожен файл"],
       ],
       "c",
+      [
+          "Small modules with one responsibility and a clear public API (named exports, an `index.ts` per feature), without circular dependencies",
+          "Невеликі модулі з однією відповідальністю та чітким публічним API (іменовані експорти, `index.ts` на кожну функціональність), без циклічних залежностей",
+        ],
     ),
     question(
       "scalable-code",
@@ -235,14 +247,15 @@ export const middleJavascriptQuiz: SlideDef = {
       ["Which is the right way to drive an animation from JavaScript?", "Як правильно керувати анімацією з JavaScript?"],
       [
         ["`setInterval(fn, 1)` that changes `left`", "`setInterval(fn, 1)`, що змінює `left`"],
-        [
-          "`requestAnimationFrame`, changing `transform` or `opacity`, so the updates are in sync with the screen refresh",
-          "`requestAnimationFrame` зі зміною `transform` чи `opacity`, щоб оновлення синхронізувалися з частотою оновлення екрана",
-        ],
+        ["`requestAnimationFrame`, changing `transform` or `opacity`", "`requestAnimationFrame` зі зміною `transform` чи `opacity`"],
         ["A `while` loop that updates the position", "Цикл `while`, що оновлює позицію"],
         ["A recursive `setTimeout(fn, 0)` that changes `width`", "Рекурсивний `setTimeout(fn, 0)`, що змінює `width`"],
       ],
       "b",
+      [
+          "`requestAnimationFrame`, changing `transform` or `opacity`, so the updates are in sync with the screen refresh",
+          "`requestAnimationFrame` зі зміною `transform` чи `opacity`, щоб оновлення синхронізувалися з частотою оновлення екрана",
+        ],
     ),
     question(
       "lazy-scripts",
@@ -251,12 +264,13 @@ export const middleJavascriptQuiz: SlideDef = {
         ["Add a `<script>` for it in `<head>`", "Додати для нього `<script>` у `<head>`"],
         ["Import it statically at the top of the main file", "Статично імпортувати на початку головного файлу"],
         ["Inline the whole library into the HTML", "Вбудувати всю бібліотеку в HTML"],
-        [
+        ["Call `await import('./chart.js')` when it opens", "Викликати `await import('./chart.js')` при відкритті"],
+      ],
+      "d",
+      [
           "`const { Chart } = await import('./chart.js')` when the user opens the chart; the bundler puts it into a separate chunk",
           "`const { Chart } = await import('./chart.js')`, коли користувач відкриває графік; бандлер винесе його в окремий чанк",
         ],
-      ],
-      "d",
     ),
     question(
       "eslint",
@@ -275,10 +289,11 @@ export const middleJavascriptQuiz: SlideDef = {
       [
         ["Singleton", "Singleton (одинак)"],
         ["Factory", "Factory (фабрика)"],
-        ["Observer (publish/subscribe)", "Observer (спостерігач, publish/subscribe)"],
+        ["Observer", "Observer"],
         ["Decorator", "Decorator (декоратор)"],
       ],
       "c",
+      ["Observer (publish/subscribe)", "Observer (спостерігач, publish/subscribe)"],
     ),
     question(
       "percent-preloader",
@@ -288,14 +303,15 @@ export const middleJavascriptQuiz: SlideDef = {
       ],
       [
         ["Animate a bar from 0 to 100% over a fixed three seconds", "Анімувати смугу від 0 до 100% за фіксовані три секунди"],
-        [
-          "Load each resource with `fetch`, track the received bytes through `response.body` and `Content-Length` (or count finished files), combine them into one percentage, and use `Promise.all` to know when everything is ready",
-          "Завантажувати кожен ресурс через `fetch`, рахувати отримані байти через `response.body` і `Content-Length` (або кількість завершених файлів), зводити все в один відсоток і через `Promise.all` дізнатися, коли все готово",
-        ],
+        ["Sum the bytes received by each `fetch` against the total", "Порівнювати отримані через `fetch` байти із загальним обсягом"],
         ["Listen to `window.onload`, which reports progress from 0 to 100", "Слухати `window.onload`, який повідомляє прогрес від 0 до 100"],
         ["It is impossible in the browser", "У браузері це неможливо"],
       ],
       "b",
+      [
+          "Load each resource with `fetch`, track the received bytes through `response.body` and `Content-Length` (or count finished files), combine them into one percentage, and use `Promise.all` to know when everything is ready",
+          "Завантажувати кожен ресурс через `fetch`, рахувати отримані байти через `response.body` і `Content-Length` (або кількість завершених файлів), зводити все в один відсоток і через `Promise.all` дізнатися, коли все готово",
+        ],
     ),
     question(
       "pwa",

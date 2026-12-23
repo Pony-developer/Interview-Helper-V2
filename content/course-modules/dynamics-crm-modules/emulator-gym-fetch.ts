@@ -218,28 +218,28 @@ export const emulatorGymFetchModule: ModuleDef = {
       ], "c"),
       q("ne-anti", L("*Accounts without an open deal.* A colleague writes: join opportunities and keep rows whose status `ne` Open. What is wrong?", "*Акаунти без відкритої угоди.* Колега пише: приєднати угоди й лишити рядки, де стан `ne` Open. Що не так?"), [
         L("Nothing, that's right", "Нічого, все правильно"),
-        L("An account with one open and one won deal gets in because of the won one", "Акаунт з однією відкритою та однією виграною угодою потрапить через виграну"),
+        L("Any won deal lets an account in", "Акаунт пройде через виграну угоду"),
         L("`ne` doesn't work with choices", "`ne` не працює з виборами"),
-      ], "b"),
+      ], "b", L("An account with one open and one won deal gets in because of the won one", "Акаунт з однією відкритою та однією виграною угодою потрапить через виграну")),
       q("month-year", L("You group by `dategrouping=\"month\"` over three years of data. What do you get?", "Ви групуєте за `dategrouping=\"month\"` дані за три роки. Що вийде?"), [
-        L("Up to 12 rows: the same months of different years are added together", "До 12 рядків: однакові місяці різних років складаються разом"),
+        L("Up to 12 rows", "До 12 рядків"),
         L("Up to 36 rows", "До 36 рядків"),
         L("An error", "Помилка"),
-      ], "a"),
+      ], "a", L("Up to 12 rows: the same months of different years are added together", "До 12 рядків: однакові місяці різних років складаються разом")),
       q("page-order", L("Why does paging need an `<order>`?", "Навіщо посторінковому запиту `<order>`?"), [
-        L("Without it the same record may turn up on two pages, and another on none", "Без нього один запис може опинитися на двох сторінках, а інший — на жодній"),
+        L("Without it records may repeat", "Без нього записи можуть повторитися"),
         L("`page` isn't allowed without it", "Без нього `page` заборонено"),
         L("It makes the query faster", "З ним запит швидший"),
-      ], "a"),
+      ], "a", L("Without it the same record may turn up on two pages, and another on none", "Без нього один запис може опинитися на двох сторінках, а інший — на жодній")),
       q("top-page", L("Can `top` and `page` be used in one query?", "Чи можна використати `top` і `page` в одному запиті?"), [
         L("Yes, `top` is the size of a page", "Так, `top` — це розмір сторінки"),
-        L("No, they exclude each other: use `count` with `page`", "Ні, вони взаємовиключні: з `page` використовують `count`"),
-      ], "b"),
+        L("No, they exclude each other", "Ні, вони взаємовиключні"),
+      ], "b", L("No, they exclude each other: use `count` with `page`", "Ні, вони взаємовиключні: з `page` використовують `count`")),
       q("self-join", L("What is a self-join?", "Що таке self-join?"), [
         L("A query without `link-entity`", "Запит без `link-entity`"),
-        L("A table linked to itself, such as contacts with other contacts of the same company", "Таблиця, приєднана сама до себе, як контакти з іншими контактами тієї ж компанії"),
+        L("A table linked to itself", "Таблиця, з'єднана сама з собою"),
         L("A join made by the platform", "З'єднання, яке робить платформа"),
-      ], "b"),
+      ], "b", L("A table linked to itself, such as contacts with other contacts of the same company", "Таблиця, приєднана сама до себе, як контакти з іншими контактами тієї ж компанії")),
       q("max-text", L("Which aggregate functions make sense for a date column?", "Які агрегатні функції мають сенс для стовпця-дати?"), [
         L("`min`", "`min`"),
         L("`max`", "`max`"),

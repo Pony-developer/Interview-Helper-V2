@@ -31,11 +31,12 @@ export const clientModule: ModuleDef = {
             uk: "Як скрипт форми має отримувати доступ до стовпців і контролів форми?",
           },
           options: [
-            { id: "a", text: { en: "Pass the execution context to the handler and call executionContext.getFormContext()", uk: "Передати контекст виконання в обробник і викликати executionContext.getFormContext()" } },
+            { id: "a", text: { en: "Call executionContext.getFormContext()", uk: "Викликати executionContext.getFormContext()" } },
             { id: "b", text: { en: "Use the global Xrm.Page object", uk: "Використати глобальний об'єкт Xrm.Page" } },
             { id: "c", text: { en: "Query the DOM with document.getElementById", uk: "Шукати елементи в DOM через document.getElementById" } },
           ],
           correct: ["a"],
+          note: { en: "Pass the execution context to the handler and call executionContext.getFormContext()", uk: "Передати контекст виконання в обробник і викликати executionContext.getFormContext()" },
         },
         {
           id: "business-rule",
@@ -45,11 +46,12 @@ export const clientModule: ModuleDef = {
             uk: "Поле має ставати обов'язковим, коли Status = Closed, і на формі, і для викликів API. Який найлегший інструмент?",
           },
           options: [
-            { id: "a", text: { en: "A business rule with Entity scope, plus a plug-in if the API rule must be strict", uk: "Бізнес-правило з областю Entity, а якщо правило для API має бути суворим, ще й плагін" } },
+            { id: "a", text: { en: "A business rule with Entity scope", uk: "Бізнес-правило з областю Entity" } },
             { id: "b", text: { en: "Only a form script: it also runs for API calls", uk: "Лише скрипт форми: він також виконується для викликів API" } },
             { id: "c", text: { en: "A PCF control", uk: "PCF-контрол" } },
           ],
           correct: ["a"],
+          note: { en: "A business rule with Entity scope, plus a plug-in if the API rule must be strict", uk: "Бізнес-правило з областю Entity, а якщо правило для API має бути суворим, ще й плагін" },
         },
         {
           id: "attribute-control",
@@ -73,11 +75,12 @@ export const clientModule: ModuleDef = {
             uk: "Що повертає getValue() для lookup-стовпця?",
           },
           options: [
-            { id: "a", text: { en: "An array of objects with id, name and entityType, or null", uk: "Масив об'єктів з id, name і entityType або null" } },
+            { id: "a", text: { en: "An array of objects, or null", uk: "Масив об'єктів або null" } },
             { id: "b", text: { en: "The GUID as a string", uk: "GUID як рядок" } },
             { id: "c", text: { en: "The related record's name", uk: "Назву пов'язаного запису" } },
           ],
           correct: ["a"],
+          note: { en: "An array of objects with id, name and entityType, or null", uk: "Масив об'єктів з id, name і entityType або null" },
         },
         {
           id: "webapi",
@@ -87,11 +90,12 @@ export const clientModule: ModuleDef = {
             uk: "Який виклик читає записи зі скрипту форми?",
           },
           options: [
-            { id: "a", text: { en: "Xrm.WebApi.retrieveMultipleRecords(\"contact\", \"?$select=fullname&$filter=...\")", uk: "Xrm.WebApi.retrieveMultipleRecords(\"contact\", \"?$select=fullname&$filter=...\")" } },
+            { id: "a", text: { en: "Xrm.WebApi.retrieveMultipleRecords", uk: "Xrm.WebApi.retrieveMultipleRecords" } },
             { id: "b", text: { en: "A synchronous XMLHttpRequest to the SOAP endpoint", uk: "Синхронний XMLHttpRequest до SOAP-ендпоінту" } },
             { id: "c", text: { en: "IOrganizationService.RetrieveMultiple", uk: "IOrganizationService.RetrieveMultiple" } },
           ],
           correct: ["a"],
+          note: { en: "Xrm.WebApi.retrieveMultipleRecords(\"contact\", \"?$select=fullname&$filter=...\")", uk: "Xrm.WebApi.retrieveMultipleRecords(\"contact\", \"?$select=fullname&$filter=...\")" },
         },
         {
           id: "onsave",
@@ -101,11 +105,12 @@ export const clientModule: ModuleDef = {
             uk: "Як обробник OnSave зупиняє збереження, якщо перевірка не пройшла?",
           },
           options: [
-            { id: "a", text: { en: "executionContext.getEventArgs().preventDefault(), and show a notification", uk: "executionContext.getEventArgs().preventDefault() і показати сповіщення" } },
+            { id: "a", text: { en: "Call preventDefault() on the event args", uk: "Викликає preventDefault() на аргументах події" } },
             { id: "b", text: { en: "Return false from the handler", uk: "Повернути false з обробника" } },
             { id: "c", text: { en: "Throw an InvalidPluginExecutionException", uk: "Кинути InvalidPluginExecutionException" } },
           ],
           correct: ["a"],
+          note: { en: "executionContext.getEventArgs().preventDefault(), and show a notification", uk: "executionContext.getEventArgs().preventDefault() і показати сповіщення" },
         },
         {
           id: "form-type",
@@ -174,11 +179,12 @@ export const clientAdvancedModule: ModuleDef = {
             uk: "Lookup на contact має показувати лише контакти акаунта, вибраного на формі. Які виклики Client API це роблять?",
           },
           options: [
-            { id: "a", text: { en: "control.addPreSearch(handler), and in the handler control.addCustomFilter(fetchXmlFilter)", uk: "control.addPreSearch(handler), а в обробнику control.addCustomFilter(fetchXmlFilter)" } },
+            { id: "a", text: { en: "addPreSearch and addCustomFilter", uk: "addPreSearch і addCustomFilter" } },
             { id: "b", text: { en: "attribute.setValue with a filter string", uk: "attribute.setValue із рядком фільтра" } },
             { id: "c", text: { en: "A RetrieveMultiple plug-in on contact", uk: "Плагін RetrieveMultiple на contact" } },
           ],
           correct: ["a"],
+          note: { en: "control.addPreSearch(handler), and in the handler control.addCustomFilter(fetchXmlFilter)", uk: "control.addPreSearch(handler), а в обробнику control.addCustomFilter(fetchXmlFilter)" },
         },
         {
           id: "grid-refresh",
@@ -188,11 +194,12 @@ export const clientAdvancedModule: ModuleDef = {
             uk: "Після того як скрипт створив пов'язані записи, як показати їх у підсітці без перезавантаження форми?",
           },
           options: [
-            { id: "a", text: { en: "formContext.getControl(\"contacts_grid\").refresh()", uk: "formContext.getControl(\"contacts_grid\").refresh()" } },
+            { id: "a", text: { en: "Refresh the grid control", uk: "Оновити елемент сітки" } },
             { id: "b", text: { en: "location.reload()", uk: "location.reload()" } },
             { id: "c", text: { en: "It cannot be done", uk: "Це неможливо" } },
           ],
           correct: ["a"],
+          note: { en: "formContext.getControl(\"contacts_grid\").refresh()", uk: "formContext.getControl(\"contacts_grid\").refresh()" },
         },
         {
           id: "bpf",
@@ -202,11 +209,12 @@ export const clientAdvancedModule: ModuleDef = {
             uk: "Як скрипт може заблокувати перехід business process flow на наступний етап, доки не виконано умову?",
           },
           options: [
-            { id: "a", text: { en: "formContext.data.process.addOnPreStageChange(handler) and preventDefault() on the event args", uk: "formContext.data.process.addOnPreStageChange(handler) і preventDefault() на аргументах події" } },
+            { id: "a", text: { en: "preventDefault() in addOnPreStageChange", uk: "preventDefault() в addOnPreStageChange" } },
             { id: "b", text: { en: "Hide the Next Stage button with CSS", uk: "Приховати кнопку Next Stage через CSS" } },
             { id: "c", text: { en: "addOnStageChange: it runs before the move", uk: "addOnStageChange: він виконується до переходу" } },
           ],
           correct: ["a"],
+          note: { en: "formContext.data.process.addOnPreStageChange(handler) and preventDefault() on the event args", uk: "formContext.data.process.addOnPreStageChange(handler) і preventDefault() на аргументах події" },
         },
         {
           id: "pcf",
@@ -231,11 +239,12 @@ export const clientAdvancedModule: ModuleDef = {
             uk: "Звідки прочитати стовпець, показаний у quick view формі батьківського акаунта?",
           },
           options: [
-            { id: "a", text: { en: "formContext.ui.quickForms.get(\"name\").getControl(\"column\").getAttribute().getValue(), once the quick view is loaded", uk: "formContext.ui.quickForms.get(\"name\").getControl(\"column\").getAttribute().getValue(), коли quick view завантажено" } },
+            { id: "a", text: { en: "Through formContext.ui.quickForms", uk: "Через formContext.ui.quickForms" } },
             { id: "b", text: { en: "formContext.getAttribute(\"column\") on the main form", uk: "formContext.getAttribute(\"column\") на основній формі" } },
             { id: "c", text: { en: "Quick view values are not available to scripts", uk: "Значення quick view недоступні скриптам" } },
           ],
           correct: ["a"],
+          note: { en: "formContext.ui.quickForms.get(\"name\").getControl(\"column\").getAttribute().getValue(), once the quick view is loaded", uk: "formContext.ui.quickForms.get(\"name\").getControl(\"column\").getAttribute().getValue(), коли quick view завантажено" },
         },
       ],
     },
@@ -271,11 +280,12 @@ export const clientBestPracticesModule: ModuleDef = {
             uk: "OnLoad потрібні дані з двох пов'язаних таблиць. Який найшвидший правильний підхід?",
           },
           options: [
-            { id: "a", text: { en: "Start both Xrm.WebApi calls at once and await Promise.all, selecting only needed columns", uk: "Запустити обидва виклики Xrm.WebApi одночасно й чекати Promise.all, вибираючи лише потрібні стовпці" } },
+            { id: "a", text: { en: "Two parallel calls with Promise.all", uk: "Два паралельні виклики з Promise.all" } },
             { id: "b", text: { en: "Two synchronous XMLHttpRequests one after another", uk: "Два синхронні XMLHttpRequest один за одним" } },
             { id: "c", text: { en: "Retrieve all columns so they are cached for later", uk: "Отримати всі стовпці, щоб закешувати на потім" } },
           ],
           correct: ["a"],
+          note: { en: "Start both Xrm.WebApi calls at once and await Promise.all, selecting only needed columns", uk: "Запустити обидва виклики Xrm.WebApi одночасно й чекати Promise.all, вибираючи лише потрібні стовпці" },
         },
         {
           id: "unsupported",
@@ -300,11 +310,12 @@ export const clientBestPracticesModule: ModuleDef = {
             uk: "Як перевірити змінений скрипт на середовищі, близькому до продакшну, не розгортаючи його?",
           },
           options: [
-            { id: "a", text: { en: "Redirect the web resource's URL to your local file with a proxy such as Fiddler's AutoResponder", uk: "Перенаправити URL веб-ресурсу на локальний файл через проксі, як-от AutoResponder у Fiddler" } },
+            { id: "a", text: { en: "Serve your local file through a proxy", uk: "Віддати локальний файл через проксі" } },
             { id: "b", text: { en: "Edit the script in the browser's developer tools and save", uk: "Відредагувати скрипт у devtools браузера й зберегти" } },
             { id: "c", text: { en: "It is not possible", uk: "Це неможливо" } },
           ],
           correct: ["a"],
+          note: { en: "Redirect the web resource's URL to your local file with a proxy such as Fiddler's AutoResponder", uk: "Перенаправити URL веб-ресурсу на локальний файл через проксі, як-от AutoResponder у Fiddler" },
         },
         {
           id: "localize",
@@ -314,11 +325,12 @@ export const clientBestPracticesModule: ModuleDef = {
             uk: "Як скрипт має показувати повідомлення мовою користувача?",
           },
           options: [
-            { id: "a", text: { en: "RESX web resources added to the library's dependencies, read with Xrm.Utility.getResourceString", uk: "RESX веб-ресурси в залежностях бібліотеки, які читає Xrm.Utility.getResourceString" } },
+            { id: "a", text: { en: "Read them from RESX web resources", uk: "Читати їх із вебресурсів RESX" } },
             { id: "b", text: { en: "Hard-code English and Ukrainian strings with if/else", uk: "Зашити англійські й українські рядки через if/else" } },
             { id: "c", text: { en: "Translate with an external API on every load", uk: "Перекладати зовнішнім API під час кожного завантаження" } },
           ],
           correct: ["a"],
+          note: { en: "RESX web resources added to the library's dependencies, read with Xrm.Utility.getResourceString", uk: "RESX веб-ресурси в залежностях бібліотеки, які читає Xrm.Utility.getResourceString" },
         },
       ],
     },
@@ -353,11 +365,12 @@ export const webResourcesModule: ModuleDef = {
             uk: "HTML веб-ресурсу, вбудованому у форму, потрібен контекст форми. Який підтримуваний спосіб?",
           },
           options: [
-            { id: "a", text: { en: "The form script calls getContentWindow() on the web resource control and passes Xrm and formContext to a function of the page", uk: "Скрипт форми викликає getContentWindow() на контролі веб-ресурсу й передає Xrm і formContext у функцію сторінки" } },
+            { id: "a", text: { en: "Pass it in through getContentWindow()", uk: "Передати через getContentWindow()" } },
             { id: "b", text: { en: "Read parent.Xrm.Page from the iframe", uk: "Читати parent.Xrm.Page з iframe" } },
             { id: "c", text: { en: "Scrape values from the parent page's HTML", uk: "Вичитувати значення з HTML батьківської сторінки" } },
           ],
           correct: ["a"],
+          note: { en: "The form script calls getContentWindow() on the web resource control and passes Xrm and formContext to a function of the page", uk: "Скрипт форми викликає getContentWindow() на контролі веб-ресурсу й передає Xrm і formContext у функцію сторінки" },
         },
         {
           id: "dialog",
@@ -367,11 +380,12 @@ export const webResourcesModule: ModuleDef = {
             uk: "Як відкрити HTML веб-ресурс як модальний діалог із команди чи скрипту форми?",
           },
           options: [
-            { id: "a", text: { en: "Xrm.Navigation.navigateTo({ pageType: \"webresource\", webresourceName, data }, { target: 2 })", uk: "Xrm.Navigation.navigateTo({ pageType: \"webresource\", webresourceName, data }, { target: 2 })" } },
+            { id: "a", text: { en: "Xrm.Navigation.navigateTo", uk: "Xrm.Navigation.navigateTo" } },
             { id: "b", text: { en: "window.showModalDialog", uk: "window.showModalDialog" } },
             { id: "c", text: { en: "Xrm.WebApi.execute", uk: "Xrm.WebApi.execute" } },
           ],
           correct: ["a"],
+          note: { en: "Xrm.Navigation.navigateTo({ pageType: \"webresource\", webresourceName, data }, { target: 2 })", uk: "Xrm.Navigation.navigateTo({ pageType: \"webresource\", webresourceName, data }, { target: 2 })" },
         },
         {
           id: "data-param",
@@ -381,11 +395,12 @@ export const webResourcesModule: ModuleDef = {
             uk: "Як передати HTML веб-ресурсу власні значення?",
           },
           options: [
-            { id: "a", text: { en: "In the single data query string parameter (URL-encoded), and read it in the page", uk: "В одному параметрі рядка запиту data (закодованому для URL) і прочитати його на сторінці" } },
+            { id: "a", text: { en: "In the single data query string parameter", uk: "В одному параметрі рядка запиту data" } },
             { id: "b", text: { en: "In any number of custom query string parameters", uk: "У будь-якій кількості власних параметрів рядка запиту" } },
             { id: "c", text: { en: "Through a global variable on the form", uk: "Через глобальну змінну форми" } },
           ],
           correct: ["a"],
+          note: { en: "In the single data query string parameter (URL-encoded), and read it in the page", uk: "В одному параметрі рядка запиту data (закодованому для URL) і прочитати його на сторінці" },
         },
         {
           id: "alternative",

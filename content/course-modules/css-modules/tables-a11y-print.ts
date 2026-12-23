@@ -122,22 +122,24 @@ a { color: skyblue; }
         L("A field with an error gets a red border. What's missing?", "Поле з помилкою отримує червону рамку. Чого бракує?"),
         [
           L("An animation", "Анімації"),
-          L("A text or icon for those who don't see the color", "Тексту чи іконки для тих, хто не бачить кольору"),
+          L("A text or an icon", "Тексту чи іконки"),
           L("Nothing", "Нічого"),
           L("A red background", "Червоного тла"),
         ],
         "b",
+        L("A text or icon for those who don't see the color", "Тексту чи іконки для тих, хто не бачить кольору"),
       ),
       q(
         "collapse",
         L("What does `border-collapse: collapse` do?", "Що робить `border-collapse: collapse`?"),
         [
-          L("Joins neighboring cell borders into one", "Зливає рамки сусідніх клітинок в одну"),
+          L("Merges cell borders", "Зливає сусідні рамки"),
           L("Collapses empty rows", "Згортає порожні рядки"),
           L("Hides the borders", "Ховає рамки"),
           L("Removes cell padding", "Прибирає padding клітинок"),
         ],
         "a",
+        L("Joins neighboring cell borders into one", "Зливає рамки сусідніх клітинок в одну"),
       ),
       q(
         "fixed",
@@ -146,9 +148,10 @@ a { color: skyblue; }
           L("The window", "Вікно"),
           L("The longest content", "Найдовший вміст"),
           L("The last row", "Останній рядок"),
-          L("The first row and the set widths", "Перший рядок і задані ширини"),
+          L("The first row", "Перший рядок"),
         ],
         "d",
+        L("The first row and the set widths", "Перший рядок і задані ширини"),
       ),
       q(
         "print",

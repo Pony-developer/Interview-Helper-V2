@@ -120,7 +120,7 @@ const task = (name, ms, deps, value) => ({
 
 const results = await runTasks({
   page: task("page", 10, ["css", "js"], "page!"),
-  css: task("css", 40, [], "css!"),
+  css: task("css", 150, [], "css!"),
   js: task("js", 10, ["types"], "js!"),
   types: task("types", 10, [], "types!"),
 });
@@ -177,7 +177,7 @@ const task = (name, ms, deps, value) => ({
 
 const results = await runTasks({
   page: task("page", 10, ["css", "js"], "page!"),
-  css: task("css", 40, [], "css!"),
+  css: task("css", 150, [], "css!"),
   js: task("js", 10, ["types"], "js!"),
   types: task("types", 10, [], "types!"),
 });
@@ -495,12 +495,13 @@ console.log(new TodoApp({ load: () => "{broken", save() {} }).view(), new TodoAp
         "float",
         L("How do you compare `0.1 + 0.2` with `0.3` correctly?", "Як правильно порівняти `0.1 + 0.2` із `0.3`?"),
         [
-          L("`Math.abs(a - b) < Number.EPSILON`", "`Math.abs(a - b) < Number.EPSILON`"),
+          L("`Math.abs(a - b) < 1e-9`", "`Math.abs(a - b) < 1e-9`"),
           L("`a == b`", "`a == b`"),
           L("`a === b`", "`a === b`"),
           L("`Object.is(a, b)`", "`Object.is(a, b)`"),
         ],
         "a",
+        L("`Math.abs(a - b) < Number.EPSILON`", "`Math.abs(a - b) < Number.EPSILON`"),
       ),
       q(
         "sparse",
@@ -550,12 +551,13 @@ console.log(new TodoApp({ load: () => "{broken", save() {} }).view(), new TodoAp
         "async-catch",
         L("What does this print?\n\n```js\nasync function f() { throw new Error(\"x\"); }\ntry { f(); console.log(\"ok\"); } catch { console.log(\"caught\"); }\n```", "Що це надрукує?\n\n```js\nasync function f() { throw new Error(\"x\"); }\ntry { f(); console.log(\"ok\"); } catch { console.log(\"caught\"); }\n```"),
         [
-          L("`ok` (and an unhandled rejection)", "`ok` (і необроблене відхилення)"),
+          L("`ok`", "`ok`"),
           L("`caught`", "`caught`"),
           L("`ok`, then `caught`", "`ok`, потім `caught`"),
           L("Nothing", "Нічого"),
         ],
         "a",
+        L("`ok` (and an unhandled rejection)", "`ok` (і необроблене відхилення)"),
       ),
       q(
         "finally-value",
@@ -586,9 +588,10 @@ console.log(new TodoApp({ load: () => "{broken", save() {} }).view(), new TodoAp
           L("`{\"d\":{},\"n\":NaN}`", "`{\"d\":{},\"n\":NaN}`"),
           L("`{\"d\":0,\"u\":null,\"n\":null}`", "`{\"d\":0,\"u\":null,\"n\":null}`"),
           L("A TypeError", "TypeError"),
-          L("`{\"d\":\"1970-01-01T00:00:00.000Z\",\"n\":null}`", "`{\"d\":\"1970-01-01T00:00:00.000Z\",\"n\":null}`"),
+          L("`{\"d\":\"1970-…\",\"n\":null}`", "`{\"d\":\"1970-…\",\"n\":null}`"),
         ],
         "d",
+        L("`{\"d\":\"1970-01-01T00:00:00.000Z\",\"n\":null}`", "`{\"d\":\"1970-01-01T00:00:00.000Z\",\"n\":null}`"),
       ),
       q(
         "spread-null",

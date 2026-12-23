@@ -62,11 +62,12 @@ export const sdkModule: ModuleDef = {
             uk: "Ви отримали акаунт з усіма стовпцями, змінили телефон і викликали Update з цією сутністю. У чому проблема?",
           },
           options: [
-            { id: "a", text: { en: "Every column is sent and \"changed\": plug-ins and auditing fire for all of them and you may overwrite someone else's edit", uk: "Надсилаються й «змінюються» всі стовпці: плагіни та аудит спрацьовують для всіх, і можна перезаписати чужу зміну" } },
+            { id: "a", text: { en: "Every column is sent and \"changed\"", uk: "Надсилаються й «змінюються» всі стовпці" } },
             { id: "b", text: { en: "There is no problem: only changed values are saved", uk: "Проблеми немає: зберігаються лише змінені значення" } },
             { id: "c", text: { en: "Update cannot accept a retrieved entity", uk: "Update не приймає отриману сутність" } },
           ],
           correct: ["a"],
+          note: { en: "Every column is sent and \"changed\": plug-ins and auditing fire for all of them and you may overwrite someone else's edit", uk: "Надсилаються й «змінюються» всі стовпці: плагіни та аудит спрацьовують для всіх, і можна перезаписати чужу зміну" },
         },
         {
           id: "types",
@@ -91,11 +92,12 @@ export const sdkModule: ModuleDef = {
             uk: "RetrieveMultiple повернув 5000 записів і MoreRecords = true. Що робити?",
           },
           options: [
-            { id: "a", text: { en: "Request the next page with PageInfo.PageNumber + 1 and the returned PagingCookie, until MoreRecords is false", uk: "Запитати наступну сторінку з PageInfo.PageNumber + 1 і отриманим PagingCookie, доки MoreRecords не стане false" } },
+            { id: "a", text: { en: "Request the next page with the PagingCookie", uk: "Запитати наступну сторінку з PagingCookie" } },
             { id: "b", text: { en: "Nothing: 5,000 is all the data", uk: "Нічого: 5000 — це всі дані" } },
             { id: "c", text: { en: "Set Count = 100000 to get everything in one call", uk: "Задати Count = 100000, щоб отримати все одним викликом" } },
           ],
           correct: ["a"],
+          note: { en: "Request the next page with PageInfo.PageNumber + 1 and the returned PagingCookie, until MoreRecords is false", uk: "Запитати наступну сторінку з PageInfo.PageNumber + 1 і отриманим PagingCookie, доки MoreRecords не стане false" },
         },
         {
           id: "link-entity",
@@ -105,11 +107,12 @@ export const sdkModule: ModuleDef = {
             uk: "Що робить фільтр усередині зовнішнього (outer) link-entity у FetchXML?",
           },
           options: [
-            { id: "a", text: { en: "It limits which related rows are joined, like a condition in a LEFT JOIN's ON clause; parent rows without a match stay", uk: "Обмежує, які пов'язані рядки приєднуються, як умова в ON для LEFT JOIN; батьківські рядки без збігу лишаються" } },
+            { id: "a", text: { en: "It limits which related rows are joined", uk: "Обмежує, які пов'язані рядки приєднуються" } },
             { id: "b", text: { en: "It removes parent rows that have no matching related row, like WHERE", uk: "Прибирає батьківські рядки без відповідного пов'язаного рядка, як WHERE" } },
             { id: "c", text: { en: "It is ignored for outer joins", uk: "Для зовнішніх з'єднань він ігнорується" } },
           ],
           correct: ["a"],
+          note: { en: "It limits which related rows are joined, like a condition in a LEFT JOIN's ON clause; parent rows without a match stay", uk: "Обмежує, які пов'язані рядки приєднуються, як умова в ON для LEFT JOIN; батьківські рядки без збігу лишаються" },
         },
         {
           id: "execute-multiple",
@@ -119,11 +122,12 @@ export const sdkModule: ModuleDef = {
             uk: "Що дає ExecuteTransactionRequest, чого не дає ExecuteMultipleRequest?",
           },
           options: [
-            { id: "a", text: { en: "All requests succeed or fail together in one database transaction", uk: "Усі запити разом виконуються або разом скасовуються в одній транзакції бази" } },
+            { id: "a", text: { en: "All requests succeed or fail together", uk: "Усі запити вдаються або падають разом" } },
             { id: "b", text: { en: "Up to a million requests per call", uk: "До мільйона запитів за виклик" } },
             { id: "c", text: { en: "Requests run in parallel on the server", uk: "Запити виконуються паралельно на сервері" } },
           ],
           correct: ["a"],
+          note: { en: "All requests succeed or fail together in one database transaction", uk: "Усі запити разом виконуються або разом скасовуються в одній транзакції бази" },
         },
         {
           id: "count",
@@ -133,11 +137,12 @@ export const sdkModule: ModuleDef = {
             uk: "Який найдешевший спосіб порахувати активні контакти для кожного акаунта?",
           },
           options: [
-            { id: "a", text: { en: "An aggregate FetchXML query with groupby and countcolumn", uk: "Агрегатний FetchXML-запит із groupby і countcolumn" } },
+            { id: "a", text: { en: "An aggregate FetchXML query", uk: "Агрегатний запит FetchXML" } },
             { id: "b", text: { en: "Retrieve every contact and count them in C#", uk: "Отримати всі контакти й порахувати їх у C#" } },
             { id: "c", text: { en: "Call Retrieve for each account", uk: "Викликати Retrieve для кожного акаунта" } },
           ],
           correct: ["a"],
+          note: { en: "An aggregate FetchXML query with groupby and countcolumn", uk: "Агрегатний FetchXML-запит із groupby і countcolumn" },
         },
       ],
     },

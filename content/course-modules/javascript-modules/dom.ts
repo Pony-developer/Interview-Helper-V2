@@ -67,12 +67,13 @@ console.log(render(h("input", { disabled: true, value: 'say "hi"', title: null }
         "static-live",
         L("What does `querySelectorAll` return?", "Що повертає `querySelectorAll`?"),
         [
-          L("A static list that doesn't follow later changes", "Статичний список, який не стежить за подальшими змінами"),
+          L("A static list", "Статичний список"),
           L("A live collection", "Живу колекцію"),
           L("The first matching element", "Перший відповідний елемент"),
           L("An ordinary array", "Звичайний масив"),
         ],
         "a",
+        L("A static list that doesn't follow later changes", "Статичний список, який не стежить за подальшими змінами"),
       ),
       q(
         "text-vs-html",
@@ -102,10 +103,11 @@ console.log(render(h("input", { disabled: true, value: 'say "hi"', title: null }
         [
           L("They are the same", "Нічим"),
           L("`defer` blocks the parsing of HTML", "`defer` блокує розбір HTML"),
-          L("`defer` waits for the HTML and keeps the order; `async` runs as soon as it loads", "`defer` чекає на HTML і зберігає порядок; `async` виконується, щойно завантажиться"),
+          L("`defer` keeps the order", "`defer` зберігає порядок"),
           L("`async` keeps the order, `defer` doesn't", "`async` зберігає порядок, `defer` — ні"),
         ],
         "c",
+        L("`defer` waits for the HTML and keeps the order; `async` runs as soon as it loads", "`defer` чекає на HTML і зберігає порядок; `async` виконується, щойно завантажиться"),
       ),
       q(
         "attr-prop",

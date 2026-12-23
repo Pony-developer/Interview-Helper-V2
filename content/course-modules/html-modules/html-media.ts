@@ -124,12 +124,13 @@ Transcript
         "5",
         L("What does `<iframe sandbox>` with no value allow?", "Що дозволяє `<iframe sandbox>` без значення?"),
         [
-          L("Nothing dangerous: no scripts, forms or windows", "Нічого небезпечного: ні скриптів, ні форм, ні вікон"),
+          L("Almost nothing", "Майже нічого"),
           L("Everything", "Усе"),
           L("Only scripts", "Лише скрипти"),
           L("Only forms", "Лише форми"),
         ],
         "a",
+        L("Nothing dangerous: no scripts, forms or windows", "Нічого небезпечного: ні скриптів, ні форм, ні вікон"),
       ),
       q(
         "6",

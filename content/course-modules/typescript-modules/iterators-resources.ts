@@ -170,11 +170,12 @@ try {
         L("In `Generator<T, TReturn, TNext>`, what is `TNext`?", "Що таке `TNext` у `Generator<T, TReturn, TNext>`?"),
         [
           L("The type of the next yielded value", "Тип наступного значення, що віддається через yield"),
-          L("The type of the value passed to `next(value)`, which a `yield` expression evaluates to", "Тип значення, переданого в `next(value)`, яке стає результатом виразу `yield`"),
+          L("The type of the `next(value)` argument", "Тип аргументу в `next(value)`"),
           L("The type of the value after `return`", "Тип значення після `return`"),
           L("The number of remaining items", "Кількість елементів, що лишилися"),
         ],
         "b",
+        L("The type of the value passed to `next(value)`, which a `yield` expression evaluates to", "Тип значення, переданого в `next(value)`, яке стає результатом виразу `yield`"),
       ),
       q(
         "iterable-param",
@@ -192,33 +193,36 @@ try {
         L("What does `for await (const x of source)` require of `source`?", "Що вимагає `for await (const x of source)` від `source`?"),
         [
           L("Only an `AsyncIterable<T>`", "Лише `AsyncIterable<T>`"),
-          L("An `AsyncIterable<T>` or a plain `Iterable<T>` (possibly of promises)", "`AsyncIterable<T>` або звичайний `Iterable<T>` (можливо, промісів)"),
+          L("An async or a plain iterable", "Async або звичайний iterable"),
           L("A `Promise<T[]>`", "`Promise<T[]>`"),
           L("A `ReadableStream` only", "Лише `ReadableStream`"),
         ],
         "b",
+        L("An `AsyncIterable<T>` or a plain `Iterable<T>` (possibly of promises)", "`AsyncIterable<T>` або звичайний `Iterable<T>` (можливо, промісів)"),
       ),
       q(
         "break",
         L("A `for await` loop breaks out of an async generator after two items. What happens to the generator?", "Цикл `for await` виходить з асинхронного генератора після двох елементів. Що стається з генератором?"),
         [
           L("It keeps running in the background", "Він працює далі у фоні"),
-          L("Its `return()` is called: pending `finally` blocks run and it doesn't fetch more", "Викликається його `return()`: виконуються блоки `finally`, і він більше нічого не завантажує"),
+          L("Its `return()` is called", "Викликається його `return()`"),
           L("It throws an error", "Він кидає помилку"),
           L("It restarts from the beginning next time", "Наступного разу він почне спочатку"),
         ],
         "b",
+        L("Its `return()` is called: pending `finally` blocks run and it doesn't fetch more", "Викликається його `return()`: виконуються блоки `finally`, і він більше нічого не завантажує"),
       ),
       q(
         "unique-symbol",
         L("What is the type of `KEY` in `const KEY = Symbol(\"key\")`?", "Який тип у `KEY` у `const KEY = Symbol(\"key\")`?"),
         [
           L("`symbol`", "`symbol`"),
-          L("`typeof KEY`, a `unique symbol`, so it can be a property key in types", "`typeof KEY`, тобто `unique symbol`, тож його можна використовувати як ключ властивості в типах"),
+          L("`typeof KEY`", "`typeof KEY`"),
           L("`\"key\"`", "`\"key\"`"),
           L("`string`", "`string`"),
         ],
         "b",
+        L("`typeof KEY`, a `unique symbol`, so it can be a property key in types", "`typeof KEY`, тобто `unique symbol`, тож його можна використовувати як ключ властивості в типах"),
       ),
       q(
         "using",

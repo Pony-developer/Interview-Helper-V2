@@ -96,9 +96,9 @@ plugin("AnnounceDeal", (context, service, trace) => {
     quiz("async-quiz", L("Background work check", "Перевірка: робота у фоні"), [
       q("when", L("When does an asynchronous step run?", "Коли виконується асинхронний крок?"), [
         L("Before the record is saved", "До збереження запису"),
-        L("After the transaction has committed, as a system job", "Після фіксації транзакції, як системне завдання"),
+        L("After the commit", "Після коміту"),
         L("At midnight", "Опівночі"),
-      ], "b"),
+      ], "b", L("After the transaction has committed, as a system job", "Після фіксації транзакції, як системне завдання")),
       q("failure", L("An asynchronous step throws an exception. What happens to the user's save?", "Асинхронний крок кидає виняток. Що буде зі збереженням користувача?"), [
         L("It's rolled back", "Його відкочено"),
         L("It stays: the system job is marked as failed", "Воно лишається: системне завдання позначається як невдале"),
@@ -106,9 +106,9 @@ plugin("AnnounceDeal", (context, service, trace) => {
       ], "b"),
       q("target", L("An asynchronous plug-in writes into the Target. What happens?", "Асинхронний плагін пише в Target. Що станеться?"), [
         L("The value is saved", "Значення збережеться"),
-        L("Nothing: the record has been saved already, so an Update is needed", "Нічого: запис уже збережено, тож потрібен Update"),
+        L("Nothing", "Нічого"),
         L("An error", "Помилка"),
-      ], "b"),
+      ], "b", L("Nothing: the record has been saved already, so an Update is needed", "Нічого: запис уже збережено, тож потрібен Update")),
       q("stages", L("Which stages allow asynchronous steps?", "Які стадії дозволяють асинхронні кроки?"), [
         L("PreValidation", "PreValidation"),
         L("PreOperation", "PreOperation"),
@@ -116,18 +116,18 @@ plugin("AnnounceDeal", (context, service, trace) => {
       ], "c"),
       q("validation-async", L("Can an asynchronous plug-in refuse a save?", "Чи може асинхронний плагін відхилити збереження?"), [
         L("Yes, by throwing", "Так, кинувши виняток"),
-        L("No: by the time it runs, the save is done", "Ні: коли він виконується, збереження вже відбулося"),
-      ], "b"),
+        L("No", "Ні"),
+      ], "b", L("No: by the time it runs, the save is done", "Ні: коли він виконується, збереження вже відбулося")),
       q("delete-jobs", L("A real environment keeps every finished system job. Why do admins care?", "Справжнє середовище зберігає кожне завершене системне завдання. Чому це турбує адміністраторів?"), [
-        L("They take up storage, so successful jobs are usually set to be deleted automatically", "Вони займають місце, тож успішні завдання зазвичай видаляють автоматично"),
+        L("They take up storage", "Вони займають місце"),
         L("They slow down forms", "Вони сповільнюють форми"),
         L("They can't be deleted", "Їх не можна видалити"),
-      ], "a"),
+      ], "a", L("They take up storage, so successful jobs are usually set to be deleted automatically", "Вони займають місце, тож успішні завдання зазвичай видаляють автоматично")),
       q("order", L("Two asynchronous steps were registered for the same event. In which order do they run?", "На ту саму подію зареєстровано два асинхронні кроки. У якому порядку вони виконуються?"), [
         L("Strictly by the order of registration", "Строго за порядком реєстрації"),
-        L("There's no guarantee: don't let one depend on the other", "Гарантії немає: не робіть один залежним від іншого"),
+        L("There's no guarantee", "Гарантії немає"),
         L("Alphabetically", "За абеткою"),
-      ], "b"),
+      ], "b", L("There's no guarantee: don't let one depend on the other", "Гарантії немає: не робіть один залежним від іншого")),
     ]),
   ],
 };

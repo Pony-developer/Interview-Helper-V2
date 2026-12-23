@@ -164,11 +164,12 @@ export const messagingModule: ModuleDef = {
         ),
         [
           L("The network guarantees it", "Це гарантує мережа"),
-          L("At-least-once delivery plus idempotent (deduplicating) processing", "Доставка щонайменше один раз плюс ідемпотентна обробка (з усуненням дублікатів)"),
+          L("Idempotent processing", "Ідемпотентна обробка"),
           L("At-most-once delivery", "Доставка щонайбільше один раз"),
           L("Larger timeouts", "Більші тайм-аути"),
         ],
         "b",
+        L("At-least-once delivery plus idempotent (deduplicating) processing", "Доставка щонайменше один раз плюс ідемпотентна обробка (з усуненням дублікатів)"),
       ),
       q(
         "ordering",
@@ -178,11 +179,12 @@ export const messagingModule: ModuleDef = {
         ),
         [
           L("Use a single partition for the whole topic", "Використати одну партицію на весь топік"),
-          L("Use the order id as the message key, so an order's events land in one partition", "Використати id замовлення як ключ повідомлення, щоб події замовлення потрапляли в одну партицію"),
+          L("Use the order id as the message key", "Використати id замовлення як ключ повідомлення"),
           L("Use random keys", "Використати випадкові ключі"),
           L("Disable consumer groups", "Вимкнути групи споживачів"),
         ],
         "b",
+        L("Use the order id as the message key, so an order's events land in one partition", "Використати id замовлення як ключ повідомлення, щоб події замовлення потрапляли в одну партицію"),
       ),
       q(
         "dual-write",
@@ -197,12 +199,13 @@ export const messagingModule: ModuleDef = {
         "dlq",
         L("What is a dead-letter queue for?", "Для чого потрібна черга мертвих листів (DLQ)?"),
         [
-          L("Storing messages that keep failing, so they don't block the queue and can be inspected and replayed", "Зберігати повідомлення, що постійно падають, щоб вони не блокували чергу й їх можна було дослідити та повторити"),
+          L("Keeping failed messages", "Зберігати невдалі повідомлення"),
           L("Deleting old messages", "Видаляти старі повідомлення"),
           L("Encrypting messages", "Шифрувати повідомлення"),
           L("Speeding up consumers", "Пришвидшувати споживачів"),
         ],
         "a",
+        L("Storing messages that keep failing, so they don't block the queue and can be inspected and replayed", "Зберігати повідомлення, що постійно падають, щоб вони не блокували чергу й їх можна було дослідити та повторити"),
       ),
       q(
         "backpressure",
@@ -223,11 +226,12 @@ export const messagingModule: ModuleDef = {
         L("In stream processing, what does a watermark express?", "Що виражає водяний знак (watermark) у потоковій обробці?"),
         [
           L("The processing time of the server", "Час обробки на сервері"),
-          L("\"We believe all events up to event time T have arrived\", so windows ending before T can be closed", "«Ми вважаємо, що всі події до часу події T уже надійшли», тож вікна, що закінчуються до T, можна закривати"),
+          L("Events up to time T have arrived", "Події до часу T уже надійшли"),
           L("The maximum message size", "Максимальний розмір повідомлення"),
           L("The consumer lag", "Відставання споживача"),
         ],
         "b",
+        L("\"We believe all events up to event time T have arrived\", so windows ending before T can be closed", "«Ми вважаємо, що всі події до часу події T уже надійшли», тож вікна, що закінчуються до T, можна закривати"),
       ),
     ]),
   ],

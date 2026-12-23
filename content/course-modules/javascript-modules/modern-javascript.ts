@@ -99,12 +99,13 @@ console.log(summary({}));
         "stage",
         L("A TC39 proposal is at stage 3. What does that mean?", "Пропозиція TC39 на стадії 3. Що це означає?"),
         [
-          L("The design is finished and browsers are implementing it", "Проєкт завершено, браузери його впроваджують"),
+          L("Browsers are implementing it", "Браузери його впроваджують"),
           L("It has been rejected", "Її відхилено"),
           L("It is only an idea", "Це лише ідея"),
           L("It is already in the standard", "Вона вже у стандарті"),
         ],
         "a",
+        L("The design is finished and browsers are implementing it", "Проєкт завершено, браузери його впроваджують"),
       ),
       q(
         "private-syntax",

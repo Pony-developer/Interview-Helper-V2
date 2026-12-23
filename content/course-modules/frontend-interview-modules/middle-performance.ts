@@ -35,13 +35,14 @@ export const middlePerformanceQuiz: SlideDef = {
       [
         ["CSS where every rule has `!important`", "CSS, де кожне правило має `!important`"],
         ["CSS that contains errors", "CSS, що містить помилки"],
-        [
-          "The minimum CSS needed to render the first screen, inlined into `<head>` so the first paint doesn't wait for the full stylesheets",
-          "Мінімальний CSS, потрібний для рендерингу першого екрана, вбудований у `<head>`, щоб перше відмальовування не чекало на повні таблиці стилів",
-        ],
+        ["The CSS needed to render the first screen", "CSS, потрібний для першого екрана"],
         ["The styles of the error pages", "Стилі сторінок помилок"],
       ],
       "c",
+      [
+          "The minimum CSS needed to render the first screen, inlined into `<head>` so the first paint doesn't wait for the full stylesheets",
+          "Мінімальний CSS, потрібний для рендерингу першого екрана, вбудований у `<head>`, щоб перше відмальовування не чекало на повні таблиці стилів",
+        ],
     ),
     question(
       "animation-perf",
@@ -81,14 +82,15 @@ export const middlePerformanceQuiz: SlideDef = {
       ["How do you lazy-load images and other resources?", "Як реалізувати ліниве завантаження зображень та інших ресурсів?"],
       [
         ["Load everything at once when the page opens", "Завантажувати все одразу під час відкриття сторінки"],
-        [
-          "`loading=\"lazy\"` on images and iframes, `IntersectionObserver` for custom cases, and dynamic `import()` for code",
-          "`loading=\"lazy\"` для зображень та iframe, `IntersectionObserver` для особливих випадків і динамічний `import()` для коду",
-        ],
+        ["`loading=\"lazy\"` or `IntersectionObserver`", "`loading=\"lazy\"` або `IntersectionObserver`"],
         ["Wrap every resource in a five-second `setTimeout`", "Обгорнути кожен ресурс у `setTimeout` на п'ять секунд"],
         ["Hide the resources with `display: none`", "Сховати ресурси через `display: none`"],
       ],
       "b",
+      [
+          "`loading=\"lazy\"` on images and iframes, `IntersectionObserver` for custom cases, and dynamic `import()` for code",
+          "`loading=\"lazy\"` для зображень та iframe, `IntersectionObserver` для особливих випадків і динамічний `import()` для коду",
+        ],
     ),
     question(
       "prefetch-preload",
@@ -97,26 +99,28 @@ export const middlePerformanceQuiz: SlideDef = {
         ["It is the other way around: `prefetch` is for the current page", "Навпаки: `prefetch` для поточної сторінки"],
         ["They are the same", "Вони однакові"],
         ["`prefetch` works only for fonts", "`prefetch` працює лише для шрифтів"],
-        [
+        ["`preload` is for this page, `prefetch` for the next one", "`preload` — для цієї сторінки, `prefetch` — для наступної"],
+      ],
+      "d",
+      [
           "`preload` fetches a resource the current page needs, with high priority; `prefetch` fetches one likely needed for the next navigation, with low priority",
           "`preload` завантажує ресурс, потрібний поточній сторінці, з високим пріоритетом; `prefetch` — ресурс, імовірно потрібний для наступного переходу, з низьким пріоритетом",
         ],
-      ],
-      "d",
     ),
     question(
       "youtube-gallery",
       ["A gallery page must show many YouTube videos. How do you keep it fast?", "Сторінка галереї має показати багато відео з YouTube. Як зберегти її швидкою?"],
       [
-        [
-          "Show a lightweight facade (a thumbnail with a play button) and insert the iframe only on click; lazy-load the thumbnails",
-          "Показувати легкий фасад (прев'ю з кнопкою відтворення) і вставляти iframe лише після кліку; прев'ю завантажувати ліниво",
-        ],
+        ["Show a lightweight preview and load the player on click", "Показувати легке прев'ю, а плеєр вантажити після кліку"],
         ["Embed all the iframes at once", "Вбудувати всі iframe одразу"],
         ["Turn on autoplay for every video", "Увімкнути автовідтворення для кожного відео"],
         ["Download all the videos to your own server first", "Спершу завантажити всі відео на власний сервер"],
       ],
       "a",
+      [
+          "Show a lightweight facade (a thumbnail with a play button) and insert the iframe only on click; lazy-load the thumbnails",
+          "Показувати легкий фасад (прев'ю з кнопкою відтворення) і вставляти iframe лише після кліку; прев'ю завантажувати ліниво",
+        ],
     ),
     question(
       "big-table",
@@ -138,13 +142,14 @@ export const middlePerformanceQuiz: SlideDef = {
       [
         ["Load all the CSS through JS after the page loads", "Завантажувати весь CSS через JS після завантаження сторінки"],
         ["Chain the files with `@import`", "Підключати файли ланцюжком `@import`"],
-        [
-          "Inline the critical CSS, load the rest with `<link rel=\"preload\" as=\"style\">` or split it per route, and reserve sizes so late styles don't move the content",
-          "Вбудувати критичний CSS, решту завантажувати через `<link rel=\"preload\" as=\"style\">` або розбити за маршрутами, і резервувати розміри, щоб пізні стилі не зсували вміст",
-        ],
+        ["Inline the critical CSS and preload the rest", "Вбудувати критичний CSS, а решту — через preload"],
         ["Put all the CSS at the end of `<body>`", "Розмістити весь CSS у кінці `<body>`"],
       ],
       "c",
+      [
+          "Inline the critical CSS, load the rest with `<link rel=\"preload\" as=\"style\">` or split it per route, and reserve sizes so late styles don't move the content",
+          "Вбудувати критичний CSS, решту завантажувати через `<link rel=\"preload\" as=\"style\">` або розбити за маршрутами, і резервувати розміри, щоб пізні стилі не зсували вміст",
+        ],
     ),
   ],
 };

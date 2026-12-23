@@ -304,8 +304,8 @@ plugin("NewCustomer", (context, service, trace) => {
       q("merge", L("An Update plug-in has to know the *final* email of a contact. Where does it look?", "Плагін на Update має знати *кінцеву* пошту контакту. Де її шукати?"), [
         L("Only in the Target", "Лише в Target"),
         L("Only in the pre-image", "Лише в pre-image"),
-        L("In the Target if it contains the column, otherwise in the pre-image", "У Target, якщо він містить стовпець, інакше в pre-image"),
-      ], "c"),
+        L("In the Target, then the pre-image", "У Target, потім у pre-image"),
+      ], "c", L("In the Target if it contains the column, otherwise in the pre-image", "У Target, якщо він містить стовпець, інакше в pre-image")),
       q("update-entity", L("How should a plug-in change one column of another record?", "Як плагіну змінити один стовпець іншого запису?"), [
         L("`new Entity(table, id)` with only that column, then Update", "`new Entity(table, id)` лише з цим стовпцем, потім Update"),
         L("Retrieve all columns, change one, Update everything", "Retrieve усіх стовпців, змінити один, Update всього"),
@@ -318,29 +318,29 @@ plugin("NewCustomer", (context, service, trace) => {
       ], ["a", "b"]),
       q("system-user", L("When is the system user's service justified?", "Коли виправдано сервіс від імені системи?"), [
         L("Always: it avoids security errors", "Завжди: так немає помилок безпеки"),
-        L("When the business rule must work although the user has no right to that data", "Коли бізнес-правило має працювати, хоча користувач не має прав на ці дані"),
+        L("When the rule needs data the user can't see", "Коли користувач не бачить потрібних даних"),
         L("Never", "Ніколи"),
-      ], "b"),
+      ], "b", L("When the business rule must work although the user has no right to that data", "Коли бізнес-правило має працювати, хоча користувач не має прав на ці дані")),
       q("autonumber", L("Why is *find the highest number and add one* risky in a real system?", "Чому *знайти найбільший номер і додати один* ризиковано в реальній системі?"), [
-        L("Two users saving at the same moment may get the same number", "Двоє, що зберігають одночасно, можуть отримати той самий номер"),
+        L("Two users may get the same number", "Двоє можуть отримати той самий номер"),
         L("Plug-ins can't read numbers", "Плагіни не вміють читати числа"),
         L("It's too slow for ten records", "Це задовго для десяти записів"),
-      ], "a"),
+      ], "a", L("Two users saving at the same moment may get the same number", "Двоє, що зберігають одночасно, можуть отримати той самий номер")),
       q("prevalidation-delete", L("Why does a *may it be deleted?* check belong to PreValidation of Delete?", "Чому перевірка *чи можна видалити* має стояти на PreValidation для Delete?"), [
         L("Delete has no other stages", "Delete не має інших стадій"),
-        L("It runs before the transaction starts deleting child records", "Вона виконується до того, як транзакція почне видаляти дочірні записи"),
+        L("It runs before children are deleted", "Він іде до видалення дочірніх записів"),
         L("It's the only synchronous stage", "Це єдина синхронна стадія"),
-      ], "b"),
+      ], "b", L("It runs before the transaction starts deleting child records", "Вона виконується до того, як транзакція почне видаляти дочірні записи")),
       q("columnset", L("What is wrong with `new ColumnSet(true)`?", "Що не так із `new ColumnSet(true)`?"), [
-        L("It reads every column, which is slow: ask for the ones you need", "Він читає всі стовпці, а це повільно: просіть потрібні"),
+        L("It reads every column", "Читає всі стовпці"),
         L("It reads none", "Він не читає жодного"),
         L("It doesn't compile", "Він не компілюється"),
-      ], "a"),
+      ], "a", L("It reads every column, which is slow: ask for the ones you need", "Він читає всі стовпці, а це повільно: просіть потрібні")),
       q("query-in-loop", L("A plug-in loads 200 contacts and calls Retrieve for each one's account. What is better?", "Плагін читає 200 контактів і для кожного робить Retrieve його акаунта. Що краще?"), [
         L("An async loop", "Асинхронний цикл"),
-        L("One query with a link-entity to account", "Один запит із link-entity до account"),
+        L("One query with a join", "Один запит зі з'єднанням"),
         L("Raising the timeout", "Збільшити таймаут"),
-      ], "b"),
+      ], "b", L("One query with a link-entity to account", "Один запит із link-entity до account")),
     ]),
     crmPractice({
       slug: "gym-plugin-review",

@@ -72,12 +72,13 @@ export const a11yDeepModule: ModuleDef = {
         "ring",
         L("Why `outline-offset: 2px` on a focus ring?", "Навіщо `outline-offset: 2px` у кільця фокуса?"),
         [
-          L("It separates the ring from the element, so it's visible on any background", "Відокремлює кільце від елемента, тож його видно на будь-якому тлі"),
+          L("It separates the ring", "Відокремлює кільце"),
           L("It's required by HTML", "Цього вимагає HTML"),
           L("It makes the ring thinner", "Робить кільце тоншим"),
           L("It moves the element", "Зсуває елемент"),
         ],
         "a",
+        L("It separates the ring from the element, so it's visible on any background", "Відокремлює кільце від елемента, тож його видно на будь-якому тлі"),
       ),
       q(
         "forced",
@@ -107,10 +108,11 @@ export const a11yDeepModule: ModuleDef = {
         [
           L("`transform: scale(3)`", "`transform: scale(3)`"),
           L("`zoom: 3`", "`zoom: 3`"),
-          L("A transparent pseudo-element with negative `inset`", "Прозорий псевдоелемент із від'ємним `inset`"),
+          L("A larger pseudo-element", "Більший псевдоелемент"),
           L("`font-size: 44px`", "`font-size: 44px`"),
         ],
         "c",
+        L("A transparent pseudo-element with negative `inset`", "Прозорий псевдоелемент із від'ємним `inset`"),
       ),
       q(
         "transparency",

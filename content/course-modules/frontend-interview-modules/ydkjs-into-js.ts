@@ -13,13 +13,14 @@ export const ydkjsValuesQuiz: SlideDef = {
       [
         ["`\"number\"` and `\"number\"`: a variable keeps the type of its first value", "`\"number\"` і `\"number\"`: змінна зберігає тип свого першого значення"],
         ["`string` and `number`, without quotes", "`string` і `number`, без лапок"],
-        [
-          "`\"string\"` and `\"string\"`: in JavaScript values have types, variables don't, so `typeof` reports the value currently held; and `typeof` always returns a string",
-          "`\"string\"` і `\"string\"`: у JavaScript типи мають значення, а не змінні, тож `typeof` повідомляє тип значення, яке змінна містить зараз; а `typeof` завжди повертає рядок",
-        ],
+        ["`\"string\"` and `\"string\"`", "`\"string\"` і `\"string\"`"],
         ["A TypeError, because the type of `a` can't change", "TypeError, бо тип `a` не може змінитися"],
       ],
       "c",
+      [
+          "`\"string\"` and `\"string\"`: in JavaScript values have types, variables don't, so `typeof` reports the value currently held; and `typeof` always returns a string",
+          "`\"string\"` і `\"string\"`: у JavaScript типи мають значення, а не змінні, тож `typeof` повідомляє тип значення, яке змінна містить зараз; а `typeof` завжди повертає рядок",
+        ],
     ),
     question(
       "functions-are-objects",
@@ -28,15 +29,16 @@ export const ydkjsValuesQuiz: SlideDef = {
         "`function foo() { return 42; } foo.bar = 'hi';` Що повертають `typeof foo`, `typeof foo()`, `typeof foo.bar` і `typeof [1, 2]`?",
       ],
       [
-        [
-          "`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`: functions and arrays are subtypes of object, so a function can hold properties, but only functions get their own `typeof` result",
-          "`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`: функції й масиви — підтипи об'єкта, тож функція може мати властивості, але власний результат `typeof` мають лише функції",
-        ],
+        ["`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`", "`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`"],
         ["`\"object\"`, `\"number\"`, `\"undefined\"`, `\"array\"`: you can't add properties to a function", "`\"object\"`, `\"number\"`, `\"undefined\"`, `\"array\"`: функції не можна додати властивість"],
         ["`\"function\"`, `\"function\"`, `\"string\"`, `\"array\"`", "`\"function\"`, `\"function\"`, `\"string\"`, `\"array\"`"],
         ["A TypeError on `foo.bar = 'hi'`", "TypeError на `foo.bar = 'hi'`"],
       ],
       "a",
+      [
+          "`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`: functions and arrays are subtypes of object, so a function can hold properties, but only functions get their own `typeof` result",
+          "`\"function\"`, `\"number\"`, `\"string\"`, `\"object\"`: функції й масиви — підтипи об'єкта, тож функція може мати властивості, але власний результат `typeof` мають лише функції",
+        ],
     ),
     question(
       "boxing",
@@ -45,12 +47,13 @@ export const ydkjsValuesQuiz: SlideDef = {
         ["Strings are objects in JavaScript, not primitives", "Рядки в JavaScript — це об'єкти, а не примітиви"],
         ["The method is copied onto every string when it is created", "Метод копіюється в кожен рядок під час його створення"],
         ["It can't: you must write `new String('hello').toUpperCase()`", "Не може: треба писати `new String('hello').toUpperCase()`"],
-        [
+        ["JavaScript temporarily wraps it in a `String` object", "JavaScript тимчасово обгортає його в об'єкт `String`"],
+      ],
+      "d",
+      [
           "JavaScript temporarily \"boxes\" the primitive in its `String` wrapper object, whose prototype has the method; you should keep using primitives, since `new String()`, `new Number()` and `new Boolean()` create objects (`new Boolean(false)` is even truthy)",
           "JavaScript тимчасово «загортає» (boxing) примітив в об'єкт-обгортку `String`, у прототипі якого є метод; варто й далі користуватися примітивами, бо `new String()`, `new Number()` і `new Boolean()` створюють об'єкти (`new Boolean(false)` навіть truthy)",
         ],
-      ],
-      "d",
     ),
     question(
       "explicit-implicit",
@@ -71,14 +74,15 @@ export const ydkjsValuesQuiz: SlideDef = {
       ],
       [
         ["`false`, `false`, `true`", "`false`, `false`, `true`"],
-        [
-          "`true`, `true`, `false`: comparing an array with a string coerces the array to `'1,2,3'`, but two objects are compared by reference, with no coercion",
-          "`true`, `true`, `false`: під час порівняння масиву з рядком масив приводиться до `'1,2,3'`, а два об'єкти порівнюються за посиланням, без приведення",
-        ],
+        ["`true`, `true`, `false`", "`true`, `true`, `false`"],
         ["`true`, `true`, `true`", "`true`, `true`, `true`"],
         ["A TypeError: arrays can't be compared with strings", "TypeError: масиви не можна порівнювати з рядками"],
       ],
       "b",
+      [
+          "`true`, `true`, `false`: comparing an array with a string coerces the array to `'1,2,3'`, but two objects are compared by reference, with no coercion",
+          "`true`, `true`, `false`: під час порівняння масиву з рядком масив приводиться до `'1,2,3'`, а два об'єкти порівнюються за посиланням, без приведення",
+        ],
     ),
     question(
       "when-loose-equality",
@@ -86,13 +90,14 @@ export const ydkjsValuesQuiz: SlideDef = {
       [
         ["`==` compares only values and `===` compares values and types, so `==` never converts anything", "`==` порівнює лише значення, а `===` — значення й типи, тож `==` нічого не перетворює"],
         ["`==` is always wrong and must never be used", "`==` завжди помилковий, і його ніколи не можна використовувати"],
-        [
-          "`==` allows coercion and `===` doesn't (in `'42' == 42` the string becomes a number); `==` is risky when either side could be `true`/`false`, `0`, `''` or `[]`, so use `===` unless you're sure what values can arrive",
-          "`==` дозволяє приведення типів, а `===` — ні (у `'42' == 42` рядок стає числом); `==` ризикований, коли з будь-якого боку може бути `true`/`false`, `0`, `''` чи `[]`, тож використовуйте `===`, якщо не впевнені, які значення можуть прийти",
-        ],
+        ["`==` allows coercion; it's risky with `0`, `''` or booleans", "`==` дозволяє приведення; ризиковано з `0`, `''` чи boolean"],
         ["`==` converts both sides to strings", "`==` перетворює обидва боки на рядки"],
       ],
       "c",
+      [
+          "`==` allows coercion and `===` doesn't (in `'42' == 42` the string becomes a number); `==` is risky when either side could be `true`/`false`, `0`, `''` or `[]`, so use `===` unless you're sure what values can arrive",
+          "`==` дозволяє приведення типів, а `===` — ні (у `'42' == 42` рядок стає числом); `==` ризикований, коли з будь-якого боку може бути `true`/`false`, `0`, `''` чи `[]`, тож використовуйте `===`, якщо не впевнені, які значення можуть прийти",
+        ],
     ),
     question(
       "relational-strings",
@@ -101,26 +106,28 @@ export const ydkjsValuesQuiz: SlideDef = {
         ["`true`, `true`, `false`", "`true`, `true`, `false`"],
         ["A TypeError for mixed types", "TypeError для змішаних типів"],
         ["`false`, `true`, `false`", "`false`, `true`, `false`"],
-        [
+        ["`true`, `true`, `true`", "`true`, `true`, `true`"],
+      ],
+      "d",
+      [
           "`true`, `true`, `true`: if one side isn't a string both become numbers, but two strings are compared character by character like in a dictionary, and `'1'` comes before `'9'`; there is no \"strict\" form of `<`",
           "`true`, `true`, `true`: якщо один бік не рядок, обидва стають числами, а два рядки порівнюються посимвольно, як у словнику, і `'1'` іде раніше за `'9'`; «строгої» форми `<` не існує",
         ],
-      ],
-      "d",
     ),
     question(
       "nan-comparisons",
       ["What do `42 < 'foo'`, `42 > 'foo'` and `42 == 'foo'` return?", "Що повертають `42 < 'foo'`, `42 > 'foo'` і `42 == 'foo'`?"],
       [
-        [
-          "`false`, `false`, `false`: `'foo'` becomes `NaN`, and `NaN` is neither less than, greater than nor equal to anything",
-          "`false`, `false`, `false`: `'foo'` стає `NaN`, а `NaN` не менший, не більший і не рівний нічому",
-        ],
+        ["`false`, `false`, `false`", "`false`, `false`, `false`"],
         ["`true`, `false`, `false`: numbers are always less than strings", "`true`, `false`, `false`: числа завжди менші за рядки"],
         ["`false`, `true`, `false`: strings are compared by length", "`false`, `true`, `false`: рядки порівнюються за довжиною"],
         ["A TypeError", "TypeError"],
       ],
       "a",
+      [
+          "`false`, `false`, `false`: `'foo'` becomes `NaN`, and `NaN` is neither less than, greater than nor equal to anything",
+          "`false`, `false`, `false`: `'foo'` стає `NaN`, а `NaN` не менший, не більший і не рівний нічому",
+        ],
     ),
     question(
       "identifiers",
@@ -150,14 +157,15 @@ export const ydkjsFunctionsQuiz: SlideDef = {
       ],
       [
         ["Only `small`", "Лише `small`"],
-        [
-          "`small`, then `answer`: without `break`, execution falls through into the next case; empty `case 2:` deliberately shares the code of `case 10:`. `switch` compares with `===`, so `'2'` wouldn't match",
-          "`small`, потім `answer`: без `break` виконання «провалюється» в наступний case; порожній `case 2:` навмисно використовує код `case 10:`. `switch` порівнює через `===`, тож `'2'` не збіглося б",
-        ],
+        ["`small`, then `answer`", "`small`, потім `answer`"],
         ["`small`, `answer`, `other`", "`small`, `answer`, `other`"],
         ["Nothing: `case 2:` has no code", "Нічого: у `case 2:` немає коду"],
       ],
       "b",
+      [
+          "`small`, then `answer`: without `break`, execution falls through into the next case; empty `case 2:` deliberately shares the code of `case 10:`. `switch` compares with `===`, so `'2'` wouldn't match",
+          "`small`, потім `answer`: без `break` виконання «провалюється» в наступний case; порожній `case 2:` навмисно використовує код `case 10:`. `switch` порівнює через `===`, тож `'2'` не збіглося б",
+        ],
     ),
     question(
       "named-function-expression",
@@ -166,12 +174,13 @@ export const ydkjsFunctionsQuiz: SlideDef = {
         ["`\"undefined\"` and `\"function\"`", "`\"undefined\"` і `\"function\"`"],
         ["A SyntaxError: a function expression can't have a name", "SyntaxError: функціональний вираз не може мати назву"],
         ["`\"function\"` and `\"function\"`", "`\"function\"` і `\"function\"`"],
-        [
+        ["`\"function\"` and `\"undefined\"`", "`\"function\"` і `\"undefined\"`"],
+      ],
+      "d",
+      [
           "`\"function\"` and `\"undefined\"`: the name of a function expression exists only inside the function itself, where it helps with recursion and readable stack traces, so named expressions are often preferred to anonymous ones",
           "`\"function\"` і `\"undefined\"`: назва функціонального виразу існує лише всередині самої функції, де вона допомагає з рекурсією й зрозумілими stack trace, тож іменовані вирази часто кращі за анонімні",
         ],
-      ],
-      "d",
     ),
     question(
       "iife",
@@ -191,15 +200,16 @@ export const ydkjsFunctionsQuiz: SlideDef = {
         "У класичному (не модульному, не строгому) скрипті:\n\n```js\nfunction foo() { console.log(this.bar); }\nvar bar = 'global';\nconst obj1 = { bar: 'obj1', foo };\nconst obj2 = { bar: 'obj2' };\n\nfoo();\nobj1.foo();\nfoo.call(obj2);\nnew foo();\n```\n\nЩо буде виведено?",
       ],
       [
-        [
-          "`global`, `obj1`, `obj2`, `undefined`: `this` depends only on how the function is called — a plain call gets the global object (`undefined` in strict mode), a method call gets the object before the dot, `call`/`apply` set it explicitly, and `new` gives a brand-new empty object",
-          "`global`, `obj1`, `obj2`, `undefined`: `this` залежить лише від того, як викликано функцію: звичайний виклик отримує глобальний об'єкт (`undefined` у строгому режимі), виклик методу — об'єкт перед крапкою, `call`/`apply` задають його явно, а `new` дає новий порожній об'єкт",
-        ],
+        ["`global`, `obj1`, `obj2`, `undefined`", "`global`, `obj1`, `obj2`, `undefined`"],
         ["`global` four times: `this` is fixed where the function is declared", "`global` чотири рази: `this` фіксується там, де оголошено функцію"],
         ["`undefined` four times: `this` refers to the function `foo` itself", "`undefined` чотири рази: `this` посилається на саму функцію `foo`"],
         ["`global`, `obj1`, `obj2`, `global`", "`global`, `obj1`, `obj2`, `global`"],
       ],
       "a",
+      [
+          "`global`, `obj1`, `obj2`, `undefined`: `this` depends only on how the function is called — a plain call gets the global object (`undefined` in strict mode), a method call gets the object before the dot, `call`/`apply` set it explicitly, and `new` gives a brand-new empty object",
+          "`global`, `obj1`, `obj2`, `undefined`: `this` залежить лише від того, як викликано функцію: звичайний виклик отримує глобальний об'єкт (`undefined` у строгому режимі), виклик методу — об'єкт перед крапкою, `call`/`apply` задають його явно, а `new` дає новий порожній об'єкт",
+        ],
     ),
     question(
       "object-create-delegation",
@@ -210,13 +220,14 @@ export const ydkjsFunctionsQuiz: SlideDef = {
       [
         ["`undefined` and `false`", "`undefined` і `false`"],
         ["`42` and `true`: `Object.create` copies the properties of `foo`", "`42` і `true`: `Object.create` копіює властивості `foo`"],
-        [
-          "`42` and `false`: `bar` doesn't have `a`, but it is linked to `foo` as its prototype, so the lookup falls back to `foo`; designing objects to delegate like this is called behavior delegation",
-          "`42` і `false`: у `bar` немає `a`, але він пов'язаний із `foo` як із прототипом, тож пошук переходить до `foo`; проєктування об'єктів, що так делегують один одному, називають делегуванням поведінки",
-        ],
+        ["`42` and `false`", "`42` і `false`"],
         ["A TypeError: `Object.create` needs a class", "TypeError: `Object.create` потребує класу"],
       ],
       "c",
+      [
+          "`42` and `false`: `bar` doesn't have `a`, but it is linked to `foo` as its prototype, so the lookup falls back to `foo`; designing objects to delegate like this is called behavior delegation",
+          "`42` і `false`: у `bar` немає `a`, але він пов'язаний із `foo` як із прототипом, тож пошук переходить до `foo`; проєктування об'єктів, що так делегують один одному, називають делегуванням поведінки",
+        ],
     ),
     question(
       "polyfill-vs-transpile",
@@ -225,40 +236,43 @@ export const ydkjsFunctionsQuiz: SlideDef = {
         ["They are two names for the same thing", "Це дві назви одного й того самого"],
         ["Transpiling adds missing functions at runtime; polyfills rewrite syntax", "Транспіляція додає відсутні функції під час виконання, а поліфіли переписують синтаксис"],
         ["Both are only needed for Internet Explorer", "Обидва потрібні лише для Internet Explorer"],
-        [
+        ["A polyfill adds a missing API; a transpiler rewrites syntax", "Поліфіл додає відсутнє API, транспілятор переписує синтаксис"],
+      ],
+      "d",
+      [
           "A polyfill adds a missing API in the old environment if it isn't there yet, such as `if (!Number.isNaN) Number.isNaN = (x) => x !== x;` (`NaN` is the only value not equal to itself); new syntax can't be polyfilled because old engines can't even parse it, so a transpiler such as Babel rewrites it into older code at build time",
           "Поліфіл додає відсутній API в старому середовищі, якщо його там ще немає, як-от `if (!Number.isNaN) Number.isNaN = (x) => x !== x;` (`NaN` — єдине значення, що не дорівнює собі); новий синтаксис поліфілом не додати, бо старі рушії навіть не можуть його розібрати, тож транспілятор на кшталт Babel переписує його на старіший код під час збирання",
         ],
-      ],
-      "d",
     ),
     question(
       "default-param-undefined",
       ["`function foo(a = 2) { return a; }` What do `foo()`, `foo(undefined)` and `foo(null)` return?", "`function foo(a = 2) { return a; }` Що повертають `foo()`, `foo(undefined)` і `foo(null)`?"],
       [
         ["`2`, `2`, `2`", "`2`, `2`, `2`"],
-        [
-          "`2`, `2`, `null`: the default applies only when the argument is `undefined`, whether omitted or passed explicitly; `null` is a real value",
-          "`2`, `2`, `null`: значення за замовчуванням застосовується лише тоді, коли аргумент `undefined` — пропущений чи переданий явно; `null` — це справжнє значення",
-        ],
+        ["`2`, `2`, `null`", "`2`, `2`, `null`"],
         ["`2`, `undefined`, `null`", "`2`, `undefined`, `null`"],
         ["`undefined`, `undefined`, `null`", "`undefined`, `undefined`, `null`"],
       ],
       "b",
+      [
+          "`2`, `2`, `null`: the default applies only when the argument is `undefined`, whether omitted or passed explicitly; `null` is a real value",
+          "`2`, `2`, `null`: значення за замовчуванням застосовується лише тоді, коли аргумент `undefined` — пропущений чи переданий явно; `null` — це справжнє значення",
+        ],
     ),
     question(
       "host-objects",
       ["Where do `document`, `alert()` and `console.log()` come from?", "Звідки беруться `document`, `alert()` і `console.log()`?"],
       [
-        [
-          "From the host environment (the browser, or Node.js for `console`), not from the JavaScript language: the ECMAScript spec doesn't define them, which is why `document` doesn't exist in Node.js",
-          "Із середовища виконання (браузера чи Node.js для `console`), а не з мови JavaScript: специфікація ECMAScript їх не визначає, тому в Node.js немає `document`",
-        ],
+        ["From the host environment", "Із середовища виконання"],
         ["They are built into the JavaScript language like `Array` and `Math`", "Вони вбудовані в мову JavaScript, як `Array` і `Math`"],
         ["From npm packages that browsers install automatically", "З npm-пакетів, які браузери встановлюють автоматично"],
         ["From the HTML spec's `<script>` tag only", "Лише з тегу `<script>` у специфікації HTML"],
       ],
       "a",
+      [
+          "From the host environment (the browser, or Node.js for `console`), not from the JavaScript language: the ECMAScript spec doesn't define them, which is why `document` doesn't exist in Node.js",
+          "Із середовища виконання (браузера чи Node.js для `console`), а не з мови JavaScript: специфікація ECMAScript їх не визначає, тому в Node.js немає `document`",
+        ],
     ),
   ],
 };
@@ -274,28 +288,30 @@ export const ydkjsScopeQuiz: SlideDef = {
       ["Which order describes the classic compilation steps that a JS engine also goes through?", "Який порядок описує класичні кроки компіляції, які проходить і JS-рушій?"],
       [
         ["Code generation, then parsing, then tokenizing", "Генерація коду, потім парсинг, потім токенізація"],
-        [
-          "Tokenizing/lexing (`var a = 2;` becomes the tokens `var`, `a`, `=`, `2`, `;`), parsing those tokens into an abstract syntax tree (AST), then generating executable code from the AST; in JS this happens just before the code runs, not in a separate build step",
-          "Токенізація/лексичний аналіз (`var a = 2;` стає токенами `var`, `a`, `=`, `2`, `;`), парсинг цих токенів у абстрактне синтаксичне дерево (AST), а потім генерація виконуваного коду з AST; у JS це відбувається безпосередньо перед виконанням коду, а не на окремому кроці збирання",
-        ],
+        ["Tokenizing, then parsing, then code generation", "Токенізація, потім розбір, потім генерація коду"],
         ["JS is never compiled: each line is read and run one at a time", "JS ніколи не компілюється: кожен рядок читається й виконується по одному"],
         ["Minifying, bundling, then uploading to a CDN", "Мініфікація, збирання в бандл, потім завантаження на CDN"],
       ],
       "b",
+      [
+          "Tokenizing/lexing (`var a = 2;` becomes the tokens `var`, `a`, `=`, `2`, `;`), parsing those tokens into an abstract syntax tree (AST), then generating executable code from the AST; in JS this happens just before the code runs, not in a separate build step",
+          "Токенізація/лексичний аналіз (`var a = 2;` стає токенами `var`, `a`, `=`, `2`, `;`), парсинг цих токенів у абстрактне синтаксичне дерево (AST), а потім генерація виконуваного коду з AST; у JS це відбувається безпосередньо перед виконанням коду, а не на окремому кроці збирання",
+        ],
     ),
     question(
       "var-two-steps",
       ["`var a = 1; var a; console.log(a);` What is printed, and why?", "`var a = 1; var a; console.log(a);` Що буде виведено і чому?"],
       [
-        [
-          "`1`: `var a = 1` is two steps — the compiler declares `a` in the scope before execution (and ignores a repeated `var a` in the same scope), then at runtime the engine looks `a` up and assigns `1` to it; the second `var a` assigns nothing",
-          "`1`: `var a = 1` — це два кроки: компілятор оголошує `a` в області видимості до виконання (і ігнорує повторне `var a` у тій самій області), а під час виконання рушій знаходить `a` і присвоює їй `1`; друге `var a` нічого не присвоює",
-        ],
+        ["`1`: the second `var a` assigns nothing", "`1`: другий `var a` нічого не присвоює"],
         ["`undefined`: the second `var a` resets the variable", "`undefined`: друге `var a` скидає змінну"],
         ["A SyntaxError: a variable can't be declared twice", "SyntaxError: змінну не можна оголосити двічі"],
         ["A ReferenceError", "ReferenceError"],
       ],
       "a",
+      [
+          "`1`: `var a = 1` is two steps — the compiler declares `a` in the scope before execution (and ignores a repeated `var a` in the same scope), then at runtime the engine looks `a` up and assigns `1` to it; the second `var a` assigns nothing",
+          "`1`: `var a = 1` — це два кроки: компілятор оголошує `a` в області видимості до виконання (і ігнорує повторне `var a` у тій самій області), а під час виконання рушій знаходить `a` і присвоює їй `1`; друге `var a` нічого не присвоює",
+        ],
     ),
     question(
       "lhs-rhs",
@@ -317,13 +333,14 @@ export const ydkjsScopeQuiz: SlideDef = {
       [
         ["1 LHS (`result = …`) and 2 RHS (`x`, `y`)", "1 LHS (`result = …`) і 2 RHS (`x`, `y`)"],
         ["2 LHS and 2 RHS", "2 LHS і 2 RHS"],
-        [
-          "3 LHS (`result = …`, the implicit `x = 2` when the argument is passed, `y = …`) and 4 RHS (`double` to call it, `x` in `y = x`, and `x` and `y` in `x + y`)",
-          "3 LHS (`result = …`, неявне `x = 2` під час передавання аргументу, `y = …`) і 4 RHS (`double`, щоб її викликати, `x` у `y = x`, а також `x` і `y` у `x + y`)",
-        ],
+        ["3 LHS and 4 RHS", "3 LHS і 4 RHS"],
         ["0 LHS: function code has no assignments", "0 LHS: у коді функції немає присвоєнь"],
       ],
       "c",
+      [
+          "3 LHS (`result = …`, the implicit `x = 2` when the argument is passed, `y = …`) and 4 RHS (`double` to call it, `x` in `y = x`, and `x` and `y` in `x + y`)",
+          "3 LHS (`result = …`, неявне `x = 2` під час передавання аргументу, `y = …`) і 4 RHS (`double`, щоб її викликати, `x` у `y = x`, а також `x` і `y` у `x + y`)",
+        ],
     ),
     question(
       "failed-lookups",
@@ -335,26 +352,28 @@ export const ydkjsScopeQuiz: SlideDef = {
         ["It prints `NaN` both ways", "В обох випадках виводить `NaN`"],
         ["It prints `4` both ways", "В обох випадках виводить `4`"],
         ["Both versions create a global `b` silently", "Обидві версії мовчки створюють глобальну `b`"],
-        [
+        ["It throws; swapped, it prints `4`", "Кидає помилку; після перестановки виводить `4`"],
+      ],
+      "d",
+      [
           "As written it throws a ReferenceError: the RHS look-up for `b` reaches the global scope without finding it. Swapped, `b = a` is an LHS look-up that fails, so sloppy mode quietly creates a global `b` and it prints `4`; in strict mode that LHS failure would also throw a ReferenceError",
           "У поточному вигляді кидає ReferenceError: RHS-пошук `b` доходить до глобальної області й не знаходить її. Якщо поміняти рядки, `b = a` — це невдалий LHS-пошук, тож нестрогий режим мовчки створює глобальну `b` і виводить `4`; у строгому режимі ця невдача LHS теж кинула б ReferenceError",
         ],
-      ],
-      "d",
     ),
     question(
       "reference-vs-type-error",
       ["How does a ReferenceError differ from a TypeError?", "Чим ReferenceError відрізняється від TypeError?"],
       [
         ["They are interchangeable names for the same error", "Це взаємозамінні назви однієї помилки"],
-        [
-          "A ReferenceError means scope resolution failed: the variable wasn't found in any scope up to the global one. A TypeError means the variable was found, but you did something impossible with its value, such as calling a non-function or reading a property of `null` or `undefined`",
-          "ReferenceError означає, що пошук в області видимості не вдався: змінну не знайдено в жодній області аж до глобальної. TypeError означає, що змінну знайдено, але з її значенням зроблено щось неможливе, як-от виклик не-функції чи читання властивості `null` або `undefined`",
-        ],
+        ["A ReferenceError means scope resolution failed", "ReferenceError означає, що пошук в області видимості не вдався"],
         ["A ReferenceError comes from wrong types, a TypeError from typos in variable names", "ReferenceError виникає через неправильні типи, а TypeError — через друкарські помилки в назвах змінних"],
         ["A TypeError can only happen in TypeScript", "TypeError можливий лише в TypeScript"],
       ],
       "b",
+      [
+          "A ReferenceError means scope resolution failed: the variable wasn't found in any scope up to the global one. A TypeError means the variable was found, but you did something impossible with its value, such as calling a non-function or reading a property of `null` or `undefined`",
+          "ReferenceError означає, що пошук в області видимості не вдався: змінну не знайдено в жодній області аж до глобальної. TypeError означає, що змінну знайдено, але з її значенням зроблено щось неможливе, як-от виклик не-функції чи читання властивості `null` або `undefined`",
+        ],
     ),
   ],
 };
@@ -375,12 +394,13 @@ export const ydkjsBlockScopeQuiz: SlideDef = {
         ["It prints ten numbers and stops", "Виводить десять чисел і зупиняється"],
         ["A ReferenceError, because `i` isn't declared in `bar`", "ReferenceError, бо `i` не оголошено в `bar`"],
         ["`bar` gets its own `i`, so the loop isn't affected", "`bar` отримує власну `i`, тож цикл не страждає"],
-        [
+        ["An infinite loop: `bar` overwrites the loop's `i`", "Нескінченний цикл: `bar` перезаписує `i` циклу"],
+      ],
+      "d",
+      [
           "An infinite loop: `i = 3` in `bar` isn't declared, so it finds and overwrites the loop's `i` in `foo`, which never reaches 10; declaring `let i = 3` (or a different name) inside `bar` fixes it, and keeping helpers and their variables in the narrowest scope (least exposure) prevents such collisions",
           "Нескінченний цикл: `i = 3` у `bar` не оголошено, тож воно знаходить і перезаписує `i` циклу в `foo`, яка ніколи не досягає 10; оголошення `let i = 3` (чи іншої назви) усередині `bar` це виправляє, а тримання допоміжних функцій і змінних у найвужчій області видимості (принцип найменшої відкритості) запобігає таким колізіям",
         ],
-      ],
-      "d",
     ),
     question(
       "declaration-or-expression",
@@ -411,15 +431,16 @@ export const ydkjsBlockScopeQuiz: SlideDef = {
         "`try { undefined(); } catch (err) { console.log('caught'); } console.log(err);` Що станеться?",
       ],
       [
-        [
-          "It prints `caught`, then throws a ReferenceError: the `err` parameter of `catch` has been block-scoped to the catch clause since ES3, long before `let` existed",
-          "Виводить `caught`, а потім кидає ReferenceError: параметр `err` у `catch` має блокову область видимості в межах catch ще з ES3, задовго до появи `let`",
-        ],
+        ["It prints `caught`, then throws a ReferenceError", "Виводить `caught`, а потім кидає ReferenceError"],
         ["It prints `caught`, then the TypeError object", "Виводить `caught`, а потім об'єкт TypeError"],
         ["It prints `caught`, then `undefined`", "Виводить `caught`, а потім `undefined`"],
         ["Nothing: `undefined()` stops the whole script", "Нічого: `undefined()` зупиняє весь скрипт"],
       ],
       "a",
+      [
+          "It prints `caught`, then throws a ReferenceError: the `err` parameter of `catch` has been block-scoped to the catch clause since ES3, long before `let` existed",
+          "Виводить `caught`, а потім кидає ReferenceError: параметр `err` у `catch` має блокову область видимості в межах catch ще з ES3, задовго до появи `let`",
+        ],
     ),
     question(
       "explicit-block-gc",
@@ -430,13 +451,14 @@ export const ydkjsBlockScopeQuiz: SlideDef = {
       [
         ["Blocks run faster than plain statements", "Блоки виконуються швидше за звичайні інструкції"],
         ["It's required syntax for `let`", "Це обов'язковий синтаксис для `let`"],
-        [
-          "The block makes it clear that `bigData` is needed only there; a closure such as the click handler can keep its whole surrounding scope alive, so a block-scoped variable is easier for the engine to garbage-collect once the block ends",
-          "Блок показує, що `bigData` потрібна лише там; замикання, як-от обробник кліку, може тримати живою всю навколишню область видимості, тож змінну з блоковою областю рушію легше прибрати збирачем сміття, щойно блок завершиться",
-        ],
+        ["It can be garbage-collected sooner", "Збирач сміття може звільнити її раніше"],
         ["It hides `bigData` from the debugger", "Це ховає `bigData` від налагоджувача"],
       ],
       "c",
+      [
+          "The block makes it clear that `bigData` is needed only there; a closure such as the click handler can keep its whole surrounding scope alive, so a block-scoped variable is easier for the engine to garbage-collect once the block ends",
+          "Блок показує, що `bigData` потрібна лише там; замикання, як-от обробник кліку, може тримати живою всю навколишню область видимості, тож змінну з блоковою областю рушію легше прибрати збирачем сміття, щойно блок завершиться",
+        ],
     ),
     question(
       "let-refactor",
@@ -446,14 +468,15 @@ export const ydkjsBlockScopeQuiz: SlideDef = {
       ],
       [
         ["Both versions keep working", "Обидві версії працюють і далі"],
-        [
-          "With `let` the moved code throws a ReferenceError, because `limit` belongs only to the `if` block; with `var` it would still work, since `var` belongs to the whole function, so switching `var` to `let` needs care with code that relied on that",
-          "З `let` перенесений код кине ReferenceError, бо `limit` належить лише блоку `if`; з `var` він і далі працював би, бо `var` належить усій функції, тож заміна `var` на `let` потребує уважності до коду, що на це покладався",
-        ],
+        ["With `let` it throws; with `var` it works", "З `let` буде помилка, з `var` працює"],
         ["Both throw a ReferenceError", "Обидві кидають ReferenceError"],
         ["With `let` it works; with `var` it throws", "З `let` працює, а з `var` кидає помилку"],
       ],
       "b",
+      [
+          "With `let` the moved code throws a ReferenceError, because `limit` belongs only to the `if` block; with `var` it would still work, since `var` belongs to the whole function, so switching `var` to `let` needs care with code that relied on that",
+          "З `let` перенесений код кине ReferenceError, бо `limit` належить лише блоку `if`; з `var` він і далі працював би, бо `var` належить усій функції, тож заміна `var` на `let` потребує уважності до коду, що на це покладався",
+        ],
     ),
   ],
 };
@@ -487,13 +510,14 @@ export const ydkjsClosureQuiz: SlideDef = {
       [
         ["`1 2 3`: the IIFE gives each iteration its own scope", "`1 2 3`: IIFE дає кожній ітерації власну область видимості"],
         ["Nothing: the IIFE ends before the timers fire, so they are cancelled", "Нічого: IIFE завершується до спрацювання таймерів, тож їх скасовано"],
-        [
-          "`4 4 4`: each IIFE creates a scope, but it's empty, so every `timer` still reads the one shared `i`, which is 4 after the loop; it needs a per-iteration variable such as `var j = i;` inside, an `(function (j) { … })(i)` parameter, or simply `let i` in the loop head",
-          "`4 4 4`: кожна IIFE створює область видимості, але порожню, тож кожен `timer` читає ту саму спільну `i`, яка після циклу дорівнює 4; потрібна змінна для кожної ітерації, як-от `var j = i;` усередині, параметр `(function (j) { … })(i)` або просто `let i` у заголовку циклу",
-        ],
+        ["`4 4 4`: each IIFE creates a scope, but it's empty", "`4 4 4`: кожна IIFE створює область видимості, але порожню"],
         ["`1 1 1`", "`1 1 1`"],
       ],
       "c",
+      [
+          "`4 4 4`: each IIFE creates a scope, but it's empty, so every `timer` still reads the one shared `i`, which is 4 after the loop; it needs a per-iteration variable such as `var j = i;` inside, an `(function (j) { … })(i)` parameter, or simply `let i` in the loop head",
+          "`4 4 4`: кожна IIFE створює область видимості, але порожню, тож кожен `timer` читає ту саму спільну `i`, яка після циклу дорівнює 4; потрібна змінна для кожної ітерації, як-от `var j = i;` усередині, параметр `(function (j) { … })(i)` або просто `let i` у заголовку циклу",
+        ],
     ),
     question(
       "module-requirements",
@@ -502,12 +526,13 @@ export const ydkjsClosureQuiz: SlideDef = {
         ["Any object literal with methods, such as `const api = { log() {} }`", "Будь-який об'єктний літерал із методами, як-от `const api = { log() {} }`"],
         ["A function that returns an object with only data properties", "Функція, що повертає об'єкт лише з властивостями-даними"],
         ["Calling it with `new`", "Виклик із `new`"],
-        [
+        ["An outer function that is actually called", "Зовнішня функція, яку справді викликають"],
+      ],
+      "d",
+      [
           "An outer function that is actually called (each call makes a new instance, or an IIFE makes a single one), and a return value with at least one inner function that closes over the private scope; the returned object is the public API (the \"revealing module\"), and it can even be a single function, like jQuery's `$`",
           "Зовнішня функція, яку справді викликають (кожен виклик створює новий екземпляр, а IIFE — єдиний), і результат, що містить хоча б одну внутрішню функцію із замиканням на приватну область; повернений об'єкт — це публічний API («revealing module»), і це навіть може бути одна функція, як `$` у jQuery",
         ],
-      ],
-      "d",
     ),
     question(
       "public-api-reference",
@@ -516,15 +541,16 @@ export const ydkjsClosureQuiz: SlideDef = {
         "Що виведуть два виклики `identify()`?\n\n```js\nconst foo = (function (id) {\n  function upper() { console.log(id.toUpperCase()); }\n  const api = {\n    identify() { console.log(id); },\n    change() { api.identify = upper; },\n  };\n  return api;\n})('foo module');\n\nfoo.identify();\nfoo.change();\nfoo.identify();\n```",
       ],
       [
-        [
-          "`foo module`, then `FOO MODULE`: the module keeps a reference to its own public API object, so it can swap methods from the inside at runtime",
-          "`foo module`, потім `FOO MODULE`: модуль тримає посилання на власний об'єкт публічного API, тож може замінювати методи зсередини під час виконання",
-        ],
+        ["`foo module`, then `FOO MODULE`", "`foo module`, потім `FOO MODULE`"],
         ["`foo module` twice: a returned object can't be changed", "`foo module` двічі: повернений об'єкт не можна змінити"],
         ["A ReferenceError: `api` doesn't exist after the IIFE returns", "ReferenceError: `api` не існує після повернення з IIFE"],
         ["`FOO MODULE` twice", "`FOO MODULE` двічі"],
       ],
       "a",
+      [
+          "`foo module`, then `FOO MODULE`: the module keeps a reference to its own public API object, so it can swap methods from the inside at runtime",
+          "`foo module`, потім `FOO MODULE`: модуль тримає посилання на власний об'єкт публічного API, тож може замінювати методи зсередини під час виконання",
+        ],
     ),
     question(
       "module-manager",
@@ -534,14 +560,15 @@ export const ydkjsClosureQuiz: SlideDef = {
       ],
       [
         ["Downloads `impl` from the network", "Завантажує `impl` з мережі"],
-        [
-          "Looks up the already defined dependency modules by name, calls the wrapper function `impl` with them as arguments (`impl.apply(impl, deps)`), and stores its return value, the module's public API, under `name`; there's no magic, just the module pattern",
-          "Знаходить за назвою вже визначені модулі-залежності, викликає з ними як аргументами функцію-обгортку `impl` (`impl.apply(impl, deps)`) і зберігає її результат — публічний API модуля — під `name`; жодної магії, лише патерн Module",
-        ],
+        ["Calls `impl` with its dependencies and stores the result", "Викликає `impl` із залежностями й зберігає результат"],
         ["Copies the source of `impl` into a global variable", "Копіює вихідний код `impl` у глобальну змінну"],
         ["Turns `impl` into an ES module file", "Перетворює `impl` на файл ES-модуля"],
       ],
       "b",
+      [
+          "Looks up the already defined dependency modules by name, calls the wrapper function `impl` with them as arguments (`impl.apply(impl, deps)`), and stores its return value, the module's public API, under `name`; there's no magic, just the module pattern",
+          "Знаходить за назвою вже визначені модулі-залежності, викликає з ними як аргументами функцію-обгортку `impl` (`impl.apply(impl, deps)`) і зберігає її результат — публічний API модуля — під `name`; жодної магії, лише патерн Module",
+        ],
     ),
     question(
       "static-esm-api",
@@ -553,12 +580,13 @@ export const ydkjsClosureQuiz: SlideDef = {
         ["Both fail only when the line runs", "Обидва падають лише тоді, коли виконується рядок"],
         ["The import quietly gives `undefined`", "Імпорт тихо дає `undefined`"],
         ["Neither fails", "Жоден не падає"],
-        [
+        ["The ES module fails before any of its code runs", "ES-модуль падає до виконання свого коду"],
+      ],
+      "d",
+      [
           "The ES module fails early with a SyntaxError while the module graph is linked, before any of its code runs, because ES module APIs are static; a function-based module's API is just an object that can change at runtime, so a missing method only throws a TypeError when it is called",
           "ES-модуль падає заздалегідь із SyntaxError під час зв'язування графа модулів, ще до виконання будь-якого його коду, бо API ES-модулів статичні; API модуля на функціях — це просто об'єкт, що може змінюватися під час виконання, тож відсутній метод кидає TypeError лише в момент виклику",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -578,27 +606,57 @@ export const ydkjsDynamicScopeQuiz: SlideDef = {
       [
         ["`3` in both", "`3` в обох"],
         ["`2` in both", "`2` в обох"],
-        [
-          "`2` in JavaScript, because `foo` looks up `a` in the scopes around where it was written, reaching the global `a`; with dynamic scope it would print `3`, because the lookup would follow the call stack into `bar`, which called `foo`",
-          "`2` у JavaScript, бо `foo` шукає `a` в областях видимості навколо місця, де її написано, і доходить до глобальної `a`; з динамічною областю вивело б `3`, бо пошук ішов би стеком викликів у `bar`, яка викликала `foo`",
-        ],
+        ["`2` in JavaScript, `3` with dynamic scope", "`2` у JavaScript, `3` з динамічною областю"],
         ["A ReferenceError in JavaScript, because `foo` has no `a`", "ReferenceError у JavaScript, бо в `foo` немає `a`"],
       ],
       "c",
+      [
+          "`2` in JavaScript, because `foo` looks up `a` in the scopes around where it was written, reaching the global `a`; with dynamic scope it would print `3`, because the lookup would follow the call stack into `bar`, which called `foo`",
+          "`2` у JavaScript, бо `foo` шукає `a` в областях видимості навколо місця, де її написано, і доходить до глобальної `a`; з динамічною областю вивело б `3`, бо пошук ішов би стеком викликів у `bar`, яка викликала `foo`",
+        ],
     ),
     question(
       "this-like-dynamic-scope",
       ["Which pairing describes when each mechanism is decided?", "Яке поєднання описує, коли визначається кожен механізм?"],
       [
-        [
-          "Lexical scope is fixed at author time by where a function is declared; dynamic scope (which JS doesn't have) would follow where it is called from; `this` is decided at runtime by how a function is called, which makes it the part of JS closest to dynamic scope",
-          "Лексична область видимості фіксується під час написання коду тим, де оголошено функцію; динамічна (якої в JS немає) залежала б від того, звідки функцію викликано; `this` визначається під час виконання тим, як функцію викликано, тож це найближча до динамічної області частина JS",
-        ],
+        ["Lexical scope is set by where code is written, `this` by the call", "Лексичну область задає місце в коді, а `this` — виклик"],
         ["All three are decided at author time", "Усі три визначаються під час написання коду"],
         ["`this` follows lexical scope in every function, like variables do", "`this` у кожній функції підпорядковується лексичній області видимості, як і змінні"],
         ["JavaScript uses dynamic scope for `var` and lexical scope for `let`", "JavaScript використовує динамічну область видимості для `var` і лексичну для `let`"],
       ],
       "a",
+      [
+          "Lexical scope is fixed at author time by where a function is declared; dynamic scope (which JS doesn't have) would follow where it is called from; `this` is decided at runtime by how a function is called, which makes it the part of JS closest to dynamic scope",
+          "Лексична область видимості фіксується під час написання коду тим, де оголошено функцію; динамічна (якої в JS немає) залежала б від того, звідки функцію викликано; `this` визначається під час виконання тим, як функцію викликано, тож це найближча до динамічної області частина JS",
+        ],
+    ),
+    question(
+      "closure-keeps-scope",
+      [
+        "What does this print?\n\n```js\nfunction outer() {\n  const a = 1;\n  return function inner() { return a; };\n}\nconst a = 2;\nconst fn = outer();\nconsole.log(fn());\n```",
+        "Що виведе цей код?\n\n```js\nfunction outer() {\n  const a = 1;\n  return function inner() { return a; };\n}\nconst a = 2;\nconst fn = outer();\nconsole.log(fn());\n```",
+      ],
+      [
+        ["`2`, because `fn` is called from the outer scope", "`2`, бо `fn` викликають із зовнішньої області"],
+        ["`1`, because `inner` was written inside `outer`", "`1`, бо `inner` написано всередині `outer`"],
+        ["`undefined`, because `outer` has already finished", "`undefined`, бо `outer` уже завершилася"],
+        ["A SyntaxError, because `a` is declared twice", "SyntaxError, бо `a` оголошено двічі"],
+      ],
+      "b",
+    ),
+    question(
+      "parameter-shadow",
+      [
+        "What does this print?\n\n```js\nconst name = 'global';\nfunction greet(name) {\n  return () => name;\n}\nconsole.log(greet('Ann')(), greet()());\n```",
+        "Що виведе цей код?\n\n```js\nconst name = 'global';\nfunction greet(name) {\n  return () => name;\n}\nconsole.log(greet('Ann')(), greet()());\n```",
+      ],
+      [
+        ["`Ann global`", "`Ann global`"],
+        ["`global global`", "`global global`"],
+        ["`Ann undefined`", "`Ann undefined`"],
+        ["A ReferenceError", "ReferenceError"],
+      ],
+      "c",
     ),
   ],
 };
@@ -618,13 +676,14 @@ export const ydkjsLexicalThisQuiz: SlideDef = {
       [
         ["`awesome` twice: a method always remembers its object", "`awesome` двічі: метод завжди пам'ятає свій об'єкт"],
         ["`awesome`, then a TypeError", "`awesome`, потім TypeError"],
-        [
-          "`awesome`, then `not awesome`: `setTimeout` receives just the function, not `obj`, so the later plain call gets the global object as `this`, and the global `var id` is found there",
-          "`awesome`, потім `not awesome`: `setTimeout` отримує лише функцію, без `obj`, тож пізніший звичайний виклик отримує глобальний об'єкт як `this`, а там є глобальна `var id`",
-        ],
+        ["`awesome`, then `not awesome`", "`awesome`, потім `not awesome`"],
         ["`not awesome` twice", "`not awesome` двічі"],
       ],
       "c",
+      [
+          "`awesome`, then `not awesome`: `setTimeout` receives just the function, not `obj`, so the later plain call gets the global object as `this`, and the global `var id` is found there",
+          "`awesome`, потім `not awesome`: `setTimeout` отримує лише функцію, без `obj`, тож пізніший звичайний виклик отримує глобальний об'єкт як `this`, а там є глобальна `var id`",
+        ],
     ),
     question(
       "self-arrow-bind",
@@ -639,6 +698,34 @@ export const ydkjsLexicalThisQuiz: SlideDef = {
         ["`const self = this;` changes how `this` is bound inside `timer`", "`const self = this;` змінює, як `this` прив'язується всередині `timer`"],
       ],
       ["a", "b", "c"],
+    ),
+    question(
+      "arrow-ignores-call",
+      [
+        "What does this print?\n\n```js\nfunction Timer() {\n  this.n = 1;\n  this.get = () => this.n;\n}\nconst t = new Timer();\nconsole.log(t.get.call({ n: 5 }));\n```",
+        "Що виведе цей код?\n\n```js\nfunction Timer() {\n  this.n = 1;\n  this.get = () => this.n;\n}\nconst t = new Timer();\nconsole.log(t.get.call({ n: 5 }));\n```",
+      ],
+      [
+        ["`5`: `call` sets `this`", "`5`: `call` задає `this`"],
+        ["`1`: `call` can't change `this` of an arrow", "`1`: `call` не може змінити `this` стрілки"],
+        ["`undefined`: the arrow has no `this`", "`undefined`: стрілка не має `this`"],
+        ["A TypeError: arrows have no `call`", "TypeError: стрілки не мають `call`"],
+      ],
+      "b",
+    ),
+    question(
+      "new-arrow",
+      [
+        "What happens here?\n\n```js\nconst User = (name) => { this.name = name; };\nnew User('Ann');\n```",
+        "Що станеться тут?\n\n```js\nconst User = (name) => { this.name = name; };\nnew User('Ann');\n```",
+      ],
+      [
+        ["An object `{ name: 'Ann' }` is created", "Створиться об'єкт `{ name: 'Ann' }`"],
+        ["An empty object is created, and the name is lost", "Створиться порожній об'єкт, а ім'я загубиться"],
+        ["The name is written to the global object", "Ім'я запишеться в глобальний об'єкт"],
+        ["A TypeError: an arrow function isn't a constructor", "TypeError: стрілкова функція не є конструктором"],
+      ],
+      "d",
     ),
   ],
 };
@@ -658,13 +745,14 @@ export const ydkjsThisBindingQuiz: SlideDef = {
       [
         ["A TypeError, because the call happens in strict mode", "TypeError, бо виклик відбувається в строгому режимі"],
         ["`undefined`", "`undefined`"],
-        [
-          "`2`: for the default binding, what matters is whether the body of `foo` is strict, not the code that calls it; `foo` isn't strict, so `this` is the global object, where `var a` lives",
-          "`2`: для прив'язки за замовчуванням важить, чи строге тіло `foo`, а не код, що її викликає; `foo` не строга, тож `this` — глобальний об'єкт, де живе `var a`",
-        ],
+        ["`2`", "`2`"],
         ["A ReferenceError", "ReferenceError"],
       ],
       "c",
+      [
+          "`2`: for the default binding, what matters is whether the body of `foo` is strict, not the code that calls it; `foo` isn't strict, so `this` is the global object, where `var a` lives",
+          "`2`: для прив'язки за замовчуванням важить, чи строге тіло `foo`, а не код, що її викликає; `foo` не строга, тож `this` — глобальний об'єкт, де живе `var a`",
+        ],
     ),
     question(
       "implicit-chain",
@@ -674,14 +762,15 @@ export const ydkjsThisBindingQuiz: SlideDef = {
       ],
       [
         ["`2`: the first object in the chain wins", "`2`: перемагає перший об'єкт у ланцюжку"],
-        [
-          "`42`: for implicit binding only the last object before the function, the one directly in front of `.foo()`, becomes `this`",
-          "`42`: для неявної прив'язки `this` стає лише останній об'єкт перед функцією, той, що стоїть просто перед `.foo()`",
-        ],
+        ["`42`", "`42`"],
         ["`undefined`: nested objects lose `this`", "`undefined`: вкладені об'єкти втрачають `this`"],
         ["A TypeError", "TypeError"],
       ],
       "b",
+      [
+          "`42`: for implicit binding only the last object before the function, the one directly in front of `.foo()`, becomes `this`",
+          "`42`: для неявної прив'язки `this` стає лише останній об'єкт перед функцією, той, що стоїть просто перед `.foo()`",
+        ],
     ),
     question(
       "new-overrides-bind",
@@ -693,12 +782,13 @@ export const ydkjsThisBindingQuiz: SlideDef = {
         ["`3 undefined`: a bound function always writes to `obj1`", "`3 undefined`: прив'язана функція завжди пише в `obj1`"],
         ["A TypeError: bound functions can't be used with `new`", "TypeError: прив'язані функції не можна використовувати з `new`"],
         ["`2 2`", "`2 2`"],
-        [
+        ["`2 3`: `new` outranks even a hard binding", "`2 3`: `new` сильніший навіть за жорстку прив'язку"],
+      ],
+      "d",
+      [
           "`2 3`: `new` outranks even a hard binding, so `new bar(3)` ignores `obj1` and sets `a` on the brand-new object; that's what lets `foo.bind(null, 'p1')` act as a constructor with a preset first argument",
           "`2 3`: `new` сильніший навіть за жорстку прив'язку, тож `new bar(3)` ігнорує `obj1` і записує `a` в новий об'єкт; саме тому `foo.bind(null, 'p1')` може працювати як конструктор із наперед заданим першим аргументом",
         ],
-      ],
-      "d",
     ),
     question(
       "bind-facts",
@@ -718,15 +808,16 @@ export const ydkjsThisBindingQuiz: SlideDef = {
         "Чому `fn.apply(null, args)` чи `fn.bind(null, x)` ризиковані, коли ви не контролюєте `fn`, і що безпечніше?",
       ],
       [
-        [
-          "If `fn` isn't strict, a `null` or `undefined` `this` is replaced by the global object, so any `this.x = …` inside it can silently change globals; prefer spread (`fn(...args)`) when `this` doesn't matter, or pass an empty placeholder such as `Object.create(null)`",
-          "Якщо `fn` не строга, `this` зі значенням `null` чи `undefined` замінюється глобальним об'єктом, тож будь-яке `this.x = …` усередині може непомітно змінити глобальні змінні; коли `this` неважливий, краще spread (`fn(...args)`) або порожній об'єкт-заглушка на кшталт `Object.create(null)`",
-        ],
+        ["`this` may become the global object; use spread", "`this` може стати глобальним об'єктом; краще spread"],
         ["`null` makes `fn` throw immediately", "`null` змушує `fn` одразу кинути помилку"],
         ["It's always safe: `null` means \"no `this`\" everywhere", "Це завжди безпечно: `null` усюди означає «без `this`»"],
         ["`apply` doesn't accept `null`", "`apply` не приймає `null`"],
       ],
       "a",
+      [
+          "If `fn` isn't strict, a `null` or `undefined` `this` is replaced by the global object, so any `this.x = …` inside it can silently change globals; prefer spread (`fn(...args)`) when `this` doesn't matter, or pass an empty placeholder such as `Object.create(null)`",
+          "Якщо `fn` не строга, `this` зі значенням `null` чи `undefined` замінюється глобальним об'єктом, тож будь-яке `this.x = …` усередині може непомітно змінити глобальні змінні; коли `this` неважливий, краще spread (`fn(...args)`) або порожній об'єкт-заглушка на кшталт `Object.create(null)`",
+        ],
     ),
     question(
       "indirect-reference",
@@ -737,13 +828,14 @@ export const ydkjsThisBindingQuiz: SlideDef = {
       [
         ["`4`: the function is now on `p`", "`4`: функція тепер на `p`"],
         ["`3`: it still belongs to `o`", "`3`: вона досі належить `o`"],
-        [
-          "`2`: the value of an assignment expression is just the function itself, so the call has no context object and gets the default binding (the global object here)",
-          "`2`: значенням виразу присвоєння є просто сама функція, тож виклик не має об'єкта-контексту й отримує прив'язку за замовчуванням (тут глобальний об'єкт)",
-        ],
+        ["`2`", "`2`"],
         ["A SyntaxError", "SyntaxError"],
       ],
       "c",
+      [
+          "`2`: the value of an assignment expression is just the function itself, so the call has no context object and gets the default binding (the global object here)",
+          "`2`: значенням виразу присвоєння є просто сама функція, тож виклик не має об'єкта-контексту й отримує прив'язку за замовчуванням (тут глобальний об'єкт)",
+        ],
     ),
     question(
       "soft-bind",
@@ -752,12 +844,13 @@ export const ydkjsThisBindingQuiz: SlideDef = {
         ["Nothing: it is the built-in name for `bind`", "Нічого: це вбудована назва `bind`"],
         ["It makes `this` impossible to change, even with `new`", "Він унеможливлює зміну `this`, навіть через `new`"],
         ["It binds `this` only for the first call", "Він прив'язує `this` лише для першого виклику"],
-        [
+        ["It uses `obj` only when `this` would be the default", "Бере `obj`, лише коли `this` був би типовим"],
+      ],
+      "d",
+      [
           "It uses `obj` only when `this` would otherwise fall back to the global object or `undefined`, so `obj2.foo()` or `.call(obj3)` still work, unlike a hard `bind`; it isn't built into JavaScript, you'd write it yourself",
           "Він використовує `obj` лише тоді, коли `this` інакше став би глобальним об'єктом чи `undefined`, тож `obj2.foo()` чи `.call(obj3)` і далі працюють, на відміну від жорсткого `bind`; у JavaScript його немає, його пишуть самостійно",
         ],
-      ],
-      "d",
     ),
     question(
       "boxed-this",
@@ -766,15 +859,16 @@ export const ydkjsThisBindingQuiz: SlideDef = {
         "`function f() { return typeof this; }` Що повертає `f.call(5)` у нестрогому режимі, а що в строгому?",
       ],
       [
-        [
-          "`\"object\"` in sloppy mode, because a primitive `this` is boxed into a `Number` object; `\"number\"` in strict mode, where `this` is passed as is",
-          "`\"object\"` у нестрогому режимі, бо примітивний `this` загортається в об'єкт `Number`; `\"number\"` у строгому режимі, де `this` передається як є",
-        ],
+        ["`\"object\"` in sloppy mode", "`\"object\"` у нестрогому режимі"],
         ["`\"number\"` in both", "`\"number\"` в обох"],
         ["`\"undefined\"` in both: primitives can't be `this`", "`\"undefined\"` в обох: примітиви не можуть бути `this`"],
         ["`\"object\"` in both", "`\"object\"` в обох"],
       ],
       "a",
+      [
+          "`\"object\"` in sloppy mode, because a primitive `this` is boxed into a `Number` object; `\"number\"` in strict mode, where `this` is passed as is",
+          "`\"object\"` у нестрогому режимі, бо примітивний `this` загортається в об'єкт `Number`; `\"number\"` у строгому режимі, де `this` передається як є",
+        ],
     ),
   ],
 };
@@ -793,14 +887,15 @@ export const ydkjsMixinsQuiz: SlideDef = {
       ],
       [
         ["`one engine`: `super.drive()` runs entirely in the parent", "`one engine`: `super.drive()` виконується повністю в батьківському класі"],
-        [
-          "`two engines`: `super.drive()` is a relative reference one level up, but inside it `this.ignition()` is looked up on the instance, so the most specific override wins (polymorphism)",
-          "`two engines`: `super.drive()` — відносне посилання на рівень вище, але всередині `this.ignition()` шукається на екземплярі, тож перемагає найконкретніше перевизначення (поліморфізм)",
-        ],
+        ["`two engines`", "`two engines`"],
         ["Both lines, parent first", "Обидва рядки, спершу батьківський"],
         ["A TypeError: `drive` isn't defined on `Boat`", "TypeError: `drive` не визначено в `Boat`"],
       ],
       "b",
+      [
+          "`two engines`: `super.drive()` is a relative reference one level up, but inside it `this.ignition()` is looked up on the instance, so the most specific override wins (polymorphism)",
+          "`two engines`: `super.drive()` — відносне посилання на рівень вище, але всередині `this.ignition()` шукається на екземплярі, тож перемагає найконкретніше перевизначення (поліморфізм)",
+        ],
     ),
     question(
       "mixin-shared-references",
@@ -812,12 +907,13 @@ export const ydkjsMixinsQuiz: SlideDef = {
         ["`[]`: the mixin made `Car` an independent copy", "`[]`: міксин зробив `Car` незалежною копією"],
         ["A TypeError: `Car` has no `parts`", "TypeError: у `Car` немає `parts`"],
         ["`undefined`", "`undefined`"],
-        [
+        ["`['wheel']`: a mixin copies property values", "`['wheel']`: міксин копіює значення властивостей"],
+      ],
+      "d",
+      [
           "`['wheel']`: a mixin copies property values, so objects, arrays and functions are shared by reference, unlike the full copy a class-based language makes when it instantiates or inherits",
           "`['wheel']`: міксин копіює значення властивостей, тож об'єкти, масиви й функції спільні за посиланням, на відміну від повної копії, яку робить мова з класами під час створення екземпляра чи успадкування",
         ],
-      ],
-      "d",
     ),
     question(
       "pseudo-polymorphism",
@@ -826,15 +922,16 @@ export const ydkjsMixinsQuiz: SlideDef = {
         "Чому об'єкти на міксинах пишуть `Vehicle.drive.call(this)` усередині `Car.drive` і в чому мінус?",
       ],
       [
-        [
-          "`Car.drive` shadows `Vehicle.drive`, so the parent's version has to be named absolutely, and `.call(this)` runs it with `Car` as `this` instead of `Vehicle`; this \"explicit pseudo-polymorphism\" hard-codes the parent in every such method, which is brittle (ES6 `super` gives a relative reference instead)",
-          "`Car.drive` затінює `Vehicle.drive`, тож батьківську версію треба називати абсолютно, а `.call(this)` виконує її з `Car` як `this` замість `Vehicle`; такий «явний псевдополіморфізм» жорстко прописує батька в кожному такому методі, що крихко (ES6 `super` дає відносне посилання)",
-        ],
+        ["`Car.drive` shadows it, so the parent is named directly", "`Car.drive` його затінює, тож батька називають прямо"],
         ["`.call(this)` makes the call faster", "`.call(this)` пришвидшує виклик"],
         ["Without `.call`, `Vehicle.drive` would throw a SyntaxError", "Без `.call` виклик `Vehicle.drive` кинув би SyntaxError"],
         ["It copies `Vehicle` into `Car` on every call", "Він копіює `Vehicle` у `Car` під час кожного виклику"],
       ],
       "a",
+      [
+          "`Car.drive` shadows `Vehicle.drive`, so the parent's version has to be named absolutely, and `.call(this)` runs it with `Car` as `this` instead of `Vehicle`; this \"explicit pseudo-polymorphism\" hard-codes the parent in every such method, which is brittle (ES6 `super` gives a relative reference instead)",
+          "`Car.drive` затінює `Vehicle.drive`, тож батьківську версію треба називати абсолютно, а `.call(this)` виконує її з `Car` як `this` замість `Vehicle`; такий «явний псевдополіморфізм» жорстко прописує батька в кожному такому методі, що крихко (ES6 `super` дає відносне посилання)",
+        ],
     ),
     question(
       "parasitic-inheritance",
@@ -845,13 +942,14 @@ export const ydkjsMixinsQuiz: SlideDef = {
       [
         ["`true` and `true`", "`true` і `true`"],
         ["`true` and `false`", "`true` і `false`"],
-        [
-          "`false` and `true`: when a function called with `new` returns its own object, that object replaces the one `new` created, so the new object is thrown away and `Car()` could just as well be called without `new`",
-          "`false` і `true`: коли функція, викликана з `new`, повертає власний об'єкт, він замінює той, що створив `new`, тож новий об'єкт викидається, і `Car()` можна було б викликати й без `new`",
-        ],
+        ["`false` and `true`", "`false` і `true`"],
         ["A TypeError: constructors can't return objects", "TypeError: конструктори не можуть повертати об'єкти"],
       ],
       "c",
+      [
+          "`false` and `true`: when a function called with `new` returns its own object, that object replaces the one `new` created, so the new object is thrown away and `Car()` could just as well be called without `new`",
+          "`false` і `true`: коли функція, викликана з `new`, повертає власний об'єкт, він замінює той, що створив `new`, тож новий об'єкт викидається, і `Car()` можна було б викликати й без `new`",
+        ],
     ),
     question(
       "mixin-collisions",
@@ -883,12 +981,13 @@ export const ydkjsDelegationQuiz: SlideDef = {
         ["`7` and `7`: they share the property", "`7` і `7`: вони мають спільну властивість"],
         ["`7` and `undefined`: the method lives on `Task`, so it writes there", "`7` і `undefined`: метод живе на `Task`, тож пише туди"],
         ["A TypeError: `XYZ` has no `setID`", "TypeError: у `XYZ` немає `setID`"],
-        [
+        ["`undefined` and `7`", "`undefined` і `7`"],
+      ],
+      "d",
+      [
           "`undefined` and `7`: `setID` is found on `Task` through delegation, but it is called as `this.setID()`, so `this` is `XYZ` and the state lands on the delegating object, which is where OLOO wants state to live",
           "`undefined` і `7`: `setID` знаходиться на `Task` через делегування, але викликається як `this.setID()`, тож `this` — це `XYZ`, і стан опиняється на об'єкті, що делегує, а саме там OLOO і хоче тримати стан",
         ],
-      ],
-      "d",
     ),
     question(
       "oloo-design",
@@ -909,14 +1008,15 @@ export const ydkjsDelegationQuiz: SlideDef = {
       ],
       [
         ["A and B now delegate to each other", "A і B тепер делегують одне одному"],
-        [
-          "A TypeError (\"Cyclic __proto__ value\"): mutual delegation is forbidden, because a missing property would loop forever, and engines reject the cycle once when it's set instead of guarding every lookup",
-          "TypeError («Cyclic __proto__ value»): взаємне делегування заборонене, бо пошук відсутньої властивості зациклився б, і рушії відхиляють цикл один раз під час встановлення, а не перевіряють кожен пошук",
-        ],
+        ["A TypeError (\"Cyclic __proto__ value\")", "TypeError («Cyclic __proto__ value»)"],
         ["Nothing: the call is ignored", "Нічого: виклик ігнорується"],
         ["The page freezes in an infinite loop right away", "Сторінка одразу зависає в нескінченному циклі"],
       ],
       "b",
+      [
+          "A TypeError (\"Cyclic __proto__ value\"): mutual delegation is forbidden, because a missing property would loop forever, and engines reject the cycle once when it's set instead of guarding every lookup",
+          "TypeError («Cyclic __proto__ value»): взаємне делегування заборонене, бо пошук відсутньої властивості зациклився б, і рушії відхиляють цикл один раз під час встановлення, а не перевіряють кожен пошук",
+        ],
     ),
     question(
       "create-then-init",
@@ -925,15 +1025,16 @@ export const ydkjsDelegationQuiz: SlideDef = {
         "OLOO створює об'єкти у два кроки: `const btn = Object.create(Button); btn.setup(125, 30, 'Hello');`. У чому перевага над `new Button(125, 30, 'Hello')`?",
       ],
       [
-        [
-          "Creation and initialization are separate, so objects can be created early (for example in a pool) and set up later, where they are actually used, without any constructor, `.prototype` or `new`",
-          "Створення й ініціалізація розділені, тож об'єкти можна створити заздалегідь (наприклад, у пулі), а налаштувати пізніше, там, де вони справді потрібні, без жодного конструктора, `.prototype` чи `new`",
-        ],
+        ["Objects can be created early and set up later", "Об'єкти можна створити рано, а налаштувати пізніше"],
         ["It's always faster to run", "Він завжди швидше виконується"],
         ["It makes the object immutable", "Він робить об'єкт незмінним"],
         ["There is none: it's just more code", "Її немає: це просто більше коду"],
       ],
       "a",
+      [
+          "Creation and initialization are separate, so objects can be created early (for example in a pool) and set up later, where they are actually used, without any constructor, `.prototype` or `new`",
+          "Створення й ініціалізація розділені, тож об'єкти можна створити заздалегідь (наприклад, у пулі), а налаштувати пізніше, там, де вони справді потрібні, без жодного конструктора, `.prototype` чи `new`",
+        ],
     ),
     question(
       "concise-method-recursion",
@@ -944,13 +1045,14 @@ export const ydkjsDelegationQuiz: SlideDef = {
       [
         ["Returns `12`", "Повертає `12`"],
         ["Returns `3`", "Повертає `3`"],
-        [
-          "Throws a ReferenceError: a concise method gets a `.name` for stack traces, but no lexical name binding inside itself, so `bar` isn't defined there; use `Foo.bar(…)`, `this.bar(…)`, or a named function expression `bar: function bar(x) { … }`",
-          "Кидає ReferenceError: скорочений метод отримує `.name` для stack trace, але не має лексичного зв'язування своєї назви всередині, тож `bar` там не визначено; використовуйте `Foo.bar(…)`, `this.bar(…)` чи іменований функціональний вираз `bar: function bar(x) { … }`",
-        ],
+        ["Throws a ReferenceError", "Кидає ReferenceError"],
         ["Loops forever", "Нескінченно зациклюється"],
       ],
       "c",
+      [
+          "Throws a ReferenceError: a concise method gets a `.name` for stack traces, but no lexical name binding inside itself, so `bar` isn't defined there; use `Foo.bar(…)`, `this.bar(…)`, or a named function expression `bar: function bar(x) { … }`",
+          "Кидає ReferenceError: скорочений метод отримує `.name` для stack trace, але не має лексичного зв'язування своєї назви всередині, тож `bar` там не визначено; використовуйте `Foo.bar(…)`, `this.bar(…)` чи іменований функціональний вираз `bar: function bar(x) { … }`",
+        ],
     ),
     question(
       "oloo-introspection",
@@ -976,12 +1078,13 @@ export const ydkjsDelegationQuiz: SlideDef = {
         ["The object itself: `await` only unwraps real `Promise` instances", "Сам об'єкт: `await` розгортає лише справжні екземпляри `Promise`"],
         ["A TypeError: only promises can be awaited", "TypeError: чекати можна лише проміси"],
         ["`undefined`", "`undefined`"],
-        [
+        ["`42`: any object with a `then` method is treated as a promise", "`42`: будь-який об'єкт із методом `then` вважається промісом"],
+      ],
+      "d",
+      [
           "`42`: promises treat any object with a `then` method as a \"thenable\" and call it, so an unrelated object that happens to have `then` can hang or misbehave when it reaches `await` or `Promise.resolve`",
           "`42`: проміси вважають будь-який об'єкт із методом `then` «thenable» і викликають його, тож сторонній об'єкт, що випадково має `then`, може зависнути чи поводитися неправильно, потрапивши в `await` чи `Promise.resolve`",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -1001,13 +1104,14 @@ export const ydkjsClassGotchasQuiz: SlideDef = {
       [
         ["`old`: `c1` got its own copy of the method when it was created", "`old`: `c1` отримав власну копію методу під час створення"],
         ["A TypeError: class prototypes are read-only", "TypeError: прототипи класів доступні лише для читання"],
-        [
-          "`new`: `class` is syntax over prototypes, so instances keep a live delegation link to `C.prototype` rather than a copy made at declaration time, and changing a method there changes it for existing instances too",
-          "`new`: `class` — це синтаксис над прототипами, тож екземпляри зберігають живе посилання-делегування на `C.prototype`, а не копію, зроблену під час оголошення, і зміна методу там змінює його й для вже створених екземплярів",
-        ],
+        ["`new`: `class` is syntax over prototypes", "`new`: `class` — це синтаксис над прототипами"],
         ["`undefined`", "`undefined`"],
       ],
       "c",
+      [
+          "`new`: `class` is syntax over prototypes, so instances keep a live delegation link to `C.prototype` rather than a copy made at declaration time, and changing a method there changes it for existing instances too",
+          "`new`: `class` — це синтаксис над прототипами, тож екземпляри зберігають живе посилання-делегування на `C.prototype`, а не копію, зроблену під час оголошення, і зміна методу там змінює його й для вже створених екземплярів",
+        ],
     ),
     question(
       "method-shadowing",
@@ -1016,15 +1120,16 @@ export const ydkjsClassGotchasQuiz: SlideDef = {
         "`class C { constructor(id) { this.id = id; } id() { return 'Id: ' + this.id; } }` Що робить `new C('c1').id()`?",
       ],
       [
-        [
-          "Throws a TypeError: the constructor creates an own property `id` (the string `'c1'`) on the instance, which shadows the `id()` method on the prototype, so the call tries to run a string",
-          "Кидає TypeError: конструктор створює на екземплярі власну властивість `id` (рядок `'c1'`), яка затінює метод `id()` у прототипі, тож виклик намагається виконати рядок",
-        ],
+        ["Throws a TypeError", "Кидає TypeError"],
         ["Returns `'Id: c1'`", "Повертає `'Id: c1'`"],
         ["Returns `'Id: undefined'`", "Повертає `'Id: undefined'`"],
         ["Throws a SyntaxError: a field and a method can't share a name", "Кидає SyntaxError: поле й метод не можуть мати однакову назву"],
       ],
       "a",
+      [
+          "Throws a TypeError: the constructor creates an own property `id` (the string `'c1'`) on the instance, which shadows the `id()` method on the prototype, so the call tries to run a string",
+          "Кидає TypeError: конструктор створює на екземплярі власну властивість `id` (рядок `'c1'`), яка затінює метод `id()` у прототипі, тож виклик намагається виконати рядок",
+        ],
     ),
     question(
       "shared-state",
@@ -1034,14 +1139,15 @@ export const ydkjsClassGotchasQuiz: SlideDef = {
       ],
       [
         ["`2` and `2`: fields are shared through the prototype", "`2` і `2`: поля спільні через прототип"],
-        [
-          "`1` and `2`: a class field becomes an own property of each instance, while a `static` field lives on the class itself, so it is the place for shared state (the 2014 book predates class fields and suggests putting data on `C.prototype`, where `this.count++` would quietly create an own, shadowing property anyway)",
-          "`1` і `2`: поле класу стає власною властивістю кожного екземпляра, а поле `static` живе на самому класі, тож саме там місце для спільного стану (книжка 2014 року старша за поля класів і радить класти дані на `C.prototype`, де `this.count++` однаково непомітно створило б власну властивість, що затінює спільну)",
-        ],
+        ["`1` and `2`", "`1` і `2`"],
         ["`0` and `0`: fields can't be changed in the constructor", "`0` і `0`: поля не можна змінювати в конструкторі"],
         ["A SyntaxError: classes can't declare fields", "SyntaxError: класи не можуть оголошувати поля"],
       ],
       "b",
+      [
+          "`1` and `2`: a class field becomes an own property of each instance, while a `static` field lives on the class itself, so it is the place for shared state (the 2014 book predates class fields and suggests putting data on `C.prototype`, where `this.count++` would quietly create an own, shadowing property anyway)",
+          "`1` і `2`: поле класу стає власною властивістю кожного екземпляра, а поле `static` живе на самому класі, тож саме там місце для спільного стану (книжка 2014 року старша за поля класів і радить класти дані на `C.prototype`, де `this.count++` однаково непомітно створило б власну властивість, що затінює спільну)",
+        ],
     ),
     question(
       "super-home-object",
@@ -1053,12 +1159,13 @@ export const ydkjsClassGotchasQuiz: SlideDef = {
         ["`D.foo`: `super` follows `E`'s prototype, like `this` follows the call site", "`D.foo`: `super` іде за прототипом `E`, як `this` іде за місцем виклику"],
         ["A ReferenceError: `super` is undefined outside a class", "ReferenceError: `super` не визначено поза класом"],
         ["An infinite loop", "Нескінченний цикл"],
-        [
+        ["`P.foo`: unlike `this`, `super` isn't decided at call time", "`P.foo`: на відміну від `this`, `super` не визначається під час виклику"],
+      ],
+      "d",
+      [
           "`P.foo`: unlike `this`, `super` isn't decided at call time; it comes from the method's home object fixed when it was defined (`C.prototype`), so borrowing the method onto another object doesn't change where `super` points",
           "`P.foo`: на відміну від `this`, `super` не визначається під час виклику; він береться з «домашнього» об'єкта методу, зафіксованого під час оголошення (`C.prototype`), тож позичання методу іншим об'єктом не змінює, куди вказує `super`",
         ],
-      ],
-      "d",
     ),
     question(
       "extends-builtins",
@@ -1089,13 +1196,14 @@ export const ydkjsValuesInDepthQuiz: SlideDef = {
       [
         ["It's a JavaScript bug that other languages don't have", "Це баг JavaScript, якого немає в інших мовах"],
         ["Because `+` turns them into strings", "Бо `+` перетворює їх на рядки"],
-        [
-          "0.1 and 0.2 have no exact binary floating-point (IEEE 754) form, so the sum is 0.30000000000000004, as in any language using doubles; compare with a tolerance, `Math.abs(a - b) < Number.EPSILON`, and for money keep whole cents or use a decimal library",
-          "0.1 і 0.2 не мають точного двійкового представлення з рухомою комою (IEEE 754), тож сума дорівнює 0.30000000000000004, як у будь-якій мові з типом double; порівнюйте з допуском, `Math.abs(a - b) < Number.EPSILON`, а для грошей зберігайте цілі копійки чи використовуйте бібліотеку десяткових чисел",
-        ],
+        ["They have no exact binary form; compare with a tolerance", "Вони не мають точного двійкового вигляду; порівнюйте з допуском"],
         ["Use `==` instead of `===`", "Використовувати `==` замість `===`"],
       ],
       "c",
+      [
+          "0.1 and 0.2 have no exact binary floating-point (IEEE 754) form, so the sum is 0.30000000000000004, as in any language using doubles; compare with a tolerance, `Math.abs(a - b) < Number.EPSILON`, and for money keep whole cents or use a decimal library",
+          "0.1 і 0.2 не мають точного двійкового представлення з рухомою комою (IEEE 754), тож сума дорівнює 0.30000000000000004, як у будь-якій мові з типом double; порівнюйте з допуском, `Math.abs(a - b) < Number.EPSILON`, а для грошей зберігайте цілі копійки чи використовуйте бібліотеку десяткових чисел",
+        ],
     ),
     question(
       "integers-in-js",
@@ -1124,14 +1232,15 @@ export const ydkjsValuesInDepthQuiz: SlideDef = {
       ["What do `3.7 | 0`, `NaN | 0` and `(2 ** 31) | 0` give?", "Що дають `3.7 | 0`, `NaN | 0` і `(2 ** 31) | 0`?"],
       [
         ["`4`, `NaN` and `2147483648`", "`4`, `NaN` і `2147483648`"],
-        [
-          "`3`, `0` and `-2147483648`: bitwise operators work on 32-bit signed integers, so `| 0` drops the fraction, turns `NaN` and `Infinity` into `0`, and wraps values outside about ±2.1 billion",
-          "`3`, `0` і `-2147483648`: побітові оператори працюють із 32-бітними цілими зі знаком, тож `| 0` відкидає дробову частину, перетворює `NaN` та `Infinity` на `0` і «загортає» значення поза межами приблизно ±2,1 мільярда",
-        ],
+        ["`3`, `0` and `-2147483648`", "`3`, `0` і `-2147483648`"],
         ["`3`, `NaN` and `2147483648`", "`3`, `NaN` і `2147483648`"],
         ["A TypeError for `NaN`", "TypeError для `NaN`"],
       ],
       "b",
+      [
+          "`3`, `0` and `-2147483648`: bitwise operators work on 32-bit signed integers, so `| 0` drops the fraction, turns `NaN` and `Infinity` into `0`, and wraps values outside about ±2.1 billion",
+          "`3`, `0` і `-2147483648`: побітові оператори працюють із 32-бітними цілими зі знаком, тож `| 0` відкидає дробову частину, перетворює `NaN` та `Infinity` на `0` і «загортає» значення поза межами приблизно ±2,1 мільярда",
+        ],
     ),
     question(
       "negative-zero",
@@ -1151,12 +1260,13 @@ export const ydkjsValuesInDepthQuiz: SlideDef = {
         ["`1`, a RangeError and `0`", "`1`, RangeError і `0`"],
         ["`Infinity`, `Infinity` and `0`", "`Infinity`, `Infinity` і `0`"],
         ["A RangeError for all three", "RangeError для всіх трьох"],
-        [
+        ["`NaN`, `Infinity` and `0`", "`NaN`, `Infinity` і `0`"],
+      ],
+      "d",
+      [
           "`NaN`, `Infinity` and `0`: dividing infinity by infinity is undefined, an overflow becomes `Infinity` instead of an error (and you can't get back to a finite value), and a finite number over infinity is `0` (or `-0` if it's negative)",
           "`NaN`, `Infinity` і `0`: ділення нескінченності на нескінченність невизначене, переповнення стає `Infinity`, а не помилкою (і повернутися до скінченного значення вже не можна), а скінченне число, поділене на нескінченність, дорівнює `0` (чи `-0`, якщо воно від'ємне)",
         ],
-      ],
-      "d",
     ),
     question(
       "borrow-array-methods",
@@ -1176,15 +1286,16 @@ export const ydkjsValuesInDepthQuiz: SlideDef = {
         "`null` — ключове слово, а `undefined` — ідентифікатор. Що станеться з `undefined = 2;`, а що всередині функції з `let undefined = 2;`?",
       ],
       [
-        [
-          "The global `undefined` is read-only: the assignment is silently ignored in sloppy mode and throws a TypeError in strict mode; but a local variable named `undefined` is allowed and really holds `2`, which is a terrible idea (the 2014 book says the global could be reassigned, which was true only before ES5)",
-          "Глобальний `undefined` доступний лише для читання: у нестрогому режимі присвоєння мовчки ігнорується, а в строгому кидає TypeError; проте локальна змінна з назвою `undefined` дозволена й справді містить `2`, і це жахлива ідея (книжка 2014 року каже, що глобальний можна переприсвоїти, але це було так лише до ES5)",
-        ],
+        ["The global one doesn't change; the local one holds `2`", "Глобальний не змінюється; локальний містить `2`"],
         ["Both are SyntaxErrors, like `null = 2`", "Обидва — SyntaxError, як `null = 2`"],
         ["Both change `undefined` to `2` everywhere", "Обидва змінюють `undefined` на `2` усюди"],
         ["The global assignment works; the local one throws", "Глобальне присвоєння працює, а локальне кидає помилку"],
       ],
       "a",
+      [
+          "The global `undefined` is read-only: the assignment is silently ignored in sloppy mode and throws a TypeError in strict mode; but a local variable named `undefined` is allowed and really holds `2`, which is a terrible idea (the 2014 book says the global could be reassigned, which was true only before ES5)",
+          "Глобальний `undefined` доступний лише для читання: у нестрогому режимі присвоєння мовчки ігнорується, а в строгому кидає TypeError; проте локальна змінна з назвою `undefined` дозволена й справді містить `2`, і це жахлива ідея (книжка 2014 року каже, що глобальний можна переприсвоїти, але це було так лише до ES5)",
+        ],
     ),
     question(
       "reassign-parameter",
@@ -1196,12 +1307,13 @@ export const ydkjsValuesInDepthQuiz: SlideDef = {
         ["`[4, 5, 6, 7]`, then `[9]`", "`[4, 5, 6, 7]`, потім `[9]`"],
         ["`[1, 2, 3]`, then `[1, 2, 3]`", "`[1, 2, 3]`, потім `[1, 2, 3]`"],
         ["`[1, 2, 3, 4]`, then `[1, 2, 3, 4, 9]`", "`[1, 2, 3, 4]`, потім `[1, 2, 3, 4, 9]`"],
-        [
+        ["`[1, 2, 3, 4]`, then `[9]`", "`[1, 2, 3, 4]`, потім `[9]`"],
+      ],
+      "d",
+      [
           "`[1, 2, 3, 4]`, then `[9]`: the parameter gets a copy of the reference, so mutating through it changes the shared array, but `x = [...]` only re-points the local `x`; to replace the contents you mutate in place, as `bar` does",
           "`[1, 2, 3, 4]`, потім `[9]`: параметр отримує копію посилання, тож зміна через нього змінює спільний масив, але `x = [...]` лише перенаправляє локальну `x`; щоб замінити вміст, масив змінюють на місці, як це робить `bar`",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -1229,27 +1341,29 @@ export const ydkjsExplicitCoercionQuiz: SlideDef = {
       [
         ["It's a bug that will be fixed soon", "Це баг, який скоро виправлять"],
         ["All DOM collections are falsy", "Усі DOM-колекції falsy"],
-        [
-          "It's a deliberate legacy exception, a \"falsy object\" made so old scripts that sniffed for ancient Internet Explorer take the modern path; it's the only such case, and every ordinary object, even `new Boolean(false)`, is truthy",
-          "Це навмисний спадковий виняток, «falsy-об'єкт», зроблений, щоб старі скрипти, які розпізнавали давній Internet Explorer, ішли сучасним шляхом; це єдиний такий випадок, а кожен звичайний об'єкт, навіть `new Boolean(false)`, truthy",
-        ],
+        ["It's a deliberate exception for legacy scripts", "Це навмисний виняток заради старих скриптів"],
         ["Because it's empty on modern pages", "Бо на сучасних сторінках він порожній"],
       ],
       "c",
+      [
+          "It's a deliberate legacy exception, a \"falsy object\" made so old scripts that sniffed for ancient Internet Explorer take the modern path; it's the only such case, and every ordinary object, even `new Boolean(false)`, is truthy",
+          "Це навмисний спадковий виняток, «falsy-об'єкт», зроблений, щоб старі скрипти, які розпізнавали давній Internet Explorer, ішли сучасним шляхом; це єдиний такий випадок, а кожен звичайний об'єкт, навіть `new Boolean(false)`, truthy",
+        ],
     ),
     question(
       "tilde-indexof",
       ["What is `if (~str.indexOf('x'))` for, and what replaces it today?", "Для чого `if (~str.indexOf('x'))` і що використовують замість нього сьогодні?"],
       [
-        [
-          "`~n` is `-(n + 1)`, so it turns `indexOf`'s \"not found\" result `-1` into the only falsy value, `0`, and any found index into a truthy number; today `str.includes('x')` says the same thing clearly",
-          "`~n` дорівнює `-(n + 1)`, тож він перетворює результат «не знайдено» `-1` від `indexOf` на єдине falsy-значення `0`, а будь-який знайдений індекс — на truthy-число; сьогодні `str.includes('x')` каже те саме зрозуміло",
-        ],
+        ["It turns `-1` into `0`; use `includes()`", "Перетворює `-1` на `0`; краще `includes()`"],
         ["`~` rounds the index", "`~` округлює індекс"],
         ["It checks that `x` is at position 0", "Він перевіряє, що `x` стоїть на позиції 0"],
         ["It's a syntax error", "Це синтаксична помилка"],
       ],
       "a",
+      [
+          "`~n` is `-(n + 1)`, so it turns `indexOf`'s \"not found\" result `-1` into the only falsy value, `0`, and any found index into a truthy number; today `str.includes('x')` says the same thing clearly",
+          "`~n` дорівнює `-(n + 1)`, тож він перетворює результат «не знайдено» `-1` від `indexOf` на єдине falsy-значення `0`, а будь-який знайдений індекс — на truthy-число; сьогодні `str.includes('x')` каже те саме зрозуміло",
+        ],
     ),
     question(
       "parseint-non-strings",
@@ -1258,12 +1372,13 @@ export const ydkjsExplicitCoercionQuiz: SlideDef = {
         ["`0` and `NaN`", "`0` і `NaN`"],
         ["`0` and `Infinity`", "`0` і `Infinity`"],
         ["A TypeError for both: `parseInt` only accepts strings", "TypeError для обох: `parseInt` приймає лише рядки"],
-        [
+        ["`8` and `18`", "`8` і `18`"],
+      ],
+      "d",
+      [
           "`8` and `18`: `parseInt` first turns its argument into a string (`\"8e-7\"`, `\"Infinity\"`) and parses the leading digits valid in the radix (`\"I\"` is 18 in base 19), so pass it only strings and use `Math.trunc` or `Number` for numbers",
           "`8` і `18`: `parseInt` спершу перетворює аргумент на рядок (`\"8e-7\"`, `\"Infinity\"`) і розбирає початкові цифри, допустимі в системі числення (`\"I\"` — це 18 у системі з основою 19), тож передавайте йому лише рядки, а для чисел використовуйте `Math.trunc` чи `Number`",
         ],
-      ],
-      "d",
     ),
     question(
       "valueof-tostring",
@@ -1273,14 +1388,15 @@ export const ydkjsExplicitCoercionQuiz: SlideDef = {
       ],
       [
         ["`\"4\"` and `\"4\"`", "`\"4\"` і `\"4\"`"],
-        [
-          "`\"42\"` and `\"4\"`: `+` converts an object with the default hint, which tries `valueOf` first, while `String()` (and template literals) ask for a string and call `toString` first",
-          "`\"42\"` і `\"4\"`: `+` перетворює об'єкт із підказкою за замовчуванням, що спершу пробує `valueOf`, а `String()` (і шаблонні рядки) просять рядок і спершу викликають `toString`",
-        ],
+        ["`\"42\"` and `\"4\"`", "`\"42\"` і `\"4\"`"],
         ["`\"42\"` and `\"42\"`", "`\"42\"` і `\"42\"`"],
         ["`\"[object Object]\"` for both", "`\"[object Object]\"` для обох"],
       ],
       "b",
+      [
+          "`\"42\"` and `\"4\"`: `+` converts an object with the default hint, which tries `valueOf` first, while `String()` (and template literals) ask for a string and call `toString` first",
+          "`\"42\"` і `\"4\"`: `+` перетворює об'єкт із підказкою за замовчуванням, що спершу пробує `valueOf`, а `String()` (і шаблонні рядки) просять рядок і спершу викликають `toString`",
+        ],
     ),
     question(
       "plus-with-objects",
@@ -1288,13 +1404,14 @@ export const ydkjsExplicitCoercionQuiz: SlideDef = {
       [
         ["`[1, 2, 3, 4]` and `{}`", "`[1, 2, 3, 4]` і `{}`"],
         ["`10` and `0`", "`10` і `0`"],
-        [
-          "`\"1,23,4\"` and `\"[object Object]\"`: if either operand of `+` is an object, both are turned into primitives, arrays become comma-joined strings, and then strings are concatenated",
-          "`\"1,23,4\"` і `\"[object Object]\"`: якщо хоч один операнд `+` — об'єкт, обидва перетворюються на примітиви, масиви стають рядками через кому, а потім рядки зчіплюються",
-        ],
+        ["`\"1,23,4\"` and `\"[object Object]\"`", "`\"1,23,4\"` і `\"[object Object]\"`"],
         ["A TypeError for both", "TypeError для обох"],
       ],
       "c",
+      [
+          "`\"1,23,4\"` and `\"[object Object]\"`: if either operand of `+` is an object, both are turned into primitives, arrays become comma-joined strings, and then strings are concatenated",
+          "`\"1,23,4\"` і `\"[object Object]\"`: якщо хоч один операнд `+` — об'єкт, обидва перетворюються на примітиви, масиви стають рядками через кому, а потім рядки зчіплюються",
+        ],
     ),
     question(
       "symbol-coercion",
@@ -1321,14 +1438,15 @@ export const ydkjsImplicitCoercionQuiz: SlideDef = {
       ["What do `0 || 'default'`, `'' && 'x'`, `1 && 'b'` and `null || 0 || ''` return?", "Що повертають `0 || 'default'`, `'' && 'x'`, `1 && 'b'` і `null || 0 || ''`?"],
       [
         ["`true`, `false`, `true`, `false`", "`true`, `false`, `true`, `false`"],
-        [
-          "`'default'`, `''`, `'b'`, `''`: `||` and `&&` return one of their operands, not a boolean; `||` returns the first truthy one (or the last), `&&` the first falsy one (or the last), which is why `0 || x` can't keep a real `0` and `??` exists",
-          "`'default'`, `''`, `'b'`, `''`: `||` і `&&` повертають один зі своїх операндів, а не булеве значення; `||` повертає перший truthy (або останній), `&&` — перший falsy (або останній), тому `0 || x` не може зберегти справжній `0`, і саме тому існує `??`",
-        ],
+        ["`'default'`, `''`, `'b'`, `''`", "`'default'`, `''`, `'b'`, `''`"],
         ["`'default'`, `'x'`, `1`, `null`", "`'default'`, `'x'`, `1`, `null`"],
         ["`0`, `''`, `1`, `null`", "`0`, `''`, `1`, `null`"],
       ],
       "b",
+      [
+          "`'default'`, `''`, `'b'`, `''`: `||` and `&&` return one of their operands, not a boolean; `||` returns the first truthy one (or the last), `&&` the first falsy one (or the last), which is why `0 || x` can't keep a real `0` and `??` exists",
+          "`'default'`, `''`, `'b'`, `''`: `||` і `&&` повертають один зі своїх операндів, а не булеве значення; `||` повертає перший truthy (або останній), `&&` — перший falsy (або останній), тому `0 || x` не може зберегти справжній `0`, і саме тому існує `??`",
+        ],
     ),
     question(
       "equals-true",
@@ -1337,12 +1455,13 @@ export const ydkjsImplicitCoercionQuiz: SlideDef = {
         ["`true` and `false`: `'42'` is truthy", "`true` і `false`: `'42'` truthy"],
         ["`false` and `true`", "`false` і `true`"],
         ["A TypeError for both", "TypeError для обох"],
-        [
+        ["`false` and `false`", "`false` і `false`"],
+      ],
+      "d",
+      [
           "`false` and `false`: `==` doesn't check truthiness; it turns the boolean into a number (`1` or `0`) and then `'42'` into `42`, so neither matches, which is why you should never write `== true` or `== false`",
           "`false` і `false`: `==` не перевіряє truthy; він перетворює булеве значення на число (`1` чи `0`), а потім `'42'` на `42`, тож жодне не збігається, і саме тому ніколи не варто писати `== true` чи `== false`",
         ],
-      ],
-      "d",
     ),
     question(
       "crazy-equality",
@@ -1364,13 +1483,14 @@ export const ydkjsImplicitCoercionQuiz: SlideDef = {
       [
         ["`true`, `false`, `true`", "`true`, `false`, `true`"],
         ["`false`, `false`, `false`", "`false`, `false`, `false`"],
-        [
-          "`false`, `false`, `true`: both objects become `\"[object Object]\"`, so neither is less than the other; `==` compares references and fails; and `a <= b` is evaluated as \"not `b < a`\", which is `true`",
-          "`false`, `false`, `true`: обидва об'єкти стають `\"[object Object]\"`, тож жоден не менший за інший; `==` порівнює посилання й не збігається; а `a <= b` обчислюється як «не `b < a`», тобто `true`",
-        ],
+        ["`false`, `false`, `true`", "`false`, `false`, `true`"],
         ["A TypeError: objects can't be compared with `<`", "TypeError: об'єкти не можна порівнювати через `<`"],
       ],
       "c",
+      [
+          "`false`, `false`, `true`: both objects become `\"[object Object]\"`, so neither is less than the other; `==` compares references and fails; and `a <= b` is evaluated as \"not `b < a`\", which is `true`",
+          "`false`, `false`, `true`: обидва об'єкти стають `\"[object Object]\"`, тож жоден не менший за інший; `==` порівнює посилання й не збігається; а `a <= b` обчислюється як «не `b < a`», тобто `true`",
+        ],
     ),
   ],
 };
@@ -1390,13 +1510,14 @@ export const ydkjsPromisesQuiz: SlideDef = {
       [
         ["`after`, `executor`, `then 1`", "`after`, `executor`, `then 1`"],
         ["`executor`, `then 1`, `then 2`, `after`", "`executor`, `then 1`, `then 2`, `after`"],
-        [
-          "`executor`, `after`, `then 1`: the executor runs synchronously, the first `resolve` wins and later calls are ignored, and `then` callbacks always run asynchronously, even for an already settled promise; an exception thrown in the executor becomes a rejection",
-          "`executor`, `after`, `then 1`: виконавець запускається синхронно, перемагає перший `resolve`, а наступні виклики ігноруються, і колбеки `then` завжди виконуються асинхронно, навіть для вже завершеного промісу; виняток, кинутий у виконавці, стає відхиленням",
-        ],
+        ["`executor`, `after`, `then 1`", "`executor`, `after`, `then 1`"],
         ["`executor`, `then 2`, `after`", "`executor`, `then 2`, `after`"],
       ],
       "c",
+      [
+          "`executor`, `after`, `then 1`: the executor runs synchronously, the first `resolve` wins and later calls are ignored, and `then` callbacks always run asynchronously, even for an already settled promise; an exception thrown in the executor becomes a rejection",
+          "`executor`, `after`, `then 1`: виконавець запускається синхронно, перемагає перший `resolve`, а наступні виклики ігноруються, і колбеки `then` завжди виконуються асинхронно, навіть для вже завершеного промісу; виняток, кинутий у виконавці, стає відхиленням",
+        ],
     ),
     question(
       "chain-flow",
@@ -1419,12 +1540,13 @@ export const ydkjsPromisesQuiz: SlideDef = {
         ["Yes, by the second handler of the same `then`", "Так, другим обробником того самого `then`"],
         ["Yes, it's printed by the browser automatically and that's enough", "Так, браузер автоматично її виводить, і цього досить"],
         ["No, and `p` becomes rejected too", "Ні, і `p` теж стає відхиленим"],
-        [
+        ["No, the error rejects the next promise in the chain", "Ні, помилка відхиляє наступний проміс у ланцюжку"],
+      ],
+      "d",
+      [
           "No: the rejection handler of a `then` only watches `p`, not the promise produced by its own fulfillment handler, so the error rejects the next promise in the chain; end chains with `.catch()` (or `try/catch` around `await`) so errors aren't lost as unhandled rejections",
           "Ні: обробник відхилення в `then` стежить лише за `p`, а не за промісом, який створює його власний обробник виконання, тож помилка відхиляє наступний проміс у ланцюжку; завершуйте ланцюжки `.catch()` (чи `try/catch` навколо `await`), щоб помилки не губилися як необроблені відхилення",
         ],
-      ],
-      "d",
     ),
     question(
       "resolve-vs-reject",
@@ -1445,14 +1567,15 @@ export const ydkjsPromisesQuiz: SlideDef = {
       ],
       [
         ["`B`, then `A`: `p1.then` was registered first", "`B`, потім `A`: `p1.then` зареєстровано першим"],
-        [
-          "`A`, then `B`: `p1` is resolved with another promise, so unwrapping `p3` takes extra microtask steps, and `p2`'s handler runs first; don't rely on the order of callbacks across separate promise chains",
-          "`A`, потім `B`: `p1` виконано іншим промісом, тож розгортання `p3` займає додаткові кроки мікрозадач, і обробник `p2` спрацьовує першим; не покладайтеся на порядок колбеків різних ланцюжків промісів",
-        ],
+        ["`A`, then `B`", "`A`, потім `B`"],
         ["Only `A`: `p1` never settles", "Лише `A`: `p1` ніколи не завершується"],
         ["The order is random", "Порядок випадковий"],
       ],
       "b",
+      [
+          "`A`, then `B`: `p1` is resolved with another promise, so unwrapping `p3` takes extra microtask steps, and `p2`'s handler runs first; don't rely on the order of callbacks across separate promise chains",
+          "`A`, потім `B`: `p1` виконано іншим промісом, тож розгортання `p3` займає додаткові кроки мікрозадач, і обробник `p2` спрацьовує першим; не покладайтеся на порядок колбеків різних ланцюжків промісів",
+        ],
     ),
     question(
       "timeout-race",
@@ -1461,15 +1584,16 @@ export const ydkjsPromisesQuiz: SlideDef = {
         "Ви пишете `Promise.race([fetch(url), timeout(3000)])`, де `timeout` відхиляється через 3 секунди. Що це робить?",
       ],
       [
-        [
-          "It settles with whichever finishes first, so you get a rejection if the request is slower than 3 s, but the request itself keeps running, because promises can't be cancelled; to really stop it, pass an `AbortSignal` (for example `AbortSignal.timeout(3000)`) to `fetch`",
-          "Він завершується тим, що закінчиться першим, тож ви отримаєте відхилення, якщо запит триває понад 3 с, але сам запит продовжує виконуватися, бо проміси не можна скасувати; щоб справді його зупинити, передайте `fetch` `AbortSignal` (наприклад, `AbortSignal.timeout(3000)`)",
-        ],
+        ["It rejects, but the request itself keeps running", "Проміс відхиляється, але сам запит триває"],
         ["It cancels the request after 3 seconds", "Скасовує запит через 3 секунди"],
         ["It waits for both and returns an array", "Чекає на обидва й повертає масив"],
         ["`race` ignores rejections, so the timeout never matters", "`race` ігнорує відхилення, тож тайм-аут ніколи не має значення"],
       ],
       "a",
+      [
+          "It settles with whichever finishes first, so you get a rejection if the request is slower than 3 s, but the request itself keeps running, because promises can't be cancelled; to really stop it, pass an `AbortSignal` (for example `AbortSignal.timeout(3000)`) to `fetch`",
+          "Він завершується тим, що закінчиться першим, тож ви отримаєте відхилення, якщо запит триває понад 3 с, але сам запит продовжує виконуватися, бо проміси не можна скасувати; щоб справді його зупинити, передайте `fetch` `AbortSignal` (наприклад, `AbortSignal.timeout(3000)`)",
+        ],
     ),
     question(
       "empty-all-race",
@@ -1478,12 +1602,13 @@ export const ydkjsPromisesQuiz: SlideDef = {
         ["Both reject immediately", "Обидва одразу відхиляються"],
         ["Both fulfill with `undefined`", "Обидва виконуються з `undefined`"],
         ["Both throw a TypeError", "Обидва кидають TypeError"],
-        [
+        ["`all` fulfills with `[]`, `race` stays pending", "`all` виконується з `[]`, `race` лишається pending"],
+      ],
+      "d",
+      [
           "`Promise.all([])` fulfills right away with `[]`, but `Promise.race([])` stays pending forever, so guard against an empty list before racing",
           "`Promise.all([])` одразу виконується з `[]`, а `Promise.race([])` назавжди лишається в стані pending, тож перед `race` перевіряйте, що список не порожній",
         ],
-      ],
-      "d",
     ),
     question(
       "promise-limitations",
@@ -1514,13 +1639,14 @@ export const ydkjsWorkersQuiz: SlideDef = {
       [
         ["`1024`: `postMessage` always copies its data", "`1024`: `postMessage` завжди копіює дані"],
         ["`512`: the buffer is split between the two threads", "`512`: буфер ділиться між двома потоками"],
-        [
-          "`0`: listing the buffer in the second argument transfers ownership instead of copying it, so it's moved to the worker without duplicating memory and becomes detached (unusable) on the sending side; without that list, the structured clone algorithm copies the data",
-          "`0`: перелік буфера в другому аргументі передає володіння ним замість копіювання, тож він переходить до worker без дублювання пам'яті й стає від'єднаним (непридатним) на боці відправника; без цього переліку алгоритм структурованого клонування копіює дані",
-        ],
+        ["`0`", "`0`"],
         ["A TypeError: `ArrayBuffer`s can't be sent to workers", "TypeError: `ArrayBuffer` не можна надсилати в worker"],
       ],
       "c",
+      [
+          "`0`: listing the buffer in the second argument transfers ownership instead of copying it, so it's moved to the worker without duplicating memory and becomes detached (unusable) on the sending side; without that list, the structured clone algorithm copies the data",
+          "`0`: перелік буфера в другому аргументі передає володіння ним замість копіювання, тож він переходить до worker без дублювання пам'яті й стає від'єднаним (непридатним) на боці відправника; без цього переліку алгоритм структурованого клонування копіює дані",
+        ],
     ),
     question(
       "worker-environment",
@@ -1538,14 +1664,29 @@ export const ydkjsWorkersQuiz: SlideDef = {
       ["How does a `SharedWorker` differ from a dedicated `Worker`?", "Чим `SharedWorker` відрізняється від виділеного `Worker`?"],
       [
         ["It runs on the main thread", "Він виконується в головному потоці"],
-        [
-          "One instance is shared by all tabs and frames of the same origin that create it from the same URL (two tabs with a dedicated `Worker` get two separate workers); each page talks to it through its own `port` (`worker.port.postMessage`, `port.start()`), and the worker gets a `connect` event per page, which is useful for sharing one WebSocket connection across tabs",
-          "Один екземпляр спільний для всіх вкладок і фреймів одного джерела, що створюють його з тієї самої URL-адреси (дві вкладки з виділеним `Worker` отримують два окремі worker); кожна сторінка спілкується з ним через власний `port` (`worker.port.postMessage`, `port.start()`), а worker отримує подію `connect` для кожної сторінки, що зручно, щоб мати одне WebSocket-з'єднання на всі вкладки",
-        ],
+        ["One instance is shared by all pages of the origin", "Один екземпляр спільний для всіх сторінок origin"],
         ["It shares memory and variables with every page automatically", "Він автоматично ділить пам'ять і змінні з кожною сторінкою"],
         ["It is the same as a Service Worker", "Це те саме, що й Service Worker"],
       ],
       "b",
+      [
+          "One instance is shared by all tabs and frames of the same origin that create it from the same URL (two tabs with a dedicated `Worker` get two separate workers); each page talks to it through its own `port` (`worker.port.postMessage`, `port.start()`), and the worker gets a `connect` event per page, which is useful for sharing one WebSocket connection across tabs",
+          "Один екземпляр спільний для всіх вкладок і фреймів одного джерела, що створюють його з тієї самої URL-адреси (дві вкладки з виділеним `Worker` отримують два окремі worker); кожна сторінка спілкується з ним через власний `port` (`worker.port.postMessage`, `port.start()`), а worker отримує подію `connect` для кожної сторінки, що зручно, щоб мати одне WebSocket-з'єднання на всі вкладки",
+        ],
+    ),
+    question(
+      "structured-clone",
+      [
+        "What happens with `worker.postMessage({ id: 1, onDone: () => {} })`?",
+        "Що станеться з `worker.postMessage({ id: 1, onDone: () => {} })`?",
+      ],
+      [
+        ["The worker gets the object and can call `onDone`", "Воркер отримає об'єкт і зможе викликати `onDone`"],
+        ["The worker gets `{ id: 1 }`, and the function is dropped", "Воркер отримає `{ id: 1 }`, а функцію буде відкинуто"],
+        ["A DataCloneError: functions can't be cloned", "DataCloneError: функції не можна клонувати"],
+        ["The function is sent as text and compiled again", "Функція передається як текст і компілюється знову"],
+      ],
+      "c",
     ),
   ],
 };
@@ -1564,14 +1705,15 @@ export const ydkjsOrganizationQuiz: SlideDef = {
       ],
       [
         ["`[1, 2]` three times", "`[1, 2]` тричі"],
-        [
-          "`[1, 2]`, `[]`, `[1, 2]`: an iterator is consumed once, so spreading the same one again finds it already `done`; calling the generator again creates a fresh iterator (an array, by contrast, hands out a new iterator every time you iterate it)",
-          "`[1, 2]`, `[]`, `[1, 2]`: ітератор споживається один раз, тож повторне розгортання того самого ітератора застає його вже в стані `done`; повторний виклик генератора створює новий ітератор (масив, навпаки, видає новий ітератор щоразу, коли його перебирають)",
-        ],
+        ["`[1, 2]`, `[]`, `[1, 2]`", "`[1, 2]`, `[]`, `[1, 2]`"],
         ["`[1, 2]`, then a TypeError", "`[1, 2]`, потім TypeError"],
         ["`[1, 2]`, `[1, 2, 1, 2]`, `[1, 2]`", "`[1, 2]`, `[1, 2, 1, 2]`, `[1, 2]`"],
       ],
       "b",
+      [
+          "`[1, 2]`, `[]`, `[1, 2]`: an iterator is consumed once, so spreading the same one again finds it already `done`; calling the generator again creates a fresh iterator (an array, by contrast, hands out a new iterator every time you iterate it)",
+          "`[1, 2]`, `[]`, `[1, 2]`: ітератор споживається один раз, тож повторне розгортання того самого ітератора застає його вже в стані `done`; повторний виклик генератора створює новий ітератор (масив, навпаки, видає новий ітератор щоразу, коли його перебирають)",
+        ],
     ),
     question(
       "live-bindings",
@@ -1583,12 +1725,13 @@ export const ydkjsOrganizationQuiz: SlideDef = {
         ["It prints `0`, because imports are copies, and then `count` becomes `5`", "Виведе `0`, бо імпорти — це копії, а потім `count` стане `5`"],
         ["It prints `2`, and then `count` becomes `5` in both files", "Виведе `2`, а потім `count` стане `5` в обох файлах"],
         ["It prints `0`, then throws a TypeError", "Виведе `0`, потім кине TypeError"],
-        [
+        ["It prints `2`, then throws a TypeError", "Виведе `2`, потім кине TypeError"],
+      ],
+      "d",
+      [
           "It prints `2`, then throws a TypeError: an import is a live, read-only binding to the exporting module's variable, so it sees updates made there, but only the exporting module can change it (CommonJS `require`, by contrast, gives you a copy of the value at that moment)",
           "Виведе `2`, потім кине TypeError: імпорт — це живе зв'язування лише для читання зі змінною модуля-експортера, тож він бачить зміни, зроблені там, але змінювати її може лише сам експортер (CommonJS `require`, навпаки, дає копію значення на той момент)",
         ],
-      ],
-      "d",
     ),
     question(
       "import-forms",
@@ -1608,15 +1751,16 @@ export const ydkjsOrganizationQuiz: SlideDef = {
         "`a.js` імпортує `b.js`, а `b.js` імпортує `a.js`. Під час запуску `a.js` верхньорівневий код `b.js` викликає `getA()` (оголошення функції, експортоване з `a.js`) і читає `a` (експортовану `const`). Що станеться?",
       ],
       [
-        [
-          "`getA()` works, because function declarations are hoisted and ready before any module code runs, but reading `a` throws a ReferenceError, because `a.js` hasn't run its `const a = …` line yet (the binding is in its TDZ); circular imports work only if neither side uses the other's values too early",
-          "`getA()` працює, бо оголошення функцій піднімаються й готові ще до виконання коду модулів, а читання `a` кидає ReferenceError, бо `a.js` ще не виконав рядок `const a = …` (зв'язування в TDZ); циклічні імпорти працюють, лише якщо жоден бік не використовує значення іншого зарано",
-        ],
+        ["`getA()` works, but reading `a` throws a ReferenceError", "`getA()` працює, але читання `a` кидає ReferenceError"],
         ["Both work, because imports are resolved before any code runs", "Обидва працюють, бо імпорти розв'язуються до виконання будь-якого коду"],
         ["The loader detects the cycle and throws before running anything", "Завантажувач виявляє цикл і кидає помилку, нічого не виконавши"],
         ["The modules load forever in an infinite loop", "Модулі нескінченно завантажують один одного"],
       ],
       "a",
+      [
+          "`getA()` works, because function declarations are hoisted and ready before any module code runs, but reading `a` throws a ReferenceError, because `a.js` hasn't run its `const a = …` line yet (the binding is in its TDZ); circular imports work only if neither side uses the other's values too early",
+          "`getA()` працює, бо оголошення функцій піднімаються й готові ще до виконання коду модулів, а читання `a` кидає ReferenceError, бо `a.js` ще не виконав рядок `const a = …` (зв'язування в TDZ); циклічні імпорти працюють, лише якщо жоден бік не використовує значення іншого зарано",
+        ],
     ),
     question(
       "new-target",
@@ -1624,13 +1768,14 @@ export const ydkjsOrganizationQuiz: SlideDef = {
       [
         ["It returns the object being created", "Він повертає об'єкт, що створюється"],
         ["It lists all classes in the inheritance chain", "Він перелічує всі класи в ланцюжку успадкування"],
-        [
-          "Inside a function or constructor it is the constructor that `new` was called on, or `undefined` for a plain call; so you can detect a missing `new`, or make an abstract base class with `if (new.target === Shape) throw new TypeError('abstract')` while subclasses still work",
-          "Усередині функції чи конструктора це конструктор, з яким викликано `new`, або `undefined` для звичайного виклику; тож можна виявити відсутній `new` чи зробити абстрактний базовий клас через `if (new.target === Shape) throw new TypeError('abstract')`, а підкласи й далі працюватимуть",
-        ],
+        ["It shows whether a function was called with `new`", "Показує, чи функцію викликано з `new`"],
         ["It is the same as `this.constructor`", "Це те саме, що й `this.constructor`"],
       ],
       "c",
+      [
+          "Inside a function or constructor it is the constructor that `new` was called on, or `undefined` for a plain call; so you can detect a missing `new`, or make an abstract base class with `if (new.target === Shape) throw new TypeError('abstract')` while subclasses still work",
+          "Усередині функції чи конструктора це конструктор, з яким викликано `new`, або `undefined` для звичайного виклику; тож можна виявити відсутній `new` чи зробити абстрактний базовий клас через `if (new.target === Shape) throw new TypeError('abstract')`, а підкласи й далі працюватимуть",
+        ],
     ),
     question(
       "static-inheritance",
@@ -1640,14 +1785,15 @@ export const ydkjsOrganizationQuiz: SlideDef = {
       ],
       [
         ["A TypeError: static methods aren't inherited", "TypeError: статичні методи не успадковуються"],
-        [
-          "`true`: `extends` links `B` itself to `A` (`Object.getPrototypeOf(B) === A`), so static methods are inherited, and `this` inside `B.make()` is `B`",
-          "`true`: `extends` пов'язує сам `B` з `A` (`Object.getPrototypeOf(B) === A`), тож статичні методи успадковуються, а `this` усередині `B.make()` — це `B`",
-        ],
+        ["`true`: `extends` links `B` itself to `A`", "`true`: `extends` пов'язує сам `B` з `A`"],
         ["`false`: it creates an `A`", "`false`: він створює `A`"],
         ["`undefined`", "`undefined`"],
       ],
       "b",
+      [
+          "`true`: `extends` links `B` itself to `A` (`Object.getPrototypeOf(B) === A`), so static methods are inherited, and `this` inside `B.make()` is `B`",
+          "`true`: `extends` пов'язує сам `B` з `A` (`Object.getPrototypeOf(B) === A`), тож статичні методи успадковуються, а `this` усередині `B.make()` — це `B`",
+        ],
     ),
     question(
       "symbol-species",
@@ -1659,12 +1805,13 @@ export const ydkjsOrganizationQuiz: SlideDef = {
         ["`true` and `true`", "`true` і `true`"],
         ["`false` and `false`", "`false` і `false`"],
         ["A TypeError: `Symbol.species` is read-only", "TypeError: `Symbol.species` доступний лише для читання"],
-        [
+        ["`true` and `false`", "`true` і `false`"],
+      ],
+      "d",
+      [
           "`true` and `false`: built-in methods that create new arrays (`map`, `filter`, `slice`) use the constructor from `Symbol.species`, so overriding it makes them return plain `Array`s instead of your subclass",
           "`true` і `false`: вбудовані методи, що створюють нові масиви (`map`, `filter`, `slice`), беруть конструктор із `Symbol.species`, тож його перевизначення змушує їх повертати звичайні `Array`, а не ваш підклас",
         ],
-      ],
-      "d",
     ),
   ],
 };
@@ -1685,12 +1832,13 @@ export const ydkjsCollectionsQuiz: SlideDef = {
         ["`[258]`", "`[258]`"],
         ["`[1, 2]`", "`[1, 2]`"],
         ["`[0, 0]`: each view has its own copy of the data", "`[0, 0]`: кожне подання має власну копію даних"],
-        [
+        ["`[2, 1]`", "`[2, 1]`"],
+      ],
+      "d",
+      [
           "`[2, 1]`: typed arrays are views over the same raw `ArrayBuffer`, so writing through one shows up in the other; 258 is `0x0102`, and little-endian CPUs store the low byte first; use a `DataView` with an explicit endianness flag when bytes go over the network or into files",
           "`[2, 1]`: типізовані масиви — це подання над тим самим «сирим» `ArrayBuffer`, тож запис через одне видно в іншому; 258 — це `0x0102`, а little-endian процесори зберігають молодший байт першим; коли байти йдуть мережею чи у файли, використовуйте `DataView` з явним прапорцем порядку байтів",
         ],
-      ],
-      "d",
     ),
     question(
       "typed-array-overflow",
@@ -1699,15 +1847,16 @@ export const ydkjsCollectionsQuiz: SlideDef = {
         "Що містять `new Uint8Array([256, -1, 1.7])` і `new Uint8ClampedArray([256, -1, 1.7])`?",
       ],
       [
-        [
-          "`[0, 255, 1]` and `[255, 0, 2]`: a `Uint8Array` wraps values modulo 256 and drops the fraction, while the clamped version (used for canvas pixel data) clamps to 0–255 and rounds; typed arrays also have a fixed length, with no `push`",
-          "`[0, 255, 1]` і `[255, 0, 2]`: `Uint8Array` бере значення за модулем 256 і відкидає дробову частину, а «затиснута» версія (її використовують для пікселів canvas) обмежує діапазоном 0–255 і округлює; також типізовані масиви мають фіксовану довжину й не мають `push`",
-        ],
+        ["`[0, 255, 1]` and `[255, 0, 2]`", "`[0, 255, 1]` і `[255, 0, 2]`"],
         ["Both throw a RangeError", "Обидва кидають RangeError"],
         ["Both contain `[256, -1, 1.7]`", "Обидва містять `[256, -1, 1.7]`"],
         ["`[255, 0, 2]` and `[0, 255, 1]`", "`[255, 0, 2]` і `[0, 255, 1]`"],
       ],
       "a",
+      [
+          "`[0, 255, 1]` and `[255, 0, 2]`: a `Uint8Array` wraps values modulo 256 and drops the fraction, while the clamped version (used for canvas pixel data) clamps to 0–255 and rounds; typed arrays also have a fixed length, with no `push`",
+          "`[0, 255, 1]` і `[255, 0, 2]`: `Uint8Array` бере значення за модулем 256 і відкидає дробову частину, а «затиснута» версія (її використовують для пікселів canvas) обмежує діапазоном 0–255 і округлює; також типізовані масиви мають фіксовану довжину й не мають `push`",
+        ],
     ),
     question(
       "map-key-equality",
@@ -1718,13 +1867,14 @@ export const ydkjsCollectionsQuiz: SlideDef = {
       [
         ["`undefined`, `undefined`, `undefined`: `NaN` and `-0` can't be keys", "`undefined`, `undefined`, `undefined`: `NaN` і `-0` не можуть бути ключами"],
         ["`'a'`, `undefined`, `undefined`", "`'a'`, `undefined`, `undefined`"],
-        [
-          "`'a'`, `'zero'`, `undefined`: `Map` (and `Set`) compare keys with SameValueZero, which is `===` except that `NaN` matches `NaN` and `0` and `-0` are the same key; objects match only by reference, so a new `{}` is a different key",
-          "`'a'`, `'zero'`, `undefined`: `Map` (і `Set`) порівнюють ключі через SameValueZero — це `===`, окрім того, що `NaN` збігається з `NaN`, а `0` і `-0` — той самий ключ; об'єкти збігаються лише за посиланням, тож новий `{}` — інший ключ",
-        ],
+        ["`'a'`, `'zero'`, `undefined`", "`'a'`, `'zero'`, `undefined`"],
         ["`'a'`, `'zero'`, `'[object Object]'`", "`'a'`, `'zero'`, `'[object Object]'`"],
       ],
       "c",
+      [
+          "`'a'`, `'zero'`, `undefined`: `Map` (and `Set`) compare keys with SameValueZero, which is `===` except that `NaN` matches `NaN` and `0` and `-0` are the same key; objects match only by reference, so a new `{}` is a different key",
+          "`'a'`, `'zero'`, `undefined`: `Map` (і `Set`) порівнюють ключі через SameValueZero — це `===`, окрім того, що `NaN` збігається з `NaN`, а `0` і `-0` — той самий ключ; об'єкти збігаються лише за посиланням, тож новий `{}` — інший ключ",
+        ],
     ),
     question(
       "map-api",
@@ -1750,12 +1900,13 @@ export const ydkjsCollectionsQuiz: SlideDef = {
         ["`6`, and a TypeError: sets have no such method", "`6` і TypeError: у множин немає такого методу"],
         ["`3`, and `{1, 4}`", "`3` і `{1, 4}`"],
         ["`5`, and `{2, 3, 4}`", "`5` і `{2, 3, 4}`"],
-        [
+        ["`4`, and `{2, 3}`", "`4` і `{2, 3}`"],
+      ],
+      "d",
+      [
           "`4` (`NaN`, `0`, `1`, `'1'`), and a new `Set {2, 3}`: duplicates are detected with SameValueZero, so `NaN` and `-0` collapse but `1` and `'1'` stay separate; ES2025 added `union`, `intersection`, `difference` and similar methods that return new sets",
           "`4` (`NaN`, `0`, `1`, `'1'`) і новий `Set {2, 3}`: дублікати визначаються через SameValueZero, тож `NaN` і `-0` зливаються, а `1` і `'1'` лишаються окремими; ES2025 додав `union`, `intersection`, `difference` та подібні методи, що повертають нові множини",
         ],
-      ],
-      "d",
     ),
   ],
 };

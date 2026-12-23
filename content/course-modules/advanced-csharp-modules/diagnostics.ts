@@ -102,22 +102,24 @@ export const diagnosticsModule: ModuleDef = {
         ["What happens to `Debug.WriteLine(\"x\")` calls in a Release build?", "Що відбувається з викликами `Debug.WriteLine(\"x\")` у Release-збірці?"],
         [
           ["They write to the console", "Вони пишуть у консоль"],
-          ["They are removed by the compiler because `Debug` methods are marked `[Conditional(\"DEBUG\")]`", "Компілятор їх видаляє, бо методи `Debug` позначені `[Conditional(\"DEBUG\")]`"],
+          ["They are removed by the compiler", "Компілятор їх видаляє"],
           ["They throw", "Вони кидають виняток"],
           ["They run but output is buffered", "Вони виконуються, але вивід буферизується"],
         ],
         "b",
+        ["They are removed by the compiler because `Debug` methods are marked `[Conditional(\"DEBUG\")]`", "Компілятор їх видаляє, бо методи `Debug` позначені `[Conditional(\"DEBUG\")]`"],
       ),
       question(
         "stopwatch",
         ["Why use `Stopwatch` instead of subtracting `DateTime.Now` values?", "Чому для вимірювань `Stopwatch`, а не різниця значень `DateTime.Now`?"],
         [
-          ["`Stopwatch` uses a high-resolution monotonic timer unaffected by clock changes; `DateTime.Now` has coarser resolution and can jump", "`Stopwatch` використовує монотонний таймер високої роздільності, на який не впливають зміни годинника; `DateTime.Now` грубіший і може стрибати"],
+          ["`Stopwatch` is monotonic and more precise", "`Stopwatch` монотонний і точніший"],
           ["`DateTime.Now` is not allowed in loops", "`DateTime.Now` заборонено в циклах"],
           ["`Stopwatch` runs on another thread", "`Stopwatch` працює в іншому потоці"],
           ["There is no difference", "Різниці немає"],
         ],
         "a",
+        ["`Stopwatch` uses a high-resolution monotonic timer unaffected by clock changes; `DateTime.Now` has coarser resolution and can jump", "`Stopwatch` використовує монотонний таймер високої роздільності, на який не впливають зміни годинника; `DateTime.Now` грубіший і може стрибати"],
       ),
       question(
         "benchmark",
@@ -136,10 +138,11 @@ export const diagnosticsModule: ModuleDef = {
         [
           ["Logs every access to the object", "Логує кожне звернення до об'єкта"],
           ["Changes `ToString()`", "Змінює `ToString()`"],
-          ["Controls how the object is shown in debugger windows, without affecting runtime behavior", "Керує тим, як об'єкт показано у вікнах налагоджувача, не впливаючи на поведінку під час виконання"],
+          ["Sets how the debugger shows it", "Визначає, як його показує налагоджувач"],
           ["Breaks into the debugger", "Зупиняє виконання в налагоджувачі"],
         ],
         "c",
+        ["Controls how the object is shown in debugger windows, without affecting runtime behavior", "Керує тим, як об'єкт показано у вікнах налагоджувача, не впливаючи на поведінку під час виконання"],
       ),
       question(
         "dotnet-counters",
@@ -156,23 +159,25 @@ export const diagnosticsModule: ModuleDef = {
         "activity",
         ["What is `System.Diagnostics.Activity` used for?", "Для чого `System.Diagnostics.Activity`?"],
         [
-          ["Distributed tracing: it carries a trace id and span id across async calls and services (the basis of OpenTelemetry in .NET)", "Розподілене трасування: він несе trace id та span id через асинхронні виклики й сервіси (основа OpenTelemetry у .NET)"],
+          ["Distributed tracing", "Розподілене трасування"],
           ["Starting background threads", "Запуск фонових потоків"],
           ["Measuring CPU temperature", "Вимірювання температури процесора"],
           ["Reading the Windows Event Log", "Читання журналу подій Windows"],
         ],
         "a",
+        ["Distributed tracing: it carries a trace id and span id across async calls and services (the basis of OpenTelemetry in .NET)", "Розподілене трасування: він несе trace id та span id через асинхронні виклики й сервіси (основа OpenTelemetry у .NET)"],
       ),
       question(
         "stacktrace",
         ["How can code find out which method called it?", "Як код може дізнатися, який метод його викликав?"],
         [
           ["Only with a debugger", "Лише з налагоджувачем"],
-          ["`new StackTrace().GetFrame(1).GetMethod()` at run time (slow), or `[CallerMemberName]` at compile time (free)", "`new StackTrace().GetFrame(1).GetMethod()` під час виконання (повільно) або `[CallerMemberName]` під час компіляції (безкоштовно)"],
+          ["With `[CallerMemberName]`", "Через `[CallerMemberName]`"],
           ["`Environment.CurrentMethod`", "`Environment.CurrentMethod`"],
           ["It's impossible in .NET", "У .NET це неможливо"],
         ],
         "b",
+        ["`new StackTrace().GetFrame(1).GetMethod()` at run time (slow), or `[CallerMemberName]` at compile time (free)", "`new StackTrace().GetFrame(1).GetMethod()` під час виконання (повільно) або `[CallerMemberName]` під час компіляції (безкоштовно)"],
       ),
     ]),
     practice("metrics-practice", "Timing scopes and statistics", "Області вимірювання часу та статистика", {

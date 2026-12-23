@@ -158,10 +158,11 @@ export const htmlForDynamicsModule: ModuleDef = {
         [
           L("It requires a license", "Для цього потрібна ліцензія"),
           L("The frame has no access to JavaScript", "У фрейму немає доступу до JavaScript"),
-          L("The form's markup is unsupported and changes with updates", "Розмітка форми не підтримується і змінюється з оновленнями"),
+          L("The form's markup may change any time", "Розмітка форми може змінитися"),
           L("It's slow", "Це повільно"),
         ],
         "c",
+        L("The form's markup is unsupported and changes with updates", "Розмітка форми не підтримується і змінюється з оновленнями"),
       ),
       q(
         "3",

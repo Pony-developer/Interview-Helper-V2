@@ -205,7 +205,7 @@ async function main() {
         .map((s, i) => {
           const quiz =
             s.kind === "quiz"
-              ? { questions: s.questions.map(({ correct: _correct, ...publicPart }) => publicPart) }
+              ? { questions: s.questions.map(({ correct: _correct, note: _note, ...publicPart }) => publicPart) }
               : null;
           const practice =
             s.kind === "practice" ? { language: s.language, starter: s.starter, ...(s.setup ? { setup: s.setup } : {}) } : null;
@@ -226,23 +226,25 @@ async function main() {
 
     const keyed = slides.filter((s) => s.kind !== "lecture");
     if (keyed.length) {
-      out.push("insert into private.course_slide_keys (slide_id, quiz_answers, expected_output, solution)");
-      out.push("select s.id, v.quiz_answers, v.expected_output, v.solution from (values");
+      out.push("insert into private.course_slide_keys (slide_id, quiz_answers, quiz_notes, expected_output, solution)");
+      out.push("select s.id, v.quiz_answers, v.quiz_notes, v.expected_output, v.solution from (values");
       out.push(
         keyed
           .map((s) => {
             const answers = s.kind === "quiz" ? Object.fromEntries(s.questions.map((qq) => [qq.id, qq.correct])) : null;
+            const noted = s.kind === "quiz" ? s.questions.filter((qq) => qq.note).map((qq) => [qq.id, qq.note]) : [];
+            const notes = noted.length ? Object.fromEntries(noted) : null;
             const expected = s.kind === "practice" ? s.expectedOutput : null;
             const solution = s.kind === "practice" ? s.solution : null;
-            return `  (${q(course)}, ${q(s.slug)}, ${j(answers)}, ${text(expected)}, ${text(solution)})`;
+            return `  (${q(course)}, ${q(s.slug)}, ${j(answers)}, ${j(notes)}, ${text(expected)}, ${text(solution)})`;
           })
           .join(",\n"),
       );
-      out.push(") as v(course_slug, slide_slug, quiz_answers, expected_output, solution)");
+      out.push(") as v(course_slug, slide_slug, quiz_answers, quiz_notes, expected_output, solution)");
       out.push("join public.courses c on c.slug = v.course_slug");
       out.push("join public.course_slides s on s.course_id = c.id and s.slug = v.slide_slug and s.source = 'seed'");
       out.push(
-        "on conflict (slide_id) do update set quiz_answers = excluded.quiz_answers, expected_output = excluded.expected_output,",
+        "on conflict (slide_id) do update set quiz_answers = excluded.quiz_answers, quiz_notes = excluded.quiz_notes, expected_output = excluded.expected_output,",
         "  solution = excluded.solution;",
         "",
       );

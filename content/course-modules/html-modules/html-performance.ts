@@ -101,22 +101,24 @@ export const htmlPerformanceModule: ModuleDef = {
         L("How does `defer` differ from `async`?", "Чим `defer` відрізняється від `async`?"),
         [
           L("Nothing", "Нічим"),
-          L("It waits for the whole page and keeps the order", "Чекає на всю сторінку й зберігає порядок"),
+          L("It keeps the order", "Зберігає порядок"),
           L("It loads the file later", "Завантажує файл пізніше"),
           L("It's only for modules", "Лише для модулів"),
         ],
         "b",
+        L("It waits for the whole page and keeps the order", "Чекає на всю сторінку й зберігає порядок"),
       ),
       q(
         "4",
         L("How does `preload` differ from `prefetch`?", "Чим `preload` відрізняється від `prefetch`?"),
         [
-          L("`preload` is for this page, `prefetch` for the next one", "`preload` — для цієї сторінки, `prefetch` — для наступної"),
+          L("`prefetch` is for the next page", "`prefetch` — для наступної"),
           L("They're the same", "Це те саме"),
           L("`preload` is only for pictures", "`preload` лише для картинок"),
           L("`prefetch` is faster", "`prefetch` швидший"),
         ],
         "a",
+        L("`preload` is for this page, `prefetch` for the next one", "`preload` — для цієї сторінки, `prefetch` — для наступної"),
       ),
       q(
         "5",

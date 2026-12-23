@@ -120,11 +120,12 @@ export const extensibilityModule: ModuleDef = {
             uk: "Мобільний застосунок має викликати одну серверну операцію «перерахувати знижку для замовлення», яка перевіряє бізнес-правила й повертає число. Що ви створите?",
           },
           options: [
-            { id: "a", text: { en: "A Custom API with request and response parameters, implemented by a plug-in", uk: "Custom API з параметрами запиту й відповіді, реалізований плагіном" } },
+            { id: "a", text: { en: "A Custom API implemented by a plug-in", uk: "Custom API, реалізований плагіном" } },
             { id: "b", text: { en: "A hidden column that the app updates to trigger a plug-in", uk: "Прихований стовпець, який застосунок оновлює, щоб запустити плагін" } },
             { id: "c", text: { en: "A JavaScript web resource", uk: "Веб-ресурс на JavaScript" } },
           ],
           correct: ["a"],
+          note: { en: "A Custom API with request and response parameters, implemented by a plug-in", uk: "Custom API з параметрами запиту й відповіді, реалізований плагіном" },
         },
         {
           id: "s2s",
@@ -134,11 +135,12 @@ export const extensibilityModule: ModuleDef = {
             uk: "Як нічний інтеграційний сервіс має автентифікуватися в Dataverse?",
           },
           options: [
-            { id: "a", text: { en: "As an application user tied to a Microsoft Entra app registration, with a least-privilege security role", uk: "Як application user, прив'язаний до реєстрації застосунку в Microsoft Entra, з мінімально потрібною роллю" } },
+            { id: "a", text: { en: "As an application user with a minimal role", uk: "Як користувач-застосунок із мінімальною роллю" } },
             { id: "b", text: { en: "With the username and password of a System Administrator", uk: "Логіном і паролем System Administrator" } },
             { id: "c", text: { en: "Anonymously through the Web API", uk: "Анонімно через Web API" } },
           ],
           correct: ["a"],
+          note: { en: "As an application user tied to a Microsoft Entra app registration, with a least-privilege security role", uk: "Як application user, прив'язаний до реєстрації застосунку в Microsoft Entra, з мінімально потрібною роллю" },
         },
         {
           id: "throttle",
@@ -148,11 +150,12 @@ export const extensibilityModule: ModuleDef = {
             uk: "Масовий імпорт почав отримувати відповіді HTTP 429. Що має робити клієнт?",
           },
           options: [
-            { id: "a", text: { en: "Wait for the time in the Retry-After header, then retry; lower parallelism if it keeps happening", uk: "Зачекати час із заголовка Retry-After і повторити; зменшити паралелізм, якщо це повторюється" } },
+            { id: "a", text: { en: "Wait for the Retry-After time, then retry", uk: "Зачекати час із Retry-After і повторити" } },
             { id: "b", text: { en: "Retry immediately in a tight loop", uk: "Одразу повторювати в щільному циклі" } },
             { id: "c", text: { en: "Open more parallel connections to finish faster", uk: "Відкрити більше паралельних з'єднань, щоб закінчити швидше" } },
           ],
           correct: ["a"],
+          note: { en: "Wait for the time in the Retry-After header, then retry; lower parallelism if it keeps happening", uk: "Зачекати час із заголовка Retry-After і повторити; зменшити паралелізм, якщо це повторюється" },
         },
         {
           id: "async-out",
@@ -177,11 +180,12 @@ export const extensibilityModule: ModuleDef = {
             uk: "Треба створити 5000 записів із консольного застосунку. Який підхід найефективніший?",
           },
           options: [
-            { id: "a", text: { en: "Bulk messages such as CreateMultiple (or ExecuteMultiple batches), with a few parallel threads and retry on 429", uk: "Масові повідомлення на кшталт CreateMultiple (або пакети ExecuteMultiple), кілька паралельних потоків і повтор при 429" } },
+            { id: "a", text: { en: "Bulk messages such as CreateMultiple", uk: "Масові повідомлення на кшталт CreateMultiple" } },
             { id: "b", text: { en: "5,000 separate Create calls one after another", uk: "5000 окремих викликів Create один за одним" } },
             { id: "c", text: { en: "One transaction with 5,000 records via ExecuteTransaction", uk: "Одна транзакція з 5000 записів через ExecuteTransaction" } },
           ],
           correct: ["a"],
+          note: { en: "Bulk messages such as CreateMultiple (or ExecuteMultiple batches), with a few parallel threads and retry on 429", uk: "Масові повідомлення на кшталт CreateMultiple (або пакети ExecuteMultiple), кілька паралельних потоків і повтор при 429" },
         },
       ],
     },

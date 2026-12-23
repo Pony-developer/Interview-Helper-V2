@@ -226,10 +226,10 @@ PATCH accounts(${CONTOSO})
     }),
     quiz("emulator-web-api-quiz", L("Web API in action check", "Перевірка: Web API у дії"), [
       q("set-name", L("`GET opportunity` answers 404. What is the fix?", "`GET opportunity` відповідає 404. Як виправити?"), [
-        L("`GET opportunities`: the URL has the entity set name", "`GET opportunities`: в URL стоїть назва набору сутностей"),
+        L("`GET opportunities`", "`GET opportunities`"),
         L("`GET Opportunity`", "`GET Opportunity`"),
         L("`GET opportunity()`", "`GET opportunity()`"),
-      ], "a"),
+      ], "a", L("`GET opportunities`: the URL has the entity set name", "`GET opportunities`: в URL стоїть назва набору сутностей")),
       q("filter-lookup", L("Which filter finds the contacts of one account?", "Який фільтр знайде контакти одного акаунта?"), [
         L("`parentcustomerid eq 'Contoso'`", "`parentcustomerid eq 'Contoso'`"),
         L("`parentcustomerid_account@odata.bind eq '/accounts(<id>)'`", "`parentcustomerid_account@odata.bind eq '/accounts(<id>)'`"),
@@ -247,9 +247,9 @@ PATCH accounts(${CONTOSO})
       ], "a"),
       q("if-match-star", L("What does `PATCH` with `If-Match: *` do when the record doesn't exist?", "Що робить `PATCH` з `If-Match: *`, коли запису немає?"), [
         L("Creates it", "Створює його"),
-        L("Answers 404 and creates nothing", "Відповідає 404 і нічого не створює"),
+        L("Answers 404", "Відповідає 404"),
         L("Answers 412", "Відповідає 412"),
-      ], "b"),
+      ], "b", L("Answers 404 and creates nothing", "Відповідає 404 і нічого не створює")),
       q("codes", L("Which answers mean *somebody else has changed this record since you read it*?", "Яка відповідь означає *хтось змінив цей запис, відколи ви його прочитали*?"), [
         L("403 Forbidden", "403 Forbidden"),
         L("409 Conflict", "409 Conflict"),
@@ -263,8 +263,8 @@ PATCH accounts(${CONTOSO})
       q("delete-ref", L("What does `DELETE accounts(<id>)/primarycontactid/$ref` delete?", "Що видаляє `DELETE accounts(<id>)/primarycontactid/$ref`?"), [
         L("The contact", "Контакт"),
         L("The account", "Акаунт"),
-        L("Only the link: both records stay", "Лише зв'язок: обидва записи лишаються"),
-      ], "c"),
+        L("Only the link", "Лише зв'язок"),
+      ], "c", L("Only the link: both records stay", "Лише зв'язок: обидва записи лишаються")),
     ]),
   ],
 };

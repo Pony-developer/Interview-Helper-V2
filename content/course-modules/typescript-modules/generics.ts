@@ -144,11 +144,12 @@ console.log(cache.keys(), cache.get("a"));
         L("Why write `function first<T>(xs: T[]): T | undefined` instead of `function first(xs: any[]): any`?", "Навіщо писати `function first<T>(xs: T[]): T | undefined` замість `function first(xs: any[]): any`?"),
         [
           L("It runs faster", "Вона швидше працює"),
-          L("The result keeps the element type of the array passed in", "Результат зберігає тип елементів переданого масиву"),
+          L("The result keeps the element type", "Результат зберігає тип елементів"),
           L("`any[]` doesn't accept arrays of objects", "`any[]` не приймає масиви об'єктів"),
           L("Generic functions are checked at run time", "Узагальнені функції перевіряються під час виконання"),
         ],
         "b",
+        L("The result keeps the element type of the array passed in", "Результат зберігає тип елементів переданого масиву"),
       ),
       q(
         "inference",
@@ -189,10 +190,11 @@ console.log(cache.keys(), cache.get("a"));
         [
           L("Yes, both", "Так, обидва"),
           L("Only `new T()`", "Лише `new T()`"),
-          L("No: `T` is erased and doesn't exist at run time", "Ні: `T` стирається й під час виконання не існує"),
+          L("No", "Ні"),
           L("Only with `T extends object`", "Лише з `T extends object`"),
         ],
         "c",
+        L("No: `T` is erased and doesn't exist at run time", "Ні: `T` стирається й під час виконання не існує"),
       ),
       q(
         "default",

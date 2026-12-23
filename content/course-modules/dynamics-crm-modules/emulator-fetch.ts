@@ -197,15 +197,15 @@ export const emulatorFetchModule: ModuleDef = {
     quiz("emulator-fetch-quiz", L("Running FetchXML check", "Перевірка: FetchXML наживо"), [
       q("inner-loses", L("The emulator has 5 active accounts, and 2 of them have no contacts. How many *different* accounts does an inner join of account with contact show?", "В емуляторі 5 активних акаунтів, і 2 з них не мають контактів. Скільки *різних* акаунтів покаже inner join account з contact?"), [L("5", "5"), L("3", "3"), L("2", "2")], "b"),
       q("outer-filter", L("An outer join to contact, plus a `<filter>` on the contact's city. Accounts without such contacts must stay in the result. Where does the filter go?", "Outer join до contact плюс `<filter>` за містом контакту. Акаунти без таких контактів мають лишитися в результаті. Де має бути фільтр?"), [
-        L("Inside the `<link-entity>`: it becomes a part of the join", "Усередині `<link-entity>`: він стає частиною з'єднання"),
+        L("Inside the `<link-entity>`", "Усередині `<link-entity>`"),
         L("In the main `<entity>`, with `entityname`", "В основному `<entity>`, з `entityname`"),
         L("It doesn't matter", "Байдуже"),
-      ], "a"),
+      ], "a", L("Inside the `<link-entity>`: it becomes a part of the join", "Усередині `<link-entity>`: він стає частиною з'єднання")),
       q("count-kinds", L("Accounts are joined with contacts by an outer join and grouped. For an account with no contacts, what do `count` and `countcolumn` on `contactid` give?", "Акаунти з'єднано з контактами через outer join і згруповано. Що дадуть `count` і `countcolumn` за `contactid` для акаунта без контактів?"), [
         L("Both give 0", "Обидва дають 0"),
-        L("`count` gives 1 (there is one row), `countcolumn` gives 0 (its contactid is empty)", "`count` дає 1 (рядок один), `countcolumn` дає 0 (contactid порожній)"),
+        L("`count` gives 1", "`count` дає 1"),
         L("`count` gives 0, `countcolumn` gives 1", "`count` дає 0, `countcolumn` дає 1"),
-      ], "b"),
+      ], "b", L("`count` gives 1 (there is one row), `countcolumn` gives 0 (its contactid is empty)", "`count` дає 1 (рядок один), `countcolumn` дає 0 (contactid порожній)")),
       q("choice-filter", L("What is wrong with `<condition attribute=\"statecode\" operator=\"eq\" value=\"Active\" />`?", "Що не так із `<condition attribute=\"statecode\" operator=\"eq\" value=\"Active\" />`?"), [
         L("Nothing", "Нічого"),
         L("`statecode` can't be used in a filter", "`statecode` не можна використовувати у фільтрі"),
@@ -219,9 +219,9 @@ export const emulatorFetchModule: ModuleDef = {
       ], ["a", "b", "c"]),
       q("nested", L("How do you write *open AND (hot OR big)*?", "Як записати *відкрита І (гаряча АБО велика)*?"), [
         L("One `<filter type=\"or\">` with three conditions", "Один `<filter type=\"or\">` з трьома умовами"),
-        L("A `<filter type=\"and\">` that contains a condition and a `<filter type=\"or\">`", "`<filter type=\"and\">`, що містить умову та `<filter type=\"or\">`"),
+        L("An `or` filter inside an `and` filter", "Фільтр `or` усередині фільтра `and`"),
         L("Two `<entity>` elements", "Два елементи `<entity>`"),
-      ], "b"),
+      ], "b", L("A `<filter type=\"and\">` that contains a condition and a `<filter type=\"or\">`", "`<filter type=\"and\">`, що містить умову та `<filter type=\"or\">`")),
       q("order-aggregate", L("How does an aggregate query sort by its sum?", "Як агрегатний запит сортує за сумою?"), [
         L("`<order alias=\"total\" descending=\"true\" />`", "`<order alias=\"total\" descending=\"true\" />`"),
         L("`<order attribute=\"estimatedvalue\" descending=\"true\" />`", "`<order attribute=\"estimatedvalue\" descending=\"true\" />`"),

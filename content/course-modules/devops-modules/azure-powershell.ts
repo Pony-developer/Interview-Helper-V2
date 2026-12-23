@@ -194,8 +194,9 @@ jobs:
       q(
         "pipeline-objects",
         L("What passes through the PowerShell pipeline?", "Що передається конвеєром PowerShell?"),
-        [L("Text lines", "Рядки тексту"), L("JSON", "JSON"), L("File names", "Імена файлів"), L("Objects with properties", "Об'єкти з властивостями")],
+        [L("Text lines", "Рядки тексту"), L("JSON", "JSON"), L("File names", "Імена файлів"), L("Objects", "Об'єкти")],
         "d",
+        L("Objects with properties", "Об'єкти з властивостями"),
       ),
       q(
         "native-errors",
@@ -204,12 +205,13 @@ jobs:
           "У скрипті є `$ErrorActionPreference = 'Stop'`, `dotnet test` падає, а скрипт продовжує. Чому?",
         ),
         [
-          L("This setting doesn't cover external programs by default; check `$LASTEXITCODE`", "Типово це налаштування не діє на зовнішні програми; перевіряйте `$LASTEXITCODE`"),
+          L("It ignores external programs", "Воно не діє на зовнішні програми"),
           L("`dotnet` doesn't return exit codes", "`dotnet` не повертає кодів завершення"),
           L("The setting must be last in the file", "Налаштування має бути в кінці файлу"),
           L("Tests aren't errors", "Тести не є помилками"),
         ],
         "a",
+        L("This setting doesn't cover external programs by default; check `$LASTEXITCODE`", "Типово це налаштування не діє на зовнішні програми; перевіряйте `$LASTEXITCODE`"),
       ),
       q(
         "managed-identity",
@@ -217,10 +219,11 @@ jobs:
         [
           L("It works outside Azure", "Працює поза Azure"),
           L("It has administrator rights", "Має права адміністратора"),
-          L("There's no secret to store, leak or rotate", "Немає секрету, який треба зберігати, який може витекти чи спливти"),
+          L("There's no secret to leak", "Немає секрету, який витече"),
           L("It's faster than a password", "Швидша за пароль"),
         ],
         "c",
+        L("There's no secret to store, leak or rotate", "Немає секрету, який треба зберігати, який може витекти чи спливти"),
       ),
       q(
         "queue",
@@ -238,11 +241,12 @@ jobs:
         L("What does swapping deployment slots give?", "Що дає обмін слотів розгортання?"),
         [
           L("A backup of the database", "Резервну копію бази"),
-          L("Blue/green deployment with an instant rollback", "Blue/green розгортання з миттєвим відкатом"),
+          L("An instant rollback", "Миттєвий відкат"),
           L("Cheaper hosting", "Дешевший хостинг"),
           L("Automatic tests", "Автоматичні тести"),
         ],
         "b",
+        L("Blue/green deployment with an instant rollback", "Blue/green розгортання з миттєвим відкатом"),
       ),
       q(
         "expired",

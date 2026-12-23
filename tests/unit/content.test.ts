@@ -4,6 +4,7 @@ import { normalizeSkillNames } from "@/lib/skills/normalize";
 import { CORE_SKILL_SLUGS, skills } from "@content/skills";
 import { PRACTICE_SKILLS } from "@content/course-tasks";
 import { loadCourseModules } from "@/lib/content/course-loader";
+import { orderOptions } from "@/lib/content/option-order";
 import { deriveCourseTasks } from "@/lib/content/course-tasks";
 import { matchSkills } from "@/lib/skills/matcher";
 
@@ -18,6 +19,57 @@ describe("authored content", () => {
   it("every core skill exists in the catalogue", () => {
     const slugs = new Set(skills.map((s) => s.slug));
     for (const slug of CORE_SKILL_SLUGS) expect(slugs.has(slug), slug).toBe(true);
+  });
+});
+
+describe("quiz options", () => {
+  type Question = { mode: string; options: { id: string }[]; correct: string[] };
+  /** Share of single-choice questions (4 options or more) answered by each of the first four positions. */
+  const shares = (questions: Question[]) => {
+    const single = questions.filter((q) => q.mode === "single" && q.options.length >= 4);
+    return [0, 1, 2, 3].map((i) => (single.length ? single.filter((q) => q.options[i].id === q.correct[0]).length / single.length : 0));
+  };
+
+  it("doesn't give the answer away by its position", async () => {
+    const { tasks: authored } = await loadContent();
+    for (const share of shares(authored.flatMap((t) => (t.kind === "quiz" ? [t] : [])))) expect(share).toBeLessThan(0.35);
+    for (const { course, modules } of loadCourseModules().courses) {
+      const questions = modules.flatMap((m) => m.slides).flatMap((s) => (s.kind === "quiz" ? s.questions : []));
+      // Small courses vary more, so the limit is loose.
+      for (const share of shares(questions)) expect(share, course).toBeLessThan(0.5);
+    }
+  });
+
+  it("keeps the order stable, loses nothing and leaves options about the others at the end", () => {
+    const options = ["All of them", "One", "Two", "Three"].map((en, i) => ({ id: "abcd"[i], text: { en } }));
+    const ordered = orderOptions(options, "course/quiz/question");
+    expect(orderOptions(options, "course/quiz/question")).toEqual(ordered);
+    expect(ordered.map((o) => o.id).sort()).toEqual(["a", "b", "c", "d"]);
+    expect(ordered.at(-1)?.id).toBe("a");
+  });
+
+  it("doesn't give the answer away by its length", () => {
+    // These courses were rewritten: the reasons moved from the right option to the question's note.
+    for (const course of ["frontend-interview", "advanced-csharp", "algorithms", "design-patterns", "nestjs", "dotnet-interview", "dynamics-crm", "databases", "system-design", "cybersecurity", "devops", "git", "typescript", "csharp", "css", "html", "logic-thinking", "javascript"]) {
+      const slides = loadCourseModules(course).courses[0].modules.flatMap((m) => m.slides);
+      const questions = slides.flatMap((s) => (s.kind === "quiz" ? s.questions : [])).filter((q) => q.mode === "single");
+      for (const lang of ["en", "uk"] as const) {
+        const longest = questions.filter((q) => {
+          const length = (o: (typeof q.options)[number]) => o.text[lang].length;
+          const right = q.options.find((o) => o.id === q.correct[0])!;
+          return q.options.every((o) => o === right || length(o) < length(right));
+        });
+        expect(longest.length / questions.length, `${course} (${lang})`).toBeLessThan(0.55);
+      }
+    }
+  });
+
+  it("explains answers without naming an option by its letter or place", async () => {
+    const { tasks: authored } = await loadContent();
+    const byPlace =
+      /\b(option [A-D]|(first|second|third|fourth|last) options?|option (one|two|three|four))\b|варіант[а-яіїє]* [A-DАБВГ](?![\wа-яіїє])|(перш|друг|трет|четверт|останн)[а-яіїє]* варіант/i;
+    for (const t of authored)
+      if (t.kind === "quiz") for (const text of [t.explanation.en, t.explanation.uk]) expect(byPlace.exec(text)?.[0], t.slug).toBeUndefined();
   });
 });
 

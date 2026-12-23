@@ -11,7 +11,8 @@ import { listMyCertificates } from "@/lib/data/certificates";
 import { loc } from "@/lib/i18n/localized";
 import { privatePageMetadata } from "@/lib/seo";
 import { computeMastery, type SelTask } from "@/lib/selection/select";
-import type { Json } from "@/lib/supabase/database.types";
+import type { Json, Tables } from "@/lib/supabase/database.types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 
 /** Per-user page: always rendered at request time. */
@@ -33,6 +34,11 @@ type TaskRow = {
   task_skills: { weight: number; skills: { id: string; slug: string; name: string } | null }[];
 };
 
+type ProgressRow = Pick<Tables<"user_task_progress">, "task_id" | "status" | "attempts" | "last_score" | "last_attempt_at"> & {
+  /** Null when the task was unpublished since. */
+  tasks: { task_skills: { skill_id: string }[] } | null;
+};
+
 export default async function ProgressPage({ params }: PageProps<"/[locale]/progress">) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
@@ -41,31 +47,32 @@ export default async function ProgressPage({ params }: PageProps<"/[locale]/prog
   const format = await getFormatter({ locale });
   const supabase = await createClient();
 
-  const [{ data: interviews }, { data: progress }, certificates] = await Promise.all([
+  const [{ data: interviews }, progress, certificates] = await Promise.all([
     supabase.from("interviews").select("id, status, grade, score, started_at, method").order("started_at", { ascending: false }).limit(12),
-    supabase.from("user_task_progress").select("task_id, status, attempts, last_score, last_attempt_at"),
+    fetchAll((from, to) =>
+      supabase
+        .from("user_task_progress")
+        .select("task_id, status, attempts, last_score, last_attempt_at, tasks(task_skills(skill_id))")
+        .order("task_id")
+        .range(from, to),
+    ) as unknown as Promise<ProgressRow[]>,
     listMyCertificates(locale),
   ]);
 
-  const attemptedIds = (progress ?? []).map((p) => p.task_id);
-  const { data: attemptedTasks } = attemptedIds.length
-    ? await supabase.from("tasks").select("id, task_skills(skill_id)").in("id", attemptedIds)
-    : { data: [] as { id: string; task_skills: { skill_id: string }[] }[] };
-  const skillIds = [...new Set((attemptedTasks ?? []).flatMap((t) => t.task_skills.map((s) => s.skill_id)))];
+  const skillIds = [...new Set(progress.flatMap((p) => p.tasks?.task_skills.map((s) => s.skill_id) ?? []))];
 
   // All tasks of the skills the user has touched (to show untried ones too).
-  const { data: links } = skillIds.length
-    ? await supabase.from("task_skills").select("task_id").in("skill_id", skillIds)
-    : { data: [] as { task_id: string }[] };
-  const taskIds = [...new Set((links ?? []).map((l) => l.task_id))];
-  const { data: tasksRaw } = taskIds.length
-    ? await supabase
-        .from("tasks")
-        .select("id, slug, kind, complexity, est_seconds, title, task_skills(weight, skills(id, slug, name))")
-        .in("id", taskIds)
-        .eq("published", true)
-    : { data: [] };
-  const tasks = (tasksRaw ?? []) as unknown as TaskRow[];
+  const tasks = skillIds.length
+    ? ((await fetchAll((from, to) =>
+        supabase
+          .from("tasks")
+          .select("id, slug, kind, complexity, est_seconds, title, task_skills(weight, skills(id, slug, name)), matched:task_skills!inner(skill_id)")
+          .in("matched.skill_id", skillIds)
+          .eq("published", true)
+          .order("id")
+          .range(from, to),
+      )) as unknown as TaskRow[])
+    : [];
 
   const selTasks: SelTask[] = tasks.map((task) => ({
     id: task.id,
@@ -74,7 +81,7 @@ export default async function ProgressPage({ params }: PageProps<"/[locale]/prog
     estSeconds: task.est_seconds,
     skills: task.task_skills.filter((l) => l.skills).map((l) => ({ skillId: l.skills!.id, weight: l.weight })),
   }));
-  const selProgress = (progress ?? []).map((p) => ({
+  const selProgress = progress.map((p) => ({
     taskId: p.task_id,
     status: p.status,
     attempts: p.attempts,
@@ -82,7 +89,7 @@ export default async function ProgressPage({ params }: PageProps<"/[locale]/prog
     lastAttemptAt: p.last_attempt_at,
   }));
   const mastery = computeMastery(skillIds, selTasks, selProgress);
-  const statusByTask = new Map((progress ?? []).map((p) => [p.task_id, p.status]));
+  const statusByTask = new Map(progress.map((p) => [p.task_id, p.status]));
 
   const skills = new Map<string, { id: string; slug: string; name: string }>();
   for (const task of tasks) for (const l of task.task_skills) if (l.skills && skillIds.includes(l.skills.id)) skills.set(l.skills.id, l.skills);

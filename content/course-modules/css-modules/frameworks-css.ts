@@ -160,11 +160,12 @@ body { margin: 0; }
         L("Why doesn't it work?\n\n```html\n<div className={\"bg-\" + color + \"-500\"}>\n```", "Чому це не працює?\n\n```html\n<div className={\"bg-\" + color + \"-500\"}>\n```"),
         [
           L("There's no number 500", "Немає числа 500"),
-          L("Tailwind doesn't find the complete class name in the code", "Tailwind не знаходить у коді повного імені класу"),
+          L("Tailwind can't find the name", "Tailwind не бачить повного імені"),
           L("React forbids it", "React це забороняє"),
           L("`className` must be `class`", "`className` має бути `class`"),
         ],
         "b",
+        L("Tailwind doesn't find the complete class name in the code", "Tailwind не знаходить у коді повного імені класу"),
       ),
       q(
         "theme",
@@ -181,12 +182,13 @@ body { margin: 0; }
         "bs",
         L("How wide is `col-md-3` in Bootstrap from 768px up?", "Яка ширина `col-md-3` у Bootstrap від 768px?"),
         [
-          L("A quarter of the row", "Чверть ряду"),
+          L("A quarter", "Чверть"),
           L("3%", "3%"),
           L("A third", "Третина"),
           L("300px", "300px"),
         ],
         "a",
+        L("A quarter of the row", "Чверть ряду"),
       ),
       q(
         "restyle",

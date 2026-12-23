@@ -19,11 +19,12 @@ export const fetchDrillsModule: ModuleDef = {
             uk: "Що означає name=\"contact\" у <fetch><entity name=\"contact\">…?",
           },
           options: [
-            { id: "a", text: { en: "The logical name of the table to query: FROM contact", uk: "Логічне ім'я таблиці для запиту: FROM contact" } },
+            { id: "a", text: { en: "The logical name of the table to query", uk: "Логічне ім'я таблиці для запиту" } },
             { id: "b", text: { en: "The name of the view", uk: "Назва подання" } },
             { id: "c", text: { en: "The display name shown to users", uk: "Відображуване ім'я для користувачів" } },
           ],
           correct: ["a"],
+          note: { en: "The logical name of the table to query: FROM contact", uk: "Логічне ім'я таблиці для запиту: FROM contact" },
         },
         {
           id: "operators",
@@ -48,11 +49,12 @@ export const fetchDrillsModule: ModuleDef = {
             uk: "<filter type=\"or\"> містить дві умови. Як вони поєднуються?",
           },
           options: [
-            { id: "a", text: { en: "With OR: a row matches if either condition is true", uk: "Через OR: рядок підходить, якщо істинна будь-яка умова" } },
+            { id: "a", text: { en: "With OR", uk: "Через OR" } },
             { id: "b", text: { en: "With AND, like every filter", uk: "Через AND, як кожен фільтр" } },
             { id: "c", text: { en: "Only the first condition is used", uk: "Використовується лише перша умова" } },
           ],
           correct: ["a"],
+          note: { en: "With OR: a row matches if either condition is true", uk: "Через OR: рядок підходить, якщо істинна будь-яка умова" },
         },
         {
           id: "link-type",

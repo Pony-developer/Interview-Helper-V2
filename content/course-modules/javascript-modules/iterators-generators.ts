@@ -188,11 +188,12 @@ console.log("found", await findFirst(paginate(fetchPage), (x) => x > 100));
         L("What makes an object usable in `for...of`?", "Що робить об'єкт придатним для `for...of`?"),
         [
           L("Being created by a class", "Створення через клас"),
-          L("A `[Symbol.iterator]()` method that returns an iterator", "Метод `[Symbol.iterator]()`, що повертає ітератор"),
+          L("A `Symbol.iterator` method", "Метод `Symbol.iterator`"),
           L("A `length` property", "Властивість `length`"),
           L("A `forEach` method", "Метод `forEach`"),
         ],
         "b",
+        L("A `[Symbol.iterator]()` method that returns an iterator", "Метод `[Symbol.iterator]()`, що повертає ітератор"),
       ),
       q(
         "lazy-start",
@@ -234,9 +235,10 @@ console.log("found", await findFirst(paginate(fetchPage), (x) => x > 100));
           L("`[\"a\"]`", "`[\"a\"]`"),
           L("`[[\"a\", 1]]`", "`[[\"a\", 1]]`"),
           L("`[1]`", "`[1]`"),
-          L("A TypeError: a plain object isn't iterable", "TypeError: звичайний об'єкт не ітерабельний"),
+          L("A TypeError", "TypeError"),
         ],
         "d",
+        L("A TypeError: a plain object isn't iterable", "TypeError: звичайний об'єкт не ітерабельний"),
       ),
       q(
         "for-await",

@@ -92,11 +92,12 @@ function scan(files) {
         L("A config table stores API keys in Base64 \"to keep them secret\". What is wrong?", "Таблиця конфігурації зберігає API-ключі в Base64, «щоб вони були секретними». Що не так?"),
         [
           L("Nothing, Base64 is encryption", "Нічого, Base64 — це шифрування"),
-          L("Base64 is an encoding: anyone can decode it without a key", "Base64 — це кодування: будь-хто може розкодувати його без ключа"),
+          L("Base64 is an encoding", "Base64 — це кодування"),
           L("Base64 makes the values too long", "Base64 робить значення задовгими"),
           L("Base64 can't store binary data", "Base64 не може зберігати двійкові дані"),
         ],
         "b",
+        L("Base64 is an encoding: anyone can decode it without a key", "Base64 — це кодування: будь-хто може розкодувати його без ключа"),
       ),
       q(
         "passwords",
@@ -104,10 +105,11 @@ function scan(files) {
         [
           L("AES encryption with a key in the code", "Шифрування AES із ключем у коді"),
           L("SHA-256 of the password", "SHA-256 від пароля"),
-          L("A slow, salted password hash: Argon2id, bcrypt, scrypt or PBKDF2", "Повільний хеш паролів із сіллю: Argon2id, bcrypt, scrypt чи PBKDF2"),
+          L("A slow, salted password hash", "Повільний хеш паролів із сіллю"),
           L("Plain text in a secured column", "Відкритим текстом у захищеному стовпці"),
         ],
         "c",
+        L("A slow, salted password hash: Argon2id, bcrypt, scrypt or PBKDF2", "Повільний хеш паролів із сіллю: Argon2id, bcrypt, scrypt чи PBKDF2"),
       ),
       q(
         "secure-config",
@@ -127,12 +129,13 @@ function scan(files) {
         "hmac",
         L("A webhook receiver must check that a message comes from the sender and wasn't changed. What fits?", "Отримувач вебхука має перевірити, що повідомлення від відправника й не змінене. Що підходить?"),
         [
-          L("An HMAC-SHA256 of the body with a shared secret, compared in constant time", "HMAC-SHA256 від тіла зі спільним секретом, порівняний за сталий час"),
+          L("An HMAC with a shared secret", "HMAC зі спільним секретом"),
           L("An MD5 of the body sent next to it", "MD5 від тіла, надісланий поруч"),
           L("Checking the sender's IP only", "Лише перевірка IP відправника"),
           L("Base64 of the body", "Base64 від тіла"),
         ],
         "a",
+        L("An HMAC-SHA256 of the body with a shared secret, compared in constant time", "HMAC-SHA256 від тіла зі спільним секретом, порівняний за сталий час"),
       ),
       q(
         "leaked",
@@ -140,10 +143,11 @@ function scan(files) {
         [
           L("Nothing: it's gone from the latest commit", "Нічого: в останньому коміті його вже немає"),
           L("Rewrite the history and you're done", "Переписати історію — і готово"),
-          L("Revoke and rotate the secret, then check the sign-in and audit logs for its use", "Відкликати й замінити секрет, потім перевірити журнали входів і аудиту на його використання"),
+          L("Rotate it and check the logs", "Замінити його й перевірити журнали"),
           L("Make the repository private", "Зробити репозиторій приватним"),
         ],
         "c",
+        L("Revoke and rotate the secret, then check the sign-in and audit logs for its use", "Відкликати й замінити секрет, потім перевірити журнали входів і аудиту на його використання"),
       ),
     ]),
   ],

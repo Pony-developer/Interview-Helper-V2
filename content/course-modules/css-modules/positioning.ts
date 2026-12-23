@@ -164,11 +164,12 @@ main { flex: 1; height: 2000px; background: linear-gradient(white, plum); }
         L("What is an `absolute` element positioned against?", "Відносно чого розміщується елемент `absolute`?"),
         [
           L("The previous sibling", "Попереднього сусіда"),
-          L("The nearest ancestor whose position isn't `static`", "Найближчого предка з позицією, відмінною від `static`"),
+          L("A positioned ancestor", "Позиціонованого предка"),
           L("Always the window", "Завжди вікна"),
           L("Always the parent", "Завжди батька"),
         ],
         "b",
+        L("The nearest ancestor whose position isn't `static`", "Найближчого предка з позицією, відмінною від `static`"),
       ),
       q(
         "relative",
@@ -230,11 +231,12 @@ main { flex: 1; height: 2000px; background: linear-gradient(white, plum); }
         L("What does it do?\n\n```css\n.x { position: absolute; inset: 0; }\n```", "Що це робить?\n\n```css\n.x { position: absolute; inset: 0; }\n```"),
         [
           L("Hides it", "Ховає його"),
-          L("Stretches the element over its whole positioned parent", "Розтягує елемент на всього позиціонованого батька"),
+          L("Stretches it over its parent", "Розтягує на всього батька"),
           L("Removes all margins", "Прибирає всі відступи"),
           L("Puts it in the top left corner", "Ставить у лівий верхній кут"),
         ],
         "b",
+        L("Stretches the element over its whole positioned parent", "Розтягує елемент на всього позиціонованого батька"),
       ),
       q(
         "toplayer",

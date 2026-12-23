@@ -122,15 +122,16 @@ export const greedyModule: ModuleDef = {
         "what",
         L("What is a greedy algorithm?", "Що таке жадібний алгоритм?"),
         [
-          L(
-            "One that makes the choice that looks best right now and never reconsiders it; it's correct only when that local choice can be proven safe",
-            "Такий, що робить вибір, найкращий саме зараз, і ніколи його не переглядає; він правильний лише тоді, коли безпечність цього локального вибору можна довести",
-          ),
+          L("One that takes the best-looking choice now", "Той, що бере найкращий на вигляд вибір зараз"),
           L("One that tries every possibility", "Такий, що перебирає всі можливості"),
           L("One that uses a lot of memory", "Такий, що використовує багато пам'яті"),
           L("Any algorithm with a loop", "Будь-який алгоритм із циклом"),
         ],
         "a",
+        L(
+            "One that makes the choice that looks best right now and never reconsiders it; it's correct only when that local choice can be proven safe",
+            "Такий, що робить вибір, найкращий саме зараз, і ніколи його не переглядає; він правильний лише тоді, коли безпечність цього локального вибору можна довести",
+          ),
       ),
       q(
         "activity",
@@ -138,72 +139,78 @@ export const greedyModule: ModuleDef = {
         [
           L("The one that starts first", "Ту, що починається першою"),
           L("The shortest one", "Найкоротшу"),
-          L("The one that ends first among those that start after the last chosen one ends", "Ту, що закінчується першою серед тих, що починаються після кінця останньої обраної"),
+          L("The one that ends first", "Ту, що закінчується першою"),
           L("The longest one", "Найдовшу"),
         ],
         "c",
+        L("The one that ends first among those that start after the last chosen one ends", "Ту, що закінчується першою серед тих, що починаються після кінця останньої обраної"),
       ),
       q(
         "coins",
         L("Does the greedy \"take the largest coin that fits\" always give the fewest coins?", "Чи завжди жадібне «брати найбільшу монету, що вміщається» дає найменше монет?"),
         [
           L("Yes, for any coin system", "Так, для будь-якої системи монет"),
-          L(
-            "Only for some coin systems (like euro or hryvnia coins). With coins {1, 3, 4} and amount 6 it gives 4+1+1 instead of 3+3; dynamic programming is always right",
-            "Лише для деяких систем монет (як євро чи гривня). З монетами {1, 3, 4} і сумою 6 він дає 4+1+1 замість 3+3; динамічне програмування завжди правильне",
-          ),
+          L("Only for some coin systems", "Лише для деяких систем монет"),
           L("Never", "Ніколи"),
           L("Only if the amount is even", "Лише якщо сума парна"),
         ],
         "b",
+        L(
+            "Only for some coin systems (like euro or hryvnia coins). With coins {1, 3, 4} and amount 6 it gives 4+1+1 instead of 3+3; dynamic programming is always right",
+            "Лише для деяких систем монет (як євро чи гривня). З монетами {1, 3, 4} і сумою 6 він дає 4+1+1 замість 3+3; динамічне програмування завжди правильне",
+          ),
       ),
       q(
         "merge",
         L("What's the first step of merging overlapping intervals?", "Який перший крок злиття інтервалів, що перекриваються?"),
-        [L("Sort by end", "Сортувати за кінцем"), L("Sort by start, then extend the last merged interval or start a new one", "Сортувати за початком, потім розширювати останній злитий інтервал або починати новий"), L("Use a hash set", "Узяти хеш-множину"), L("Sort by length", "Сортувати за довжиною")],
+        [L("Sort by end", "Сортувати за кінцем"), L("Sort by start", "Відсортувати за початком"), L("Use a hash set", "Узяти хеш-множину"), L("Sort by length", "Сортувати за довжиною")],
         "b",
+        L("Sort by start, then extend the last merged interval or start a new one", "Сортувати за початком, потім розширювати останній злитий інтервал або починати новий"),
       ),
       q(
         "rooms",
         L("How do you compute the minimum number of meeting rooms?", "Як порахувати мінімальну кількість переговорних кімнат?"),
         [
-          L(
-            "The maximum number of meetings in progress at one moment: sort start and end times and sweep, or keep a min-heap of end times",
-            "Максимальна кількість зустрічей, що йдуть одночасно: відсортувати часи початку й кінця та пройти по них, або тримати мін-купу часів завершення",
-          ),
+          L("The most meetings in progress at one moment", "Найбільша кількість зустрічей в один момент"),
           L("The number of meetings", "Кількість зустрічей"),
           L("The longest meeting divided by the shortest", "Найдовша зустріч, поділена на найкоротшу"),
           L("The number of distinct start times", "Кількість різних часів початку"),
         ],
         "a",
+        L(
+            "The maximum number of meetings in progress at one moment: sort start and end times and sweep, or keep a min-heap of end times",
+            "Максимальна кількість зустрічей, що йдуть одночасно: відсортувати часи початку й кінця та пройти по них, або тримати мін-купу часів завершення",
+          ),
       ),
       q(
         "proof",
         L("How do you convince yourself (and the interviewer) that a greedy choice is correct?", "Як переконати себе (й інтерв'юера), що жадібний вибір правильний?"),
         [
           L("Run it on one example", "Запустити на одному прикладі"),
-          L(
-            "An exchange argument: take any optimal solution that differs from the greedy one and show you can swap in the greedy choice without making it worse",
-            "Аргумент обміну: візьміть будь-який оптимальний розв'язок, що відрізняється від жадібного, і покажіть, що туди можна підставити жадібний вибір, не погіршивши його",
-          ),
+          L("An exchange argument", "Аргумент обміну"),
           L("Greedy algorithms are always correct", "Жадібні алгоритми завжди правильні"),
           L("By measuring the speed", "Виміряти швидкість"),
         ],
         "b",
+        L(
+            "An exchange argument: take any optimal solution that differs from the greedy one and show you can swap in the greedy choice without making it worse",
+            "Аргумент обміну: візьміть будь-який оптимальний розв'язок, що відрізняється від жадібного, і покажіть, що туди можна підставити жадібний вибір, не погіршивши його",
+          ),
       ),
       q(
         "jump",
         L("Jump game II (fewest jumps): why is a BFS-like greedy O(n)?", "Гра в стрибки II (найменше стрибків): чому жадібний підхід на кшталт BFS коштує O(n)?"),
         [
-          L(
-            "Positions reachable with k jumps form a contiguous range; scan it once to find how far k + 1 jumps reach, so each position is looked at once",
-            "Позиції, досяжні за k стрибків, утворюють неперервний діапазон; один прохід ним показує, куди сягають k + 1 стрибків, тож кожну позицію переглядаємо раз",
-          ),
+          L("It scans each position once", "Він переглядає кожну позицію раз"),
           L("It uses a heap", "Він використовує купу"),
           L("It's not; it's O(n²)", "Ні; це O(n²)"),
           L("It sorts the array first", "Він спершу сортує масив"),
         ],
         "a",
+        L(
+            "Positions reachable with k jumps form a contiguous range; scan it once to find how far k + 1 jumps reach, so each position is looked at once",
+            "Позиції, досяжні за k стрибків, утворюють неперервний діапазон; один прохід ним показує, куди сягають k + 1 стрибків, тож кожну позицію переглядаємо раз",
+          ),
       ),
     ]),
     csPractice({

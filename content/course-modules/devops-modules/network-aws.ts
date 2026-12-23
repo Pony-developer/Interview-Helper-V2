@@ -213,21 +213,23 @@ ORDER BY t.requests DESC;
         [
           L("Raise the TTL", "Збільшити TTL"),
           L("Delete the record", "Видалити запис"),
-          L("Lower the TTL and wait until the old one has passed", "Зменшити TTL і дочекатися, доки мине старий"),
+          L("Lower the TTL", "Знизити TTL"),
           L("Nothing: DNS updates instantly", "Нічого: DNS оновлюється миттєво"),
         ],
         "c",
+        L("Lower the TTL and wait until the old one has passed", "Зменшити TTL і дочекатися, доки мине старий"),
       ),
       q(
         "chain",
         L("The site opens in a browser, but `curl` says `unable to get local issuer certificate`. Why?", "Сайт відкривається в браузері, але `curl` каже `unable to get local issuer certificate`. Чому?"),
         [
-          L("The server doesn't send the intermediate certificate", "Сервер не надсилає проміжного сертифіката"),
+          L("An intermediate one is missing", "Бракує проміжного сертифіката"),
           L("The certificate has expired", "Сертифікат прострочений"),
           L("Port 443 is closed", "Порт 443 закрито"),
           L("DNS is wrong", "Неправильний DNS"),
         ],
         "a",
+        L("The server doesn't send the intermediate certificate", "Сервер не надсилає проміжного сертифіката"),
       ),
       q(
         "wildcard",
@@ -242,20 +244,22 @@ ORDER BY t.requests DESC;
           L("It's faster", "Швидший"),
           L("It works without certificates", "Працює без сертифікатів"),
           L("It encrypts only passwords", "Шифрує лише паролі"),
-          L("Both the client and the server show certificates", "Сертифікати показують і клієнт, і сервер"),
+          L("Both sides show certificates", "Сертифікати показують обидва"),
         ],
         "d",
+        L("Both the client and the server show certificates", "Сертифікати показують і клієнт, і сервер"),
       ),
       q(
         "nxdomain",
         L("A record was created 5 minutes ago, but your computer still answers `NXDOMAIN`; a colleague's is fine. Why?", "Запис створено 5 хвилин тому, а ваш комп'ютер досі відповідає `NXDOMAIN`; у колеги все гаразд. Чому?"),
         [
-          L("You asked before it existed, and the negative answer is cached", "Ви питали, коли його ще не було, і негативна відповідь закешована"),
+          L("The negative answer is cached", "Негативна відповідь у кеші"),
           L("The certificate is invalid", "Недійсний сертифікат"),
           L("The TTL is too short", "TTL закороткий"),
           L("Your browser is blocked", "Ваш браузер заблоковано"),
         ],
         "a",
+        L("You asked before it existed, and the negative answer is cached", "Ви питали, коли його ще не було, і негативна відповідь закешована"),
       ),
       q(
         "docker-ufw",
@@ -263,10 +267,11 @@ ORDER BY t.requests DESC;
         [
           L("ufw doesn't support port 5432", "ufw не підтримує порт 5432"),
           L("The database opened the port itself", "База сама відкрила порт"),
-          L("Docker writes its own firewall rules, bypassing ufw", "Docker пише власні правила фаєрвола, в обхід ufw"),
+          L("Docker bypasses ufw's rules", "Docker оминає правила ufw"),
           L("ufw works only for UDP", "ufw працює лише для UDP"),
         ],
         "c",
+        L("Docker writes its own firewall rules, bypassing ufw", "Docker пише власні правила фаєрвола, в обхід ufw"),
       ),
       q(
         "ssh-rules",
@@ -436,10 +441,11 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
         [
           L("Make the bucket public", "Зробити бакет публічним"),
           L("Use a bigger EC2", "Взяти більшу EC2"),
-          L("Give the browser a presigned URL to upload straight to S3", "Дати браузеру presigned URL для завантаження просто в S3"),
+          L("Give out presigned URLs", "Видавати presigned URL"),
           L("Store videos in RDS", "Зберігати відео в RDS"),
         ],
         "c",
+        L("Give the browser a presigned URL to upload straight to S3", "Дати браузеру presigned URL для завантаження просто в S3"),
       ),
       q(
         "fanout",
@@ -462,12 +468,13 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
         "sg-reference",
         L("Why should the database's security group refer to the application's group rather than to IP addresses?", "Чому security group бази має посилатися на групу застосунку, а не на IP-адреси?"),
         [
-          L("Machines come and go with new addresses; the group always covers all of them", "Машини з'являються й зникають із новими адресами; група завжди охоплює всі"),
+          L("Addresses change, the group doesn't", "Адреси змінюються, а група — ні"),
           L("It's faster", "Так швидше"),
           L("AWS doesn't support IP rules", "AWS не підтримує правил за IP"),
           L("It's free", "Це безкоштовно"),
         ],
         "a",
+        L("Machines come and go with new addresses; the group always covers all of them", "Машини з'являються й зникають із новими адресами; група завжди охоплює всі"),
       ),
       q(
         "nat-cost",
@@ -486,10 +493,11 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
         [
           L("The newer one wins", "Переможе новіша"),
           L("AWS asks an administrator", "AWS спитає адміністратора"),
-          L("It's denied: an explicit Deny always wins", "Заборонено: явний Deny завжди перемагає"),
+          L("It's denied", "Заборонено"),
           L("It's allowed", "Дозволено"),
         ],
         "c",
+        L("It's denied: an explicit Deny always wins", "Заборонено: явний Deny завжди перемагає"),
       ),
       q(
         "s3-rules",

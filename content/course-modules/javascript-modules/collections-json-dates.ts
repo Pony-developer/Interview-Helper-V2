@@ -132,11 +132,12 @@ console.log(dump({ port: 1, apiSecret: "x", db: { SECRET_KEY: "y", host: "h" } }
         L("Why doesn't `WeakMap` have a `size` property?", "Чому в `WeakMap` немає властивості `size`?"),
         [
           L("It is always empty", "Він завжди порожній"),
-          L("Entries may be garbage-collected at any moment, so the number would be unpredictable", "Записи можуть бути зібрані будь-якої миті, тож число було б непередбачуваним"),
+          L("Entries may vanish any time", "Записи можуть зникнути будь-коли"),
           L("It can hold only one entry", "Він може містити лише один запис"),
           L("It is called `length` there", "Там вона зветься `length`"),
         ],
         "b",
+        L("Entries may be garbage-collected at any moment, so the number would be unpredictable", "Записи можуть бути зібрані будь-якої миті, тож число було б непередбачуваним"),
       ),
       q(
         "json-undefined",

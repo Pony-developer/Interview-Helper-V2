@@ -63,11 +63,12 @@ function readParams(search) {
         ),
         [
           L("Yes, the column isn't on the screen", "Так, стовпця немає на екрані"),
-          L("No: the Web API, views, Advanced Find and exports still return it; use column security", "Ні: Web API, подання, розширений пошук і експорт однаково його повертають; потрібна безпека стовпців"),
+          L("No", "Ні"),
           L("Yes, if the script is minified", "Так, якщо скрипт мініфіковано"),
           L("Yes, if the form is locked", "Так, якщо форму заблоковано"),
         ],
         "b",
+        L("No: the Web API, views, Advanced Find and exports still return it; use column security", "Ні: Web API, подання, розширений пошук і експорт однаково його повертають; потрібна безпека стовпців"),
       ),
       q(
         "client-validation",
@@ -78,10 +79,11 @@ function readParams(search) {
         [
           L("In the OnChange script only", "Лише у скрипті OnChange"),
           L("In a business rule with form scope only", "Лише в бізнес-правилі з областю форми"),
-          L("On the server: a plug-in or a business rule with table scope; the form script is only for convenience", "На сервері: у плагіні чи бізнес-правилі з областю таблиці; скрипт форми — лише для зручності"),
+          L("On the server", "На сервері"),
           L("In the ribbon command", "У команді стрічки"),
         ],
         "c",
+        L("On the server: a plug-in or a business rule with table scope; the form script is only for convenience", "На сервері: у плагіні чи бізнес-правилі з областю таблиці; скрипт форми — лише для зручності"),
       ),
       q(
         "web-resource-secret",
@@ -103,10 +105,11 @@ function readParams(search) {
         [
           L("The enable rule", "Enable rule"),
           L("Nothing else is needed", "Більше нічого не потрібно"),
-          L("A server-side check: the privilege of a custom API or a plug-in that validates the caller", "Перевірка на сервері: привілей custom API або плагін, що перевіряє викликача"),
+          L("A server-side check", "Перевірка на сервері"),
           L("Hiding the command bar", "Приховування панелі команд"),
         ],
         "c",
+        L("A server-side check: the privilege of a custom API or a plug-in that validates the caller", "Перевірка на сервері: привілей custom API або плагін, що перевіряє викликача"),
       ),
       q(
         "data-param",

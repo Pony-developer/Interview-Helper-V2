@@ -187,35 +187,38 @@ export const linkedListsModule: ModuleDef = {
         "dummy",
         L("Why do many list solutions start with a dummy (sentinel) node before the head?", "Навіщо багато розв'язків для списків починаються з фіктивного вузла перед головою?"),
         [
-          L(
-            "So removing or inserting at the head needs no special case: every real node has a predecessor, and the answer is `dummy.Next`",
-            "Щоб видалення чи вставка на початку не потребували окремого випадку: кожен справжній вузол має попередника, а відповідь — `dummy.Next`",
-          ),
+          L("The head needs no special case", "Голова не потребує окремого випадку"),
           L("It makes the list faster to iterate", "Так список швидше перебирати"),
           L("C# requires it", "Цього вимагає C#"),
           L("It prevents cycles", "Це запобігає циклам"),
         ],
         "a",
+        L(
+            "So removing or inserting at the head needs no special case: every real node has a predecessor, and the answer is `dummy.Next`",
+            "Щоб видалення чи вставка на початку не потребували окремого випадку: кожен справжній вузол має попередника, а відповідь — `dummy.Next`",
+          ),
       ),
       q(
         "floyd",
         L("How does Floyd's algorithm detect a cycle in O(1) memory?", "Як алгоритм Флойда виявляє цикл з O(1) пам'яті?"),
         [
           L("It stores every visited node in a HashSet", "Зберігає кожен відвіданий вузол у HashSet"),
-          L(
-            "A slow pointer moves 1 step and a fast one 2 steps; if there is a cycle the fast one catches up with the slow one inside it, otherwise it reaches null",
-            "Повільний вказівник робить 1 крок, швидкий — 2; якщо є цикл, швидкий наздоганяє повільного всередині нього, інакше доходить до null",
-          ),
+          L("A slow pointer moves 1 step and a fast one 2 steps", "Повільний вказівник робить 1 крок, швидкий — 2"),
           L("It counts nodes and compares with the list's Count", "Рахує вузли й порівнює з Count списку"),
           L("It reverses the list twice", "Двічі розвертає список"),
         ],
         "b",
+        L(
+            "A slow pointer moves 1 step and a fast one 2 steps; if there is a cycle the fast one catches up with the slow one inside it, otherwise it reaches null",
+            "Повільний вказівник робить 1 крок, швидкий — 2; якщо є цикл, швидкий наздоганяє повільного всередині нього, інакше доходить до null",
+          ),
       ),
       q(
         "reverse-memory",
         L("Iterative reversal of a singly linked list needs how much extra memory?", "Скільки додаткової пам'яті потрібно ітеративному розвороту однозв'язного списку?"),
-        [L("O(n) for a new list", "O(n) на новий список"), L("O(1): three references, prev, current and next", "O(1): три посилання — prev, current і next"), L("O(log n)", "O(log n)"), L("O(n) for the call stack", "O(n) на стек викликів")],
+        [L("O(n) for a new list", "O(n) на новий список"), L("O(1)", "O(1)"), L("O(log n)", "O(log n)"), L("O(n) for the call stack", "O(n) на стек викликів")],
         "b",
+        L("O(1): three references, prev, current and next", "O(1): три посилання — prev, current і next"),
       ),
       q(
         "linkedlist-dotnet",
@@ -233,14 +236,15 @@ export const linkedListsModule: ModuleDef = {
         L("Which pair of structures gives an LRU cache with O(1) `Get` and `Put`?", "Яка пара структур дає LRU-кеш з `Get` і `Put` за O(1)?"),
         [
           L("A sorted array and binary search", "Відсортований масив і бінарний пошук"),
-          L(
-            "A hash map from key to node, and a doubly linked list in order of use",
-            "Хеш-таблиця від ключа до вузла і двозв'язний список у порядку використання",
-          ),
+          L("A hash map and a doubly linked list", "Хеш-таблиця та двобічно зв'язаний список"),
           L("Two stacks", "Два стеки"),
           L("A heap ordered by time", "Купа, впорядкована за часом"),
         ],
         "b",
+        L(
+            "A hash map from key to node, and a doubly linked list in order of use",
+            "Хеш-таблиця від ключа до вузла і двозв'язний список у порядку використання",
+          ),
       ),
     ]),
     csPractice({

@@ -117,12 +117,13 @@ console.log("status:", status);
         "syntax-error",
         L("A file has a syntax error on its last line. What happens when it runs?", "У файлі синтаксична помилка в останньому рядку. Що станеться під час запуску?"),
         [
-          L("Nothing runs: the engine parses the whole file before executing it", "Нічого не виконається: рушій розбирає весь файл перед виконанням"),
+          L("Nothing runs", "Нічого не виконається"),
           L("The engine skips the bad line", "Рушій пропустить хибний рядок"),
           L("Every line before the error runs", "Виконаються всі рядки до помилки"),
           L("The browser fixes the error automatically", "Браузер виправить помилку сам"),
         ],
         "a",
+        L("Nothing runs: the engine parses the whole file before executing it", "Нічого не виконається: рушій розбирає весь файл перед виконанням"),
       ),
       q(
         "strict",
@@ -140,11 +141,12 @@ console.log("status:", status);
         L("Why doesn't TC39 fix old mistakes such as `typeof null === \"object\"`?", "Чому TC39 не виправляє давні помилки на кшталт `typeof null === \"object\"`?"),
         [
           L("Engines can't be updated", "Рушії не можна оновити"),
-          L("A fix would break existing websites that rely on the old behaviour", "Виправлення зламало б наявні сайти, що покладаються на стару поведінку"),
+          L("A fix would break old websites", "Це зламало б наявні сайти"),
           L("Nobody has noticed the mistake", "Ніхто не помітив помилки"),
           L("It is fixed in strict mode", "У строгому режимі це виправлено"),
         ],
         "b",
+        L("A fix would break existing websites that rely on the old behaviour", "Виправлення зламало б наявні сайти, що покладаються на стару поведінку"),
       ),
     ]),
   ],

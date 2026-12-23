@@ -94,28 +94,30 @@ export const dpBasicsModule: ModuleDef = {
         L("Which two properties make a problem suitable for dynamic programming?", "Які дві властивості роблять задачу придатною для динамічного програмування?"),
         [
           L("Sorted input and no duplicates", "Відсортований вхід і відсутність дублікатів"),
-          L(
-            "Overlapping subproblems (the same subproblem is needed many times) and optimal substructure (the best answer is built from the best answers of subproblems)",
-            "Підзадачі, що перекриваються (та сама підзадача потрібна багато разів), і оптимальна підструктура (найкраща відповідь будується з найкращих відповідей підзадач)",
-          ),
+          L("Overlapping subproblems and optimal substructure", "Підзадачі, що перекриваються, й оптимальна підструктура"),
           L("A graph and weights", "Граф і ваги"),
           L("Recursion and a loop", "Рекурсія й цикл"),
         ],
         "b",
+        L(
+            "Overlapping subproblems (the same subproblem is needed many times) and optimal substructure (the best answer is built from the best answers of subproblems)",
+            "Підзадачі, що перекриваються (та сама підзадача потрібна багато разів), і оптимальна підструктура (найкраща відповідь будується з найкращих відповідей підзадач)",
+          ),
       ),
       q(
         "memo-vs-tab",
         L("What's the difference between memoization and tabulation?", "Яка різниця між мемоізацією та табуляцією?"),
         [
-          L(
-            "Memoization is top-down recursion with a cache, computing only the states it needs; tabulation is bottom-up, filling a table from the smallest states in a loop, with no recursion depth problems",
-            "Мемоізація — рекурсія зверху вниз із кешем, що обчислює лише потрібні стани; табуляція — знизу вгору, заповнення таблиці від найменших станів у циклі, без проблем із глибиною рекурсії",
-          ),
+          L("One is top-down, the other is bottom-up", "Перша йде згори вниз, друга — знизу вгору"),
           L("They give different answers", "Вони дають різні відповіді"),
           L("Tabulation is always slower", "Табуляція завжди повільніша"),
           L("Memoization doesn't use memory", "Мемоізація не використовує пам'яті"),
         ],
         "a",
+        L(
+            "Memoization is top-down recursion with a cache, computing only the states it needs; tabulation is bottom-up, filling a table from the smallest states in a loop, with no recursion depth problems",
+            "Мемоізація — рекурсія зверху вниз із кешем, що обчислює лише потрібні стани; табуляція — знизу вгору, заповнення таблиці від найменших станів у циклі, без проблем із глибиною рекурсії",
+          ),
       ),
       q(
         "complexity",
@@ -136,48 +138,52 @@ export const dpBasicsModule: ModuleDef = {
         ),
         [
           L("For speed only", "Лише заради швидкості"),
-          L(
-            "With coins outside, each combination is counted once in a fixed coin order; with amounts outside, 1+2 and 2+1 are counted separately (permutations, not combinations)",
-            "Коли монети зовні, кожна комбінація рахується один раз у фіксованому порядку монет; коли зовні суми, 1+2 і 2+1 рахуються окремо (перестановки, а не комбінації)",
-          ),
+          L("To count 1+2 and 2+1 once", "Щоб рахувати 1+2 і 2+1 один раз"),
           L("It doesn't matter", "Неважливо"),
           L("To avoid overflow", "Щоб уникнути переповнення"),
         ],
         "b",
+        L(
+            "With coins outside, each combination is counted once in a fixed coin order; with amounts outside, 1+2 and 2+1 are counted separately (permutations, not combinations)",
+            "Коли монети зовні, кожна комбінація рахується один раз у фіксованому порядку монет; коли зовні суми, 1+2 і 2+1 рахуються окремо (перестановки, а не комбінації)",
+          ),
       ),
       q(
         "space",
         L("House robber needs `dp[i] = max(dp[i-1], dp[i-2] + a[i])`. How much memory does it really need?", "Грабіжнику будинків потрібно `dp[i] = max(dp[i-1], dp[i-2] + a[i])`. Скільки пам'яті насправді треба?"),
-        [L("O(n²)", "O(n²)"), L("O(n) for the table, but O(1) with two variables, since only the last two values are used", "O(n) на таблицю, але O(1) з двома змінними, бо використовуються лише два останні значення"), L("O(log n)", "O(log n)"), L("O(2ⁿ)", "O(2ⁿ)")],
+        [L("O(n²)", "O(n²)"), L("O(1)", "O(1)"), L("O(log n)", "O(log n)"), L("O(2ⁿ)", "O(2ⁿ)")],
         "b",
+        L("O(n) for the table, but O(1) with two variables, since only the last two values are used", "O(n) на таблицю, але O(1) з двома змінними, бо використовуються лише два останні значення"),
       ),
       q(
         "lis",
         L("How does the O(n log n) longest increasing subsequence work?", "Як працює пошук найдовшої зростаючої підпослідовності за O(n log n)?"),
         [
-          L(
-            "Keep `tails`, where tails[k] is the smallest possible tail of an increasing subsequence of length k + 1; for each number, binary search the first tail ≥ it and replace it (or append). The length of tails is the answer",
-            "Тримати `tails`, де tails[k] — найменший можливий хвіст зростаючої підпослідовності довжини k + 1; для кожного числа бінарним пошуком знайти перший хвіст ≥ нього й замінити (або дописати). Довжина tails — відповідь",
-          ),
+          L("Keep the smallest tail for each length", "Тримати найменший хвіст для кожної довжини"),
           L("Sort the array and remove duplicates", "Відсортувати масив і прибрати дублікати"),
           L("Use a stack of all elements", "Використати стек усіх елементів"),
           L("It's impossible faster than O(n²)", "Швидше за O(n²) неможливо"),
         ],
         "a",
+        L(
+            "Keep `tails`, where tails[k] is the smallest possible tail of an increasing subsequence of length k + 1; for each number, binary search the first tail ≥ it and replace it (or append). The length of tails is the answer",
+            "Тримати `tails`, де tails[k] — найменший можливий хвіст зростаючої підпослідовності довжини k + 1; для кожного числа бінарним пошуком знайти перший хвіст ≥ нього й замінити (або дописати). Довжина tails — відповідь",
+          ),
       ),
       q(
         "greedy-vs-dp",
         L("Coins {1, 3, 4}, amount 6. Why does DP find 2 coins where greedy finds 3?", "Монети {1, 3, 4}, сума 6. Чому ДП знаходить 2 монети там, де жадібний підхід — 3?"),
         [
-          L(
-            "DP considers every last coin for every amount (`dp[6] = 1 + min(dp[5], dp[3], dp[2])`), so it never commits to a choice that only looks good locally",
-            "ДП розглядає кожну останню монету для кожної суми (`dp[6] = 1 + min(dp[5], dp[3], dp[2])`), тож ніколи не прив'язується до вибору, що добрий лише локально",
-          ),
+          L("DP tries every last coin", "DP пробує кожну останню монету"),
           L("DP sorts the coins differently", "ДП інакше сортує монети"),
           L("Greedy has a bug", "У жадібному підході помилка"),
           L("DP uses floating point", "ДП використовує дробові числа"),
         ],
         "a",
+        L(
+            "DP considers every last coin for every amount (`dp[6] = 1 + min(dp[5], dp[3], dp[2])`), so it never commits to a choice that only looks good locally",
+            "ДП розглядає кожну останню монету для кожної суми (`dp[6] = 1 + min(dp[5], dp[3], dp[2])`), тож ніколи не прив'язується до вибору, що добрий лише локально",
+          ),
       ),
     ]),
     csPractice({

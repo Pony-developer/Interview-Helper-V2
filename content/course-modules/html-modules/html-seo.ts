@@ -204,9 +204,10 @@ export const htmlSeoModule: ModuleDef = {
           L("It speeds up the page", "Прискорює сторінку"),
           L("It loads data for JavaScript", "Завантажує дані для JavaScript"),
           L("It replaces `<meta>`", "Замінює `<meta>`"),
-          L("It tells robots facts: the price, the rating, the date", "Повідомляє роботам факти: ціну, рейтинг, дату"),
+          L("It tells robots facts", "Повідомляє роботам факти"),
         ],
         "d",
+        L("It tells robots facts: the price, the rating, the date", "Повідомляє роботам факти: ціну, рейтинг, дату"),
       ),
       q(
         "5",

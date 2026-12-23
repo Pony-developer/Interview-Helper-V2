@@ -23,10 +23,11 @@ export const cssMarathonTwoModule: ModuleDef = {
         [
           L("The last value is ignored", "Останнє значення ігнорується"),
           L("Nothing", "Нічого"),
-          L("Five values: the whole declaration is ignored", "П'ять значень: усе оголошення ігнорується"),
+          L("There are five values", "Значень аж п'ять"),
           L("Margins can't be 50px", "Відступи не можуть бути 50px"),
         ],
         "c",
+        L("Five values: the whole declaration is ignored", "П'ять значень: усе оголошення ігнорується"),
       ),
       q(
         "3",
@@ -44,11 +45,12 @@ export const cssMarathonTwoModule: ModuleDef = {
         L("What's wrong?\n\n```css\n.btn:hover { transition: background 200ms; background: teal; }\n```", "Що не так?\n\n```css\n.btn:hover { transition: background 200ms; background: teal; }\n```"),
         [
           L("`background` can't be animated", "`background` не анімується"),
-          L("The change back is instant: `transition` should be on `.btn`", "Повернення миттєве: `transition` має бути на `.btn`"),
+          L("The change back is instant", "Повернення миттєве"),
           L("Nothing", "Нічого"),
           L("`200ms` must be `0.2s`", "`200ms` має бути `0.2s`"),
         ],
         "b",
+        L("The change back is instant: `transition` should be on `.btn`", "Повернення миттєве: `transition` має бути на `.btn`"),
       ),
       q(
         "5",
@@ -57,20 +59,22 @@ export const cssMarathonTwoModule: ModuleDef = {
           L("Nothing", "Нічого"),
           L("`9999` is too large", "`9999` — забагато"),
           L("`absolute` doesn't support `z-index`", "`absolute` не підтримує `z-index`"),
-          L("If the modal is inside `.page`, it's trapped in its stacking context", "Якщо вікно всередині `.page`, воно в пастці її контексту накладання"),
+          L("`.page` creates a stacking context", "`.page` створює контекст накладання"),
         ],
         "d",
+        L("If the modal is inside `.page`, it's trapped in its stacking context", "Якщо вікно всередині `.page`, воно в пастці її контексту накладання"),
       ),
       q(
         "6",
         L("What's wrong?\n\n```css\nimg { width: 100%; height: 300px; }\n```", "Що не так?\n\n```css\nimg { width: 100%; height: 300px; }\n```"),
         [
-          L("The image is distorted: `object-fit` or `height: auto` is missing", "Зображення спотворене: бракує `object-fit` або `height: auto`"),
+          L("The image is distorted", "Зображення спотворене"),
           L("`img` needs `display: block`", "`img` потребує `display: block`"),
           L("`100%` doesn't work on images", "`100%` не працює на зображеннях"),
           L("Nothing", "Нічого"),
         ],
         "a",
+        L("The image is distorted: `object-fit` or `height: auto` is missing", "Зображення спотворене: бракує `object-fit` або `height: auto`"),
       ),
       q(
         "7",
@@ -98,12 +102,13 @@ export const cssMarathonTwoModule: ModuleDef = {
         "9",
         L("What's wrong?\n\n```css\n.title { font: bold; }\n```", "Що не так?\n\n```css\n.title { font: bold; }\n```"),
         [
-          L("`font` needs at least a size and a family", "`font` потребує щонайменше розміру й родини"),
+          L("No size and no family", "Немає розміру й родини"),
           L("Nothing", "Нічого"),
           L("`bold` must be `700`", "`bold` має бути `700`"),
           L("`.title` must be `h1`", "`.title` має бути `h1`"),
         ],
         "a",
+        L("`font` needs at least a size and a family", "`font` потребує щонайменше розміру й родини"),
       ),
       q(
         "10",
@@ -136,9 +141,10 @@ export const cssMarathonTwoModule: ModuleDef = {
           L("The padding", "Padding"),
           L("Only `top` and `left`", "Лише `top` і `left`"),
           L("The margin", "Margin"),
-          L("`top`, `right`, `bottom` and `left`", "`top`, `right`, `bottom` and `left`"),
+          L("All four sides", "Усі чотири сторони"),
         ],
         "d",
+        L("`top`, `right`, `bottom` and `left`", "`top`, `right`, `bottom` і `left`"),
       ),
       q(
         "3",
@@ -190,10 +196,11 @@ export const cssMarathonTwoModule: ModuleDef = {
         [
           L("All links", "Усі посилання"),
           L("The focus ring", "Кільце фокуса"),
-          L("Checkboxes, radio buttons, sliders and progress bars", "Прапорці, перемикачі, повзунки й смуги поступу"),
+          L("Form controls", "Елементи форм"),
           L("Selected text", "Виділений текст"),
         ],
         "c",
+        L("Checkboxes, radio buttons, sliders and progress bars", "Прапорці, перемикачі, повзунки й смуги поступу"),
       ),
       q(
         "8",

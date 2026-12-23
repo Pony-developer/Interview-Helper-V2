@@ -206,10 +206,10 @@ POST tasks
         L("A Power Automate flow", "Потік Power Automate"),
       ], "b"),
       q("other-records", L("*A customer may have only one active High case.* Why isn't a business rule enough?", "*Клієнт може мати лише одне активне звернення High.* Чому бізнес-правила замало?"), [
-        L("A business rule sees one record: it can't query other cases", "Бізнес-правило бачить один запис: воно не може шукати інші звернення"),
+        L("A business rule sees one record", "Бізнес-правило бачить один запис"),
         L("Business rules don't work with choices", "Бізнес-правила не працюють із виборами"),
         L("Business rules run after the save", "Бізнес-правила виконуються після збереження"),
-      ], "a"),
+      ], "a", L("A business rule sees one record: it can't query other cases", "Бізнес-правило бачить один запис: воно не може шукати інші звернення")),
       q("async-task", L("A new account gets a welcome email that takes ten seconds to send. Which step?", "Новому акаунту надсилають вітальний лист, це триває десять секунд. Який крок?"), [
         L("PreOperation, synchronous", "PreOperation, синхронно"),
         L("PreValidation, synchronous", "PreValidation, синхронно"),
@@ -217,9 +217,9 @@ POST tasks
       ], "c"),
       q("instant-ui", L("Is Escalated must disappear the moment the user changes the priority. Which tool?", "Is Escalated має зникати щойно користувач змінить пріоритет. Який інструмент?"), [
         L("A plug-in on Update", "Плагін на Update"),
-        L("A business rule or a form script", "Бізнес-правило або скрипт форми"),
+        L("A business rule", "Бізнес-правило"),
         L("A workflow", "Робочий процес (workflow)"),
-      ], "b"),
+      ], "b", L("A business rule or a form script", "Бізнес-правило або скрипт форми")),
       q("sync-ids", L("An ERP knows accounts by number, not by Dataverse id. What should the integration use?", "ERP знає акаунти за номером, а не за id Dataverse. Що має використати інтеграція?"), [
         L("An alternate key and upsert", "Альтернативний ключ та upsert"),
         L("A query for the id before every update", "Запит id перед кожним оновленням"),
@@ -237,9 +237,9 @@ POST tasks
       ], ["a", "b"]),
       q("debug-first", L("A user reports: *saving an account fails with a strange error*. You know nothing else. Where do you look first?", "Користувач каже: *збереження акаунта падає з дивною помилкою*. Більше нічого не відомо. Куди глянути спершу?"), [
         L("Reinstall the solution", "Перевстановити рішення"),
-        L("The plug-in trace log and the steps registered on that message", "У журнал трасування плагінів і на кроки, зареєстровані на це повідомлення"),
+        L("The plug-in trace log", "Журнал трасування плагінів"),
         L("The browser cache", "У кеш браузера"),
-      ], "b"),
+      ], "b", L("The plug-in trace log and the steps registered on that message", "У журнал трасування плагінів і на кроки, зареєстровані на це повідомлення")),
     ]),
   ],
 };

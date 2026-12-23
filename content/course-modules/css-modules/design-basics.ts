@@ -85,10 +85,11 @@ h2:first-child { margin-top: 0; }
         [
           L("Make it bigger", "Зробити його більшим"),
           L("Put a line between them", "Провести між ними лінію"),
-          L("Put it closer to that field than to the others", "Поставити ближче до цього поля, ніж до інших"),
+          L("Put it close to the field", "Поставити ближче до поля"),
           L("Make it red", "Зробити його червоним"),
         ],
         "c",
+        L("Put it closer to that field than to the others", "Поставити ближче до цього поля, ніж до інших"),
       ),
       q(
         "main",
@@ -129,10 +130,11 @@ h2:first-child { margin-top: 0; }
         [
           L("It's always wrong", "Він завжди хибний"),
           L("It's written in Sass", "Він написаний на Sass"),
-          L("It has fixed sizes that suit only one screen", "Там фіксовані розміри, що пасують лише одному екрану"),
+          L("Its sizes are fixed", "Там фіксовані розміри"),
           L("It's paid", "Він платний"),
         ],
         "c",
+        L("It has fixed sizes that suit only one screen", "Там фіксовані розміри, що пасують лише одному екрану"),
       ),
     ]),
   ],

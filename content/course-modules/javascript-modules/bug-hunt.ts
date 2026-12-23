@@ -384,11 +384,12 @@ console.log(size({ a: 1 }), size({ a: 1, b: 2 }));
         L("Why does this print `false`?\n\n```js\nconsole.log([[1, 2], [3, 4]].includes([1, 2]));\n```", "Чому це друкує `false`?\n\n```js\nconsole.log([[1, 2], [3, 4]].includes([1, 2]));\n```"),
         [
           L("Nested arrays aren't allowed", "Вкладені масиви не дозволені"),
-          L("Arrays are compared by reference, and these are different arrays", "Масиви порівнюються за посиланням, а це різні масиви"),
+          L("Arrays are compared by reference", "Масиви порівнюють за посиланням"),
           L("`includes` works only with strings", "`includes` працює лише з рядками"),
           L("`indexOf` is needed", "Потрібен `indexOf`"),
         ],
         "b",
+        L("Arrays are compared by reference, and these are different arrays", "Масиви порівнюються за посиланням, а це різні масиви"),
       ),
       q(
         "listener-leak",
@@ -405,12 +406,13 @@ console.log(size({ a: 1 }), size({ a: 1, b: 2 }));
         "remove-loop",
         L("The array should become empty of even numbers but it doesn't. Why?\n\n```js\nconst a = [2, 4, 5];\nfor (let i = 0; i < a.length; i++) if (a[i] % 2 === 0) a.splice(i, 1);\nconsole.log(a);\n```", "Із масиву мають зникнути парні числа, але це не так. Чому?\n\n```js\nconst a = [2, 4, 5];\nfor (let i = 0; i < a.length; i++) if (a[i] % 2 === 0) a.splice(i, 1);\nconsole.log(a);\n```"),
         [
-          L("After a removal the next element moves to the current index and is skipped", "Після видалення наступний елемент переходить на поточний індекс і пропускається"),
+          L("After a removal one item is skipped", "Наступний елемент пропущено"),
           L("`const` forbids changes", "`const` забороняє зміни"),
           L("`%` doesn't work with 2", "`%` не працює з 2"),
           L("`splice` doesn't change the array", "`splice` не змінює масив"),
         ],
         "a",
+        L("After a removal the next element moves to the current index and is skipped", "Після видалення наступний елемент переходить на поточний індекс і пропускається"),
       ),
       q(
         "state-mutate",
@@ -418,10 +420,11 @@ console.log(size({ a: 1 }), size({ a: 1, b: 2 }));
         [
           L("`items` must be a `Map`", "`items` має бути `Map`"),
           L("`push` is asynchronous", "`push` асинхронний"),
-          L("The array is the same object, so React sees no change", "Масив — той самий об'єкт, тож React не бачить змін"),
+          L("The array is the same object", "Масив — той самий об'єкт"),
           L("`setItems` needs an index", "`setItems` потрібен індекс"),
         ],
         "c",
+        L("The array is the same object, so React sees no change", "Масив — той самий об'єкт, тож React не бачить змін"),
       ),
       q(
         "catch-hide",
@@ -429,21 +432,23 @@ console.log(size({ a: 1 }), size({ a: 1, b: 2 }));
         [
           L("At the CSS", "На CSS"),
           L("At the names of variables", "На імена змінних"),
-          L("At an empty `catch` that swallows the error", "На порожній `catch`, що ковтає помилку"),
+          L("At an empty `catch`", "На порожній `catch`"),
           L("At the engine's version", "На версію рушія"),
         ],
         "c",
+        L("At an empty `catch` that swallows the error", "На порожній `catch`, що ковтає помилку"),
       ),
       q(
         "num-sort",
         L("Prices are shown as 100, 25, 9. What was forgotten?\n\n```js\nprices.sort();\n```", "Ціни показано як 100, 25, 9. Що забули?\n\n```js\nprices.sort();\n```"),
         [
-          L("A comparator: numbers were sorted as strings", "Функцію порівняння: числа відсортовано як рядки"),
+          L("A comparator", "Функцію порівняння"),
           L("`await`", "`await`"),
           L("`reverse()`", "`reverse()`"),
           L("Assigning the result", "Присвоїти результат"),
         ],
         "a",
+        L("A comparator: numbers were sorted as strings", "Функцію порівняння: числа відсортовано як рядки"),
       ),
     ]),
   ],

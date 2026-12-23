@@ -137,11 +137,12 @@ export const dpAdvancedModule: ModuleDef = {
         L("In a grid where you move only right or down, how many paths reach cell (i, j)?", "Скільки шляхів досягають клітинки (i, j) у сітці, де рухаються лише праворуч чи вниз?"),
         [
           L("i + j", "i + j"),
-          L("paths(i − 1, j) + paths(i, j − 1), with 0 for walls; the first row and column have 1", "paths(i − 1, j) + paths(i, j − 1), з 0 для стін; перший рядок і стовпець мають 1"),
+          L("paths(i − 1, j) + paths(i, j − 1)", "paths(i − 1, j) + paths(i, j − 1)"),
           L("i · j", "i · j"),
           L("2^(i + j)", "2^(i + j)"),
         ],
         "b",
+        L("paths(i − 1, j) + paths(i, j − 1), with 0 for walls; the first row and column have 1", "paths(i − 1, j) + paths(i, j − 1), з 0 для стін; перший рядок і стовпець мають 1"),
       ),
       q(
         "lcs",
@@ -153,12 +154,13 @@ export const dpAdvancedModule: ModuleDef = {
         "edit",
         L("What does each of the three neighbours mean in the edit distance transition `1 + min(dp[i−1][j], dp[i][j−1], dp[i−1][j−1])`?", "Що означає кожен із трьох сусідів у переході відстані редагування `1 + min(dp[i−1][j], dp[i][j−1], dp[i−1][j−1])`?"),
         [
-          L("Delete a character from a, insert a character of b, replace one character", "Видалити символ з a, вставити символ із b, замінити один символ"),
+          L("Delete, insert, replace a character", "Видалити, вставити, замінити символ"),
           L("Three different alphabets", "Три різні алфавіти"),
           L("Left, right and middle of the string", "Ліво, право й середина рядка"),
           L("They mean nothing, it's just a formula", "Нічого не означають, це просто формула"),
         ],
         "a",
+        L("Delete a character from a, insert a character of b, replace one character", "Видалити символ з a, вставити символ із b, замінити один символ"),
       ),
       q(
         "knapsack-reverse",
@@ -167,63 +169,68 @@ export const dpAdvancedModule: ModuleDef = {
           "Чому в однорядковому рюкзаку 0/1 `для кожного предмета: для w від capacity вниз до weight: dp[w] = max(dp[w], dp[w − weight] + value)` w іде ВНИЗ?",
         ),
         [
-          L(
-            "Going down, `dp[w − weight]` still holds the value without the current item, so each item is used at most once; going up would let it be added again (the unbounded knapsack)",
-            "Ідучи вниз, `dp[w − weight]` ще містить значення без поточного предмета, тож кожен предмет використано щонайбільше раз; ідучи вгору, його можна було б додати знову (необмежений рюкзак)",
-          ),
+          L("To use each item once", "Щоб узяти предмет один раз"),
           L("It's faster", "Так швидше"),
           L("It doesn't matter", "Неважливо"),
           L("To avoid negative indexes", "Щоб уникнути від'ємних індексів"),
         ],
         "a",
+        L(
+            "Going down, `dp[w − weight]` still holds the value without the current item, so each item is used at most once; going up would let it be added again (the unbounded knapsack)",
+            "Ідучи вниз, `dp[w − weight]` ще містить значення без поточного предмета, тож кожен предмет використано щонайбільше раз; ідучи вгору, його можна було б додати знову (необмежений рюкзак)",
+          ),
       ),
       q(
         "partition",
         L("How does \"partition into two equal sums\" become a knapsack?", "Як «поділ на дві рівні суми» стає рюкзаком?"),
         [
           L("It can't", "Ніяк"),
-          L(
-            "If the total is odd, no. Otherwise ask whether some subset sums to total / 2: a boolean subset-sum DP over sums",
-            "Якщо загальна сума непарна — ні. Інакше питаємо, чи є підмножина із сумою total / 2: булеве ДП «сума підмножини» за сумами",
-          ),
+          L("Look for a subset with half of the total", "Шукати підмножину з половиною суми"),
           L("Sort and split in the middle", "Відсортувати й поділити посередині"),
           L("Greedy: always add to the smaller group", "Жадібно: завжди додавати до меншої групи"),
         ],
         "b",
+        L(
+            "If the total is odd, no. Otherwise ask whether some subset sums to total / 2: a boolean subset-sum DP over sums",
+            "Якщо загальна сума непарна — ні. Інакше питаємо, чи є підмножина із сумою total / 2: булеве ДП «сума підмножини» за сумами",
+          ),
       ),
       q(
         "pseudo",
         L("The 0/1 knapsack DP is O(n · capacity). Why is it called pseudo-polynomial?", "ДП рюкзака 0/1 коштує O(n · capacity). Чому його називають псевдополіноміальним?"),
         [
-          L(
-            "It's polynomial in the numeric value of the capacity, not in the size of its input (the number of digits); with a capacity of 10¹⁸ it's useless. The general knapsack is NP-hard",
-            "Воно поліноміальне за числовим значенням місткості, а не за розміром її запису (кількістю цифр); за місткості 10¹⁸ воно марне. Загальна задача про рюкзак NP-складна",
-          ),
+          L("It grows with the capacity's value, not its length", "Росте зі значенням місткості, а не з її довжиною"),
           L("Because it uses floating point", "Бо використовує дробові числа"),
           L("Because it's actually exponential in n", "Бо насправді воно експоненційне за n"),
           L("It's just a name", "Це просто назва"),
         ],
         "a",
+        L(
+            "It's polynomial in the numeric value of the capacity, not in the size of its input (the number of digits); with a capacity of 10¹⁸ it's useless. The general knapsack is NP-hard",
+            "Воно поліноміальне за числовим значенням місткості, а не за розміром її запису (кількістю цифр); за місткості 10¹⁸ воно марне. Загальна задача про рюкзак NP-складна",
+          ),
       ),
       q(
         "tree-dp",
         L("For \"house robber on a tree\", what should each subtree return?", "Що має повертати кожне піддерево в «грабіжнику на дереві»?"),
         [
           L("Only the best total", "Лише найкращу суму"),
-          L(
-            "Two numbers: the best total if this node is robbed, and the best if it isn't; the parent combines them",
-            "Два числа: найкращу суму, якщо цей вузол пограбовано, і найкращу, якщо ні; батько їх поєднує",
-          ),
+          L("Two results: with and without its root", "Два результати: з коренем і без нього"),
           L("The number of nodes", "Кількість вузлів"),
           L("The height", "Висоту"),
         ],
         "b",
+        L(
+            "Two numbers: the best total if this node is robbed, and the best if it isn't; the parent combines them",
+            "Два числа: найкращу суму, якщо цей вузол пограбовано, і найкращу, якщо ні; батько їх поєднує",
+          ),
       ),
       q(
         "bitmask",
         L("Bitmask DP over subsets is practical for about how many elements?", "Для приблизно скількох елементів практичне ДП на бітових масках підмножин?"),
-        [L("Up to about 20 (2²⁰ ≈ a million subsets)", "Приблизно до 20 (2²⁰ ≈ мільйон підмножин)"), L("Up to 1 000", "До 1 000"), L("Up to a million", "До мільйона"), L("Any number", "Будь-яка кількість")],
+        [L("Up to about 20", "Приблизно до 20"), L("Up to 1 000", "До 1 000"), L("Up to a million", "До мільйона"), L("Any number", "Будь-яка кількість")],
         "a",
+        L("Up to about 20 (2²⁰ ≈ a million subsets)", "Приблизно до 20 (2²⁰ ≈ мільйон підмножин)"),
       ),
     ]),
     csPractice({

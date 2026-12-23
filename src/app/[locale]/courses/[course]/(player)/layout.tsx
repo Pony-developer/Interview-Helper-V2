@@ -6,6 +6,7 @@ import { MobileContents } from "@/components/courses/player/MobileContents";
 import { SlideFrame } from "@/components/courses/player/SlideFrame";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { toLocale } from "@/i18n/locale";
+import { isAdmin } from "@/lib/auth/roles";
 import { CERTIFICATE_THRESHOLD } from "@/lib/data/certificates";
 import { coursePercent, getCourseOutline, getCourseProgress } from "@/lib/data/course-player";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -33,6 +34,8 @@ export default async function CoursePlayerLayout({ children, params }: Props) {
         certificateId: progress.certificateId,
         signedIn: progress.signedIn,
         threshold: CERTIFICATE_THRESHOLD,
+        // Display only: the database checks the role again when the certificate is claimed.
+        admin: progress.signedIn && !progress.certificateId && (await isAdmin()),
       }
     : null;
   const sidebar = <CourseSidebar outline={outline} progress={progress.bySlide} certificate={certificate} />;

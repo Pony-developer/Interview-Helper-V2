@@ -107,11 +107,15 @@ export function InterviewRunner({
     headingRef.current?.focus();
   }, [index]);
 
+  // A rejected action (offline, or a new deployment) counts as a failed one: otherwise the step would stay busy forever.
+  const submitItem: RunnerActions["submitItem"] = (input) =>
+    actions.submitItem(input).catch(() => ({ ok: false as const, error: "server" as const }));
+
   async function finish() {
     if (finishing.current) return;
     finishing.current = true;
     setPhase("finishing");
-    const res = await actions.finishInterview(interviewId);
+    const res = await actions.finishInterview(interviewId).catch(() => ({ ok: false as const, error: "server" as const }));
     if (!res.ok) {
       finishing.current = false;
       setPhase("idle");
@@ -143,7 +147,7 @@ export function InterviewRunner({
         return;
       }
       setPhase("submitting");
-      const res = await actions.submitItem({
+      const res = await submitItem({
         itemId: step.itemId,
         answer: { selected },
         testsPassed: null,
@@ -158,17 +162,19 @@ export function InterviewRunner({
 
     // Output practice (C#, SQL, JavaScript, or a CSS/HTML/CRM checklist): run it once more and submit the result.
     if (isOutputPractice(step.practice)) {
+      const ground = outputRef.current;
+      if (!ground) return; // the editor is still loading
       setPhase("testing");
-      const run = await outputRef.current!.run();
+      const run = await ground.run();
       if (run.status === "unavailable") {
         // The code never ran: don't grade it, let the user retry (or skip).
         setPhase("idle");
         return setError(t("runnerUnavailable", { reason: run.message }));
       }
       setPhase("submitting");
-      const res = await actions.submitItem({
+      const res = await submitItem({
         itemId: step.itemId,
-        answer: { files: outputRef.current!.getFiles(), output: run.output },
+        answer: { files: ground.getFiles(), output: run.output },
         testsPassed: null,
         testsTotal: null,
         timeSpent,
@@ -185,8 +191,9 @@ export function InterviewRunner({
     }
 
     // Practice: tests always run right before submitting.
+    if (!groundRef.current) return; // the editor is still loading
     setPhase("testing");
-    const run = await groundRef.current!.runTests();
+    const run = await groundRef.current.runTests();
     if (run.timedOut) {
       // Never grade a run that didn't report: let the user retry (or skip) instead.
       setPhase("idle");
@@ -196,7 +203,7 @@ export function InterviewRunner({
     setPhase("submitting");
     const testCount = step.practice && !isOutputPractice(step.practice) ? step.practice.testCount : 1;
     const total = run.total > 0 ? run.total : Math.max(1, testCount ?? 1);
-    const res = await actions.submitItem({
+    const res = await submitItem({
       itemId: step.itemId,
       answer: { files },
       testsPassed: Math.min(run.passed, total),
@@ -218,7 +225,7 @@ export function InterviewRunner({
     setSkipOpen(false);
     if (!step || busy) return;
     setPhase("submitting");
-    const res = await actions.submitItem({
+    const res = await submitItem({
       itemId: step.itemId,
       answer: null,
       testsPassed: null,
@@ -234,7 +241,7 @@ export function InterviewRunner({
   function onHelp() {
     if (!step || step.helpUsed) return;
     setSteps((all) => all.map((s, i) => (i === index ? { ...s, helpUsed: true } : s)));
-    void actions.markHelpUsed(step.itemId);
+    actions.markHelpUsed(step.itemId).catch(() => undefined);
   }
 
   const rail: RailStep[] = steps.map((s, i) => ({

@@ -261,11 +261,12 @@ console.log(String(new TextCanvas(5, 3).line(0, 0, 0, 2).line(4, 2, 1, 2, "-").f
         L("Why is a canvas blurry on a phone, and what fixes it?", "Чому canvas розмитий на телефоні й що це виправляє?"),
         [
           L("It needs `image-rendering: blur`", "Потрібен `image-rendering: blur`"),
-          L("The bitmap has fewer pixels than the screen; multiply its size by `devicePixelRatio` and scale the context", "У растрі менше пікселів, ніж на екрані; помножити розмір на `devicePixelRatio` і масштабувати контекст"),
+          L("The bitmap has too few pixels", "У растрі замало пікселів"),
           L("Phones don't support canvas", "Телефони не підтримують canvas"),
           L("`ctx.font` is too small", "`ctx.font` замалий"),
         ],
         "b",
+        L("The bitmap has fewer pixels than the screen; multiply its size by `devicePixelRatio` and scale the context", "У растрі менше пікселів, ніж на екрані; помножити розмір на `devicePixelRatio` і масштабувати контекст"),
       ),
       q(
         "svg-or-canvas",

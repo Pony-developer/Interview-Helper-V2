@@ -387,8 +387,8 @@ export default defineTasks([
     ],
     "c",
     [
-      "A controlled input's value comes from React state, and every change flows through `onChange` back into that state. The first and second options are uncontrolled: React does not own the value. Changing `key` remounts the input and is a separate, rarely right, tool.",
-      "Значення керованого поля береться зі стану React, і кожна зміна проходить через `onChange` назад у цей стан. Перші два варіанти некеровані: React не контролює значення. Зміна `key` перемонтовує поле і є окремим, рідко правильним інструментом.",
+      "A controlled input's value comes from React state, and every change flows through `onChange` back into that state. Reading through a ref and setting `defaultValue` are uncontrolled patterns: React does not own the value. Changing `key` remounts the input and is a separate, rarely right, tool.",
+      "Значення керованого поля береться зі стану React, і кожна зміна проходить через `onChange` назад у цей стан. Читання через ref і `defaultValue` є некерованими патернами: React не контролює значення. Зміна `key` перемонтовує поле і є окремим, рідко правильним інструментом.",
     ],
   ),
 

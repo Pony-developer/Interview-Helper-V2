@@ -146,22 +146,24 @@ export const reflectionModule: ModuleDef = {
         ["What is the difference between `typeof(Order)` and `order.GetType()`?", "Чим відрізняються `typeof(Order)` і `order.GetType()`?"],
         [
           ["None", "Нічим"],
-          ["`typeof` is evaluated at compile time for a known type; `GetType()` returns the runtime type of an instance, which may be a subclass", "`typeof` обчислюється під час компіляції для відомого типу; `GetType()` повертає тип екземпляра під час виконання, який може бути підкласом"],
+          ["`GetType()` returns the runtime type", "`GetType()` повертає тип під час виконання"],
           ["`GetType()` works only on structs", "`GetType()` працює лише для структур"],
           ["`typeof` returns a string", "`typeof` повертає рядок"],
         ],
         "b",
+        ["`typeof` is evaluated at compile time for a known type; `GetType()` returns the runtime type of an instance, which may be a subclass", "`typeof` обчислюється під час компіляції для відомого типу; `GetType()` повертає тип екземпляра під час виконання, який може бути підкласом"],
       ),
       question(
         "bindingflags",
         ["Why does `type.GetMethods(BindingFlags.NonPublic)` return nothing?", "Чому `type.GetMethods(BindingFlags.NonPublic)` нічого не повертає?"],
         [
           ["Private methods can't be reflected", "Приватні методи не можна досліджувати рефлексією"],
-          ["You must also specify `Instance` and/or `Static`; without them no members match", "Треба ще вказати `Instance` і/або `Static`; без них жоден член не підходить"],
+          ["`Instance` or `Static` is missing", "Бракує `Instance` або `Static`"],
           ["The type has no methods", "У типу немає методів"],
           ["You need admin rights", "Потрібні права адміністратора"],
         ],
         "b",
+        ["You must also specify `Instance` and/or `Static`; without them no members match", "Треба ще вказати `Instance` і/або `Static`; без них жоден член не підходить"],
       ),
       question(
         "invoke-speed",
@@ -169,10 +171,11 @@ export const reflectionModule: ModuleDef = {
         [
           ["Call MethodInfo.Invoke in a loop", "Викликати MethodInfo.Invoke у циклі"],
           ["Use dynamic", "Використати dynamic"],
-          ["Create a strongly typed delegate once with `Delegate.CreateDelegate` / `MethodInfo.CreateDelegate` (or compile an expression tree) and call the delegate", "Один раз створити строго типізований делегат через `Delegate.CreateDelegate` / `MethodInfo.CreateDelegate` (або скомпілювати дерево виразів) і викликати делегат"],
+          ["Create a delegate from it once", "Один раз створити з нього делегат"],
           ["Copy the IL manually", "Скопіювати IL вручну"],
         ],
         "c",
+        ["Create a strongly typed delegate once with `Delegate.CreateDelegate` / `MethodInfo.CreateDelegate` (or compile an expression tree) and call the delegate", "Один раз створити строго типізований делегат через `Delegate.CreateDelegate` / `MethodInfo.CreateDelegate` (або скомпілювати дерево виразів) і викликати делегат"],
       ),
       question(
         "generic-reflection",
@@ -184,28 +187,31 @@ export const reflectionModule: ModuleDef = {
           ["It's impossible", "Це неможливо"],
         ],
         "a",
+        ["`typeof(List<>).MakeGenericType(typeof(int))`", "`typeof(List<>).MakeGenericType(typeof(int))`"],
       ),
       question(
         "emit",
         ["What is `DynamicMethod` / Reflection.Emit used for?", "Для чого використовують `DynamicMethod` / Reflection.Emit?"],
         [
           ["Writing log files", "Запису лог-файлів"],
-          ["Generating IL at run time for fast dynamic code: serializers, mappers, proxies, ORMs", "Генерації IL під час виконання для швидкого динамічного коду: серіалізатори, мапери, проксі, ORM"],
+          ["Generating code at run time", "Генерування коду під час виконання"],
           ["Encrypting assemblies", "Шифрування збірок"],
           ["Loading resources", "Завантаження ресурсів"],
         ],
         "b",
+        ["Generating IL at run time for fast dynamic code: serializers, mappers, proxies, ORMs", "Генерації IL під час виконання для швидкого динамічного коду: серіалізатори, мапери, проксі, ORM"],
       ),
       question(
         "source-gen",
         ["Why are source generators often preferred over runtime reflection today?", "Чому сьогодні генератори коду часто кращі за рефлексію під час виконання?"],
         [
           ["They run faster at compile time", "Вони швидше виконуються під час компіляції"],
-          ["The code is generated at compile time: no reflection cost at startup, errors at build time, and it works with trimming and Native AOT", "Код генерується під час компіляції: жодних витрат на рефлексію під час старту, помилки на етапі збирання, і це працює з trimming і Native AOT"],
+          ["The code is generated at compile time", "Код генерується під час компіляції"],
           ["They can modify existing source code", "Вони можуть змінювати наявний код"],
           ["They don't need the compiler", "Вони не потребують компілятора"],
         ],
         "b",
+        ["The code is generated at compile time: no reflection cost at startup, errors at build time, and it works with trimming and Native AOT", "Код генерується під час компіляції: жодних витрат на рефлексію під час старту, помилки на етапі збирання, і це працює з trimming і Native AOT"],
       ),
       question(
         "expando",
@@ -223,11 +229,12 @@ export const reflectionModule: ModuleDef = {
         ["Is accessing private members via reflection a good idea in production code?", "Чи добра ідея звертатися до приватних членів через рефлексію в продакшн-коді?"],
         [
           ["Yes, always", "Так, завжди"],
-          ["It works but is fragile: private members can change in any release, it breaks encapsulation and trimming", "Це працює, але крихко: приватні члени можуть змінитися в будь-якому релізі, це ламає інкапсуляцію й trimming"],
+          ["It works but is fragile", "Це працює, але крихко"],
           ["It's impossible", "Це неможливо"],
           ["Only for structs", "Лише для структур"],
         ],
         "b",
+        ["It works but is fragile: private members can change in any release, it breaks encapsulation and trimming", "Це працює, але крихко: приватні члени можуть змінитися в будь-якому релізі, це ламає інкапсуляцію й trimming"],
       ),
     ]),
     practice("plugin-discovery-practice", "Discover plug-ins by interface and attribute", "Пошук плагінів за інтерфейсом і атрибутом", {

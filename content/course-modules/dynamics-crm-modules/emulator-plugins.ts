@@ -304,14 +304,14 @@ plugin("TellTheManager", (context, service, trace) => {
     quiz("emulator-plugins-quiz", L("Plug-ins in action check", "Перевірка: плагіни в дії"), [
       q("stage-validate", L("A plug-in checks the data and may refuse the save. Which stage is the usual choice?", "Плагін перевіряє дані й може відхилити збереження. Яку стадію зазвичай обирають?"), [
         L("PostOperation, asynchronous", "PostOperation, асинхронно"),
-        L("PreValidation or PreOperation, synchronous", "PreValidation або PreOperation, синхронно"),
+        L("PreValidation, synchronous", "PreValidation, синхронно"),
         L("The main operation (30)", "Основна операція (30)"),
-      ], "b"),
+      ], "b", L("PreValidation or PreOperation, synchronous", "PreValidation або PreOperation, синхронно")),
       q("pre-create-ref", L("FollowUpTask ran in PreOperation of Create and failed: `account With Id = … Does Not Exist`. Why?", "FollowUpTask виконався в PreOperation повідомлення Create й упав: `account With Id = … Does Not Exist`. Чому?"), [
-        L("The account isn't in the database yet: the main operation hasn't run", "Акаунта ще немає в базі: основна операція не відбулася"),
+        L("The account isn't in the database yet", "Акаунта ще немає в базі"),
         L("The plug-in has no right to read accounts", "Плагін не має права читати акаунти"),
         L("Tasks can't regard accounts", "Завдання не можуть стосуватися акаунтів"),
-      ], "a"),
+      ], "a", L("The account isn't in the database yet: the main operation hasn't run", "Акаунта ще немає в базі: основна операція не відбулася")),
       q("filter", L("CreditLimit is registered on Update with the filtering attribute `creditlimit`. A user changes only the phone. What happens?", "CreditLimit зареєстровано на Update з фільтром `creditlimit`. Користувач змінює лише телефон. Що станеться?"), [
         L("The plug-in runs, and the Target has the old credit limit", "Плагін виконається, і в Target буде старий ліміт"),
         L("The plug-in runs with an empty Target", "Плагін виконається з порожнім Target"),
@@ -323,10 +323,10 @@ plugin("TellTheManager", (context, service, trace) => {
         L("Both", "І те, й інше"),
       ], "b"),
       q("trace-after", L("And what about the trace log of that failed plug-in?", "А що з трасою плагіна, який упав?"), [
-        L("It stays: traces are kept even when the transaction is rolled back", "Вона лишається: траси зберігаються навіть після відкату транзакції"),
+        L("It stays", "Вона лишається"),
         L("It's rolled back too", "Її теж відкочено"),
         L("It's written only for successful runs", "Її пишуть лише для успішних запусків"),
-      ], "a"),
+      ], "a", L("It stays: traces are kept even when the transaction is rolled back", "Вона лишається: траси зберігаються навіть після відкату транзакції")),
       q("loop", L("A plug-in on Update of account updates the same account through the service. What are good ways out?", "Плагін на Update акаунта оновлює той самий акаунт через сервіс. Які виходи добрі?"), [
         L("Change the Target in PreOperation instead of calling Update", "Змінити Target у PreOperation замість виклику Update"),
         L("Set filtering attributes so that its own update doesn't trigger it", "Задати фільтр стовпців, щоб власне оновлення його не запускало"),
@@ -334,14 +334,14 @@ plugin("TellTheManager", (context, service, trace) => {
       ], ["a", "b"]),
       q("image-create", L("Why can't a pre-image be registered for Create?", "Чому для Create не можна зареєструвати pre-image?"), [
         L("Images are only for asynchronous steps", "Образи лише для асинхронних кроків"),
-        L("There is no record before Create, so there is nothing to take a picture of", "До Create запису немає, тож немає чого фіксувати"),
+        L("There is no record before Create", "До Create запису немає"),
         L("The Target already contains the pre-image", "Target уже містить pre-image"),
-      ], "b"),
+      ], "b", L("There is no record before Create, so there is nothing to take a picture of", "До Create запису немає, тож немає чого фіксувати")),
       q("missing-key", L("`target[\"creditlimit\"]` throws *The given key was not present in the dictionary*. What does that mean in an Update plug-in?", "`target[\"creditlimit\"]` кидає *The given key was not present in the dictionary*. Що це означає у плагіні на Update?"), [
         L("The column doesn't exist in the table", "Такого стовпця немає в таблиці"),
         L("The credit limit is empty in the database", "Кредитний ліміт у базі порожній"),
-        L("The caller didn't send the column: the Target has only what was sent", "Той, хто викликав, не надіслав цей стовпець: у Target є лише надіслане"),
-      ], "c"),
+        L("The caller didn't send the column", "Той, хто викликав, не надіслав цей стовпець"),
+      ], "c", L("The caller didn't send the column: the Target has only what was sent", "Той, хто викликав, не надіслав цей стовпець: у Target є лише надіслане")),
     ]),
   ],
 };

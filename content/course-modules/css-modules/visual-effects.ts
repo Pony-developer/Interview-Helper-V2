@@ -137,11 +137,12 @@ export const visualEffectsModule: ModuleDef = {
         L("How does `clip-path` differ from `mask`?", "Чим `clip-path` відрізняється від `mask`?"),
         [
           L("It changes the element's size", "Змінює розмір елемента"),
-          L("Its edges are sharp, a mask can be half-transparent", "Краї різкі, а маска може бути напівпрозорою"),
+          L("Its edges are always sharp", "Краї завжди різкі"),
           L("It can't be animated", "Не анімується"),
           L("It works only on images", "Працює лише на зображеннях"),
         ],
         "b",
+        L("Its edges are sharp, a mask can be half-transparent", "Краї різкі, а маска може бути напівпрозорою"),
       ),
       q(
         "triangle",
@@ -158,12 +159,13 @@ export const visualEffectsModule: ModuleDef = {
         "snap",
         L("What does `scroll-snap-type: x mandatory` do?", "Що робить `scroll-snap-type: x mandatory`?"),
         [
-          L("After horizontal scrolling always sticks to the nearest element", "Після горизонтальної прокрутки завжди прилипає до найближчого елемента"),
+          L("Sticks to the nearest item", "Прилипає до найближчого елемента"),
           L("Scrolls by itself", "Прокручує сама"),
           L("Forbids vertical scrolling", "Забороняє вертикальну прокрутку"),
           L("Hides the scrollbar", "Ховає смугу прокрутки"),
         ],
         "a",
+        L("After horizontal scrolling always sticks to the nearest element", "Після горизонтальної прокрутки завжди прилипає до найближчого елемента"),
       ),
       q(
         "counter",

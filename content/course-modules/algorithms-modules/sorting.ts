@@ -169,11 +169,12 @@ export const sortingModule: ModuleDef = {
         L("What does it mean that a sort is stable?", "Що означає, що сортування стабільне?"),
         [
           L("It never crashes", "Воно ніколи не падає"),
-          L("Elements with equal keys keep their original relative order", "Елементи з рівними ключами зберігають свій початковий взаємний порядок"),
+          L("Equal elements keep their order", "Рівні елементи зберігають порядок"),
           L("It always runs in O(n log n)", "Воно завжди працює за O(n log n)"),
           L("It uses O(1) extra memory", "Воно використовує O(1) додаткової пам'яті"),
         ],
         "b",
+        L("Elements with equal keys keep their original relative order", "Елементи з рівними ключами зберігають свій початковий взаємний порядок"),
       ),
       q(
         "array-sort",
@@ -186,75 +187,81 @@ export const sortingModule: ModuleDef = {
         L("Why can't any comparison sort beat O(n log n) in the worst case?", "Чому жодне сортування порівняннями не може бути кращим за O(n log n) у найгіршому випадку?"),
         [
           L("Because computers are too slow", "Бо комп'ютери надто повільні"),
-          L(
-            "There are n! possible orders, and each comparison has two outcomes, so telling them apart takes at least log₂(n!) ≈ n log n comparisons",
-            "Можливих порядків n!, а кожне порівняння має два результати, тож щоб їх розрізнити, потрібно щонайменше log₂(n!) ≈ n log n порівнянь",
-          ),
+          L("Two outcomes per test, n! orders", "Два результати на порівняння, n! порядків"),
           L("It can: quicksort is O(n)", "Може: quicksort — O(n)"),
           L("Because of recursion", "Через рекурсію"),
         ],
         "b",
+        L(
+            "There are n! possible orders, and each comparison has two outcomes, so telling them apart takes at least log₂(n!) ≈ n log n comparisons",
+            "Можливих порядків n!, а кожне порівняння має два результати, тож щоб їх розрізнити, потрібно щонайменше log₂(n!) ≈ n log n порівнянь",
+          ),
       ),
       q(
         "quick-worst",
         L("When does quicksort with the last element as the pivot hit O(n²)?", "Коли quicksort з останнім елементом як опорним скочується до O(n²)?"),
         [
           L("On random input", "На випадковому вході"),
-          L("On already sorted (or reverse-sorted) input: every partition splits off just one element", "На вже відсортованому (чи відсортованому навпаки) вході: кожне розбиття відщеплює лише один елемент"),
+          L("On already sorted input", "На вже відсортованих даних"),
           L("Never", "Ніколи"),
           L("When the array has an even length", "Коли масив має парну довжину"),
         ],
         "b",
+        L("On already sorted (or reverse-sorted) input: every partition splits off just one element", "На вже відсортованому (чи відсортованому навпаки) вході: кожне розбиття відщеплює лише один елемент"),
       ),
       q(
         "insertion",
         L("When is insertion sort a good choice?", "Коли сортування вставками — добрий вибір?"),
         [
-          L(
-            "For small arrays and almost sorted data: it's O(n + inversions), stable, in place, and fast in practice. Library sorts use it for small partitions",
-            "Для малих масивів і майже відсортованих даних: це O(n + інверсії), стабільне, на місці й швидке на практиці. Бібліотечні сортування використовують його для малих частин",
-          ),
+          L("For small arrays and almost sorted data", "Для малих масивів і майже відсортованих даних"),
           L("For a million random numbers", "Для мільйона випадкових чисел"),
           L("Never, it's always O(n²)", "Ніколи, воно завжди O(n²)"),
           L("Only for strings", "Лише для рядків"),
         ],
         "a",
+        L(
+            "For small arrays and almost sorted data: it's O(n + inversions), stable, in place, and fast in practice. Library sorts use it for small partitions",
+            "Для малих масивів і майже відсортованих даних: це O(n + інверсії), стабільне, на місці й швидке на практиці. Бібліотечні сортування використовують його для малих частин",
+          ),
       ),
       q(
         "counting",
         L("A million exam scores between 0 and 100 need sorting. What's the fastest approach?", "Потрібно відсортувати мільйон оцінок від 0 до 100. Який підхід найшвидший?"),
         [
           L("Quicksort", "Quicksort"),
-          L("Counting sort: count each score in an array of 101 counters, O(n + k)", "Сортування підрахунком: порахувати кожну оцінку в масиві зі 101 лічильника, O(n + k)"),
+          L("Counting sort", "Сортування підрахунком"),
           L("Bubble sort", "Бульбашкою"),
           L("Insert them into a `SortedSet`", "Вставити в `SortedSet`"),
         ],
         "b",
+        L("Counting sort: count each score in an array of 101 counters, O(n + k)", "Сортування підрахунком: порахувати кожну оцінку в масиві зі 101 лічильника, O(n + k)"),
       ),
       q(
         "merge-memory",
         L("Merge sort vs heapsort: which statement is true?", "Сортування злиттям чи пірамідальне: що правда?"),
         [
-          L(
-            "Merge sort is stable but needs O(n) extra memory; heapsort is in place (O(1) extra) but not stable. Both are O(n log n) in the worst case",
-            "Злиттям стабільне, але потребує O(n) додаткової пам'яті; пірамідальне — на місці (O(1) додатково), але не стабільне. Обидва O(n log n) у найгіршому випадку",
-          ),
+          L("Merge sort is stable but needs O(n) extra memory", "Злиттям стабільне, але потребує O(n) додаткової пам'яті"),
           L("Heapsort is stable, merge sort isn't", "Пірамідальне стабільне, а злиттям — ні"),
           L("Both are O(n²) in the worst case", "Обидва O(n²) у найгіршому випадку"),
           L("Merge sort needs no extra memory", "Злиттям не потребує додаткової пам'яті"),
         ],
         "a",
+        L(
+            "Merge sort is stable but needs O(n) extra memory; heapsort is in place (O(1) extra) but not stable. Both are O(n log n) in the worst case",
+            "Злиттям стабільне, але потребує O(n) додаткової пам'яті; пірамідальне — на місці (O(1) додатково), але не стабільне. Обидва O(n log n) у найгіршому випадку",
+          ),
       ),
       q(
         "kth",
         L("You need the 10 largest of 10 million numbers. Which is the best approach?", "Потрібні 10 найбільших із 10 мільйонів чисел. Який підхід найкращий?"),
         [
           L("Sort everything: O(n log n)", "Відсортувати все: O(n log n)"),
-          L("A min-heap of size 10, O(n log 10) ≈ O(n), or quickselect, O(n) on average", "Мін-купа розміру 10, O(n log 10) ≈ O(n), або quickselect, O(n) у середньому"),
+          L("A min-heap of size 10", "Min-купа розміру 10"),
           L("Bubble sort ten passes", "Десять проходів бульбашкою"),
           L("Binary search", "Бінарний пошук"),
         ],
         "b",
+        L("A min-heap of size 10, O(n log 10) ≈ O(n), or quickselect, O(n) on average", "Мін-купа розміру 10, O(n log 10) ≈ O(n), або quickselect, O(n) у середньому"),
       ),
     ]),
     csPractice({

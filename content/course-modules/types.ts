@@ -13,6 +13,8 @@ export type QuizQuestionDef = {
   options: { id: string; text: Localized }[];
   /** Option ids that make the answer fully correct. Sent to the browser only after the learner submits the quiz. */
   correct: string[];
+  /** The full answer with its reasons, shown after the learner submits. Keeps the correct option as short as the others. */
+  note?: Localized;
 };
 
 export type SlideDef =

@@ -187,11 +187,12 @@ export const diagnosticsModule: ModuleDef = {
             uk: "Плагін падає лише в тестовому середовищі на реальних даних. Як пройти його покроково у Visual Studio?",
           },
           options: [
-            { id: "a", text: { en: "Capture a profile with the Plug-in Profiler, then replay it in the Plug-in Registration Tool with the debugger attached", uk: "Записати профіль через Plug-in Profiler і відтворити його в Plug-in Registration Tool з підключеним налагоджувачем" } },
+            { id: "a", text: { en: "Replay a captured Plug-in Profiler profile", uk: "Відтворити записаний профіль Plug-in Profiler" } },
             { id: "b", text: { en: "Attach Visual Studio to the sandbox worker process in the cloud", uk: "Підключити Visual Studio до процесу sandbox у хмарі" } },
             { id: "c", text: { en: "It is impossible; only tracing helps", uk: "Це неможливо; допоможе лише трасування" } },
           ],
           correct: ["a"],
+          note: { en: "Capture a profile with the Plug-in Profiler, then replay it in the Plug-in Registration Tool with the debugger attached", uk: "Записати профіль через Plug-in Profiler і відтворити його в Plug-in Registration Tool з підключеним налагоджувачем" },
         },
         {
           id: "timeout",
@@ -201,11 +202,12 @@ export const diagnosticsModule: ModuleDef = {
             uk: "Синхронний плагін викликає повільний API ERP і іноді падає приблизно через дві хвилини. Яке правильне рішення?",
           },
           options: [
-            { id: "a", text: { en: "Move the call out of the transaction: an asynchronous plug-in, a Service Bus message or a flow, with retries", uk: "Винести виклик із транзакції: асинхронний плагін, повідомлення Service Bus або потік, з повторами" } },
+            { id: "a", text: { en: "Move the call out of the transaction", uk: "Винести виклик із транзакції" } },
             { id: "b", text: { en: "Raise the sandbox time-out in the plug-in step", uk: "Збільшити тайм-аут sandbox у кроці плагіна" } },
             { id: "c", text: { en: "Call the API in a background thread and return immediately", uk: "Викликати API у фоновому потоці й одразу повернутися" } },
           ],
           correct: ["a"],
+          note: { en: "Move the call out of the transaction: an asynchronous plug-in, a Service Bus message or a flow, with retries", uk: "Винести виклик із транзакції: асинхронний плагін, повідомлення Service Bus або потік, з повторами" },
         },
         {
           id: "row-version",
@@ -215,11 +217,12 @@ export const diagnosticsModule: ModuleDef = {
             uk: "Двоє користувачів читають той самий запис залишку, і обидва зберігають нову кількість. Як не дати другому збереженню тихо перезаписати перше?",
           },
           options: [
-            { id: "a", text: { en: "Send the RowVersion you read with ConcurrencyBehavior.IfRowVersionMatches (If-Match in the Web API), and re-read and retry on a conflict", uk: "Надсилати прочитаний RowVersion з ConcurrencyBehavior.IfRowVersionMatches (If-Match у Web API), а при конфлікті перечитати й повторити" } },
+            { id: "a", text: { en: "Send back the RowVersion you read", uk: "Надіслати прочитаний RowVersion" } },
             { id: "b", text: { en: "Use a static lock object in the plug-in", uk: "Використати статичний об'єкт lock у плагіні" } },
             { id: "c", text: { en: "Always use ConcurrencyBehavior.AlwaysOverwrite", uk: "Завжди використовувати ConcurrencyBehavior.AlwaysOverwrite" } },
           ],
           correct: ["a"],
+          note: { en: "Send the RowVersion you read with ConcurrencyBehavior.IfRowVersionMatches (If-Match in the Web API), and re-read and retry on a conflict", uk: "Надсилати прочитаний RowVersion з ConcurrencyBehavior.IfRowVersionMatches (If-Match у Web API), а при конфлікті перечитати й повторити" },
         },
         {
           id: "query-tuning",
@@ -244,11 +247,12 @@ export const diagnosticsModule: ModuleDef = {
             uk: "Що безпечно кешувати в статичному полі класу плагіна?",
           },
           options: [
-            { id: "a", text: { en: "Immutable data such as metadata or configuration, in a thread-safe way and with an expiry", uk: "Незмінні дані, як-от метадані чи конфігурацію, потокобезпечно й із терміном дії" } },
+            { id: "a", text: { en: "Immutable metadata or configuration", uk: "Незмінні метадані чи конфігурацію" } },
             { id: "b", text: { en: "The IOrganizationService and the execution context", uk: "IOrganizationService і контекст виконання" } },
             { id: "c", text: { en: "The Target entity of the current request", uk: "Сутність Target поточного запиту" } },
           ],
           correct: ["a"],
+          note: { en: "Immutable data such as metadata or configuration, in a thread-safe way and with an expiry", uk: "Незмінні дані, як-от метадані чи конфігурацію, потокобезпечно й із терміном дії" },
         },
       ],
     },

@@ -123,11 +123,12 @@ try {
         L("What can an `interface` do that a `type` alias can't?", "Що вміє `interface`, чого не вміє псевдонім `type`?"),
         [
           L("Describe an object", "Описати об'єкт"),
-          L("Be declared twice and merge the declarations", "Бути оголошеним двічі й злити оголошення"),
+          L("Merge repeated declarations", "Зливати повторні оголошення"),
           L("Have optional properties", "Мати необов'язкові властивості"),
           L("Be used with `implements`", "Використовуватися з `implements`"),
         ],
         "b",
+        L("Be declared twice and merge the declarations", "Бути оголошеним двічі й злити оголошення"),
       ),
       q(
         "type-only",
@@ -177,12 +178,13 @@ try {
         "index-signature",
         L("With `{ [key: string]: number }` and default settings, what is the type of `obj[\"missing\"]`?", "Для `{ [key: string]: number }` з налаштуваннями за замовчуванням який тип має `obj[\"missing\"]`?"),
         [
-          L("`number`, even though the key may be missing", "`number`, хоча ключа може й не бути"),
+          L("`number`", "`number`"),
           L("`number | undefined`", "`number | undefined`"),
           L("`unknown`", "`unknown`"),
           L("An error", "Помилка"),
         ],
         "a",
+        L("`number`, even though the key may be missing", "`number`, хоча ключа може й не бути"),
       ),
     ]),
   ],

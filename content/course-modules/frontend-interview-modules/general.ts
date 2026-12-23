@@ -48,14 +48,15 @@ export const generalQuiz: SlideDef = {
       ],
       [
         ["It is only slower than regular code", "Він лише повільніший за звичайний код"],
-        [
-          "An attacker can run their own script in other users' browsers (XSS): steal sessions and data or act on their behalf",
-          "Зловмисник може виконати свій скрипт у браузерах інших користувачів (XSS): викрасти сесії й дані або діяти від їхнього імені",
-        ],
+        ["An attacker can run scripts in other users' browsers", "Зловмисник може виконати скрипт у браузерах інших людей"],
         ["The browser refuses to run such code anyway", "Браузер усе одно відмовиться виконувати такий код"],
         ["At worst it breaks the layout", "У найгіршому разі він зламає верстку"],
       ],
       "b",
+      [
+          "An attacker can run their own script in other users' browsers (XSS): steal sessions and data or act on their behalf",
+          "Зловмисник може виконати свій скрипт у браузерах інших користувачів (XSS): викрасти сесії й дані або діяти від їхнього імені",
+        ],
     ),
     question(
       "oop",
@@ -74,13 +75,14 @@ export const generalQuiz: SlideDef = {
       [
         ["An abstract class has no fields", "Абстрактний клас не має полів"],
         ["A regular class cannot be inherited from", "Від звичайного класу не можна успадковуватися"],
-        [
-          "An abstract class cannot be instantiated directly and may declare methods that subclasses must implement",
-          "Абстрактний клас не можна створити напряму, і він може оголошувати методи, які мають реалізувати нащадки",
-        ],
+        ["An abstract class can't be instantiated directly", "Абстрактний клас не можна інстанціювати напряму"],
         ["There is no difference", "Різниці немає"],
       ],
       "c",
+      [
+          "An abstract class cannot be instantiated directly and may declare methods that subclasses must implement",
+          "Абстрактний клас не можна створити напряму, і він може оголошувати методи, які мають реалізувати нащадки",
+        ],
     ),
   ],
 };

@@ -50,11 +50,12 @@ export const platformModule: ModuleDef = {
         ["What does a \"unified type system\" mean in C#?", "Що означає «уніфікована система типів» у C#?"],
         [
           ["All types must be classes", "Усі типи мусять бути класами"],
-          ["Every type, including `int` and `bool`, ultimately derives from `object` and shares its members", "Кожен тип, зокрема `int` і `bool`, зрештою походить від `object` і має його члени"],
+          ["Every type derives from `object`", "Кожен тип походить від `object`"],
           ["Types are checked only at run time", "Типи перевіряються лише під час виконання"],
           ["All types are stored on the heap", "Усі типи зберігаються в купі"],
         ],
         "b",
+        ["Every type, including `int` and `bool`, ultimately derives from `object` and shares its members", "Кожен тип, зокрема `int` і `bool`, зрештою походить від `object` і має його члени"],
       ),
       question(
         "il",
@@ -62,21 +63,23 @@ export const platformModule: ModuleDef = {
         [
           ["Native machine code for the current CPU", "Нативний машинний код для поточного процесора"],
           ["JavaScript", "JavaScript"],
-          ["Intermediate Language (IL) plus metadata, which the CLR's JIT compiler turns into machine code at run time", "Проміжну мову (IL) і метадані, які JIT-компілятор CLR перетворює на машинний код під час виконання"],
+          ["Intermediate Language", "Проміжну мову"],
           ["Source code for another language", "Вихідний код іншою мовою"],
         ],
         "c",
+        ["Intermediate Language (IL) plus metadata, which the CLR's JIT compiler turns into machine code at run time", "Проміжну мову (IL) і метадані, які JIT-компілятор CLR перетворює на машинний код під час виконання"],
       ),
       question(
         "bcl",
         ["What is the BCL?", "Що таке BCL?"],
         [
-          ["The Base Class Library: core types such as collections, I/O, text, threading and networking that every .NET app can use", "Base Class Library: базові типи на кшталт колекцій, введення-виведення, тексту, потоків і мережі, доступні кожній .NET-програмі"],
+          ["The core .NET class library", "Базова бібліотека класів .NET"],
           ["A database", "База даних"],
           ["The C# compiler", "Компілятор C#"],
           ["A Windows-only UI framework", "UI-фреймворк лише для Windows"],
         ],
         "a",
+        ["The Base Class Library: core types such as collections, I/O, text, threading and networking that every .NET app can use", "Base Class Library: базові типи на кшталт колекцій, введення-виведення, тексту, потоків і мережі, доступні кожній .NET-програмі"],
       ),
       question(
         "standard",
@@ -85,20 +88,22 @@ export const platformModule: ModuleDef = {
           ["It runs faster than .NET 6", "Вона працює швидше за .NET 6"],
           ["It is required for ASP.NET Core", "Вона обов'язкова для ASP.NET Core"],
           ["It unlocks C# 10 features", "Вона відкриває можливості C# 10"],
-          ["One build can be used by .NET Framework 4.6.1+, .NET Core 2.0+ and .NET 5/6+", "Одну збірку можуть використати .NET Framework 4.6.1+, .NET Core 2.0+ і .NET 5/6+"],
+          ["It works on .NET Framework and .NET", "Працює і на .NET Framework, і на .NET"],
         ],
         "d",
+        ["One build can be used by .NET Framework 4.6.1+, .NET Core 2.0+ and .NET 5/6+", "Одну збірку можуть використати .NET Framework 4.6.1+, .NET Core 2.0+ і .NET 5/6+"],
       ),
       question(
         "langversion",
         ["How are the C# language version and the .NET version related?", "Як пов'язані версія мови C# і версія .NET?"],
         [
           ["They are the same number", "Це одне й те саме число"],
-          ["By default the compiler picks the language version that matches the target framework (C# 10 for .NET 6); some features also need runtime support", "За замовчуванням компілятор бере версію мови, що відповідає цільовому фреймворку (C# 10 для .NET 6); деякі можливості ще й потребують підтримки рантайму"],
+          ["The target framework sets the default", "Типову версію задає цільовий фреймворк"],
           ["They are completely unrelated", "Вони зовсім не пов'язані"],
           ["The language version is set by Windows", "Версію мови задає Windows"],
         ],
         "b",
+        ["By default the compiler picks the language version that matches the target framework (C# 10 for .NET 6); some features also need runtime support", "За замовчуванням компілятор бере версію мови, що відповідає цільовому фреймворку (C# 10 для .NET 6); деякі можливості ще й потребують підтримки рантайму"],
       ),
       question(
         "managed",
@@ -117,10 +122,11 @@ export const platformModule: ModuleDef = {
         [
           ["Smaller source files", "Менші файли з кодом"],
           ["Automatic multithreading", "Автоматичну багатопотоковість"],
-          ["Code precompiled to native, so the app starts faster with less JIT work", "Код, заздалегідь скомпільований у нативний, тож програма стартує швидше і менше працює JIT"],
+          ["A faster start with less JIT work", "Швидший старт із меншою роботою JIT"],
           ["Garbage collection is turned off", "Вимкнене збирання сміття"],
         ],
         "c",
+        ["Code precompiled to native, so the app starts faster with less JIT work", "Код, заздалегідь скомпільований у нативний, тож програма стартує швидше і менше працює JIT"],
       ),
       question(
         "layers",

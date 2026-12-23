@@ -108,11 +108,12 @@ function detect(events) {
         ),
         [
           L("It's impossible", "Це неможливо"),
-          L("Turn on activity logging and read it in Microsoft Purview audit", "Увімкнути журналювання активності й читати його в аудиті Microsoft Purview"),
+          L("From Microsoft Purview audit", "З аудиту Microsoft Purview"),
           L("From the plug-in trace log", "З журналу трасування плагінів"),
           L("From the browser history of each user", "З історії браузера кожного користувача"),
         ],
         "b",
+        L("Turn on activity logging and read it in Microsoft Purview audit", "Увімкнути журналювання активності й читати його в аудиті Microsoft Purview"),
       ),
       q(
         "first-step",
@@ -122,11 +123,12 @@ function detect(events) {
         ),
         [
           L("Write the post-incident report", "Пишете звіт після інциденту"),
-          L("Contain it: revoke the secret (or disable the application user), then investigate the logs", "Локалізуєте: відкликаєте секрет (чи вимикаєте користувача застосунку), потім розслідуєте журнали"),
+          L("Contain it: revoke the secret", "Локалізуєте: відкликаєте секрет"),
           L("Wait to see whether it's used", "Чекаєте, чи його використають"),
           L("Delete the audit log to reduce storage", "Видаляєте журнал аудиту, щоб зменшити обсяг"),
         ],
         "b",
+        L("Contain it: revoke the secret (or disable the application user), then investigate the logs", "Локалізуєте: відкликаєте секрет (чи вимикаєте користувача застосунку), потім розслідуєте журнали"),
       ),
       q(
         "pentest",
@@ -136,11 +138,12 @@ function detect(events) {
         ),
         [
           L("It's forbidden for cloud services", "Для хмарних сервісів це заборонено"),
-          L("Allowed against your own tenant and resources under Microsoft's rules of engagement; no denial-of-service testing and no attacks on other customers", "Дозволено щодо власного тенанта й ресурсів за правилами Microsoft (rules of engagement); без тестування на відмову в обслуговуванні й атак на інших клієнтів"),
+          L("Allowed for your own site, without DoS", "Дозволено для свого сайту, без DoS"),
           L("Allowed only against other customers' sites", "Дозволено лише щодо сайтів інших клієнтів"),
           L("Allowed only with a DDoS test", "Дозволено лише з DDoS-тестом"),
         ],
         "b",
+        L("Allowed against your own tenant and resources under Microsoft's rules of engagement; no denial-of-service testing and no attacks on other customers", "Дозволено щодо власного тенанта й ресурсів за правилами Microsoft (rules of engagement); без тестування на відмову в обслуговуванні й атак на інших клієнтів"),
       ),
       q(
         "logs-content",

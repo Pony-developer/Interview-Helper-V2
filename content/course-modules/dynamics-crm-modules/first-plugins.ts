@@ -207,11 +207,12 @@ export const firstPluginsModule: ModuleDef = {
             uk: "Що таке InputParameters[\"Target\"] у плагіні, зареєстрованому на Delete?",
           },
           options: [
-            { id: "a", text: { en: "An EntityReference: the table and id of the deleted row", uk: "EntityReference: таблиця та id видаленого рядка" } },
+            { id: "a", text: { en: "An EntityReference", uk: "EntityReference" } },
             { id: "b", text: { en: "An Entity with all columns of the row", uk: "Entity з усіма стовпцями рядка" } },
             { id: "c", text: { en: "There is no Target on Delete", uk: "На Delete немає Target" } },
           ],
           correct: ["a"],
+          note: { en: "An EntityReference: the table and id of the deleted row", uk: "EntityReference: таблиця та id видаленого рядка" },
         },
         {
           id: "update-target",
@@ -278,11 +279,12 @@ export const firstPluginsModule: ModuleDef = {
             uk: "Плагін задає типову країну, коли в Target немає address1_country. Чому це треба робити лише на Create?",
           },
           options: [
-            { id: "a", text: { en: "On Update, a missing column means 'not changed', so the default would overwrite the real value", uk: "На Update відсутній стовпець означає «не змінено», тож типове значення перезапише справжнє" } },
+            { id: "a", text: { en: "On Update, a missing column means 'not changed'", uk: "На Update відсутній стовпець означає «не змінено»" } },
             { id: "b", text: { en: "Update plug-ins cannot change Target", uk: "Плагіни на Update не можуть змінювати Target" } },
             { id: "c", text: { en: "It makes no difference", uk: "Різниці немає" } },
           ],
           correct: ["a"],
+          note: { en: "On Update, a missing column means 'not changed', so the default would overwrite the real value", uk: "На Update відсутній стовпець означає «не змінено», тож типове значення перезапише справжнє" },
         },
       ],
     },

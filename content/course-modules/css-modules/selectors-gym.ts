@@ -225,10 +225,11 @@ form:has(:required:not(:checked)) button { opacity: 0.4; pointer-events: none; }
         [
           L("It's too short", "Він закороткий"),
           L("Nothing", "Нічого"),
-          L("A class name can't start with a digit in CSS without escaping", "У CSS ім'я класу без екранування не може починатися з цифри"),
+          L("A leading digit", "Цифра на початку"),
           L("It needs a tag", "Потрібен тег"),
         ],
         "c",
+        L("A class name can't start with a digit in CSS without escaping", "У CSS ім'я класу без екранування не може починатися з цифри"),
       ),
     ]),
   ],

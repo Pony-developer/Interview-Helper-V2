@@ -173,33 +173,36 @@ console.log([...registry.keys()]);
         L("What is a decorator in TypeScript 5 (without `experimentalDecorators`)?", "Що таке декоратор у TypeScript 5 (без `experimentalDecorators`)?"),
         [
           L("A type-only annotation that is erased", "Анотація лише для типів, яку стирають"),
-          L("A function called with the decorated value and a context object; it may return a replacement", "Функція, яку викликають із задекорованим значенням і об'єктом контексту; вона може повернути заміну"),
+          L("A function that gets the value and a context", "Функція, що отримує значення й контекст"),
           L("A macro that rewrites the class at compile time", "Макрос, що переписує клас під час компіляції"),
           L("A special kind of interface", "Особливий різновид інтерфейсу"),
         ],
         "b",
+        L("A function called with the decorated value and a context object; it may return a replacement", "Функція, яку викликають із задекорованим значенням і об'єктом контексту; вона може повернути заміну"),
       ),
       q(
         "order",
         L("A method has `@log` on the first line and `@memoize` on the second. Which wrapper ends up outermost?", "Метод має `@log` у першому рядку і `@memoize` у другому. Яка обгортка опиниться зовнішньою?"),
         [
-          L("`@log`: decorators are applied bottom-up, so `@log` wraps what `@memoize` returned", "`@log`: декоратори застосовуються знизу вгору, тож `@log` обгортає те, що повернув `@memoize`"),
+          L("`@log`: decorators are applied bottom-up", "`@log`: декоратори застосовуються знизу вгору"),
           L("`@memoize`: decorators are applied top-down", "`@memoize`: декоратори застосовуються згори вниз"),
           L("Neither: only the last decorator is used", "Жодна: використовується лише останній декоратор"),
           L("It depends on the target in tsconfig", "Залежить від target у tsconfig"),
         ],
         "a",
+        L("`@log`: decorators are applied bottom-up, so `@log` wraps what `@memoize` returned", "`@log`: декоратори застосовуються знизу вгору, тож `@log` обгортає те, що повернув `@memoize`"),
       ),
       q(
         "legacy",
         L("NestJS and Angular projects set `experimentalDecorators: true`. Why?", "Проєкти NestJS і Angular вмикають `experimentalDecorators: true`. Чому?"),
         [
           L("Standard decorators don't work on classes", "Стандартні декоратори не працюють на класах"),
-          L("They were built on the older proposal: parameter decorators and `emitDecoratorMetadata` exist only there", "Вони побудовані на старій пропозиції: декоратори параметрів і `emitDecoratorMetadata` є лише там"),
+          L("They were built on the older proposal", "Вони побудовані на старій пропозиції"),
           L("It makes the code faster", "Це робить код швидшим"),
           L("It's required for `@Injectable` to type-check", "Це потрібно, щоб `@Injectable` пройшов перевірку типів"),
         ],
         "b",
+        L("They were built on the older proposal: parameter decorators and `emitDecoratorMetadata` exist only there", "Вони побудовані на старій пропозиції: декоратори параметрів і `emitDecoratorMetadata` є лише там"),
       ),
       q(
         "merge-what",
@@ -217,11 +220,12 @@ console.log([...registry.keys()]);
         L("You add `declare module \"express\" { interface Request { user?: User } }` to a `.ts` file that has no `import` or `export`. Why might it not work?", "Ви додаєте `declare module \"express\" { interface Request { user?: User } }` у файл `.ts` без `import` і `export`. Чому це може не спрацювати?"),
         [
           L("`declare module` is only allowed in `.d.ts` files", "`declare module` дозволено лише у файлах `.d.ts`"),
-          L("In a script file it declares a new ambient module instead of augmenting the real one; add `export {}` or an import", "У файлі-скрипті це оголошує новий ambient-модуль замість доповнення справжнього; додайте `export {}` або імпорт"),
+          L("Without `export {}` it declares a new module", "Без `export {}` це оголошує новий модуль"),
           L("Interfaces of other packages can never be changed", "Інтерфейси інших пакетів не можна змінювати ніколи"),
           L("It needs `experimentalDecorators`", "Потрібен `experimentalDecorators`"),
         ],
         "b",
+        L("In a script file it declares a new ambient module instead of augmenting the real one; add `export {}` or an import", "У файлі-скрипті це оголошує новий ambient-модуль замість доповнення справжнього; додайте `export {}` або імпорт"),
       ),
       q(
         "global",

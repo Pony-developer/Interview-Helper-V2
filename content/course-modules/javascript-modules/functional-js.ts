@@ -121,11 +121,12 @@ try {
         L("Why does React like immutable data?", "Чому React любить незмінні дані?"),
         [
           L("It is required by JSON", "Цього вимагає JSON"),
-          L("A change is detected by a quick `===` comparison of references", "Зміну видно за швидким порівнянням посилань `===`"),
+          L("A quick `===` detects a change", "Зміну видно через швидке `===`"),
           L("Mutable objects can't be displayed", "Змінювані об'єкти не можна показати"),
           L("Immutable objects take no memory", "Незмінні об'єкти не займають пам'яті"),
         ],
         "b",
+        L("A change is detected by a quick `===` comparison of references", "Зміну видно за швидким порівнянням посилань `===`"),
       ),
       q(
         "curry",

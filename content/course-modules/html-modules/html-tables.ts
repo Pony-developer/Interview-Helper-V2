@@ -216,10 +216,11 @@ export const htmlTablesModule: ModuleDef = {
         [
           L("It makes the row bold", "Робить рядок жирним"),
           L("It fixes the row while scrolling", "Закріплює рядок під час прокрутки"),
-          L("It says that the cell is the header of its row", "Каже, що клітинка — заголовок свого рядка"),
+          L("It marks the header of a row", "Позначає заголовок рядка"),
           L("It merges the cells of a row", "Об'єднує клітинки рядка"),
         ],
         "c",
+        L("It says that the cell is the header of its row", "Каже, що клітинка — заголовок свого рядка"),
       ),
       q(
         "5",
@@ -249,10 +250,11 @@ export const htmlTablesModule: ModuleDef = {
         [
           L("`<table mobile>`", "`<table mobile>`"),
           L("`user-scalable=no`", "`user-scalable=no`"),
-          L("A wrapper with horizontal scrolling", "Обгортка з горизонтальною прокруткою"),
+          L("A scrolling wrapper", "Обгортка з прокруткою"),
           L("A smaller font", "Дрібніший шрифт"),
         ],
         "c",
+        L("A wrapper with horizontal scrolling", "Обгортка з горизонтальною прокруткою"),
       ),
     ]),
   ],

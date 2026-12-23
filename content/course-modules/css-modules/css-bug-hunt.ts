@@ -173,9 +173,10 @@ input { background: var(--card); color: inherit; }
           L("Both by turns", "Обох по черзі"),
           L("Green", "Зеленого"),
           L("Black", "Чорного"),
-          L("Red: a media query adds no specificity, and the last rule wins", "Червоного: медіазапит не додає специфічності, перемагає останнє правило"),
+          L("Red", "Червоного"),
         ],
         "d",
+        L("Red: a media query adds no specificity, and the last rule wins", "Червоного: медіазапит не додає специфічності, перемагає останнє правило"),
       ),
       q(
         "d",

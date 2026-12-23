@@ -147,12 +147,13 @@ console.log(row, tail(row));
         "labels",
         L("What do the labels in `[id: string, qty: number]` change?", "Що змінюють мітки в `[id: string, qty: number]`?"),
         [
-          L("Nothing in type checking: they only make hints, errors and parameter lists readable", "Нічого в перевірці типів: вони лише роблять підказки, помилки та списки параметрів читабельними"),
+          L("Nothing in type checking", "Нічого в перевірці типів"),
           L("They turn the tuple into an object with properties `id` and `qty`", "Вони перетворюють кортеж на об'єкт із властивостями `id` і `qty`"),
           L("They make the elements readonly", "Вони роблять елементи readonly"),
           L("They are kept in the JavaScript output", "Вони зберігаються в JavaScript-коді на виході"),
         ],
         "a",
+        L("Nothing in type checking: they only make hints, errors and parameter lists readable", "Нічого в перевірці типів: вони лише роблять підказки, помилки та списки параметрів читабельними"),
       ),
       q(
         "variadic",
@@ -192,11 +193,12 @@ console.log(row, tail(row));
         L("A recursive conditional type fails with \"Type instantiation is excessively deep and possibly infinite\". What is the usual fix?", "Рекурсивний умовний тип падає з «Type instantiation is excessively deep and possibly infinite». Яке звичайне виправлення?"),
         [
           L("Turn off `strict`", "Вимкнути `strict`"),
-          L("Make the recursion shallower: a depth counter, tail recursion, or a simpler type at the API boundary", "Зробити рекурсію мілкішою: лічильник глибини, хвостова рекурсія або простіший тип на межі API"),
+          L("Make the recursion shallower", "Зробити рекурсію мілкішою"),
           L("Replace `type` with `interface`", "Замінити `type` на `interface`"),
           L("Add `as const` to the value", "Додати `as const` до значення"),
         ],
         "b",
+        L("Make the recursion shallower: a depth counter, tail recursion, or a simpler type at the API boundary", "Зробити рекурсію мілкішою: лічильник глибини, хвостова рекурсія або простіший тип на межі API"),
       ),
     ]),
   ],

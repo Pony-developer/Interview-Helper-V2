@@ -94,7 +94,7 @@ describe("JavaScript practices of the courses", () => {
   });
 
   it("show the expected output in the task text", () => {
-    const course = loadCourseModules().courses.find((c) => c.course === "javascript")!;
+    const course = loadCourseModules("javascript").courses[0];
     for (const slide of course.modules.flatMap((m) => m.slides)) {
       if (slide.kind !== "practice") continue;
       for (const body of [slide.body.en, slide.body.uk]) expect(body, slide.slug).toContain(slide.expectedOutput.trimEnd());

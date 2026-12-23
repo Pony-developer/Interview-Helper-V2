@@ -284,8 +284,8 @@ export default defineTasks([
     ],
     "a",
     [
-      "Spread copies only the objects along the changed path (`state` and `state.user`) and keeps references to everything else, which is structural sharing. Option two mutates the old `user` before copying the top level, so both versions share the changed object. `Object.assign(state.user, …)` mutates in place, and the last option sets a different field.",
-      "Spread копіює лише об'єкти вздовж зміненого шляху (`state` і `state.user`) і зберігає посилання на все інше: це спільне використання структури. Другий варіант змінює старий `user` перед копіюванням верхнього рівня, тож обидві версії ділять змінений об'єкт. `Object.assign(state.user, …)` змінює на місці, а останній варіант встановлює інше поле.",
+      "Spread copies only the objects along the changed path (`state` and `state.user`) and keeps references to everything else, which is structural sharing. Assigning `state.user.name` mutates the old `user` before copying the top level, so both versions share the changed object. `Object.assign(state.user, …)` mutates in place, and `{ ...state, name }` sets a different field.",
+      "Spread копіює лише об'єкти вздовж зміненого шляху (`state` і `state.user`) і зберігає посилання на все інше: це спільне використання структури. Присвоєння `state.user.name` змінює старий `user` перед копіюванням верхнього рівня, тож обидві версії ділять змінений об'єкт. `Object.assign(state.user, …)` змінює на місці, а `{ ...state, name }` встановлює інше поле.",
     ],
   ),
   quiz(

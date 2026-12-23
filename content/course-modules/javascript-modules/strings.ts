@@ -127,10 +127,11 @@ console.log(html\`<i>\${user.bio}\${undefined}\${false}\${0}</i>\`);
         [
           L("It counts bytes", "Він рахує байти"),
           L("It is a browser bug", "Це баг браузера"),
-          L("`length` counts UTF-16 units, and this character needs two", "`length` рахує одиниці UTF-16, а цьому символу їх потрібно дві"),
+          L("It counts UTF-16 units", "Рахуються одиниці UTF-16"),
           L("Emoji include an invisible space", "Емодзі містять невидимий пробіл"),
         ],
         "c",
+        L("`length` counts UTF-16 units, and this character needs two", "`length` рахує одиниці UTF-16, а цьому символу їх потрібно дві"),
       ),
       q(
         "reverse",
@@ -149,10 +150,11 @@ console.log(html\`<i>\${user.bio}\${undefined}\${false}\${0}</i>\`);
         [
           L("Two", "Два"),
           L("Four", "Чотири"),
-          L("Three: `\"a\"`, `\"b\"` and `\"\"`", "Три: `\"a\"`, `\"b\"` і `\"\"`"),
+          L("Three", "Три"),
           L("One", "Один"),
         ],
         "c",
+        L("Three: `\"a\"`, `\"b\"` and `\"\"`", "Три: `\"a\"`, `\"b\"` і `\"\"`"),
       ),
       q(
         "pad",
@@ -171,10 +173,11 @@ console.log(html\`<i>\${user.bio}\${undefined}\${false}\${0}</i>\`);
         [
           L("`words.sort((a, b) => a - b)`", "`words.sort((a, b) => a - b)`"),
           L("`words.sort()`", "`words.sort()`"),
-          L("`words.sort(new Intl.Collator(\"uk\").compare)`", "`words.sort(new Intl.Collator(\"uk\").compare)`"),
+          L("With `Intl.Collator(\"uk\")`", "Через `Intl.Collator(\"uk\")`"),
           L("`words.sort((a, b) => a > b)`", "`words.sort((a, b) => a > b)`"),
         ],
         "c",
+        L("`words.sort(new Intl.Collator(\"uk\").compare)`", "`words.sort(new Intl.Collator(\"uk\").compare)`"),
       ),
     ]),
   ],

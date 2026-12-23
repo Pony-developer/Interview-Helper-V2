@@ -124,12 +124,13 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
         "run-cmd",
         L("What is the difference between `RUN` and `CMD`?", "Чим відрізняються `RUN` і `CMD`?"),
         [
-          L("`RUN` executes while the image is built, `CMD` when a container starts", "`RUN` виконується під час збірки образу, `CMD` — під час старту контейнера"),
+          L("`RUN` is for build time, `CMD` for start", "`RUN` — під час збірки, `CMD` — на старті"),
           L("`RUN` is the modern name of `CMD`", "`RUN` — сучасна назва `CMD`"),
           L("`CMD` runs as root, `RUN` doesn't", "`CMD` працює під root, а `RUN` ні"),
           L("`CMD` creates a layer with files, `RUN` doesn't", "`CMD` створює шар із файлами, а `RUN` ні"),
         ],
         "a",
+        L("`RUN` executes while the image is built, `CMD` when a container starts", "`RUN` виконується під час збірки образу, `CMD` — під час старту контейнера"),
       ),
       q(
         "entrypoint",
@@ -150,11 +151,12 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
         L('Why is `CMD ["node","app.js"]` better than `CMD node app.js`?', 'Чому `CMD ["node","app.js"]` краще за `CMD node app.js`?'),
         [
           L("It builds faster", "Швидше збирається"),
-          L("The app is PID 1 and receives SIGTERM, so it can stop gracefully", "Застосунок є PID 1 і отримує SIGTERM, тож може коректно завершитися"),
+          L("The app is PID 1 and receives SIGTERM", "Застосунок є PID 1 і отримує SIGTERM"),
           L("It supports environment variables", "Підтримує змінні середовища"),
           L("It works without Node.js", "Працює без Node.js"),
         ],
         "b",
+        L("The app is PID 1 and receives SIGTERM, so it can stop gracefully", "Застосунок є PID 1 і отримує SIGTERM, тож може коректно завершитися"),
       ),
       q(
         "multi",
@@ -163,9 +165,10 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
           L("All stages, compressed", "Усі етапи у стиснутому вигляді"),
           L("The first stage", "Перший етап"),
           L("The stage named `build`", "Етап на ім'я `build`"),
-          L("The last stage plus what it copied from others", "Останній етап плюс те, що він скопіював з інших"),
+          L("Only the last stage", "Лише останній етап"),
         ],
         "d",
+        L("The last stage plus what it copied from others", "Останній етап плюс те, що він скопіював з інших"),
       ),
       q(
         "expose",
@@ -173,10 +176,11 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
         [
           L("Opens port 3000 on the host", "Відкриває порт 3000 на хості"),
           L("Makes the app listen on port 3000", "Змушує застосунок слухати порт 3000"),
-          L("Documents the port; you still need `-p` to publish it", "Документує порт; щоб опублікувати, потрібен `-p`"),
+          L("Documents the port", "Документує порт"),
           L("Adds a firewall rule", "Додає правило фаєрвола"),
         ],
         "c",
+        L("Documents the port; you still need `-p` to publish it", "Документує порт; щоб опублікувати, потрібен `-p`"),
       ),
       q(
         "secrets",
@@ -194,11 +198,12 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
         L("A Python image was moved to `alpine` and some packages stopped installing. Why?", "Образ Python перевели на `alpine`, і деякі пакети перестали встановлюватися. Чому?"),
         [
           L("Alpine has no network", "В Alpine немає мережі"),
-          L("Alpine uses `musl` instead of `glibc`, so prebuilt binaries may not fit", "Alpine використовує `musl` замість `glibc`, і готові бінарники можуть не підійти"),
+          L("Alpine has `musl`, not `glibc`", "В Alpine `musl`, а не `glibc`"),
           L("Python isn't allowed on Alpine", "Python не дозволений на Alpine"),
           L("Alpine images can't be multi-stage", "Образи Alpine не бувають багатоетапними"),
         ],
         "b",
+        L("Alpine uses `musl` instead of `glibc`, so prebuilt binaries may not fit", "Alpine використовує `musl` замість `glibc`, і готові бінарники можуть не підійти"),
       ),
     ]),
   ],

@@ -203,11 +203,12 @@ function createShortener(startId) {
         ),
         [
           L("It's forbidden by GDPR", "Це заборонено GDPR"),
-          L("One post would cause 50 million writes and a long delay; followers pull celebrity posts at read time instead", "Один допис спричинив би 50 мільйонів записів і довгу затримку; натомість підписники підтягують дописи знаменитостей під час читання"),
+          L("It would cause 50 million writes", "Це 50 мільйонів записів"),
           L("Celebrities post too rarely", "Знаменитості публікують надто рідко"),
           L("Caches can't store posts", "Кеші не можуть зберігати дописи"),
         ],
         "b",
+        L("One post would cause 50 million writes and a long delay; followers pull celebrity posts at read time instead", "Один допис спричинив би 50 мільйонів записів і довгу затримку; натомість підписники підтягують дописи знаменитостей під час читання"),
       ),
       q(
         "chat-routing",
@@ -217,22 +218,24 @@ function createShortener(startId) {
         ),
         [
           L("Server 3 broadcasts it to every server", "Сервер 3 розсилає його на всі сервери"),
-          L("Server 3 stores it, looks up B's server in a session registry (or publishes to B's channel), and server 7 pushes it", "Сервер 3 зберігає його, знаходить сервер B у реєстрі сесій (або публікує в канал B), а сервер 7 надсилає його"),
+          L("Via a session registry to server 7", "Через реєстр сесій на сервер 7"),
           L("B polls server 3 every second", "B опитує сервер 3 щосекунди"),
           L("It's impossible with WebSockets", "Із WebSocket це неможливо"),
         ],
         "b",
+        L("Server 3 stores it, looks up B's server in a session registry (or publishes to B's channel), and server 7 pushes it", "Сервер 3 зберігає його, знаходить сервер B у реєстрі сесій (або публікує в канал B), а сервер 7 надсилає його"),
       ),
       q(
         "chat-order",
         L("How do chat systems keep messages of one conversation in order?", "Як чат-системи зберігають порядок повідомлень однієї розмови?"),
         [
           L("By client wall-clock timestamps", "За мітками часу годинників клієнтів"),
-          L("By a per-conversation sequence number (or time-ordered ID) assigned by the server", "За порядковим номером у межах розмови (чи впорядкованим за часом ID), який призначає сервер"),
+          L("By a per-conversation sequence number", "За порядковим номером у межах розмови"),
           L("Alphabetically", "За абеткою"),
           L("Order doesn't matter in chat", "Порядок у чаті не важливий"),
         ],
         "b",
+        L("By a per-conversation sequence number (or time-ordered ID) assigned by the server", "За порядковим номером у межах розмови (чи впорядкованим за часом ID), який призначає сервер"),
       ),
       q(
         "notif-dedupe",
@@ -242,11 +245,12 @@ function createShortener(startId) {
         ),
         [
           L("Nothing can", "Нічого не допоможе"),
-          L("An idempotency key per (notification, channel) checked before sending, with the provider's dedup where available", "Ключ ідемпотентності для кожної пари (сповіщення, канал), перевірений перед відправленням, плюс усунення дублікатів у постачальника, де воно є"),
+          L("An idempotency key", "Ключ ідемпотентності"),
           L("Sending twice on purpose", "Навмисно надсилати двічі"),
           L("A bigger queue", "Більша черга"),
         ],
         "b",
+        L("An idempotency key per (notification, channel) checked before sending, with the provider's dedup where available", "Ключ ідемпотентності для кожної пари (сповіщення, канал), перевірений перед відправленням, плюс усунення дублікатів у постачальника, де воно є"),
       ),
       q(
         "notif-prefs",
