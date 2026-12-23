@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { CertificateActions } from "@/components/certificates/CertificateActions";
 import { CertificateDocument } from "@/components/certificates/CertificateDocument";
+import { DeleteCertificate } from "@/components/certificates/DeleteCertificate";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { toLocale } from "@/i18n/locale";
 
@@ -43,6 +44,7 @@ export default async function DevCertificate({ params, searchParams }: PageProps
         />
         <div className="mt-10 print:hidden">
           <CertificateActions url={`https://assay.dev/certificates/${id}`} linkedInUrl="https://www.linkedin.com/profile/add" />
+          <DeleteCertificate id={id} courseSlug="csharp" threshold={90} />
         </div>
       </main>
     </>

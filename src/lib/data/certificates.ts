@@ -42,6 +42,20 @@ export const getCertificate = cache(async (id: string, locale: string): Promise<
   }
 });
 
+/** Whether the certificate belongs to the signed-in learner (row-level security returns only their own). */
+export async function isMyCertificate(id: string): Promise<boolean> {
+  if (!UUID.test(id) || !isSupabaseConfigured()) return false;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("course_certificates").select("id").eq("id", id).maybeSingle();
+    if (error) throw error;
+    return data !== null;
+  } catch (e) {
+    console.error("isMyCertificate failed", e);
+    return false;
+  }
+}
+
 /** The signed-in learner's certificates, newest first. */
 export async function listMyCertificates(locale: string): Promise<Certificate[]> {
   if (!isSupabaseConfigured()) return [];

@@ -743,6 +743,32 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
       });
     });
 
+    it("lets a learner delete their own certificate and get a new one", async () => {
+      const course = (await db.query<{ id: string }>(`select id from public.courses where slug = 'cert-course'`)).rows[0].id;
+      const idOf = async (user: string) =>
+        (await db.query<{ id: string }>(`select id from public.course_certificates where user_id = $1 and course_id = $2`, [user, course])).rows[0]?.id;
+      const remove = async (id: string) => (await db.query(`delete from public.course_certificates where id = $1 returning id`, [id])).rows.length;
+      const [ada, bob] = [await idOf(USER_A), await idOf(USER_B)];
+
+      // Nobody else can delete it: not another learner, not an admin, not a visitor.
+      await asUser(USER_A, async () => expect(await remove(bob)).toBe(0));
+      await asUser(USER_B, async () => expect(await remove(ada)).toBe(0));
+      await asUser(null, async () => {
+        await expect(remove(bob)).rejects.toThrow(/permission denied/);
+      });
+      expect(await idOf(USER_B)).toBe(bob);
+
+      await asUser(USER_B, async () => {
+        expect(await remove(bob)).toBe(1);
+        expect((await db.query<{ c: unknown }>(`select public.get_course_certificate($1) as c`, [bob])).rows[0].c).toBeNull();
+        // Progress is kept, so a new one is issued at once, under a new id.
+        const claim = (await db.query<{ r: { percent: number; certificate: { id: string; new: boolean } } }>(`select public.course_claim_certificate($1) as r`, [course])).rows[0].r;
+        expect(claim).toMatchObject({ percent: 100, certificate: { new: true } });
+        expect(claim.certificate.id).not.toBe(bob);
+      });
+      expect(await idOf(USER_A)).toBe(ada);
+    });
+
     it("unpublishes tasks used in interviews instead of deleting them", async () => {
       const used = (await db.query<{ slug: string }>(`select t.slug from public.interview_items ii join public.tasks t on t.id = ii.task_id limit 1`)).rows[0].slug;
       await asUser(USER_A, async () => {

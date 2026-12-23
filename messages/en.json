@@ -200,6 +200,10 @@
     "copied": "Link copied",
     "linkedin": "Add to LinkedIn",
     "backToCourse": "Back to the course",
+    "delete": "Delete certificate",
+    "deleting": "Deleting…",
+    "deleteConfirm": "Delete this certificate? Its link will stop working for everyone, and this can't be undone. Your course progress stays. You can get a new certificate from the course contents if you still have {threshold}% of the points.",
+    "deleteError": "Couldn't delete the certificate. Try again.",
     "metaTitle": "{name} · {course} certificate",
     "metaDescription": "{name} completed the {course} course on Assay with a score of {percent}%."
   },

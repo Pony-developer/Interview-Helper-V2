@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { CertificateActions } from "@/components/certificates/CertificateActions";
 import { CertificateDocument } from "@/components/certificates/CertificateDocument";
+import { DeleteCertificate } from "@/components/certificates/DeleteCertificate";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { toLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
-import { getCertificate } from "@/lib/data/certificates";
+import { CERTIFICATE_THRESHOLD, getCertificate, isMyCertificate } from "@/lib/data/certificates";
 import { localizedPath, privatePageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -34,7 +35,11 @@ export default async function CertificatePage({ params }: Params) {
   const cert = await getCertificate(id, locale);
   if (!cert) notFound();
 
-  const [t, format] = await Promise.all([getTranslations({ locale, namespace: "certificate" }), getFormatter({ locale })]);
+  const [t, format, mine] = await Promise.all([
+    getTranslations({ locale, namespace: "certificate" }),
+    getFormatter({ locale }),
+    isMyCertificate(cert.id),
+  ]);
   const url = absoluteUrl(localizedPath(`/certificates/${cert.id}`, locale));
   const issued = new Date(cert.issuedAt);
   const linkedIn = new URL("https://www.linkedin.com/profile/add");
@@ -89,6 +94,7 @@ export default async function CertificatePage({ params }: Params) {
 
           <div className="mt-10 print:hidden">
             <CertificateActions url={url} linkedInUrl={linkedIn.toString()} />
+            {mine ? <DeleteCertificate id={cert.id} courseSlug={cert.courseSlug} threshold={CERTIFICATE_THRESHOLD} /> : null}
           </div>
         </div>
       </main>

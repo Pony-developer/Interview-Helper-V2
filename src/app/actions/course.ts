@@ -51,6 +51,15 @@ export async function claimCertificateAction(courseId: string) {
   return { ok: true as const, percent: result.percent, certificate: result.certificate };
 }
 
+/** Deletes the signed-in learner's own certificate, so they can get a new one. Row-level security hides everyone else's. */
+export async function deleteCertificateAction(id: string) {
+  if (!z.string().uuid().safeParse(id).success || !isSupabaseConfigured()) return { ok: false as const };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("course_certificates").delete().eq("id", id).select("id");
+  if (error) console.error("deleteCertificateAction failed", error);
+  return { ok: !error && data.length > 0 };
+}
+
 export async function markLectureViewedAction(id: string) {
   if (!slideId.safeParse(id).success || !isSupabaseConfigured()) return { ok: false as const };
   const supabase = await createClient();
