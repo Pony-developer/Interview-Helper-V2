@@ -13,7 +13,7 @@ export type CertificateState = {
   certificateId: string | null;
   signedIn: boolean;
   threshold: number;
-  /** Admins can take the certificate at any score. */
+  /** Admins can take the certificate at any score; it always shows 100%. */
   admin: boolean;
 };
 
@@ -87,7 +87,7 @@ export function CertificateMeter({ state }: { state: CertificateState }) {
             {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Award aria-hidden className="h-4 w-4" />}
             {pending ? t("claiming") : t("claim")}
           </button>
-          {admin && percent < threshold ? <p className="mt-2 text-xs leading-relaxed text-ink-muted">{t("adminNote", { percent })}</p> : null}
+          {admin && percent < 100 ? <p className="mt-2 text-xs leading-relaxed text-ink-muted">{t("adminNote")}</p> : null}
         </>
       ) : (
         <p className="mt-1 text-xs leading-relaxed text-ink-muted">{signedIn ? t("goal", { threshold }) : t("signIn")}</p>

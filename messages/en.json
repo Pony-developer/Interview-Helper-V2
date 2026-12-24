@@ -215,7 +215,7 @@
       "earned": "Certificate earned",
       "view": "View certificate",
       "claim": "Get your certificate",
-      "adminNote": "As an admin you can take the certificate at any time. It will show your current score: {percent}%.",
+      "adminNote": "As an admin you can take the certificate at any time. It will show 100%.",
       "claiming": "Issuing…",
       "signIn": "Sign in to earn a certificate.",
       "new": "Congratulations! You've earned the certificate for this course.",

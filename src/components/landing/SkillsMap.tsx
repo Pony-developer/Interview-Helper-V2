@@ -108,7 +108,7 @@ export async function SkillsMap() {
                     );
                   })}
                   <circle cx={cx} cy={cy} r="6" fill="#fff" />
-                  <text x={cx} y={cy + ring + 30} textAnchor="middle" fill="#e3eee8" fontSize="15" fontWeight="600">
+                  <text x={cx} y={cy + ring + 30} textAnchor="middle" fill="#e3eee8" fontSize="15" fontWeight="600" className="max-sm:hidden">
                     {tc(category)}
                   </text>
                 </g>
@@ -118,9 +118,10 @@ export async function SkillsMap() {
           <figcaption className="mt-4 text-sm text-forest-200">{t("legend")}</figcaption>
         </figure>
 
-        <ul className="sr-only">
+        {/* Phones: the labels inside the drawing would be too small to read, so this list is shown instead. */}
+        <ul className="mt-6 flex flex-wrap gap-2 sm:sr-only">
           {groups.map(({ category, items }) => (
-            <li key={category}>
+            <li key={category} className="rounded-full border border-white/15 px-3 py-1 text-sm text-forest-100">
               {tc(category)}: {t("skills", { count: items.length })}
             </li>
           ))}

@@ -243,9 +243,9 @@ function GroundInner({
           readOnly={readOnly}
           showReadOnly={false}
           style={{ height: "min(62vh, 560px)" }}
-          className="min-w-0 basis-1/2"
+          className="min-w-0 basis-full md:basis-1/2"
         />
-        <div className="flex min-w-0 basis-1/2 flex-col" style={{ height: "min(62vh, 560px)" }}>
+        <div className="flex min-w-0 basis-full flex-col md:basis-1/2" style={{ height: "min(62vh, 560px)" }}>
           <SandpackPreview
             showOpenInCodeSandbox={false}
             showRefreshButton
@@ -290,7 +290,7 @@ function TestPanel({ state, onRerun }: { state: TestRunState; onRerun: () => voi
         <button
           type="button"
           onClick={onRerun}
-          className="inline-flex items-center gap-1.5 rounded-full border border-forest-600 px-3 py-1 text-xs font-medium text-gold-300 transition hover:border-gold-500 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-full border shrink-0 border-forest-600 px-3 py-1 pointer-coarse:min-h-10 text-xs font-medium text-gold-300 transition hover:border-gold-500 hover:text-white"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden />
           {t("rerun")}

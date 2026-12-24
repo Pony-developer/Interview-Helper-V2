@@ -163,7 +163,7 @@ export function FormulaInput({
               type="button"
               disabled={disabled}
               onClick={() => insert(k)}
-              className="min-w-7 rounded-md bg-forest-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-forest-800 hover:bg-forest-200 disabled:opacity-40"
+              className="min-w-7 rounded-md bg-forest-100 px-1.5 py-0.5 pointer-coarse:min-h-10 pointer-coarse:min-w-10 font-mono text-sm font-semibold text-forest-800 hover:bg-forest-200 disabled:opacity-40"
             >
               {k.trim()}
             </button>

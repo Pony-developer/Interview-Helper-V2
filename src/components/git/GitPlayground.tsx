@@ -12,7 +12,7 @@ function Sandbox({ scenario }: { scenario: PlaygroundScenario }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start gap-3">
-        <p className="max-w-3xl flex-1 text-sm leading-relaxed text-ink-muted">{t(`scenarioHints.${scenario}`)}</p>
+        <p className="max-w-3xl flex-1 basis-72 text-sm leading-relaxed text-ink-muted">{t(`scenarioHints.${scenario}`)}</p>
         <button
           type="button"
           onClick={() => session.reset()}

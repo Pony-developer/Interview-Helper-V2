@@ -30,7 +30,7 @@ function Switcher({ tone }: { tone: "light" | "dark" }) {
                 hrefLang={l}
                 lang={l}
                 aria-current={active ? "true" : undefined}
-                className={`rounded-full px-2 py-1 transition-colors ${
+                className={`rounded-full px-2 py-1 transition-colors pointer-coarse:px-3 pointer-coarse:py-2 ${
                   active
                     ? tone === "light"
                       ? "bg-white/15 text-white"

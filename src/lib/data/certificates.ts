@@ -6,7 +6,7 @@ import type { Json } from "@/lib/supabase/database.types";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient, createPublicClient } from "@/lib/supabase/server";
 
-/** Learners earn a course certificate at this share of the course's points (enforced in the database). Admins can claim one at any score. */
+/** Learners earn a course certificate at this share of the course's points (enforced in the database). Admins can claim one at any score, and theirs always shows 100%. */
 export const CERTIFICATE_THRESHOLD = 90;
 
 export type Certificate = {

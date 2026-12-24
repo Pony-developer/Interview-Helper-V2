@@ -48,7 +48,7 @@ export function MobileNav({ links }: { links: { href: string; label: string }[] 
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-t border-white/10 bg-forest-800 px-6 pb-8 pt-4 shadow-lift"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-forest-800 px-6 pb-8 pt-4 shadow-lift"
       >
         <nav aria-label={t("main")}>
           <ul className="space-y-1">

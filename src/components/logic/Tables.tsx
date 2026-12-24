@@ -153,7 +153,7 @@ export function TruthTable({ section, value, set, result, reveal, disabled }: Pl
                         aria-checked={on}
                         disabled={disabled}
                         onClick={() => set(`${it.id}-class`, on ? null : c)}
-                        className={`rounded-full px-3 py-1 text-sm font-medium ring-1 transition ${on ? (classOk === undefined ? "bg-forest-700 text-white ring-forest-700" : classOk ? "bg-success text-white ring-success" : "bg-danger text-white ring-danger") : "bg-white text-ink ring-paper-3 hover:ring-forest-600"}`}
+                        className={`rounded-full px-3 py-1 pointer-coarse:min-h-10 text-sm font-medium ring-1 transition ${on ? (classOk === undefined ? "bg-forest-700 text-white ring-forest-700" : classOk ? "bg-success text-white ring-success" : "bg-danger text-white ring-danger") : "bg-white text-ink ring-paper-3 hover:ring-forest-600"}`}
                       >
                         {t(`classes.${c}`)}
                       </button>

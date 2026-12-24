@@ -42,7 +42,7 @@ export function AdminSlideBar({
   }
 
   const pill =
-    "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-gold-500/70 bg-gold-100/50 px-3 py-2">

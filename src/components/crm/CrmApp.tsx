@@ -201,7 +201,7 @@ function ViewScreen({ screen, run }: { screen: Extract<ScreenModel, { kind: "vie
                 {r.cells.map((c, i) => (
                   <td key={i} className="px-2 py-2">
                     {i === 0 ? (
-                      <button type="button" onClick={() => void run(`open ${screen.table} ${quote(uniqueName(screen, r.cells[0]) ? r.cells[0] : r.id)}`)} className="text-left font-semibold text-forest-600 underline-offset-2 hover:underline">
+                      <button type="button" onClick={() => void run(`open ${screen.table} ${quote(uniqueName(screen, r.cells[0]) ? r.cells[0] : r.id)}`)} className="text-left font-semibold text-forest-600 underline-offset-2 pointer-coarse:py-2 hover:underline">
                         {c || "—"}
                       </button>
                     ) : (

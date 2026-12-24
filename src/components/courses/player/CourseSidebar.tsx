@@ -130,7 +130,7 @@ export function CourseSidebar({ outline, progress, certificate }: Props) {
       <button
         type="button"
         onClick={() => setOpenModule(null)}
-        className="-ml-1 inline-flex items-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-forest-700 hover:text-forest-600 hover:underline hover:decoration-gold-500 hover:underline-offset-4"
+        className="-ml-1 inline-flex items-center gap-1 rounded-full px-1 py-0.5 pointer-coarse:min-h-10 text-sm font-semibold text-forest-700 hover:text-forest-600 hover:underline hover:decoration-gold-500 hover:underline-offset-4"
       >
         <ChevronLeft aria-hidden className="h-4 w-4" />
         {outline.title}

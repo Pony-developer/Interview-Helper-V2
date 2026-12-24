@@ -41,7 +41,7 @@ function localSlide(id: string) {
     .find((s) => s.slug === slug);
 }
 
-/** Issues the course certificate to a signed-in learner who already has 90% of the points, or to an admin at any score. */
+/** Issues the course certificate to a signed-in learner who already has 90% of the points, or to an admin at any score (always shown as 100%). */
 export async function claimCertificateAction(courseId: string) {
   if (!z.string().uuid().safeParse(courseId).success || !isSupabaseConfigured()) return { ok: false as const };
   const supabase = await createClient();

@@ -7,6 +7,7 @@ import type { PathSummary } from "@/lib/data/paths";
  * A career path as an ore map: a compact header with the copy and the call to action, then the route
  * as a gold vein that runs left to right through each course and wraps row by row down to the role.
  * The route grows sideways, not downwards, so a path with many courses still fits on one screen.
+ * Phones are too narrow for side-by-side titles: there the route is a compact vertical list.
  */
 export function PathCard({
   path,
@@ -57,20 +58,21 @@ export function PathCard({
 
         <section className="mt-8 rounded-2xl border border-white/10 bg-forest-950/40 p-5 backdrop-blur-[2px] sm:p-6">
           <h3 className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-300">{labels.route}</h3>
-          <ol className="mt-5 grid grid-cols-2 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 sm:gap-y-5 lg:grid-cols-4 xl:grid-cols-6">
             {path.courseTitles.map((title, i) => (
-              <li key={`${i}-${title}`} className="min-w-0">
-                <div className="flex items-center">
+              <li key={`${i}-${title}`} className="relative flex min-w-0 gap-3 pb-3 sm:block sm:pb-0">
+                <span aria-hidden className="absolute bottom-0 left-[13px] top-7 w-0.5 bg-gradient-to-b from-gold-500 to-gold-500/60 sm:hidden" />
+                <div className="flex shrink-0 items-start sm:items-center">
                   <span className="relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest-900 font-mono text-[0.65rem] font-semibold text-gold-300 ring-2 ring-gold-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
                     aria-hidden
-                    className="route-track h-0.5 flex-1 bg-gradient-to-r from-gold-500 via-gold-300/50 to-gold-500/70"
+                    className="route-track hidden h-0.5 flex-1 sm:block bg-gradient-to-r from-gold-500 via-gold-300/50 to-gold-500/70"
                     style={{ "--i": i } as CSSProperties}
                   />
                 </div>
-                <p className="mt-2 pr-4 font-display text-sm font-bold leading-snug text-white/95">{title}</p>
+                <p className="min-w-0 pt-1 font-display text-sm font-bold leading-snug text-white/95 sm:mt-2 sm:pr-4 sm:pt-0">{title}</p>
               </li>
             ))}
             <li className="min-w-0">
@@ -82,7 +84,7 @@ export function PathCard({
                   {labels.destination}
                 </span>
               </div>
-              <p className="mt-2 pr-4 font-display text-sm font-bold leading-snug text-gold-100">{path.title}</p>
+              <p className="ml-10 mt-1 font-display text-sm font-bold leading-snug text-gold-100 sm:ml-0 sm:mt-2 sm:pr-4">{path.title}</p>
             </li>
           </ol>
         </section>

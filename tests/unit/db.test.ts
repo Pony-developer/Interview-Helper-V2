@@ -709,7 +709,7 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
       });
     });
 
-    it("lets an admin take a certificate at any score, on request only, and raises it later", async () => {
+    it("lets an admin take a certificate at any score, on request only, always showing 100%", async () => {
       type Cert = { id: string; new: boolean } | null;
       const course = (await db.query<{ id: string }>(`select id from public.courses where slug = 'cert-course'`)).rows[0].id;
       const slide = async (slug: string) => (await db.query<{ id: string }>(`select id from public.course_slides where course_id = $1 and slug = $2`, [course, slug])).rows[0].id;
@@ -725,22 +725,30 @@ describe.skipIf(!existsSync(seedPath))("database schema, RLS and RPCs", () => {
         const first = await claim();
         expect(first).toMatchObject({ percent: 0, certificate: { new: true } });
         const id = first.certificate!.id;
-        expect(await stored()).toEqual([{ id, score_percent: 0 }]);
-        expect((await claim()).certificate).toEqual({ id, new: false });
-
-        // The same certificate follows the score up and becomes a regular one at 90%.
-        const right = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_quiz($1, '{"q1":["a"]}') as r`, [quiz])).rows[0].r;
-        expect(right.certificate).toEqual({ id, new: false });
-        expect(await stored()).toEqual([{ id, score_percent: 9 }]);
-        const passed = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_practice($1, 'code', 'ok') as r`, [practice])).rows[0].r;
-        expect(passed.certificate).toEqual({ id, new: true });
         expect(await stored()).toEqual([{ id, score_percent: 100 }]);
         expect((await claim()).certificate).toEqual({ id, new: false });
+
+        // Later submissions leave it as it is.
+        const right = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_quiz($1, '{"q1":["a"]}') as r`, [quiz])).rows[0].r;
+        expect(right.certificate).toEqual({ id, new: false });
+        const passed = (await db.query<{ r: { certificate: Cert } }>(`select public.course_submit_practice($1, 'code', 'ok') as r`, [practice])).rows[0].r;
+        expect(passed.certificate).toEqual({ id, new: false });
+        expect(await stored()).toEqual([{ id, score_percent: 100 }]);
 
         // Nothing to certify in an unknown course.
         const unknown = await db.query<{ r: unknown }>(`select public.course_claim_certificate('00000000-0000-4000-8000-0000000000ff') as r`);
         expect(unknown.rows[0].r).toEqual({ percent: null, certificate: null });
       });
+
+      // One issued with a lower score before this rule is raised, keeping its id; a passed one isn't "new" again.
+      for (const [old, isNew] of [[9, true], [93, false]] as const) {
+        await db.query(`update public.course_certificates set score_percent = $1 where user_id = $2`, [old, USER_A]);
+        await asUser(USER_A, async () => {
+          const [{ id }] = await stored();
+          expect((await claim()).certificate).toEqual({ id, new: isNew });
+          expect(await stored()).toEqual([{ id, score_percent: 100 }]);
+        });
+      }
     });
 
     it("lets a learner delete their own certificate and get a new one", async () => {

@@ -24,7 +24,7 @@ function Sandbox({ scenario }: { scenario: CrmScenario }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start gap-3">
-        <p className="max-w-3xl flex-1 text-sm leading-relaxed text-ink-muted">{t(`scenarioHints.${scenario}`)}</p>
+        <p className="max-w-3xl flex-1 basis-72 text-sm leading-relaxed text-ink-muted">{t(`scenarioHints.${scenario}`)}</p>
         <button
           type="button"
           onClick={() => crm.restart(start(code))}
@@ -51,7 +51,7 @@ function Sandbox({ scenario }: { scenario: CrmScenario }) {
                 role="tab"
                 aria-selected={kind === k}
                 onClick={() => setKind(k)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${kind === k ? "bg-forest-700 text-white" : "text-ink-muted hover:text-forest-700"}`}
+                className={`rounded-full px-4 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold transition ${kind === k ? "bg-forest-700 text-white" : "text-ink-muted hover:text-forest-700"}`}
               >
                 {t(k)}
               </button>

@@ -194,7 +194,7 @@ function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
                     if (key === "script" && clicked !== null) change(clicked);
                     setMode(key);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${mode === key ? "bg-gold-500 text-forest-950" : "text-forest-100 hover:text-white"}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold transition ${mode === key ? "bg-gold-500 text-forest-950" : "text-forest-100 hover:text-white"}`}
                 >
                   <Icon aria-hidden className="h-3.5 w-3.5" />
                   {label}
@@ -207,7 +207,7 @@ function CrmPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, si
           <button
             type="button"
             onClick={reset}
-            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
           >
             <RotateCcw aria-hidden className="h-3.5 w-3.5" />
             {t("reset")}

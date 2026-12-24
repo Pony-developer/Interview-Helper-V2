@@ -81,7 +81,7 @@ export default async function GitPlaygroundPage({ params }: PageProps<"/[locale]
               {t("cheatsheet")}
             </h2>
             <div className="gold-rule mt-3 w-20" />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {(Object.keys(CHEATS) as (keyof typeof CHEATS)[]).map((group) => (
                 <div key={group} className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-paper-3">
                   <h3 className="font-semibold text-forest-700">{t(`cheats.${group}`)}</h3>
@@ -89,7 +89,7 @@ export default async function GitPlaygroundPage({ params }: PageProps<"/[locale]
                     {CHEATS[group].map((c) => (
                       <div key={c.cmd}>
                         <dt>
-                          <code className="font-mono text-[0.8rem] text-forest-800">{c.cmd}</code>
+                          <code className="font-mono text-[0.8rem] text-forest-800 [overflow-wrap:anywhere]">{c.cmd}</code>
                         </dt>
                         <dd className="text-sm text-ink-muted">{locale === "uk" ? c.uk : c.en}</dd>
                       </div>
@@ -106,7 +106,7 @@ export default async function GitPlaygroundPage({ params }: PageProps<"/[locale]
             className="group inline-flex items-center gap-3 rounded-full bg-forest-700 px-7 py-3 font-semibold text-white shadow-lift transition hover:bg-forest-600"
           >
             {t("cta")}
-            <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight aria-hidden className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </main>

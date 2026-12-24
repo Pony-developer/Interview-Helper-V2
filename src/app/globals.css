@@ -108,6 +108,12 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  /* Long Ukrainian words in the wide display font can be wider than a phone. */
+  :is(h1, h2, h3):lang(uk) {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 5;
   }
 
   p {
@@ -225,6 +231,7 @@
     border-radius: 6px;
     padding: 0.1em 0.35em;
     font-size: 0.9em;
+    overflow-wrap: anywhere;
   }
   .prose-assay pre {
     border-radius: 14px;
@@ -552,6 +559,25 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * iOS Safari zooms the page in when a field with text under 16px gets focus, and stays zoomed.
+ * Touch devices get 16px fields; code editors grow on iOS only, so Android keeps more code per line.
+ * Outside the layers on purpose: it has to win over the text-size utilities.
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  .cm-editor.cm-editor,
+  .cm-editor.cm-editor .cm-content {
+    font-size: 1rem;
   }
 }
 

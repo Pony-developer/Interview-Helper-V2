@@ -20,7 +20,7 @@ export function PillArrow({ dark = false }: { dark?: boolean }) {
   return (
     <ArrowRight
       aria-hidden
-      className={`h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 ${dark ? "" : ""}`}
+      className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 ${dark ? "" : ""}`}
     />
   );
 }

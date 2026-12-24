@@ -133,7 +133,7 @@ export default async function ResultsPage({ params }: PageProps<"/[locale]/resul
           </div>
         </section>
 
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[20rem_1fr]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
           {/* Per-skill */}
           <section aria-labelledby="by-skill" className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="by-skill" className="font-display text-xl font-bold text-forest-700">
@@ -212,6 +212,9 @@ export default async function ResultsPage({ params }: PageProps<"/[locale]/resul
                               {i + 1}. {ti(task.kind)} · {task.skills.map((s) => s.name).join(", ")}
                             </span>
                             <span className="mt-0.5 block font-semibold text-ink">{task.title}</span>
+                            <span className="mt-0.5 block text-sm text-ink-soft sm:hidden">
+                              {t(status)} · {t("points", { value: Math.round((r?.score ?? 0) * 100) })}
+                            </span>
                           </span>
                           <span className="hidden shrink-0 text-right text-sm sm:block">
                             <span className="block font-semibold text-ink">{t(status)}</span>
@@ -260,7 +263,7 @@ export default async function ResultsPage({ params }: PageProps<"/[locale]/resul
                                     ? t("skipped")
                                     : t("noAnswer")}
                               </p>
-                              <div className="grid gap-6 xl:grid-cols-2">
+                              <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
                                 <div>
                                   <h3 className="mb-2 text-sm font-semibold uppercase tracking-[0.12em] text-ink-soft">{t("yourCode")}</h3>
                                   {answer?.files ? <CodeView files={answer.files} lang={lang} /> : <p className="text-sm text-ink-muted">{t("noAnswer")}</p>}

@@ -120,7 +120,7 @@ export default async function CourseSlidePage({ params }: Params) {
           ) : null}
         </div>
 
-        <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-forest-700 sm:text-5xl">{slide.title}</h1>
+        <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.12] text-forest-700 sm:text-5xl sm:leading-[1.08]">{slide.title}</h1>
         <div className="gold-rule mt-6 w-24" />
 
         <div className="mt-10 space-y-8">

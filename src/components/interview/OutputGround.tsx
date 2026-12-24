@@ -156,7 +156,7 @@ export function OutputGround({
             type="button"
             onClick={() => change(practice.starter)}
             disabled={disabled}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
           >
             <RotateCcw aria-hidden className="h-3.5 w-3.5" />
             {t("reset")}

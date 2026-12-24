@@ -128,7 +128,7 @@ function HtmlPractice({ slideId, spec, starter, savedCode, maxScore, signedIn, s
           <button
             type="button"
             onClick={reset}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
           >
             <RotateCcw aria-hidden className="h-3.5 w-3.5" />
             {t("reset")}
@@ -246,7 +246,7 @@ function HtmlPreview({ html }: { html: string }) {
               type="button"
               aria-pressed={size === x.id}
               onClick={() => setSize(x.id)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-3 py-1 pointer-coarse:min-h-10 text-xs font-semibold transition-colors ${
                 size === x.id ? "bg-forest-700 text-white" : "text-ink-muted hover:text-forest-700"
               }`}
             >

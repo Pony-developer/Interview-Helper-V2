@@ -181,10 +181,10 @@ export function NestPlayground() {
       </div>
       <p className="max-w-4xl text-sm leading-relaxed text-ink-muted">{t(`scenarioHints.${sample}`)}</p>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         {/* The application */}
         <div className="overflow-hidden rounded-3xl bg-forest-900 shadow-lift ring-1 ring-forest-800" onKeyDownCapture={onEditorKey}>
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/10 px-4 py-2.5 sm:px-5">
             <div className="flex items-center gap-2">
               <span aria-hidden className="flex gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-gold-500" />
@@ -206,7 +206,7 @@ export function NestPlayground() {
                 setCode(NEST_SAMPLES[sample].code);
                 boot(NEST_SAMPLES[sample].code);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 pointer-coarse:min-h-10 text-xs font-semibold text-forest-100 transition-colors hover:bg-white/10 hover:text-white"
             >
               <RotateCcw aria-hidden className="h-3.5 w-3.5" />
               {t("reset")}
@@ -256,7 +256,7 @@ export function NestPlayground() {
                   type="button"
                   disabled={!running || sending}
                   onClick={() => void send(r)}
-                  className="rounded-full bg-paper px-3 py-1 font-mono text-xs font-semibold text-forest-700 ring-1 ring-paper-3 transition hover:ring-forest-600 disabled:opacity-50"
+                  className="rounded-full bg-paper px-3 py-1 pointer-coarse:min-h-10 font-mono text-xs font-semibold text-forest-700 ring-1 ring-paper-3 transition hover:ring-forest-600 disabled:opacity-50"
                 >
                   {r.label}
                 </button>
@@ -269,7 +269,7 @@ export function NestPlayground() {
                 void send();
               }}
             >
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <label className="sr-only" htmlFor="nest-method">
                   {t("method")}
                 </label>
@@ -292,7 +292,7 @@ export function NestPlayground() {
                   onChange={(e) => setUrl(e.target.value)}
                   list="nest-routes"
                   spellCheck={false}
-                  className="min-w-0 flex-1 rounded-xl border border-paper-3 bg-paper px-3 py-2 font-mono text-sm text-ink"
+                  className="min-w-0 flex-1 basis-40 rounded-xl border border-paper-3 bg-paper px-3 py-2 font-mono text-sm text-ink"
                 />
                 <datalist id="nest-routes">
                   {running ? app.routes.map((r) => <option key={`${r.method} ${r.path}`} value={r.path} />) : null}
@@ -300,7 +300,7 @@ export function NestPlayground() {
                 <button
                   type="submit"
                   disabled={!running || sending}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-forest-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-forest-600 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-forest-700 px-4 max-sm:grow py-2 text-sm font-semibold text-white transition hover:bg-forest-600 disabled:opacity-50"
                 >
                   <Send aria-hidden className="h-4 w-4" />
                   {sending ? t("sending") : t("send")}

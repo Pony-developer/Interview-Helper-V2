@@ -390,7 +390,7 @@ export function InterviewRunner({
                 {t("helpHint")}
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
               <button
                 type="button"
                 onClick={() => setSkipOpen(true)}
@@ -400,7 +400,7 @@ export function InterviewRunner({
                 <SkipForward aria-hidden className="h-4 w-4" />
                 {t("skip")}
               </button>
-              <button type="button" onClick={submit} disabled={busy} className={pillClasses("forest", "whitespace-nowrap disabled:opacity-70")}>
+              <button type="button" onClick={submit} disabled={busy} className={pillClasses("forest", "text-left disabled:opacity-70 sm:whitespace-nowrap")}>
                 {busy ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <PillArrow />}
                 <span>
                   {phase === "testing"

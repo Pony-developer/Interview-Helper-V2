@@ -89,7 +89,7 @@ function Samples<T>({ items, onPick }: { items: { label: string; value: T }[]; o
     <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
       {t("try")}
       {items.map((s) => (
-        <button key={s.label} type="button" onClick={() => onPick(s.value)} className="rounded-full bg-paper-2 px-3 py-1 font-mono text-xs font-semibold text-forest-800 hover:bg-gold-100">
+        <button key={s.label} type="button" onClick={() => onPick(s.value)} className="rounded-full bg-paper-2 px-3 py-1 pointer-coarse:min-h-10 font-mono text-xs font-semibold text-forest-800 hover:bg-gold-100">
           {s.label}
         </button>
       ))}

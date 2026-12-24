@@ -39,7 +39,7 @@ describe("CertificateMeter", () => {
   it("offers it to an admin at any score and opens it", async () => {
     claim.mockResolvedValue({ ok: true, percent: 0, certificate: { id: "cert-1", new: true } });
     show({ percent: 0, admin: true });
-    expect(screen.getByText(/current score: 0%/)).toBeTruthy();
+    expect(screen.getByText(/It will show 100%/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Get your certificate" }));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/certificates/cert-1"));
     expect(claim).toHaveBeenCalledWith("c1");

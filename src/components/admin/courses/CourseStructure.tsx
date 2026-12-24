@@ -110,7 +110,7 @@ export function CourseStructure({ data }: { data: AdminCourseStructure }) {
             ) : (
               <div className="flex flex-wrap items-center gap-3 bg-paper-2/70 px-4 py-3">
                 <span className="font-mono text-xs text-gold-700">{String(mi + 1).padStart(2, "0")}</span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-48">
                   <p className="font-display font-bold text-forest-800">{m.title.en || m.slug}</p>
                   <p className="font-mono text-xs text-ink-soft">
                     {m.slug} · {m.title.uk}
@@ -162,7 +162,7 @@ export function CourseStructure({ data }: { data: AdminCourseStructure }) {
                   <li key={s.id} className="flex flex-wrap items-center gap-3 bg-white px-4 py-2.5 text-sm">
                     <Icon aria-hidden className="h-4 w-4 shrink-0 text-ink-soft" />
                     <span className="sr-only">{KIND_LABEL[s.kind]}:</span>
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-48">
                       <Link href={`/admin/courses/${course}/slides/${s.id}`} className="font-semibold text-forest-800 hover:underline">
                         {s.title}
                       </Link>
