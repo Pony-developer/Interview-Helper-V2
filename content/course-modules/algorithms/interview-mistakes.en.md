@@ -18,7 +18,7 @@ Most rejected solutions fail for a handful of predictable reasons. Check this li
 
 - **Off-by-one:** `<` vs `<=` in loops and binary search; inclusive vs exclusive ends; `s.Substring(start, length)` takes a **length**.
 - **Integer overflow:** `(lo + hi) / 2`, products, counting pairs.
-- **Mutating while iterating:** removing from a `List` or `Dictionary` inside `foreach`.
+- **Mutating while iterating:** adding to any collection or removing from a `List` inside `foreach` throws; removing from a `Dictionary` is safe only since .NET Core 3.0.
 - **Shared state between test cases:** a `static` memo or visited set that isn't reset.
 - **Reference vs copy:** adding `current` instead of `new List<int>(current)` in backtracking.
 - **Visited marked too late** in BFS (the queue fills with duplicates).

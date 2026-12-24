@@ -14,7 +14,7 @@ Factorial(4)
 
 ## Stack overflow
 
-A .NET thread's stack is about 1 MB by default. Depending on the frame size, that's tens of thousands of levels. A recursion over a linked list or a degenerate tree of 100 000 nodes can blow it, and in .NET a `StackOverflowException` **cannot be caught**: the process dies.
+A thread's stack is small: about 1 MB by default on Windows, usually 8 MB on Linux. Depending on the frame size, 1 MB is roughly ten thousand levels or a few times more. A recursion over a linked list or a degenerate tree of 100 000 nodes can blow it, and in .NET a `StackOverflowException` **cannot be caught**: the process dies.
 
 Rules of thumb:
 
@@ -59,7 +59,7 @@ static int Sum(List<object> root)
 }
 ```
 
-The explicit stack lives on the heap, which has gigabytes instead of a megabyte. If you need the depth too, push pairs `(list, depth)`.
+The explicit stack lives on the heap, which has gigabytes instead of a few megabytes. If you need the depth too, push pairs `(list, depth)`.
 
 ## Memoization
 

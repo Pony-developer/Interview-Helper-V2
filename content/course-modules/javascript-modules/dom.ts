@@ -7,6 +7,8 @@ export const domModule: ModuleDef = {
   slides: [
     lecture("dom-tree", L("The page as a tree", "Сторінка як дерево")),
     lecture("dom-changes", L("Creating, inserting, measuring", "Створення, вставка, вимірювання")),
+    lecture("element-geometry", L("Sizes, scrolling and coordinates", "Розміри, прокручування й координати")),
+    lecture("selection-range", L("Selection and Range", "Виділення тексту: Selection і Range")),
     jsPractice({
       slug: "virtual-dom",
       title: L("Practice: A tiny virtual DOM", "Практика: Маленький віртуальний DOM"),
@@ -141,6 +143,55 @@ console.log(render(h("input", { disabled: true, value: 'say "hi"', title: null }
           L("`transform`", "`transform`"),
         ],
         ["c","d"],
+      ),
+    ]),
+    quiz("dom-geometry-quiz", L("Quiz: Sizes, coordinates and selection", "Квіз: Розміри, координати та виділення"), [
+      q(
+        "client-offset",
+        L("What does `offsetWidth` include that `clientWidth` doesn't?", "Що входить в `offsetWidth`, але не входить у `clientWidth`?"),
+        [
+          L("The outer margin", "Зовнішній відступ"),
+          L("The inner padding", "Внутрішній відступ"),
+          L("The border and the scrollbar", "Рамка та смуга прокручування"),
+          L("The invisible scrolled part", "Невидима прокручена частина"),
+        ],
+        "c",
+      ),
+      q(
+        "bottom-check",
+        L("How many pixels are left to scroll to the bottom of `el`?", "Скільки пікселів лишилося прокрутити до низу `el`?"),
+        [
+          L("`scrollHeight - scrollTop - clientHeight`", "`scrollHeight - scrollTop - clientHeight`"),
+          L("`scrollHeight - scrollTop`", "`scrollHeight - scrollTop`"),
+          L("`offsetHeight - clientHeight - scrollTop`", "`offsetHeight - clientHeight - scrollTop`"),
+          L("`clientHeight - scrollTop`", "`clientHeight - scrollTop`"),
+        ],
+        "a",
+        L("The full height minus what is above and what is visible", "Повна висота мінус те, що вгорі, і те, що видно"),
+      ),
+      q(
+        "rect-scroll",
+        L("The page is scrolled down by 100 px. What happens to `getBoundingClientRect().top` of an ordinary element?", "Сторінку прокрутили вниз на 100 px. Що станеться з `getBoundingClientRect().top` звичайного елемента?"),
+        [
+          L("It doesn't change", "Не зміниться"),
+          L("It grows by 100", "Зросте на 100"),
+          L("It becomes 0", "Стане 0"),
+          L("It decreases by 100", "Зменшиться на 100"),
+        ],
+        "d",
+        L("These coordinates are relative to the window", "Ці координати відносні до вікна"),
+      ),
+      q(
+        "range-offset",
+        L("What does the offset `2` mean when a Range starts in an **element** node?", "Що означає зсув `2`, коли початок Range — вузол-**елемент**?"),
+        [
+          L("The second character of its text", "Другий символ його тексту"),
+          L("The point after its first two child nodes", "Місце після двох перших дочірніх вузлів"),
+          L("Two pixels from the left edge", "Два пікселі від лівого краю"),
+          L("The second line of its text", "Другий рядок його тексту"),
+        ],
+        "b",
+        L("In a text node the offset counts characters, in an element child nodes", "У текстовому вузлі зсув рахує символи, в елементі — дочірні вузли"),
       ),
     ]),
   ],

@@ -65,4 +65,4 @@ Build a max-heap in the array (O(n)), then repeatedly swap the maximum to the en
 
 Result: quicksort's speed, heapsort's worst-case guarantee, insertion sort's low overhead. But it's **not stable**. LINQ's `OrderBy` is stable (it sorts indexes with the original position as a tie-breaker), at the cost of extra memory.
 
-Python and Java (for objects) use **TimSort**: a merge sort that finds already-sorted runs in the data and merges them. Stable, and O(n) on sorted input.
+Python and Java (for objects) use **TimSort**: a merge sort that finds already-sorted runs in the data and merges them. Stable, and O(n) on sorted input. (Since version 3.11 Python picks the order of merges by the Powersort rule; the rest is the same.)

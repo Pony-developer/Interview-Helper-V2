@@ -35,6 +35,8 @@ Read the problem, find the signal, pick the technique. This map summarises the w
 | range sums with updates | Fenwick tree, segment tree |
 | O(1) extra memory | two pointers, in-place swaps, XOR, using the array as a hash map |
 | "every element appears twice except…" | XOR |
+| "occurs more than n/2 times" | majority vote |
+| random elements of a stream, a fair shuffle | reservoir sampling, Fisher–Yates |
 
 ## By the constraints
 

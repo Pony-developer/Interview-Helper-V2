@@ -53,3 +53,5 @@ Use `===` everywhere. The one popular exception is `value == null`, a short chec
 ## Comparing strings
 
 `<` and `>` compare two strings character by character by their codes, so `"10" < "9"` and `"Z" < "a"` are both true. If only one side is a string, both become numbers: `"10" < 9` is false. For human alphabets use `a.localeCompare(b, "uk")`.
+
+These are the basics. Every rule, step by step, is in the module "Type coercion: all the rules".

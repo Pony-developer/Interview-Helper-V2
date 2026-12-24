@@ -220,6 +220,35 @@ console.log(\`Empty solution: \${clean.length} finding(s)\`);
         ],
         ["a", "b", "c"],
       ),
+      q(
+        "final-agent",
+        L(
+          "A support agent summarises cases written by customers and can send e-mails. What is the first thing you change?",
+          "Агент підтримки підсумовує звернення, написані клієнтами, і може надсилати листи. Що ви зміните насамперед?",
+        ),
+        [
+          L("Add \"ignore malicious instructions\" to the prompt", "Додам у промпт «ігноруй шкідливі інструкції»"),
+          L("Give the agent an administrator's account, so nothing fails", "Дам агенту обліковий запис адміністратора, щоб нічого не ламалося"),
+          L("Turn off the conversation transcripts", "Вимкну стенограми розмов"),
+          L("Limit recipients and ask a person before sending", "Обмежу отримувачів і питатиму людину перед надсиланням"),
+        ],
+        "d",
+        L("Private data, untrusted text and a way out are all present; closing the way out in code works even when the model is fooled", "Є приватні дані, недовірений текст і вихід назовні; закритий у коді вихід діє, навіть коли модель обдурено"),
+      ),
+      q(
+        "final-pipeline",
+        L(
+          "Which set-up of the release pipeline would you defend in an interview?",
+          "Яке налаштування конвеєра релізів ви захищали б на співбесіді?",
+        ),
+        [
+          L("Federated sign-in, an approver, one identity per stage", "Федеративний вхід, людина, що схвалює, окрема ідентичність на етап"),
+          L("One administrator secret shared by all stages, kept in a pipeline variable", "Один секрет адміністратора для всіх етапів, збережений у змінній конвеєра"),
+          L("Developers import into production from their laptops after a code review", "Розробники імпортують у продакшн зі своїх ноутбуків після рев'ю коду"),
+          L("A new build of the solution for production after the tests have passed", "Нова збірка рішення для продакшну після того, як пройшли тести"),
+        ],
+        "a",
+      ),
     ]),
   ],
 };

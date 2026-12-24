@@ -38,12 +38,12 @@ O(n log n). **Why it's right (the exchange argument):** take any optimal schedul
 | fewest arrows to burst balloons | sort by end, shoot at the end of the first, skip all it hits |
 | jump game (can you reach the end?) | track the farthest reachable index |
 | jump game II (fewest jumps) | BFS by ranges: each jump extends to the farthest index reachable from the current range |
-| gas station | if the tank goes negative at i, no start before i works: start at i + 1 |
+| gas station | if the tank goes negative at i, no start before i works: start at i + 1 (possible only if the total gas covers the total cost) |
 | assign cookies | sort both; give the smallest sufficient cookie to the least greedy child |
-| task scheduler with cooldown | the most frequent task decides: (max − 1) · (n + 1) + (tasks with that count) |
+| task scheduler with cooldown | the most frequent task decides: (max − 1) · (n + 1) + (tasks with that count), but never less than the number of tasks |
 | fractional knapsack | take by value / weight ratio (the 0/1 version needs DP) |
 | Huffman coding | repeatedly merge the two least frequent symbols (a heap) |
-| Dijkstra, Prim, Kruskal | greedy on graphs, proven by the cut property |
+| Dijkstra, Prim, Kruskal | greedy on graphs; Prim and Kruskal are proven by the cut property, Dijkstra by the weights being non-negative |
 | reorganize a string / "no two equal neighbours" | always place the most frequent remaining letter |
 
 ## Greedy plus a heap

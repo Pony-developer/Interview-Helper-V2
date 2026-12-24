@@ -8,9 +8,10 @@ Dataverse can push events through **service endpoints**: webhooks (HTTPS to your
 
 1. **Authenticate** the call: check the key or header, compare it in constant time, keep the value in Key Vault, rotate it. An anonymous HTTP trigger that "nobody knows the URL of" is open to anyone who finds it in a log or a browser history.
 2. **Validate** the message: expected `MessageName` and `PrimaryEntityName` only; reject everything else.
-3. **Reject stale events** using `OperationCreatedOn` (with a small tolerance) to limit replays.
-4. **Be idempotent**: Dataverse retries failed calls, so the same event may arrive twice. Deduplicate by `CorrelationId` + record + message, or make the processing naturally idempotent.
-5. **Answer fast** and queue the work: a slow webhook can time out and be retried.
+3. **Reject stale events** using `OperationCreatedOn` (with a small tolerance) to limit replays. In the JSON body dates look like `/Date(1506384247000)/`, so convert them first.
+4. **Be idempotent**: after a 502, 503 or 504 Dataverse tries once more, and people restart failed system jobs, so the same event may arrive twice. Deduplicate by `CorrelationId` + record + message, or make the processing naturally idempotent.
+5. **Answer fast** and queue the work: after 60 seconds the call fails. Any other error isn't retried at all, so an event can also be **lost**: use Service Bus when every event matters.
+6. **Expect a cut payload**: above 256 KB Dataverse sends the `x-ms-dynamics-msg-size-exceeded` header and leaves out `InputParameters` and the images. Read the record back instead of assuming that a missing field is empty.
 
 **Service Bus.** The endpoint authenticates with a **SAS key** stored in the registration. Use a SAS policy with **Send** rights only on that one queue or topic, and rotate it. The consumers read with their own identities (managed identity with the Azure Service Bus Data Receiver role), not with a shared root key.
 

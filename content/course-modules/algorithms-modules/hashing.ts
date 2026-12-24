@@ -212,6 +212,24 @@ export const hashingModule: ModuleDef = {
         "c",
         L("Pass a comparer: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`", "Передати компаратор: `new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)`"),
       ),
+      q(
+        "modify-in-foreach",
+        L(
+          "Inside `foreach (var kv in dict)` on .NET 8 or later, which operation throws `InvalidOperationException` on the next step?",
+          "Усередині `foreach (var kv in dict)` на .NET 8 чи новішому: яка операція призведе до `InvalidOperationException` на наступному кроці?",
+        ),
+        [
+          L("`dict.Remove(kv.Key)`", "`dict.Remove(kv.Key)`"),
+          L("`dict.ContainsKey(key)`", "`dict.ContainsKey(key)`"),
+          L("Adding a new key", "Додавання нового ключа"),
+          L("All of them", "Усі вони"),
+        ],
+        "c",
+        L(
+          "Since .NET Core 3.0, `Remove` and `Clear` don't invalidate the enumerator of a `Dictionary` or `HashSet`; adding does. On .NET Framework, where Dataverse plug-ins run, removing throws too",
+          "Починаючи з .NET Core 3.0, `Remove` і `Clear` не роблять недійсним перебирач `Dictionary` чи `HashSet`, а додавання робить. На .NET Framework, де виконуються плагіни Dataverse, видалення теж кидає виняток",
+        ),
+      ),
     ]),
     csPractice({
       slug: "own-hash-map",

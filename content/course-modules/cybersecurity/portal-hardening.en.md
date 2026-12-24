@@ -2,6 +2,7 @@ Permissions decide what a visitor may see. Hardening reduces how much an attacke
 
 ## Visibility and access
 
+- **Anonymous access to Dataverse.** If a site has no public data, an administrator can switch anonymous reading off in the Power Platform admin center (**Manage → Power Pages → Settings → Anonymous access to Dataverse**), for chosen sites or the whole tenant. It overrides whatever table permissions the makers set. Anonymous visitors can still *create* records, so contact forms keep working.
 - **Site visibility.** A site can be **private** (only chosen people in your tenant can open it) or **public**. Keep sites private while they're being built; publish deliberately.
 - **Registration.** Turn off open registration where the audience is known; use **invitations** or sign-in only through Entra ID / External ID with pre-created contacts. If registration must stay open, require e-mail confirmation and CAPTCHA.
 - **Identity providers.** Disable those you don't use (especially local authentication). Require MFA in the identity provider.
@@ -32,11 +33,11 @@ Liquid runs on the server with the site's permissions filter applied, but it doe
 
 ## HTTP headers and CORS
 
-Set security headers through site settings: `HTTP/Content-Security-Policy` (start with `-Report-Only`), `HTTP/X-Frame-Options`, `HTTP/X-Content-Type-Options`. Configure **CORS** (`HTTP/Access-Control-Allow-Origin`…) only if another site really calls your portal from a browser, and only for that exact origin.
+Set security headers through site settings: `HTTP/Content-Security-Policy` (sites created before November 2025 may have none; start with `-Report-Only`), `HTTP/X-Frame-Options`, `HTTP/X-Content-Type-Options`. Configure **CORS** (`HTTP/Access-Control-Allow-Origin`…) only if another site really calls your portal from a browser, and only for that exact origin.
 
 ## Traffic protection
 
-- **Web Application Firewall.** Power Pages can turn on a WAF at the edge (Azure Front Door) with managed rule sets for common attacks (OWASP core rules, bot protection) and custom rules such as rate limits and geo filters.
+- **Web Application Firewall.** Power Pages can turn on a WAF at the edge (Azure Front Door) with managed rule sets for common attacks (OWASP core rules, bot protection) and custom rules such as rate limits and geo filters. It is available for production sites. A WAF doesn't fix a wrong table permission: a request for data that the site allows looks perfectly normal.
 - **IP restrictions** for sites that serve only known networks (partners, an internal audience).
 - **CAPTCHA** on anonymous forms, and rate limits on anything that creates records or sends e-mails, so a bot can't flood Dataverse or use you as a spam relay.
 
@@ -52,6 +53,6 @@ Keep **custom errors** on and **detailed errors** off in production: stack trace
 
 ## Check it
 
-- Run the **security scan** in the Power Pages Security workspace: it scans the site (a deep scan follows OWASP-style checks) and lists findings with fixes.
+- Run the **security scan** in the Power Pages Security workspace: it scans the site (a deep scan follows OWASP-style checks) and lists findings with fixes. By default it covers **only anonymous pages**: tick *Include authenticated pages* and give it a test account.
 - Review the site's **Security** workspace pages: table permissions with Global scope, roles with many permissions, anonymous access.
 - Test as anonymous and as each persona, including direct `/_api/` calls and changed ids in URLs.

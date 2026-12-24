@@ -32,7 +32,7 @@ The heap never holds more than k entries: **O(N log k)** for N elements in total
 Keep the **smaller half** of the numbers in a **max-heap** and the **larger half** in a **min-heap**, with sizes equal or the max-heap one bigger:
 
 1. Push the new number into the right half (compare with the max-heap's top).
-2. Rebalance: move a top from the bigger heap to the other if the sizes differ by more than one.
+2. Rebalance: if the max-heap is now two bigger, move its top to the min-heap; if the min-heap is bigger, move its top to the max-heap.
 3. The median is the max-heap's top (odd count) or the average of both tops (even count).
 
 O(log n) per number, O(1) per median query. The sliding window median adds lazy deletion of numbers that left the window.

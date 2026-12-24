@@ -18,11 +18,13 @@ Security questions in a Dynamics 365 interview rarely ask for definitions alone.
 
 ## Power Pages
 
-**How does a portal decide what a customer can see?** Web roles of the contact, and table permissions with scopes Global, Contact, Account, Self and Parent; plus column and page permissions. The site doesn't use Dataverse security roles of the visitor.
+**How does a portal decide what a customer can see?** Web roles of the contact, and table permissions with scopes Global, Contact, Account, Self and Parent; plus column and page permissions. In the classic model the site checks them itself; with enhanced authorization (2026) they are mapped to Dataverse users, roles and record filters, and Dataverse enforces them.
 
 **A customer reports they can see another company's cases. What do you check first?** Permissions on `incident` assigned to their web roles (especially Authenticated Users), looking for a Global scope or a wrong relationship in an Account/Contact scope; then the Web API site settings and any Liquid `fetchxml` that might show data. Contain first: remove the permission or make the site private.
 
-**How do you protect the portal Web API?** Enable it only for needed tables, list fields explicitly (never `*`), rely on table and column permissions, keep the anti-forgery token, and add WAF rate limits.
+**How do you protect the portal Web API?** Enable it only for needed tables, list fields explicitly (`*` stopped working in September 2026), rely on table and column permissions, keep the anti-forgery token, and add WAF rate limits.
+
+**Millions of records leaked from Power Pages sites in 2026. Was it a platform bug?** According to the published analyses, no: the Anonymous Users role had Read on sensitive tables and the Web API was on. I'd check exactly that combination first, from a browser that isn't signed in, and turn off anonymous access to Dataverse where the site doesn't need it.
 
 ## Server side
 
@@ -41,6 +43,20 @@ Security questions in a Dynamics 365 interview rarely ask for definitions alone.
 **What happens to secure vs unsecure plug-in configuration in a solution export?** Unsecure is exported; secure isn't, and only system administrators can read it. For secrets, prefer environment variables backed by Key Vault.
 
 **A secret leaked to Git. Your steps?** Revoke and rotate immediately, check sign-in and audit logs for use, clean history, add push protection, move to managed identity.
+
+**What is device code phishing, and why doesn't MFA stop it?** The attacker starts a sign-in on their own device and persuades the victim to enter the code on the real Microsoft page. The victim passes MFA honestly, and the attacker gets the tokens. Block the device code flow with Conditional Access, require compliant devices, and watch for new devices and unusual sign-ins.
+
+## AI agents
+
+**What is indirect prompt injection?** Instructions hidden in data that an agent reads: a case description, an e-mail, a web page. The model can't reliably tell data from commands, so a filter helps but doesn't solve it. The real limit is what the agent is *able* to do.
+
+**A Copilot Studio agent answers customers and can update cases. How do you secure it?** Run the tools with the user's credentials, not the maker's. Give it few and narrow tools. Check the record and the values in a custom API or a plug-in. Ask a person to confirm refunds, deletions and outgoing messages. Limit connectors with data policies, and log every tool call.
+
+**Does a Dataverse MCP server bypass security roles?** No, it works with the rights of the signed-in user. The risk is that an agent uses *all* the rights of that user, quickly and at the wrong suggestion. So connect it with an account that has little, start with read-only work in a development environment, and allow only known clients.
+
+## Supply chain
+
+**An npm package used by your PCF control was compromised yesterday. What do you do?** Find out from lock files whether the bad version was ever installed, on a developer's machine or in the pipeline. If so, treat every secret on that machine as leaked and rotate it. Pin a clean version, rebuild, redeploy. Then prevent it: `npm ci`, a minimum release age, no install scripts, and a pipeline without long-lived secrets.
 
 ## Operations
 

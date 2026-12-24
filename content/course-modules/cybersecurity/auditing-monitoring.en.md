@@ -16,7 +16,7 @@ Admins can delete audit logs. That's useful for storage and fatal for investigat
 
 ## Activity logging and reads
 
-Dataverse audit history doesn't show who **read** a record. For that, turn on **activity logging** (read and retrieve operations, exports to Excel, report runs) and query it in **Microsoft Purview audit**, together with sign-ins and other Microsoft 365 activity. This is how you answer "who exported all contacts last night?".
+Dataverse audit history doesn't show who **read** a record. For that, turn on **activity logging** (read and retrieve operations, exports to Excel, report runs) and query it in **Microsoft Purview audit**, together with sign-ins and other Microsoft 365 activity. This is how you answer "who exported all contacts last night?". These logs go to Purview for **production environments only**, so test your alerts there and not in a sandbox.
 
 ## Other sources
 
@@ -31,11 +31,16 @@ Dataverse audit history doesn't show who **read** a record. For that, turn on **
 
 ## From logs to alerts
 
-Logs nobody reads are just storage. Send them to a **SIEM**, typically **Microsoft Sentinel**, which has solutions for Power Platform and Dynamics 365 with ready-made analytics rules: mass exports or deletions, role assignments to System Administrator, audit disabled, sign-ins from unusual locations, new application users, connector changes in DLP policies. Then:
+Logs nobody reads are just storage. Send them to a **SIEM**, typically **Microsoft Sentinel** (it is moving from the Azure portal to the Microsoft Defender portal, which becomes the only place for it after 31 March 2027). Its solution for Microsoft Business Apps covers Power Platform and Dynamics 365 and has ready-made analytics rules. Between them and rules of your own, cover: mass exports or deletions, role assignments to System Administrator, audit disabled, sign-ins from unusual locations, new application users, connector changes in DLP policies. Then:
 
 - define who receives which alert and what they do (a runbook per alert);
 - tune rules so that alerts are rare and real: a noisy alert is ignored;
 - test the alerting: assign a test role, export a test view, and check the alert arrives.
+
+## Two blind spots
+
+- **Portal reads.** Anonymous visitors aren't Dataverse users, so mass reading through a site shows up in the *site's* logs. Watch for many requests to `/_api/` and `/_odata/`, paging through a whole table, and calls without a sign-in.
+- **AI agents.** Record which agent acted, for which user, with which tool and arguments. Without that, a wrong update by an agent looks like a decision of the person whose rights it used.
 
 ## What not to log
 

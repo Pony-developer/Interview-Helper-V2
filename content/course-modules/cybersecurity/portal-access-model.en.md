@@ -10,7 +10,9 @@ A **Power Pages** site (formerly Power Apps portals) puts Dataverse data in fron
   - **local authentication** (user name and password stored by the site): legacy, not recommended. Prefer an external provider that brings MFA, lockout and password policies.
 - Every signed-in contact gets the built-in **Authenticated Users** role, plus any web roles you assign.
 
-The site itself talks to Dataverse with its own identity. It doesn't use the visitor's Dataverse security roles at all: **web roles and table permissions are the only thing that stands between the internet and your data.**
+In the classic model the site itself talks to Dataverse with its own identity, and Power Pages filters the data. **Web roles and table permissions are the only thing that stands between the internet and your data.**
+
+Since July 2026 a site can opt in to **enhanced authorization**: every contact is mapped to an internal Dataverse user, every web role to a security role, and every table permission to a privilege with a record filter. Dataverse itself then enforces the access. You still configure web roles and table permissions as before, and a wrong Global permission is still wrong: the new model changes who checks the rule, not the rule.
 
 ## Table permissions
 
@@ -23,6 +25,7 @@ A table permission grants **privileges** (Read, Write, Create, Delete, Append, A
 | **Account** | records related to the contact's parent account (e.g. every case of my company) |
 | **Self** | the contact record of the signed-in user (my profile) |
 | **Parent** | records related to records allowed by another (parent) permission: the notes of cases I can see |
+| **Custom** | records that match a FetchXML filter (only free events for anonymous visitors); needs enhanced authorization |
 
 Permissions are additive: a user gets the union of everything their web roles allow. That's why one forgotten Global permission on Authenticated Users exposes the whole table to anyone who registers.
 
@@ -42,10 +45,10 @@ Client-side scripts on a site can read and write Dataverse through `/_api/…`. 
 
 ```text
 Webapi/contact/enabled = true
-Webapi/contact/fields  = firstname,lastname,telephone1     (never *)
+Webapi/contact/fields  = firstname,lastname,telephone1     (* no longer works)
 ```
 
-Every call is also checked against table and column permissions, and requires the anti-forgery token (`__RequestVerificationToken` header). List columns explicitly: `*` lets a script write any column, including ones your forms never show (`parentcustomerid`, `ownerid`, status fields).
+Every call is also checked against table and column permissions, and requires the anti-forgery token (`__RequestVerificationToken` header). List columns explicitly. The wildcard `*` used to expose every column, including ones your forms never show (`parentcustomerid`, `ownerid`, status fields). Microsoft removed it for all sites on **14 September 2026**: requests to a table configured with `*` now fail. When you repair such a site, don't paste in the full list of columns, or you recreate the problem; list what the pages need.
 
 ## Designing it
 

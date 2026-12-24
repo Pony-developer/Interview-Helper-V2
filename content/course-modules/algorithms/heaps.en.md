@@ -88,7 +88,9 @@ Console.WriteLine(pq.Dequeue());               // fix prod bug
 var maxPq = new PriorityQueue<string, int>(Comparer<int>.Create((a, b) => b.CompareTo(a)));
 ```
 
-`PriorityQueue` is not stable and can't update a priority in place. The common workaround ("lazy deletion"): push the element again with its new priority, and when you pop an entry that is out of date, skip it.
+`PriorityQueue` is not stable and can't update a priority in place. The common workaround ("lazy deletion"): push the element again with its new priority, and when you pop an entry that is out of date, skip it. .NET 9 added `Remove(element, …)`, but it scans the whole heap, O(n), so in Dijkstra lazy deletion is still the better choice.
+
+Inside, `PriorityQueue` is a **4-ary** heap: each node has four children, so the tree is half as deep and friendlier to the CPU cache. The costs are the same O(log n).
 
 ## Complexity summary
 

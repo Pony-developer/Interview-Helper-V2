@@ -49,6 +49,6 @@ if (nodes.TryGetValue(key, out node))
 - **Thread safety:** wrap both structures in one `lock`; two separate concurrent collections can't keep each other consistent.
 - **LFU** (least *frequently* used): a dictionary from key to node plus a dictionary from frequency to a linked list of nodes, and the current minimum frequency.
 - **Expiry by time (TTL):** store the expiry time in the node and check it on `Get`; a background sweep or a priority queue by expiry removes stale entries.
-- **In real code:** `Microsoft.Extensions.Caching.Memory.MemoryCache` with a `SizeLimit`, rather than your own class.
+- **In real code:** `Microsoft.Extensions.Caching.Memory.MemoryCache` with a `SizeLimit`, rather than your own class. Know the difference: every entry must then set its `Size`, and it isn't a strict LRU. When there's no room, the new entry isn't stored, and a background compaction removes expired entries first, then the low-priority and least recently used ones.
 
 You'll build the cache in the practice of this module.

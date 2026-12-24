@@ -33,6 +33,7 @@ export const identityModule: ModuleDef = {
   slides: [
     lecture("oauth-oidc", L("OAuth 2.0 and OpenID Connect without the confusion", "OAuth 2.0 та OpenID Connect без плутанини")),
     lecture("entra-dataverse", L("Entra ID, application users and Dataverse authentication", "Entra ID, користувачі застосунків і автентифікація в Dataverse")),
+    lecture("identity-attacks", L("How sign-ins are attacked today, and which policy stops what", "Як сьогодні атакують вхід і яка політика що зупиняє")),
     jsPractice({
       slug: "token-claims",
       title: L("Practice: Validate the claims of an access token", "Практика: Перевірте твердження токена доступу"),
@@ -132,6 +133,36 @@ export const identityModule: ModuleDef = {
         ],
         "a",
         L("The app called with its own identity (application permissions)", "Застосунок викликав від власного імені (дозволи застосунку)"),
+      ),
+      q(
+        "device-code",
+        L(
+          "An employee enters a code from a \"Teams invitation\" on the real Microsoft page and passes MFA. Minutes later someone else reads their mail. What would have stopped it?",
+          "Працівник вводить код із «запрошення в Teams» на справжній сторінці Microsoft і проходить MFA. За кілька хвилин хтось інший читає його пошту. Що це зупинило б?",
+        ),
+        [
+          L("A longer password that is changed every month", "Довший пароль, який змінюють щомісяця"),
+          L("SMS codes instead of an authenticator app", "Коди з SMS замість застосунку-автентифікатора"),
+          L("A spelling check of the sign-in page's address", "Перевірка адреси сторінки входу"),
+          L("Blocking device code flow in Conditional Access", "Блокування device code flow у Conditional Access"),
+        ],
+        "d",
+        L("The page and the MFA were real, but the tokens went to the attacker's device, which had started the sign-in", "Сторінка й MFA були справжні, але токени отримав пристрій зловмисника, який почав цей вхід"),
+      ),
+      q(
+        "consent",
+        L(
+          "A user approved a malicious app that reads their mail and Dataverse data. Their password has been reset. What else is needed?",
+          "Користувач схвалив шкідливий застосунок, що читає його пошту й дані Dataverse. Пароль уже скинули. Що ще потрібно?",
+        ),
+        [
+          L("Remove the consent and the app", "Забрати згоду й застосунок"),
+          L("Nothing: the reset removes all access", "Нічого: скидання забирає весь доступ"),
+          L("Clear the browser's cookies", "Очистити cookie браузера"),
+          L("Move the user to another business unit", "Перевести користувача в інший бізнес-підрозділ"),
+        ],
+        "a",
+        L("The app has its own tokens. Afterwards restrict user consent to verified publishers and low-impact permissions.", "Застосунок має власні токени. Після цього обмежте згоду користувачів перевіреними видавцями й дозволами з низьким впливом."),
       ),
     ]),
   ],

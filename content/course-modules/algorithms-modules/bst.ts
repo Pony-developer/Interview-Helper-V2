@@ -123,6 +123,13 @@ const sortedCollections = (book: string, nearby: string) =>
     private readonly SortedDictionary<int, int> bookings = new SortedDictionary<int, int>();
     private readonly SortedSet<int> starts = new SortedSet<int>();
 
+    // A sentinel: an empty booking before all others, so a search always finds something
+    public Calendar()
+    {
+        starts.Add(int.MinValue);
+        bookings[int.MinValue] = int.MinValue;
+    }
+
     // Books [start, end) if it doesn't overlap an existing booking. O(log n) lookups with the sorted set.
     public bool Book(int start, int end)
     {
@@ -254,6 +261,24 @@ export const bstModule: ModuleDef = {
             "Коли потрібні ключі по порядку, мінімум/максимум чи «найближчий до x ключ»; платите O(log n) на операцію замість O(1)",
           ),
       ),
+      q(
+        "view-count",
+        L(
+          "`set` is a `SortedSet<int>` with a million elements. Which call is O(n), not O(log n), on modern .NET?",
+          "`set` — це `SortedSet<int>` на мільйон елементів. Який виклик у сучасному .NET коштує O(n), а не O(log n)?",
+        ),
+        [
+          L("`set.GetViewBetween(0, x).Max`", "`set.GetViewBetween(0, x).Max`"),
+          L("`set.Contains(x)`", "`set.Contains(x)`"),
+          L("`set.Remove(x)`", "`set.Remove(x)`"),
+          L("`set.GetViewBetween(0, x).Count`", "`set.GetViewBetween(0, x).Count`"),
+        ],
+        "d",
+        L(
+          "`Count` of a view walks every element in the range, and LINQ's `Any()` calls it too. Use `Min` / `Max` with a sentinel instead",
+          "`Count` подання перебирає всі елементи діапазону, і LINQ-метод `Any()` теж його викликає. Натомість беріть `Min` / `Max` із вартовим",
+        ),
+      ),
     ]),
     csPractice({
       slug: "bst-operations",
@@ -352,8 +377,8 @@ static bool Valid(TreeNode node, long min, long max)
       ),
       solution: sortedCollections(
         `        // the last booking that starts before end must end at or before start
-        var before = starts.GetViewBetween(int.MinValue, end - 1);
-        if (before.Count > 0 && bookings[before.Max] > start) return false;
+        int previous = starts.GetViewBetween(int.MinValue, end - 1).Max;
+        if (bookings[previous] > start) return false;
         bookings[start] = end;
         starts.Add(start);
         return true;`,

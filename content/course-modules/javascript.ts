@@ -38,6 +38,7 @@ import { objectsModule } from "./javascript-modules/objects";
 import { practiceGymOneModule } from "./javascript-modules/practice-gym-one";
 import { practiceGymTwoModule } from "./javascript-modules/practice-gym-two";
 import { promisesModule } from "./javascript-modules/promises";
+import { promisesInDepthModule } from "./javascript-modules/promises-in-depth";
 import { prototypesModule } from "./javascript-modules/prototypes";
 import { regularExpressionsModule } from "./javascript-modules/regular-expressions";
 import { scopeClosuresModule } from "./javascript-modules/scope-closures";
@@ -48,6 +49,7 @@ import { testingGymModule } from "./javascript-modules/testing-gym";
 import { textGymModule } from "./javascript-modules/text-gym";
 import { thisBindingModule } from "./javascript-modules/this-binding";
 import { trickyOutputModule } from "./javascript-modules/tricky-output";
+import { typeCoercionModule } from "./javascript-modules/type-coercion";
 import { typesOperatorsModule } from "./javascript-modules/types-operators";
 import { typescriptBridgeModule } from "./javascript-modules/typescript-bridge";
 import { webAppsModule } from "./javascript-modules/web-apps";
@@ -67,6 +69,7 @@ export const javascriptModules: ModuleDef[] = [
   stringsModule,
   arraysModule,
   objectsModule,
+  typeCoercionModule,
   collectionsJsonDatesModule,
   i18nIntlModule,
   practiceGymOneModule,
@@ -79,6 +82,7 @@ export const javascriptModules: ModuleDef[] = [
   eventLoopModule,
   promisesModule,
   asyncAwaitModule,
+  promisesInDepthModule,
   iteratorsGeneratorsModule,
   asyncGymModule,
   esModulesModule,

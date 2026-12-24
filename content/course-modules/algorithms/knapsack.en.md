@@ -47,7 +47,7 @@ Taking the best value per kilogram first is optimal for the **fractional** knaps
 
 ## Complexity: pseudo-polynomial
 
-O(n · W) is polynomial in the **value** of W, not in its number of digits. With W = 10¹⁸ the table is impossible. The general knapsack problem is NP-hard; the DP works because W is small. For large W but small n (≤ 40), "meet in the middle" splits the items into two halves of 2ⁿ/² subsets each.
+O(n · W) is polynomial in the **value** of W, not in its number of digits. With W = 10¹⁸ the table is impossible. The general knapsack problem is NP-hard; the DP works because W is small. For large W but small n (≤ 40), "meet in the middle" splits the items into two halves with 2^(n/2) subsets each.
 
 ## Recognising a knapsack
 

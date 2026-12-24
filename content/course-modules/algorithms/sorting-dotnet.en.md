@@ -8,11 +8,12 @@ list.Sort();                               // in place, introsort, not stable
 list.Sort((a, b) => a.Age.CompareTo(b.Age));
 var sorted = people.OrderBy(p => p.LastName).ThenBy(p => p.FirstName).ToList();   // stable, new list
 var desc = people.OrderByDescending(p => p.Salary);
+var asc = numbers.Order();                 // .NET 7+: instead of OrderBy(x => x)
 ```
 
 ## Comparisons: the contract
 
-A comparison returns a **negative** number if `a` goes first, **zero** if they're equal, **positive** if `b` goes first. It must be consistent: if `a < b` and `b < c` then `a < c`, and `Compare(a, a) == 0`. An inconsistent comparer (for example, a random one to "shuffle") can make `Array.Sort` throw or produce garbage.
+A comparison returns a **negative** number if `a` goes first, **zero** if they're equal, **positive** if `b` goes first. It must be consistent: if `a < b` and `b < c` then `a < c`, and `Compare(a, a) == 0`. An inconsistent comparer (for example, a random one to "shuffle") can make `Array.Sort` throw or produce garbage. To shuffle, use `Random.Shared.Shuffle(array)` (.NET 8+) or the Fisher–Yates loop from the bits and maths module.
 
 ```csharp
 // Multi-key: folders first, then largest size, then name
@@ -49,7 +50,7 @@ Other ways to define order: implement `IComparable<T>` on the type ("natural ord
 | "is it sorted?" | one pass comparing neighbours |
 | a sorted stream of incoming items | a heap or `SortedSet` |
 
-**Quickselect** is quicksort that recurses into **one** side only: after partitioning, the pivot is at its final index p. If `p == k`, done; if `k < p`, continue on the left; otherwise on the right. The expected work is `n + n/2 + n/4 + … = 2n`: O(n). With a bad pivot it degrades to O(n²), so use a random pivot on adversarial data.
+**Quickselect** is quicksort that recurses into **one** side only: after partitioning, the pivot is at its final index p. If `p == k`, done; if `k < p`, continue on the left; otherwise on the right. If every pivot landed in the middle, the work would be `n + n/2 + n/4 + … ≈ 2n`; with random pivots, finding the median takes about 3.4n comparisons on average. Both are O(n). With bad pivots it degrades to O(n²), so choose the pivot at random when the input may be sorted or hostile.
 
 ```csharp
 static int QuickSelect(int[] a, int k)

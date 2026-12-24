@@ -7,6 +7,7 @@ export const regularExpressionsModule: ModuleDef = {
   slides: [
     lecture("regex-basics", L("Patterns from scratch", "Шаблони з нуля")),
     lecture("regex-groups", L("Groups, lookaround and methods", "Групи, перевірки довкола та методи")),
+    lecture("regex-engine", L("How the engine searches: backtracking, y and m", "Як шукає рушій: перебір, y та m")),
     jsPractice({
       slug: "regex-extract",
       title: L("Practice: Extract data from text", "Практика: Витягніть дані з тексту"),
@@ -144,6 +145,43 @@ console.log(render("{{ a.b.c }}|{{ user.name | lower }}", data));
           L("`[...str.matchAll(/(\\w)(\\d)/g)]`", "`[...str.matchAll(/(\\w)(\\d)/g)]`"),
           L("`str.search(/(\\w)(\\d)/g)`", "`str.search(/(\\w)(\\d)/g)`"),
           L("`/(\\w)(\\d)/.test(str)`", "`/(\\w)(\\d)/.test(str)`"),
+        ],
+        "b",
+      ),
+    ]),
+    quiz("regex-engine-quiz", L("Quiz: How the engine searches", "Квіз: Як шукає рушій"), [
+      q(
+        "redos",
+        L("Which patterns are at risk of catastrophic backtracking on a long string that almost matches?", "Яким шаблонам загрожує катастрофічний перебір на довгому рядку, що майже підходить?"),
+        [
+          L("`/^(a+)+$/`", "`/^(a+)+$/`"),
+          L("`/^a+$/`", "`/^a+$/`"),
+          L("`/^(\\w+\\s?)*$/`", "`/^(\\w+\\s?)*$/`"),
+          L("`/^\\w+(\\s\\w+)*$/`", "`/^\\w+(\\s\\w+)*$/`"),
+        ],
+        ["a","c"],
+        L("In both the same characters can be split into groups in a huge number of ways", "В обох ті самі символи можна розбити на групи величезною кількістю способів"),
+      ),
+      q(
+        "greedy-back",
+        L("What does this print?\n\n```js\nconsole.log('\"a\" and \"b\"'.match(/\".+\"/)[0]);\n```", "Що це надрукує?\n\n```js\nconsole.log('\"a\" and \"b\"'.match(/\".+\"/)[0]);\n```"),
+        [
+          L("`\"a\"`", "`\"a\"`"),
+          L("`\"b\"`", "`\"b\"`"),
+          L("`a`", "`a`"),
+          L("`\"a\" and \"b\"`", "`\"a\" and \"b\"`"),
+        ],
+        "d",
+        L("`.+` takes everything and then steps back to the last quote", "`.+` забирає все, а потім відступає до останньої лапки"),
+      ),
+      q(
+        "sticky",
+        L("How does the flag `y` differ from `g`?", "Чим прапорець `y` відрізняється від `g`?"),
+        [
+          L("It ignores letter case", "Не зважає на регістр"),
+          L("The match must start exactly at `lastIndex`", "Збіг має починатися точно з `lastIndex`"),
+          L("It finds matches from the end of the string", "Шукає збіги з кінця рядка"),
+          L("It makes `^` match every line", "Застосовує `^` до кожного рядка"),
         ],
         "b",
       ),

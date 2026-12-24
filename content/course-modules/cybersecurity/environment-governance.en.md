@@ -8,7 +8,9 @@ Roles protect data inside an environment. A whole layer of security sits **aroun
 - Use **Managed Environments** for production: they unlock IP firewall, customer-managed keys, sharing limits, solution checker enforcement and usage insights.
 - Protect against loss: backups and retention, and the ability to restore deleted environments within the recovery period.
 
-## Data loss prevention (DLP) policies
+## Data policies (DLP)
+
+Microsoft now calls them simply **data policies**; people and older documents still say DLP.
 
 Power Automate and Power Apps can move data anywhere a connector reaches. **DLP policies** classify connectors into **Business**, **Non-business** and **Blocked**: a flow or app can't combine connectors from the Business and Non-business groups, and Blocked connectors can't be used at all. Typical baseline:
 
@@ -18,9 +20,11 @@ Power Automate and Power Apps can move data anywhere a connector reaches. **DLP 
 
 Policies can be tenant-wide or per environment, and **connector action control** and **endpoint filtering** narrow individual connectors (for example, allow HTTP only to your own domains). **Tenant isolation** blocks connections to other Entra tenants, so a maker can't sign the Dataverse connector into a personal tenant.
 
+**Advanced connector policies** are the next generation. Instead of three groups there is an allow-list: every connector and action is blocked until you allow it, and a connector that Microsoft adds tomorrow is blocked too. They also cover MCP servers. They don't cover custom and HTTP connectors yet, so keep a classic data policy for those; in the default mixed mode the stricter of the two wins.
+
 ## Network and session controls
 
-- **IP firewall for Dataverse**: allow access only from listed IP ranges (office, VPN, Azure services); start in audit-only mode.
+- **IP firewall for Dataverse**: allow access only from listed IP ranges (office, VPN, Azure services); start in audit-only mode. Two settings surprise people: audit-only is on by default, so nothing is blocked until you turn it off, and **application users are allowed from any address** by default. A stolen client secret therefore works from anywhere until you clear that option.
 - **IP-based cookie binding**: a session cookie stolen and replayed from another IP address stops working.
 - **Session and inactivity timeouts** (Privacy + Security settings): shorter for sensitive environments.
 - **Conditional Access** in Entra ID, targeting the Dynamics 365 / Power Apps cloud apps: compliant devices, MFA, blocked countries, sign-in risk.

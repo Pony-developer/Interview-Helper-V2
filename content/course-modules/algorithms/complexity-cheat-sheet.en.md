@@ -9,7 +9,7 @@
 | doubly linked list | O(n) | O(n) | O(1) at a known node | O(1) at a known node | `LinkedList<T>` |
 | stack / queue / deque | – | O(n) | O(1) | O(1) | ends only |
 | hash table | – | O(1)† | O(1)† | O(1)† | †average; no order |
-| balanced BST | O(log n) | O(log n) | O(log n) | O(log n) | sorted, ranges, floor/ceiling |
+| balanced BST | O(log n) with subtree sizes, else O(n) | O(log n) | O(log n) | O(log n) | sorted, ranges, floor/ceiling |
 | binary heap | O(1) min | O(n) | O(log n) | O(log n) min | build in O(n) |
 | trie | – | O(L) | O(L) | O(L) | L = key length |
 | union-find | – | ≈O(1) | ≈O(1) union | – | α(n) amortized |
@@ -43,11 +43,11 @@
 | --- | --- | --- | --- |
 | BFS / DFS | O(V + E) | O(V) | reachability, components, shortest unweighted |
 | topological sort (Kahn / DFS) | O(V + E) | O(V) | dependencies, DAG check |
-| Dijkstra (binary heap) | O((V + E) log V) | O(V) | shortest paths, weights ≥ 0 |
+| Dijkstra (binary heap) | O((V + E) log V) | O(V + E) with stale entries | shortest paths, weights ≥ 0 |
 | Bellman–Ford | O(V · E) | O(V) | negative weights, negative cycles |
 | Floyd–Warshall | O(V³) | O(V²) | all pairs, small graphs |
 | Kruskal | O(E log E) | O(V) | minimum spanning tree |
-| Prim (binary heap) | O(E log V) | O(V) | minimum spanning tree |
+| Prim (binary heap) | O(E log V) | O(V + E) with stale entries | minimum spanning tree |
 
 ## Common DP problems
 

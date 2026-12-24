@@ -49,12 +49,28 @@ The browser enforces nothing but reports every violation. Collect the reports, f
 
 ## CSP in a model-driven app
 
-Dynamics 365 / Power Apps lets an admin configure CSP per environment in the Power Platform admin center (**Settings → Privacy + Security → Content security policy**), separately for model-driven and canvas apps: turn enforcement on or off, set a reporting endpoint, and adjust directives such as `frame-ancestors` (by default only the app's own origin may frame it). Practical consequences for developers:
+Dynamics 365 / Power Apps lets an admin configure CSP per environment in the Power Platform admin center (**Settings → Privacy + Security → Content security policy**), separately for model-driven and canvas apps: turn enforcement on or off, set a reporting endpoint, and adjust directives. There are two levels, and mixing them up is a common mistake:
 
-- web resources that use inline handlers or `eval` will break when the admin enforces CSP;
-- external scripts loaded from arbitrary CDNs may be blocked: ship libraries as web resources in your solution;
+| Mode | `script-src` | What it really protects from |
+| --- | --- | --- |
+| **Default** policy | `* 'unsafe-inline' 'unsafe-eval' blob:` | clickjacking only (`frame-ancestors 'self' https://*.powerapps.com`); injected scripts still run |
+| **Strict CSP** | `'self' blob:` and Microsoft's own domains | XSS too: inline scripts, `eval` and unknown hosts are blocked |
+
+So "CSP is on" says little until you know which one. Practical consequences for developers:
+
+- under Strict CSP, web resources that use inline scripts, inline handlers or `eval` break;
+- under Strict CSP, scripts from arbitrary CDNs are blocked unless the admin adds the host: ship libraries as web resources in your solution;
+- the settings apply to **every** app in the environment, so turn them on in a test environment, then use report-only in production, then enforce;
 - if your app is embedded in Teams, SharePoint or a portal, those hosts must be in `frame-ancestors`.
 
 ## CSP in Power Pages
 
-A Power Pages site sends the headers from site settings: `HTTP/Content-Security-Policy` (and `HTTP/Content-Security-Policy-Report-Only`). The default site has no strict policy, so set one. Remember what the site loads: your own scripts and Liquid-generated pages, the portal's bundled scripts, identity provider pages for sign-in, analytics, maps or CAPTCHA services. Start with report-only, watch the violations, and tighten.
+A Power Pages site sends the headers from site settings: `HTTP/Content-Security-Policy` (and `HTTP/Content-Security-Policy-Report-Only`). Sites created after **10 November 2025** have a policy from the start:
+
+```text
+script-src 'self' content.powerapps.com … 'nonce'; style-src 'unsafe-inline' https:;
+```
+
+With `'nonce'` in the setting, Power Pages generates a new value for each request and adds it to the inline scripts of your pages and Liquid templates; inline event handlers are covered by hashes. Scripts that your JavaScript creates at run time don't get the nonce, so move them to files. The default doesn't include `frame-ancestors`, `object-src` or `base-uri`: add them yourself.
+
+**Older sites don't get this automatically.** If the setting is missing, there is no CSP. Remember what the site loads: your own scripts and Liquid-generated pages, the portal's bundled scripts, identity provider pages for sign-in, analytics, maps or CAPTCHA services. Start with report-only, watch the violations, and tighten.

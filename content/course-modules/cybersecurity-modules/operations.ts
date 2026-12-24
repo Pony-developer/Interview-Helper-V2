@@ -36,6 +36,7 @@ export const operationsModule: ModuleDef = {
   slides: [
     lecture("auditing-monitoring", L("Auditing and monitoring Dynamics 365", "Аудит і моніторинг Dynamics 365")),
     lecture("incident-response", L("Incident response and vulnerability management", "Реагування на інциденти та керування вразливостями")),
+    lecture("security-regulations", L("Deadlines set by law: GDPR, NIS2, CRA and the AI Act", "Строки, встановлені законом: GDPR, NIS2, CRA та AI Act")),
     jsPractice({
       slug: "audit-alerts",
       title: L("Practice: Alerts from the activity log", "Практика: Сповіщення з журналу активності"),
@@ -155,6 +156,36 @@ function detect(events) {
           L("The name of the plug-in step that failed", "Назву кроку плагіна, що впав"),
         ],
         ["a", "b"],
+      ),
+      q(
+        "nis2-clock",
+        L(
+          "A customer covered by NIS2 discovers a significant incident. How soon is the early warning due?",
+          "Замовник, на якого поширюється NIS2, виявляє значний інцидент. За який час потрібне раннє попередження?",
+        ),
+        [
+          L("Within one month", "Протягом одного місяця"),
+          L("After the analysis is finished", "Після завершення аналізу"),
+          L("Within 72 hours", "Протягом 72 годин"),
+          L("Within 24 hours", "Протягом 24 годин"),
+        ],
+        "d",
+        L("24 hours for the early warning, 72 hours for the notification, one month for the final report. The clock starts when you become aware.", "24 години на раннє попередження, 72 години на повідомлення, місяць на остаточний звіт. Відлік починається, коли вам стало відомо."),
+      ),
+      q(
+        "patch-order",
+        L(
+          "Four vulnerabilities are waiting for a fix. Which one goes first?",
+          "На виправлення чекають чотири вразливості. Яка перша?",
+        ),
+        [
+          L("CVSS 9.8 in a tool that runs only on an isolated test machine", "CVSS 9.8 в інструменті, що працює лише на ізольованій тестовій машині"),
+          L("CVSS 7.5 in the public portal, listed in KEV", "CVSS 7.5 у публічному порталі, є в KEV"),
+          L("CVSS 9.1 in a library that isn't in the release build", "CVSS 9.1 у бібліотеці, якої немає в релізній збірці"),
+          L("CVSS 5.0 in an internal report", "CVSS 5.0 у внутрішньому звіті"),
+        ],
+        "b",
+        L("It's already being exploited, and anyone on the internet can reach it", "Її вже експлуатують, і досягти її може будь-хто з інтернету"),
       ),
     ]),
   ],

@@ -43,7 +43,15 @@ What developers break:
 - turning off certificate validation "for testing" (`ServerCertificateCustomValidationCallback = (...) => true`) and shipping it;
 - calling HTTP endpoints from integrations or plug-ins;
 - pinning to an old TLS version or cipher in legacy .NET Framework code (target modern frameworks and let the OS choose);
-- letting certificates expire: track expiry dates of custom domains, client certificates and SAML signing certificates.
+- letting certificates expire: track expiry dates of custom domains, client certificates and SAML signing certificates. This is getting harder to do by hand: a new public TLS certificate may live at most **200 days** since March 2026, 100 days from March 2027 and **47 days** from March 2029. Automate renewal (Key Vault, managed certificates, ACME) and don't pin a certificate in a plug-in or an integration.
+
+## Post-quantum cryptography
+
+A large quantum computer would break RSA and elliptic curves. It doesn't exist yet, but traffic recorded today can be decrypted later ("harvest now, decrypt later"), which matters for data that must stay secret for ten years or more.
+
+- NIST published the replacements in 2024: **ML-KEM** (key exchange, FIPS 203), **ML-DSA** and **SLH-DSA** (signatures, FIPS 204 and 205). .NET 10 has them in `System.Security.Cryptography` (`MLKem`, `MLDsa`).
+- AES-256 and SHA-256 stay safe: only the public-key part changes.
+- What to do now: list where your solution uses RSA or ECC (certificates, JWT signing, your own encryption), keep algorithms in configuration rather than in code (**crypto agility**), and let the platform handle TLS. Don't write your own hybrid scheme.
 
 ## Don't roll your own
 

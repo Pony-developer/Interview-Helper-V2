@@ -25,7 +25,7 @@ static long Gcd(long a, long b) { while (b != 0) { long t = a % b; a = b; b = t;
 static long Lcm(long a, long b) => a / Gcd(a, b) * b;    // divide first to avoid overflow
 ```
 
-Uses: simplifying fractions, the slope of a line as a hashable pair `(dy/g, dx/g)`, scheduling things that repeat every a and b days (they coincide every lcm(a, b)).
+Uses: simplifying fractions, the slope of a line as a hashable pair `(dy/g, dx/g)` (fix the sign too, for example always `dx > 0`, or `(1, 2)` and `(−1, −2)` become different keys), scheduling things that repeat every a and b days (they coincide every lcm(a, b)).
 
 ## Primes
 

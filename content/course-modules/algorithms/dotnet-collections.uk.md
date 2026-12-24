@@ -7,6 +7,7 @@
 | список, що росте | `List<T>` | `Add` O(1)*, `this[i]` O(1), `Insert`/`RemoveAt` O(n), `Contains` O(n), `Sort` O(n log n), `BinarySearch` O(log n) |
 | фіксований розмір, найшвидше | `T[]` | `Array.Sort`, `Array.BinarySearch`, `Array.Fill` (.NET Core), `Array.Copy` |
 | ключ → значення | `Dictionary<K, V>` | `TryGetValue`, запис індексатором, `ContainsKey`, `Remove`: O(1) у середньому |
+| ключ → значення в порядку вставки | `OrderedDictionary<K, V>` (.NET 9+) | пошук O(1) у середньому, `GetAt(i)` O(1), `Insert`/`Remove` O(n) |
 | множина унікальних елементів | `HashSet<T>` | `Add` повертає bool, `Contains`, `Remove` O(1); `UnionWith`, `IntersectWith`, `ExceptWith` |
 | відсортована множина | `SortedSet<T>` | `Add`, `Remove`, `Contains` O(log n); `Min`, `Max`; `GetViewBetween(lo, hi)` |
 | відсортований словник | `SortedDictionary<K, V>` | операції O(log n); ключі перебираються по порядку |
@@ -56,10 +57,24 @@ var dist = new int[n]; Array.Fill(dist, int.MaxValue);
 - `OrderBy` коштує O(n log n) і **стабільне**; `Distinct`, `ToHashSet`, `GroupBy` — O(n) з хешуванням.
 - `Count()` для звичайного `IEnumerable` перебирає все; `list.Count` — O(1).
 - Відкладене виконання: запит виконується заново щоразу, коли його перебирають. Матеріалізуйте через `ToList()`, якщо використовуєте двічі.
-- `Any()` зупиняється на першому елементі; `Count() > 0` — не обов'язково.
+- `Any()` зупиняється на першому елементі; `Count() > 0` — не обов'язково. Виняток: для колекцій `Any()` читає їхній `Count`, а це O(1) майже всюди, але O(k) для подання `GetViewBetween`.
 - `ElementAt(i)` не для списку коштує O(i).
 - У гарячих циклах звичайні `for` по масивах уникають виділень пам'яті; на співбесідах зрозумілий LINQ цілком нормальний, якщо ви можете назвати його складність.
 
+## Новіші API, які варто знати
+
+| Відколи | API | Що замінює |
+| --- | --- | --- |
+| .NET 6 | `MinBy`, `MaxBy`, `Chunk(size)` | `OrderBy(...).First()`, ручне розбиття на пакети |
+| .NET 6 | `CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out _)++` | два пошуки під час підрахунку в гарячому циклі |
+| .NET 7 | `Order()`, `OrderDescending()` | `OrderBy(x => x)` |
+| .NET 8 | `Random.Shared.Shuffle(array)`, `GetItems` | власноруч написаний Фішер–Єйтс |
+| .NET 9 | `CountBy(key)`, `AggregateBy`, `Index()` | `GroupBy(...).Select(g => g.Count())`, окремий лічильник |
+| .NET 9 | `dict.GetAlternateLookup<ReadOnlySpan<char>>()` | створення підрядка лише заради пошуку |
+| .NET 10 | LINQ `LeftJoin`, `RightJoin` | `GroupJoin` + `SelectMany` + `DefaultIfEmpty` |
+
+На співбесіді назвати коротку форму — плюс, але будьте готові написати те, що під нею: «Я б узяв `CountBy`; якщо хочете, ось цикл зі словником».
+
 ## Застереження щодо Mono / старого .NET (практики цього курсу)
 
-Практики виконуються на Mono з C# 7, де немає `PriorityQueue`, `GetValueOrDefault`, `TryPop`, `Array.Fill`, діапазонів (`a[1..^1]`) і record. На справжній співбесіді з .NET 8 користуйтеся ними вільно; тут напишіть невеликий помічник самі.
+Практики виконуються на Mono з C# 7, де немає `PriorityQueue`, `GetValueOrDefault`, `TryPop`, `Array.Fill`, діапазонів (`a[1..^1]`) і record. На справжній співбесіді з сучасним .NET користуйтеся ними вільно; тут напишіть невеликий помічник самі.

@@ -71,5 +71,6 @@ slide right: hash = ((hash − a·B²) · B + d) mod P    → hash("bcd")
 ## In .NET
 
 - `text.IndexOf(pattern, StringComparison.Ordinal)` for exact technical search; the overload without a comparison is culture-sensitive and slower.
-- `text.Contains`, `StartsWith`, `EndsWith` also take a `StringComparison`.
-- `Regex` (with `RegexOptions.Compiled` or source generators) for patterns; beware catastrophic backtracking on nested quantifiers like `(a+)+`.
+- `StartsWith` and `EndsWith` with a string are culture-sensitive by default too, but `Contains` is ordinal. All of them take a `StringComparison`: write it explicitly and you won't have to remember.
+- `SearchValues<string>` (.NET 9+) with `IndexOfAny` searches for many words at once, vectorised: the everyday answer where theory says Aho–Corasick.
+- `Regex` (with `RegexOptions.Compiled` or source generators) for patterns; beware catastrophic backtracking on nested quantifiers like `(a+)+`. For patterns or input you don't control, set a match timeout or use `RegexOptions.NonBacktracking` (.NET 7+), which guarantees linear time.

@@ -26,7 +26,7 @@ Don't give integrations System Administrator "to make it work": a leaked credent
 | **Workload identity federation** | for GitHub Actions, Azure DevOps or other clouds: trust a token from that system instead of storing a secret |
 | **Certificate** | private key stays in Key Vault or the machine store; still needs rotation |
 | **Client secret** | a long password; easy to leak into Git, logs or screenshots. Short expiry, store in Key Vault, rotate |
-| **Username + password** | legacy. The old `AuthType=Office365` connection strings are deprecated; they also bypass MFA |
+| **Username + password** | legacy. The old `AuthType=Office365` connection strings (WS-Trust) are deprecated: they can't do MFA or Conditional Access, so either they fail or somebody has weakened the policy for them |
 
 Connection strings for the SDK (`ServiceClient`) look like:
 
@@ -46,7 +46,8 @@ Code in a model-driven form (`Xrm.WebApi`, `fetch("/api/data/v9.2/...")`) alread
 - Separate admin accounts from daily accounts; no mailbox, no browsing on the admin account.
 - Use **Privileged Identity Management (PIM)** for just-in-time elevation to Power Platform administrator or Dynamics 365 administrator roles, with approval and time limits.
 - Require phishing-resistant MFA (FIDO2 keys, Windows Hello, certificate-based) for admins.
-- Keep two emergency ("break-glass") accounts excluded from Conditional Access, with very long passwords stored offline and alerts on every sign-in.
+- Keep at least two emergency ("break-glass") accounts: cloud-only, excluded from the Conditional Access policies that could lock them out, with an alert on every sign-in and a test every quarter. A long password in a safe is **no longer enough**: Microsoft enforces MFA for the Azure, Entra and Microsoft 365 admin portals (since October 2025 also for changes through Azure CLI, PowerShell and the REST API), and these accounts aren't exempt. Give them a **FIDO2 security key** or a certificate and keep the keys in separate safes.
+- The same rule breaks scripts that sign in as a person. Move them to a managed identity or a service principal: workload identities aren't affected.
 
 ## Guests and external users
 

@@ -52,6 +52,8 @@ State the final complexity. Mention trade-offs and follow-ups: "With a stream in
 - **Be honest:** "I don't remember the exact name of that API" is fine; write a clear equivalent.
 - **Manage time:** a working O(n log n) solution beats an unfinished O(n) one.
 
+The next lecture covers how this changes in take-home tasks and in rounds where an AI assistant is allowed.
+
 ## Practising
 
 Solve problems by pattern (this course's modules), then mixed. Time yourself (35–45 minutes per medium problem). Re-solve old problems from a blank editor after a week. Practise **out loud**, ideally with a friend playing the interviewer.

@@ -41,6 +41,48 @@ for (const [user, privilege, id] of checks) {
 }
 `;
 
+const EXPOSURE_CASES = `
+const partnerPortal = {
+  name: "Partner portal",
+  anonymousAccess: true,
+  publicTables: ["knowledgearticle"],
+  settings: {
+    "Webapi/contact/enabled": "true",
+    "Webapi/contact/fields": "firstname, emailaddress1",
+    "Webapi/incident/enabled": "True",
+    "Webapi/incident/fields": "*",
+    "Webapi/account/enabled": "false",
+    "Webapi/account/fields": "name",
+    "Webapi/lead/enabled": "true",
+    "Webapi/lead/fields": "fullname",
+    "Webapi/knowledgearticle/enabled": "true",
+    "Webapi/knowledgearticle/fields": "title,content",
+  },
+  permissions: [
+    { table: "contact", scope: "Self", privileges: ["read", "write"], roles: ["Authenticated Users"] },
+    { table: "contact", scope: "Global", privileges: ["read"], roles: ["Partners", "Anonymous Users"] },
+    { table: "incident", scope: "Global", privileges: ["read"], roles: ["Anonymous Users"] },
+    { table: "account", scope: "Global", privileges: ["read"], roles: ["Anonymous Users"] },
+    { table: "account", scope: "Global", privileges: ["create"], roles: ["Anonymous Users"] },
+    { table: "lead", scope: "Global", privileges: ["create"], roles: ["Anonymous Users"] },
+    { table: "invoice", scope: "Global", privileges: ["read"], roles: ["Administrators"] },
+    { table: "email", scope: "Contact", privileges: ["read"], roles: ["Anonymous Users"] },
+    { table: "knowledgearticle", scope: "Global", privileges: ["read"], roles: ["Anonymous Users"] },
+  ],
+};
+
+const sites = [
+  partnerPortal,
+  { ...partnerPortal, name: "Partner portal, switch off", anonymousAccess: false },
+  { ...partnerPortal, name: "Help center", permissions: partnerPortal.permissions.filter((p) => p.table === "knowledgearticle") },
+];
+
+for (const site of sites) {
+  console.log("== " + site.name);
+  for (const line of exposure(site)) console.log(line);
+}
+`;
+
 export const powerPagesModule: ModuleDef = {
   slug: "sec-power-pages",
   title: L("Power Pages security", "Безпека Power Pages"),
@@ -81,6 +123,39 @@ function decide(user, privilege, record, permissions) {
 }
 ` + PERMISSION_CASES,
       expectedOutput: "Anna read CS-1: allowed by Own cases (Contact)\nAnna write CS-2: denied\nAnna read CS-2: allowed by Company cases (Account)\nAnna read CS-3: denied\nBohdan read CS-2: denied\nBohdan delete CS-3: denied\nAnna write c1: allowed by Own profile (Self)\nAnna write c2: denied\nVisitor read KA-1: allowed by Knowledge articles (Global)\nVisitor read CS-1: denied\n",
+    }),
+    lecture("portal-data-leaks", L("How portals leaked millions of records, and how to check yours", "Як портали віддали мільйони записів і як перевірити свій")),
+    jsPractice({
+      slug: "portal-exposure",
+      title: L("Practice: What can a stranger read?", "Практика: Що може прочитати стороння людина?"),
+      starter: `function exposure(site) {
+  // your code: one line per table that anonymous visitors can read, then a summary line
+  return site.permissions.map((p) => p.table);
+}
+` + EXPOSURE_CASES,
+      solution: `function exposure(site) {
+  if (!site.anonymousAccess) return ["anonymous access to Dataverse is off: nothing to read"];
+
+  const readable = site.permissions.filter(
+    (p) => p.scope === "Global" && p.privileges.includes("read") && p.roles.includes("Anonymous Users"),
+  );
+  const tables = [...new Set(readable.map((p) => p.table))].sort();
+
+  let problems = 0;
+  const lines = tables.map((table) => {
+    if (site.publicTables.includes(table)) return table + ": public on purpose";
+    problems++;
+    const enabled = (site.settings["Webapi/" + table + "/enabled"] ?? "").toLowerCase() === "true";
+    if (!enabled) return table + ": readable on pages only";
+    const columns = (site.settings["Webapi/" + table + "/fields"] ?? "").split(",").map((c) => c.trim()).filter(Boolean);
+    if (columns.length === 0 || columns.includes("*")) return table + ": readable on pages, /_api needs a list of columns";
+    return table + ": open through /_api (" + columns.join(", ") + ")";
+  });
+  lines.push(problems === 0 ? "OK" : "Fix " + problems + " table permission(s)");
+  return lines;
+}
+` + EXPOSURE_CASES,
+      expectedOutput: "== Partner portal\naccount: readable on pages only\ncontact: open through /_api (firstname, emailaddress1)\nincident: readable on pages, /_api needs a list of columns\nknowledgearticle: public on purpose\nFix 3 table permission(s)\n== Partner portal, switch off\nanonymous access to Dataverse is off: nothing to read\n== Help center\nknowledgearticle: public on purpose\nOK\n",
     }),
     quiz("power-pages-quiz", L("Quiz: Power Pages security", "Квіз: Безпека Power Pages"), [
       q(
@@ -148,6 +223,36 @@ function decide(user, privilege, record, permissions) {
           L("Allow anonymous access to the Web API to simplify scripts", "Дозволити анонімний доступ до Web API, щоб спростити скрипти"),
         ],
         ["a", "b"],
+      ),
+      q(
+        "leak-cause",
+        L(
+          "What was behind the mass leaks from Power Pages sites in the summer of 2026, according to the published analyses?",
+          "Що, за опублікованими аналізами, стало причиною масових витоків із сайтів Power Pages улітку 2026 року?",
+        ),
+        [
+          L("A flaw in Dataverse encryption", "Помилка в шифруванні Dataverse"),
+          L("Stolen administrator passwords", "Викрадені паролі адміністраторів"),
+          L("Read for Anonymous Users on sensitive tables", "Read для Anonymous Users на чутливих таблицях"),
+          L("An SQL injection in the search page of the standard template", "SQL-ін'єкція на сторінці пошуку стандартного шаблону"),
+        ],
+        "c",
+        L("Together with an enabled Web API this let anyone page through the tables without signing in", "Разом з увімкненим Web API це дало змогу будь-кому перегортати таблиці без входу"),
+      ),
+      q(
+        "anonymous-switch",
+        L(
+          "Your site has no public data. Which single setting protects it even if a maker later adds a wrong permission for Anonymous Users?",
+          "На вашому сайті немає публічних даних. Яке одне налаштування захистить його, навіть якщо мейкер згодом додасть хибний дозвіл для Anonymous Users?",
+        ),
+        [
+          L("Turning off anonymous access to Dataverse in the admin center", "Вимкнути анонімний доступ до Dataverse в центрі адміністрування"),
+          L("Hiding the pages from the site menu and from search engines, and renaming their addresses", "Сховати сторінки з меню сайту та пошукових систем і змінити їхні адреси"),
+          L("A Content Security Policy", "Content Security Policy"),
+          L("A longer session timeout", "Довший тайм-аут сеансу"),
+        ],
+        "a",
+        L("It overrides table permissions for reading; contact forms can still create records", "Воно сильніше за дозволи таблиць на читання; форми й далі можуть створювати записи"),
       ),
     ]),
   ],

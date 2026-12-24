@@ -288,6 +288,10 @@ export const heapsModule: ModuleDef = {
           L("It has no operation to change an element's priority; push a new entry and skip stale ones", "У неї немає операції зміни пріоритету елемента; додавайте новий запис і пропускайте застарілі"),
         ],
         ["a", "b", "d"],
+        L(
+          "Equal priorities come out in no guaranteed order. .NET 9 added `Remove(element, …)`, but it's O(n), so lazy deletion stays the usual answer",
+          "Порядок рівних пріоритетів не гарантований. У .NET 9 з'явився `Remove(element, …)`, але він коштує O(n), тож звична відповідь — ліниве видалення",
+        ),
       ),
     ]),
     csPractice({

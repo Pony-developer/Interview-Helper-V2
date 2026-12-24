@@ -18,6 +18,7 @@ for (int len = 2; len <= n; len++)
     for (int i = 0; i + len - 1 < n; i++)
     {
         int j = i + len - 1;
+        dp[i, j] = int.MaxValue;                        // ще не обчислено; dp[i, i] лишається 0
         for (int k = i; k < j; k++)                     // де розрізати
             dp[i, j] = Math.Min(dp[i, j], dp[i, k] + dp[k + 1, j] + Cost(i, k, j));
     }

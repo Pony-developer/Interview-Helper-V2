@@ -15,7 +15,7 @@ If the portal relies only on the session cookie, the browser attaches it and the
 
 Defences, best used together:
 
-- **SameSite cookies.** `SameSite=Lax` (the default in modern browsers when the attribute is missing) doesn't send the cookie with cross-site POSTs; `Strict` doesn't send it with any cross-site request.
+- **SameSite cookies.** `SameSite=Lax` doesn't send the cookie with cross-site POSTs; `Strict` doesn't send it with any cross-site request. Always set the attribute explicitly: only Chromium browsers (Chrome, Edge) treat a missing one as `Lax`, and even they still send such a cookie with cross-site POSTs for the first two minutes. Firefox and Safari don't apply that default.
 - **Anti-forgery tokens.** A random value tied to the session, put into each form or header, and checked by the server. The attacker's site can't read it. Power Pages does this for you: forms carry `__RequestVerificationToken`, and calls to the portal Web API must send it in a header (the `shell.getTokenDeferred()` helper fetches it). Don't strip or bypass it in custom code.
 - **Check `Origin` / `Sec-Fetch-Site`** on state-changing requests.
 - **Never change state with GET.** A link or an `<img>` can trigger a GET.

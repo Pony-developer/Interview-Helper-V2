@@ -23,8 +23,8 @@ Use business units for **data separation** (countries, subsidiaries, brands), no
 
 ## Column security and hierarchy security
 
-- Protect truly sensitive columns (salary, national id, health data, bank details) with **column security profiles**, and grant Read / Update / Create separately. System administrators can always see secured columns: keep that group small.
-- **Hierarchy security** (manager or position hierarchy) gives managers access to their reports' records. Limit the depth, and remember it grants Read and Write.
+- Protect truly sensitive columns (salary, national id, health data, bank details) with **column security profiles**, and grant Read / Update / Create separately. System administrators can always see secured columns: keep that group small. Support staff often need only the last digits; the lecture on modern data protection shows **masking rules** for that.
+- **Hierarchy security** (manager or position hierarchy) gives managers access to their reports' records: Read, Write, Append and Append To for direct reports, read-only further down the chain. Limit the depth, and remember that a manager can *change* the records of direct reports, not just see them.
 
 ## What the platform does for you, and what it doesn't
 

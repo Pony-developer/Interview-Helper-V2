@@ -4,6 +4,7 @@ Prefix sums answer range-sum queries in O(1), but an update costs O(n). When the
 | --- | --- | --- | --- |
 | plain array | O(1) | O(n) | anything |
 | prefix sums | O(n) | O(1) | sums (invertible operations) |
+| sparse table | rebuild | O(1) | min, max, gcd on data that never changes; O(n log n) to build |
 | **Fenwick tree** | O(log n) | O(log n) | sums, counts (invertible operations) |
 | **segment tree** | O(log n) | O(log n) | sums, min, max, gcd, any associative operation; range updates with lazy propagation |
 | sqrt decomposition | O(1) or O(√n) | O(√n) | simple to write, anything |

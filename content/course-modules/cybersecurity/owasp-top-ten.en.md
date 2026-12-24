@@ -35,4 +35,4 @@ The rule that fixes most of it: **every request is authorised on the server, for
 
 ## Using the list
 
-The Top 10 is an awareness document, not a complete standard. For requirements you can test against, use the **OWASP ASVS** (Application Security Verification Standard); for a quick review, the **OWASP Cheat Sheet Series** has one page per topic (XSS prevention, CSRF, authentication, secrets…).
+The Top 10 is an awareness document, not a complete standard. For requirements you can test against, use the **OWASP ASVS** (Application Security Verification Standard, version 5 since 2025); for a quick review, the **OWASP Cheat Sheet Series** has one page per topic (XSS prevention, CSRF, authentication, secrets…). AI has its own lists: the **OWASP Top 10 for LLM Applications** and the **Top 10 for Agentic Applications**; the module on AI agents uses the second one.

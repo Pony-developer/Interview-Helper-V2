@@ -30,14 +30,15 @@ Most organisations follow the NIST model (SP 800-61, aligned with the NIST Cyber
 
 ## Other common Dynamics incidents
 
-- **A portal exposes other customers' data**: switch the site to private or remove the faulty table permission at once; then find out which records were viewed (portal logs, WAF logs) and who registered recently.
+- **A portal exposes other customers' data**: switch the site to private or remove the faulty table permission at once, and check from a private browser window that `/_api/` now refuses; then find out which records were viewed (site logs and WAF logs, especially `/_api/` and `/_odata/` requests) and who registered recently.
 - **Mass deletion or a runaway flow**: turn off the flow or plug-in step, disable the account, restore from audit history or an environment backup (to a copy first).
-- **Phished administrator**: revoke sessions, reset credentials and MFA methods, review all admin actions since the sign-in: new users, roles, app registrations, DLP and environment changes.
+- **Phished administrator**: revoke sessions, reset credentials and MFA methods, review all admin actions since the sign-in: new users, roles, app registrations, registered devices, consent granted to apps, DLP and environment changes. A password reset alone doesn't remove a device or an app that the attacker added.
+- **An AI agent did something it shouldn't have**: unpublish it or turn off its connection, keep the conversation and tool logs, find the text that steered it (an e-mail, a case, a web page), and undo its changes from the audit history.
 
 ## Vulnerability management
 
 - **Know what you run**: solutions and their publishers, web resource libraries and versions, NuGet and npm dependencies of plug-ins and PCF controls, Azure resources of integrations.
 - **Scan continuously**: solution checker in the pipeline, Dependabot or `npm audit` / `dotnet list package --vulnerable`, secret scanning, Microsoft Defender for Cloud on Azure resources, the Power Pages security scan.
-- **Patch by risk**: a critical, exploitable flaw in an internet-facing portal comes before a medium one in an internal tool.
+- **Patch by risk**, not by CVSS score alone. Ask three questions: is it already being exploited (the CISA **KEV** catalogue), how likely is that soon (the **EPSS** score), and can an attacker reach it in your solution? A flaw in an internet-facing portal comes before the same flaw in an internal tool.
 - **Penetration testing**: you may test your own tenant and resources under Microsoft's Cloud Penetration Testing Rules of Engagement, without denial-of-service tests and without touching other customers. Hire testers for portals and custom APIs before launch.
 - **Responsible disclosure**: give researchers a way to report issues (a `security.txt`, a mailbox), and report platform vulnerabilities to the Microsoft Security Response Center.

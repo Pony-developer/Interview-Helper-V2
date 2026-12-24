@@ -50,5 +50,5 @@ Some content really is HTML (a rich text column, a knowledge article). Then **sa
 ## Layers on top
 
 - **Content Security Policy** stops injected inline scripts from running, even when an encoding bug slips through (next module).
-- **Trusted Types** (`require-trusted-types-for 'script'`) makes the browser reject strings passed to `innerHTML` and similar sinks unless they come from an approved policy.
+- **Trusted Types** (`require-trusted-types-for 'script'`) makes the browser reject strings passed to `innerHTML` and similar sinks unless they come from an approved policy. All major browsers support it since 2026, so it's now a real layer rather than a Chrome-only extra. Try it in report-only mode first: old libraries break.
 - **HttpOnly cookies** keep session cookies away from script, but XSS can still act as the user, so it's a mitigation, not a fix.

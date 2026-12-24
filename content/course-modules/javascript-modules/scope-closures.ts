@@ -8,6 +8,7 @@ export const scopeClosuresModule: ModuleDef = {
     lecture("lexical-scope", L("Lexical scope and hoisting", "Лексична область видимості та підняття")),
     lecture("closures", L("Closures", "Замикання")),
     lecture("module-pattern", L("Global scope, IIFE and the module pattern", "Глобальна область, IIFE і патерн «модуль»")),
+    lecture("function-objects", L("Functions are objects", "Функція — це об'єкт")),
     jsPractice({
       slug: "counter-factory",
       title: L("Practice: A counter with private state", "Практика: Лічильник із приватним станом"),
@@ -255,6 +256,44 @@ console.log(Number(base(1)), Number(base(2)), Number(base));
         ],
         "d",
         L("To make it an expression: a declaration can't be called on the spot", "Щоб вона стала виразом: оголошення не можна викликати на місці"),
+      ),
+    ]),
+    quiz("function-objects-quiz", L("Quiz: Functions as objects", "Квіз: Функція як об'єкт"), [
+      q(
+        "fn-length",
+        L("What does this print?\n\n```js\nconsole.log(((a, b = 1, c) => {}).length);\n```", "Що це надрукує?\n\n```js\nconsole.log(((a, b = 1, c) => {}).length);\n```"),
+        [
+          L("`3`", "`3`"),
+          L("`2`", "`2`"),
+          L("`1`", "`1`"),
+          L("`0`", "`0`"),
+        ],
+        "c",
+        L("Parameters are counted up to the first one with a default value", "Параметри рахуються до першого зі значенням за замовчуванням"),
+      ),
+      q(
+        "fn-property",
+        L("What does this print?\n\n```js\nfunction f() {\n  let calls = 5;\n  f.calls = 1;\n  return calls;\n}\nconsole.log(f(), f.calls);\n```", "Що це надрукує?\n\n```js\nfunction f() {\n  let calls = 5;\n  f.calls = 1;\n  return calls;\n}\nconsole.log(f(), f.calls);\n```"),
+        [
+          L("`1 1`", "`1 1`"),
+          L("`5 1`", "`5 1`"),
+          L("`5 5`", "`5 5`"),
+          L("`5 undefined`", "`5 undefined`"),
+        ],
+        "b",
+        L("A property of a function and its local variable are different things", "Властивість функції та її локальна змінна — різні речі"),
+      ),
+      q(
+        "nfe-why",
+        L("Why give an inner name to a function expression that calls itself?", "Навіщо внутрішнє ім'я функціональному виразу, що викликає сам себе?"),
+        [
+          L("It makes recursion faster", "Рекурсія стає швидшою"),
+          L("It hoists the function", "Функція «спливає»"),
+          L("It keeps `this`", "Зберігається `this`"),
+          L("It survives reassignment of the variable", "Воно переживе зміну змінної"),
+        ],
+        "d",
+        L("The outer variable may be overwritten; the inner name always points to the function itself", "Зовнішню змінну можуть переписати, а внутрішнє ім'я завжди вказує на саму функцію"),
       ),
     ]),
   ],

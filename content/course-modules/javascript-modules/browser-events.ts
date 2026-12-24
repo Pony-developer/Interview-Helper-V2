@@ -7,6 +7,8 @@ export const browserEventsModule: ModuleDef = {
   slides: [
     lecture("events-bubbling", L("Events, bubbling and delegation", "Події, спливання та делегування")),
     lecture("forms", L("Forms and keyboard", "Форми та клавіатура")),
+    lecture("pointer-drag", L("Dragging with pointer events", "Перетягування на подіях вказівника")),
+    lecture("page-lifecycle", L("From loading to leaving: the page's life", "Життя сторінки: від завантаження до закриття")),
     jsPractice({
       slug: "event-bubbling",
       title: L("Practice: Simulate bubbling", "Практика: Змоделюйте спливання"),
@@ -243,6 +245,55 @@ console.log(validate({ email: "nope", password: "", repeat: "", phone: "" }));
         ],
         "d",
         L("A request can be sent bypassing the page", "Запит можна надіслати в обхід сторінки"),
+      ),
+    ]),
+    quiz("page-events-quiz", L("Quiz: Dragging and the life of a page", "Квіз: Перетягування та життя сторінки"), [
+      q(
+        "capture",
+        L("Why call `setPointerCapture` when dragging starts?", "Навіщо викликати `setPointerCapture` на початку перетягування?"),
+        [
+          L("To forbid text selection", "Щоб заборонити виділення тексту"),
+          L("To make the movement smoother", "Щоб рух був плавнішим"),
+          L("To hide the cursor", "Щоб сховати курсор"),
+          L("To keep getting events outside the element", "Щоб отримувати події й поза елементом"),
+        ],
+        "d",
+      ),
+      q(
+        "late-ready",
+        L("A script with `async` adds a `DOMContentLoaded` handler, but it sometimes never runs. Why?", "Скрипт з `async` додає обробник `DOMContentLoaded`, але той інколи не спрацьовує. Чому?"),
+        [
+          L("The event has already passed", "Подія вже минула"),
+          L("`async` scripts can't use the DOM", "`async`-скрипти не мають доступу до DOM"),
+          L("The event works only on `window`", "Подія працює лише на `window`"),
+          L("The browser removes such handlers", "Браузер прибирає такі обробники"),
+        ],
+        "a",
+        L("Check `document.readyState` first", "Спершу перевірте `document.readyState`"),
+      ),
+      q(
+        "send-last",
+        L("Where should you send analytics when the user leaves the page?", "Де надсилати аналітику, коли користувач іде зі сторінки?"),
+        [
+          L("In `unload` with an ordinary `fetch`", "В `unload` звичайним `fetch`"),
+          L("In `visibilitychange` with `sendBeacon`", "У `visibilitychange` через `sendBeacon`"),
+          L("In `beforeunload` with `await fetch`", "У `beforeunload` через `await fetch`"),
+          L("In `load` with a timer", "У `load` за таймером"),
+        ],
+        "b",
+        L("On phones a page may be unloaded without any further event, and an ordinary request would be aborted", "На телефоні сторінку можуть вивантажити без жодної наступної події, а звичайний запит буде перервано"),
+      ),
+      q(
+        "bfcache",
+        L("The user came back with the Back button, and the page shows an old cart. Which event helps?", "Користувач повернувся кнопкою «Назад» і бачить старий кошик. Яка подія допоможе?"),
+        [
+          L("`load`", "`load`"),
+          L("`DOMContentLoaded`", "`DOMContentLoaded`"),
+          L("`pageshow` with `event.persisted`", "`pageshow` з `event.persisted`"),
+          L("`beforeunload`", "`beforeunload`"),
+        ],
+        "c",
+        L("A page restored from bfcache doesn't fire `load` again", "Сторінка, відновлена з bfcache, не викликає `load` повторно"),
       ),
     ]),
   ],

@@ -103,12 +103,79 @@ Console.WriteLine(string.Join(" ", new[] { 1, 26, 27, 28, 52, 701, 702, 703, 163
 Console.WriteLine(string.Join(" ", new[] { "III", "LVIII", "MCMXCIV", "IV", "XLII", "MMMCMXCIX" }.Select(RomanToInt)));`,
   });
 
+// ---------- Shuffling, sampling, O(1) memory ----------
+
+const onePass = (majority: string, shuffle: string, sample: string, missing: string) =>
+  program({
+    members: `// A small random generator, so that the output is the same on every run
+static ulong state = 88172645463325252UL;
+static int Next(int bound)                  // 0 .. bound - 1
+{
+    state ^= state << 13; state ^= state >> 7; state ^= state << 17;
+    return (int)(state % (ulong)bound);
+}
+
+// The value that occurs more than a.Length / 2 times, or -1. O(n) time, O(1) memory
+static int Majority(int[] a)
+{
+${majority}
+}
+
+// Shuffles in place: every order must be equally likely
+static void Shuffle(int[] a)
+{
+${shuffle}
+}
+
+// k elements of a stream of unknown length, each with the same probability. O(k) memory
+static List<int> Sample(IEnumerable<int> stream, int k)
+{
+${sample}
+}
+
+// The smallest positive integer that isn't in the array. O(n) time, O(1) memory, a may be changed
+static int FirstMissingPositive(int[] a)
+{
+${missing}
+}
+
+static bool AllNear(IEnumerable<int> counts, double expected)
+{
+    return counts.All(c => Math.Abs(c - expected) < expected * 0.05);
+}`,
+    main: `Console.WriteLine(Majority(new[] { 3, 3, 4, 2, 3, 3, 5 }) + " " + Majority(new[] { 1, 2, 3 }) + " " + Majority(new[] { 2 }) + " " + Majority(new int[0]) + " " + Majority(new[] { 1, 1, 2, 2 }));
+Console.WriteLine(Majority(Enumerable.Range(0, 400001).Select(i => i % 2 == 0 ? 7 : i).ToArray()));
+
+// 60 000 shuffles of three cards: each of the 6 orders should come up about 10 000 times
+var orders = new Dictionary<string, int>();
+for (int i = 0; i < 60000; i++)
+{
+    var cards = new[] { 1, 2, 3 };
+    Shuffle(cards);
+    string key = string.Join("", cards);
+    int c;
+    orders.TryGetValue(key, out c);
+    orders[key] = c + 1;
+}
+Console.WriteLine("shuffle: orders=" + orders.Count + " fair=" + AllNear(orders.Values, 10000));
+
+// 50 000 samples of 3 numbers out of 1..10: each number should be chosen about 15 000 times
+var chosen = new int[11];
+for (int i = 0; i < 50000; i++)
+    foreach (int x in Sample(Enumerable.Range(1, 10), 3)) chosen[x]++;
+Console.WriteLine("sample: fair=" + AllNear(chosen.Skip(1), 15000) + " short stream=" + Sample(new[] { 4, 5 }, 3).Count);
+
+Console.WriteLine(FirstMissingPositive(new[] { 3, 4, -1, 1 }) + " " + FirstMissingPositive(new[] { 1, 2, 0 }) + " " + FirstMissingPositive(new[] { 7, 8, 9 }) + " " + FirstMissingPositive(new[] { 1, 1 }) + " " + FirstMissingPositive(new int[0]));
+Console.WriteLine(FirstMissingPositive(Enumerable.Range(1, 10000).Reverse().ToArray()));`,
+  });
+
 export const bitsMathModule: ModuleDef = {
   slug: "bits-math",
   title: L("Bit manipulation and maths", "Бітові операції та математика"),
   slides: [
     lecture("bit-manipulation", L("Bit manipulation", "Бітові операції")),
     lecture("math-for-interviews", L("Maths for interviews: primes, GCD, modular arithmetic, overflow", "Математика для співбесід: прості числа, НСД, модульна арифметика, переповнення")),
+    lecture("one-pass-tricks", L("Shuffling, sampling and O(1)-memory tricks", "Перемішування, вибірка та прийоми з O(1) пам'яті")),
     quiz("bits-math-quiz", L("Quiz: Bits and maths", "Квіз «Біти та математика»"), [
       q(
         "xor",
@@ -199,6 +266,37 @@ export const bitsMathModule: ModuleDef = {
         L("In C#, what is `-7 % 3`, and how do you get a non-negative remainder?", "Чому в C# дорівнює `-7 % 3` і як отримати невід'ємну остачу?"),
         [L("2; nothing to do", "2; нічого робити не треба"), L("−1; use `((a % m) + m) % m`", "−1; використовуйте `((a % m) + m) % m`"), L("1; use Math.Abs", "1; використовуйте Math.Abs"), L("It throws", "Кидає виняток")],
         "b",
+      ),
+      q(
+        "shuffle",
+        L(
+          "Which algorithm shuffles an array so that every order is equally likely?",
+          "Який алгоритм перемішує масив так, що кожен порядок однаково ймовірний?",
+        ),
+        [
+          L("`Array.Sort` with a comparer that returns a random sign", "`Array.Sort` із компаратором, що повертає випадковий знак"),
+          L("Swap each `a[i]` with a random position of the whole array", "Міняти кожен `a[i]` з випадковою позицією всього масиву"),
+          L("Fisher–Yates: from the end, swap `a[i]` with a random `j ≤ i`", "Фішер–Єйтс: з кінця міняти `a[i]` з випадковим `j ≤ i`"),
+          L("Reverse the array a random number of times", "Перевернути масив випадкову кількість разів"),
+        ],
+        "c",
+        L(
+          "Fisher–Yates makes n! equally likely choices. Swapping with any position makes nⁿ of them, which can't be split evenly between n! orders, so some orders come up more often",
+          "Фішер–Єйтс робить n! рівноймовірних виборів. Обмін із будь-якою позицією дає їх nⁿ, а їх не поділити порівну між n! порядками, тож деякі порядки трапляються частіше",
+        ),
+      ),
+      q(
+        "reservoir",
+        L(
+          "You read a stream of unknown length and need one uniformly random line, with O(1) memory. With what probability do you replace the kept line by the i-th one (counting from 1)?",
+          "Ви читаєте потік невідомої довжини й маєте отримати один рівномірно випадковий рядок з O(1) пам'яті. З якою ймовірністю замінювати збережений рядок на i-тий (рахуючи від 1)?",
+        ),
+        [L("1/2", "1/2"), L("i/n", "i/n"), L("1/n", "1/n"), L("1/i", "1/i")],
+        "d",
+        L(
+          "1/i: then after i lines each of them is kept with probability 1/i, whatever the final length turns out to be. This is reservoir sampling with k = 1",
+          "1/i: тоді після i рядків кожен із них збережено з імовірністю 1/i, хоч якою виявиться довжина. Це резервуарна вибірка з k = 1",
+        ),
       ),
     ]),
     csPractice({
@@ -317,6 +415,64 @@ export const bitsMathModule: ModuleDef = {
     return total;`,
       ),
       expectedOutput: "321 -21 0 0 -2143847412 0\nA Z AA AB AZ ZY ZZ AAA XFD\n3 58 1994 4 42 3999\n",
+    }),
+    csPractice({
+      slug: "one-pass-tricks-practice",
+      title: L("Practice: Majority vote, a fair shuffle, sampling and the first missing number", "Практика: Голосування більшості, чесне перемішування, вибірка й перше відсутнє число"),
+      starter: onePass(
+        `    // O(n²): too slow for a big array
+    foreach (int x in a)
+        if (a.Count(y => y == x) > a.Length / 2) return x;
+    return -1;`,
+        `    // looks random, but some orders come up more often than others
+    for (int i = 0; i < a.Length; i++)
+    {
+        int j = Next(a.Length);
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }`,
+        `    return stream.Take(k).ToList();          // always the first k`,
+        `    // O(n²)
+    int candidate = 1;
+    while (a.Contains(candidate)) candidate++;
+    return candidate;`,
+      ),
+      solution: onePass(
+        `    int candidate = 0, votes = 0;
+    foreach (int x in a)
+    {
+        if (votes == 0) candidate = x;
+        votes += x == candidate ? 1 : -1;
+    }
+    int count = 0;                           // the vote only proposes a candidate: check it
+    foreach (int x in a) if (x == candidate) count++;
+    return count > a.Length / 2 ? candidate : -1;`,
+        `    for (int i = a.Length - 1; i > 0; i--)
+    {
+        int j = Next(i + 1);                 // 0 .. i, i itself included
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }`,
+        `    var kept = new List<int>();
+    int seen = 0;
+    foreach (int x in stream)
+    {
+        seen++;
+        if (kept.Count < k) { kept.Add(x); continue; }
+        int j = Next(seen);                  // the new element stays with probability k / seen
+        if (j < k) kept[j] = x;
+    }
+    return kept;`,
+        `    // put every value v in 1..n at index v - 1
+    for (int i = 0; i < a.Length; i++)
+        while (a[i] >= 1 && a[i] <= a.Length && a[a[i] - 1] != a[i])
+        {
+            int home = a[i] - 1;
+            int t = a[home]; a[home] = a[i]; a[i] = t;
+        }
+    for (int i = 0; i < a.Length; i++)
+        if (a[i] != i + 1) return i + 1;
+    return a.Length + 1;`,
+      ),
+      expectedOutput: "3 -1 2 -1 -1\n7\nshuffle: orders=6 fair=True\nsample: fair=True short stream=2\n2 3 1 2 1\n10001\n",
     }),
   ],
 };

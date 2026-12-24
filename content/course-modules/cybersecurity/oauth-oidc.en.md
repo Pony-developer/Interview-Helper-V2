@@ -22,7 +22,7 @@ Key claims of an access token: `iss` (who issued it), `aud` (which API it is for
 - **Authorization code + PKCE**: interactive sign-in for web apps, SPAs, desktop and mobile apps. The browser goes to Entra ID, comes back with a one-time code, and the app exchanges it for tokens. PKCE (a secret `code_verifier` and its hash, the `code_challenge`) makes a stolen code useless.
 - **Client credentials**: an app with no user (a daemon, an integration) authenticates as itself with a secret, a certificate or a managed identity. Its tokens carry `roles`.
 - **On-behalf-of**: an API receives a user's token and exchanges it for a token to call another API as the same user (your Function calling Dataverse for the signed-in user).
-- **Device code**: sign-in on a device without a browser (a CLI tool): the user enters a code on another device.
+- **Device code**: sign-in on a device without a browser (a CLI tool): the user enters a code on another device. It is also a favourite of phishers (see the lecture on identity attacks), so Microsoft recommends blocking it with Conditional Access wherever it isn't needed.
 
 Avoid **implicit flow** (tokens in the URL fragment) and **resource owner password credentials** (the app collects the password; no MFA). Both are legacy.
 

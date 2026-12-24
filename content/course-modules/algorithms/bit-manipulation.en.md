@@ -13,6 +13,8 @@ Integers are arrays of bits, and the CPU works on all 32 or 64 of them at once. 
 
 Negative numbers use **two's complement**: `−x = ~x + 1`, so `-1` is all ones, and `int.MinValue` is a 1 followed by 31 zeros. `>>` on an `int` copies the sign bit (arithmetic shift); on a `uint` it shifts in zeros. C# 11 adds `>>>` for an unsigned shift of signed types.
 
+**A C# trap:** only the lowest 5 bits of the shift count are used for `int` (6 for `long`), so `1 << 32` is `1`, not 0. For masks of more than 31 items write `1L << i`.
+
 ## The single-bit toolkit
 
 ```csharp
@@ -68,4 +70,4 @@ bool canWrite = (a & Access.Write) != 0;    // or a.HasFlag(Access.Write)
 a &= ~Access.Write;                         // revoke
 ```
 
-Dataverse privileges, file attributes and `RegexOptions` are flags enums. Give each value its own power of two.
+Dataverse `AccessRights`, file attributes and `RegexOptions` are flags enums. Give each value its own power of two.

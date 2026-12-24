@@ -113,8 +113,8 @@ export const recursionModule: ModuleDef = {
         ],
         "b",
         L(
-            "Each pending call keeps a frame on the call stack (about 1 MB in total by default); a recursion 100 000 levels deep can exhaust it. In .NET it can't be caught and kills the process",
-            "Кожен незавершений виклик тримає кадр у стеку викликів (за замовчуванням приблизно 1 МБ загалом); рекурсія глибиною 100 000 рівнів може його вичерпати. У .NET її не можна перехопити, і вона завершує процес",
+            "Each pending call keeps a frame on the call stack (about 1 MB in total by default on Windows); a recursion 100 000 levels deep can exhaust it. In .NET it can't be caught and kills the process",
+            "Кожен незавершений виклик тримає кадр у стеку викликів (у Windows за замовчуванням приблизно 1 МБ загалом); рекурсія глибиною 100 000 рівнів може його вичерпати. У .NET її не можна перехопити, і вона завершує процес",
           ),
       ),
       q(

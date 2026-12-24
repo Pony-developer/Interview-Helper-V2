@@ -35,7 +35,7 @@ Colour the start vertex 1, its neighbours −1, their neighbours 1… If an edge
 
 When a problem asks for **the minimum number of moves** to transform one state into another, think BFS over states:
 
-- **word ladder:** a word's neighbours are the dictionary words that differ by one letter. Generate them by trying 26 letters at each position (O(L · 26) per word) instead of comparing with every word.
+- **word ladder:** a word's neighbours are the dictionary words that differ by one letter. Generate them by trying 26 letters at each position (26 · L candidates per word) instead of comparing with every word.
 - **open the lock:** a 4-digit combination; each move turns one wheel up or down; some combinations are forbidden.
 - **minimum knight moves**, sliding puzzles, "the fewest operations to reach n".
 

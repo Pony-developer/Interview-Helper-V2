@@ -31,9 +31,15 @@ if (!groups.TryGetValue(key, out list)) groups[key] = list = new List<string>();
 list.Add(item);
 ```
 
-**Iteration order.** A `Dictionary` that only ever had items added enumerates them in insertion order, but that is an implementation detail, not a promise: after removals the order changes. If order matters, keep a separate `List` or use a sorted collection.
+**Iteration order.** A `Dictionary` that only ever had items added enumerates them in insertion order, but that is an implementation detail, not a promise: after a removal, a new item takes the freed slot. If you need insertion order, use `OrderedDictionary<TKey, TValue>` (.NET 9+) or keep a separate `List`; if you need the keys sorted, use a sorted collection.
 
-**Don't modify while iterating.** `foreach (var kv in dict) dict.Remove(kv.Key);` throws `InvalidOperationException`. Collect the keys first: `foreach (var k in dict.Keys.ToList())`.
+**Modifying while iterating.** Adding a key inside a `foreach` over the dictionary throws `InvalidOperationException`. Removing depends on the platform:
+
+- since .NET Core 3.0, `Remove` and `Clear` on a `Dictionary` or `HashSet` don't break the loop: `foreach (var kv in dict) if (IsOld(kv.Value)) dict.Remove(kv.Key);` works;
+- on .NET Framework (Dataverse plug-ins run on it) and Mono the same line throws;
+- `List`, `SortedSet` and `SortedDictionary` throw everywhere.
+
+A form that works everywhere: iterate over a copy of the keys, `foreach (var k in dict.Keys.ToList())`. For a `List` or a `HashSet` there is `RemoveAll` / `RemoveWhere`.
 
 ## The `Equals` / `GetHashCode` contract
 
@@ -62,7 +68,7 @@ class Point
 }
 ```
 
-Without the overrides, two `new Point(1, 2)` objects are **different keys**: the default compares references. A `struct`, a C# 9 `record` or a tuple `(int, int)` gets value equality for free, so `new HashSet<(int, int)>()` is the quickest way to store visited grid cells.
+Without the overrides, two `new Point(1, 2)` objects are **different keys**: the default compares references. A `struct`, a C# 9 `record` or a tuple `(int, int)` gets value equality for free, so `new HashSet<(int, int)>()` is the quickest way to store visited grid cells. One catch: a plain `struct` without its own `Equals` and `GetHashCode` uses the default ones, which box the value and may fall back to reflection. For a hot key, write a `record struct` (C# 10) or implement `IEquatable<T>`.
 
 ## Custom comparers
 
@@ -74,7 +80,7 @@ users["Anna"] = anna;
 Console.WriteLine(users.ContainsKey("ANNA"));   // True
 ```
 
-Use `StringComparer.Ordinal` (byte-wise, fastest) or `OrdinalIgnoreCase` for identifiers, keys and file names. Culture-aware comparers are for text shown to people.
+Use `StringComparer.Ordinal` (compares character codes, fastest) or `OrdinalIgnoreCase` for identifiers, keys and file names. Culture-aware comparers are for text shown to people.
 
 ## Hash sets in algorithms
 

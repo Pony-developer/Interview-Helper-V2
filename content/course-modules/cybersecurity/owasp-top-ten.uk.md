@@ -35,4 +35,4 @@
 
 ## Як користуватися списком
 
-Top 10 — документ для обізнаності, а не повний стандарт. Для вимог, за якими можна перевіряти, є **OWASP ASVS** (Application Security Verification Standard); для швидкого огляду — **OWASP Cheat Sheet Series**, де кожній темі присвячено сторінку (запобігання XSS, CSRF, автентифікація, секрети…).
+Top 10 — документ для обізнаності, а не повний стандарт. Для вимог, за якими можна перевіряти, є **OWASP ASVS** (Application Security Verification Standard, з 2025 року — версія 5); для швидкого огляду — **OWASP Cheat Sheet Series**, де кожній темі присвячено сторінку (запобігання XSS, CSRF, автентифікація, секрети…). Для ШІ є окремі списки: **OWASP Top 10 for LLM Applications** і **Top 10 for Agentic Applications**; другим користується модуль про агентів ШІ.

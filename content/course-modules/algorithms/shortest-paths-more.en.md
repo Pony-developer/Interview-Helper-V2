@@ -40,6 +40,10 @@ for (int k = 0; k < n; k++)           // allow k as an intermediate vertex
 
 When you search for one target in a big space (a map, a game grid), add a **heuristic** `h(v)`, an estimate of the remaining distance, and order the queue by `dist[v] + h(v)`. If `h` never overestimates (straight-line or Manhattan distance on a grid), A* still finds the shortest path but explores far fewer vertices. Route planners and game AI use it.
 
+## Is Dijkstra the best possible?
+
+For decades it looked so, because Dijkstra effectively sorts the vertices by distance. In 2025 a team led by Ran Duan showed a deterministic algorithm for directed graphs in O(E · log^(2/3) V), which beats the sorting bound on sparse graphs (a best paper of the STOC 2025 conference). It's a theoretical result with heavy constants: in interviews and in production the answer is still Dijkstra with a heap.
+
 ## Choosing
 
 | Situation | Algorithm | Cost |

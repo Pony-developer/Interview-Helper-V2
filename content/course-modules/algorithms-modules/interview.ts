@@ -141,6 +141,7 @@ export const interviewModule: ModuleDef = {
   title: L("The algorithm interview", "Алгоритмічна співбесіда"),
   slides: [
     lecture("interview-framework", L("A step-by-step framework for any problem", "Покроковий алгоритм для будь-якої задачі")),
+    lecture("interview-formats", L("Interview formats: live coding, take-home, AI-assisted rounds", "Формати співбесід: лайвкодинг, домашнє завдання, раунди з ШІ")),
     lecture("pattern-map", L("The pattern map: from the problem to the technique", "Карта патернів: від задачі до прийому")),
     lecture("complexity-cheat-sheet", L("Cheat sheet: complexities of structures and algorithms", "Шпаргалка: складність структур і алгоритмів")),
     lecture("dotnet-collections", L("Cheat sheet: .NET collections for algorithms", "Шпаргалка: колекції .NET для алгоритмів")),
@@ -238,6 +239,24 @@ export const interviewModule: ModuleDef = {
         ],
         "b",
         L("O(n log n) time because of the sort, O(n) extra memory for the set (plus the sort's memory)", "O(n log n) часу через сортування, O(n) додаткової пам'яті на множину (плюс пам'ять сортування)"),
+      ),
+      q(
+        "ai-round",
+        L(
+          "The round allows an AI assistant. It returns a neat solution that passes the given example. What do you do next?",
+          "У раунді дозволено ШІ-помічника. Він повертає акуратний розв'язок, що проходить наданий приклад. Що далі?",
+        ),
+        [
+          L("Submit it: the example passes, so it's correct", "Здаю: приклад проходить, отже, він правильний"),
+          L("Ask the assistant whether its own code is correct", "Питаю помічника, чи правильний його код"),
+          L("Delete it and write everything by hand", "Видаляю й пишу все вручну"),
+          L("Read it, name its complexity, test edge cases", "Читаю, називаю складність, перевіряю крайні випадки"),
+        ],
+        "d",
+        L(
+          "You answer for the code whoever typed it. These rounds judge how you check and explain it: read it line by line, state the complexity, run the edge cases, and fix what's wrong",
+          "За код відповідаєте ви, хто б його не набрав. Такі раунди оцінюють, як ви його перевіряєте й пояснюєте: прочитайте рядок за рядком, назвіть складність, проженіть крайні випадки й виправте хиби",
+        ),
       ),
     ]),
     csPractice({

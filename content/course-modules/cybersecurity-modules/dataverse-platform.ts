@@ -30,6 +30,7 @@ export const dataversePlatformModule: ModuleDef = {
   slides: [
     lecture("least-privilege-roles", L("Least privilege with roles, teams and column security", "Найменші привілеї з ролями, командами та безпекою стовпців")),
     lecture("environment-governance", L("Environments, DLP, IP firewall and tenant settings", "Середовища, DLP, IP-брандмауер і налаштування тенанта")),
+    lecture("dataverse-data-protection", L("Modern data protection: masking, app control, private networks", "Сучасний захист даних: маскування, контроль застосунків, приватні мережі")),
     jsPractice({
       slug: "role-review",
       title: L("Practice: A quarterly access review", "Практика: Квартальний перегляд доступу"),
@@ -74,7 +75,7 @@ function review(principals, roles) {
           L("Only in the default business unit", "Лише в кореневому бізнес-підрозділі"),
         ],
         "b",
-        L("Yes: system administrators always have full access to secured columns", "Так: системні адміністратори завжди мають повний доступ до захищених стовпців"),
+        L("Yes: system administrators always have access to secured columns. A masking rule hides the value from them too, until they ask for it explicitly.", "Так: системні адміністратори завжди мають доступ до захищених стовпців. Правило маскування ховає значення й від них, доки вони явно його не запитають."),
       ),
       q(
         "entra-group-team",
@@ -128,6 +129,36 @@ function review(principals, roles) {
           L("Read privilege on account", "Привілей Read на account"),
         ],
         ["a", "b", "c"],
+      ),
+      q(
+        "masking",
+        L(
+          "Support staff must confirm the last four digits of a card, but shouldn't see the whole number. What fits best?",
+          "Працівники підтримки мають підтверджувати останні чотири цифри картки, але не бачити весь номер. Що підходить найкраще?",
+        ),
+        [
+          L("A form script that hides the first digits", "Скрипт форми, що ховає перші цифри"),
+          L("Removing Read on the whole table", "Забрати Read на всю таблицю"),
+          L("A masking rule on the secured column", "Правило маскування на захищеному стовпці"),
+          L("A second column that a flow fills with a copy of the number", "Другий стовпець, у який потік копіює номер"),
+        ],
+        "c",
+        L("The server returns the masked value everywhere: in forms, views, exports and the Web API", "Сервер повертає замасковане значення всюди: на формах, у поданнях, експортах і Web API"),
+      ),
+      q(
+        "app-control",
+        L(
+          "App access control blocks unknown client applications in an environment. Whom does it **not** stop?",
+          "App access control блокує в середовищі невідомі клієнтські застосунки. Кого воно **не** зупиняє?",
+        ),
+        [
+          L("An integration that signs in as an application", "Інтеграцію, що входить як застосунок"),
+          L("A user with a home-made export script and their own login", "Користувача з власним скриптом експорту і своїм логіном"),
+          L("A user of a desktop tool that isn't on the list", "Користувача настільного інструмента, якого немає в списку"),
+          L("Anyone: it covers all calls", "Нікого: воно охоплює всі виклики"),
+        ],
+        "a",
+        L("It checks user tokens. Deactivate the application user to stop a server-to-server integration.", "Воно перевіряє токени користувачів. Щоб зупинити серверну інтеграцію, деактивуйте її користувача застосунку."),
       ),
     ]),
   ],

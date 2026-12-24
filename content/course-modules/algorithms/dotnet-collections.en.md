@@ -7,6 +7,7 @@ In a C# interview you're expected to pick the right collection and know its cost
 | a growable list | `List<T>` | `Add` O(1)*, `this[i]` O(1), `Insert`/`RemoveAt` O(n), `Contains` O(n), `Sort` O(n log n), `BinarySearch` O(log n) |
 | fixed size, fastest | `T[]` | `Array.Sort`, `Array.BinarySearch`, `Array.Fill` (.NET Core), `Array.Copy` |
 | key → value | `Dictionary<K, V>` | `TryGetValue`, indexer set, `ContainsKey`, `Remove`: O(1) average |
+| key → value in insertion order | `OrderedDictionary<K, V>` (.NET 9+) | lookup O(1) average, `GetAt(i)` O(1), `Insert`/`Remove` O(n) |
 | set of unique items | `HashSet<T>` | `Add` returns bool, `Contains`, `Remove` O(1); `UnionWith`, `IntersectWith`, `ExceptWith` |
 | sorted set | `SortedSet<T>` | `Add`, `Remove`, `Contains` O(log n); `Min`, `Max`; `GetViewBetween(lo, hi)` |
 | sorted map | `SortedDictionary<K, V>` | O(log n) operations; keys enumerate in order |
@@ -56,10 +57,24 @@ var dist = new int[n]; Array.Fill(dist, int.MaxValue);
 - `OrderBy` is O(n log n) and **stable**; `Distinct`, `ToHashSet`, `GroupBy` are O(n) with hashing.
 - `Count()` on a plain `IEnumerable` walks everything; `list.Count` is O(1).
 - Deferred execution: a query is re-run every time you enumerate it. Materialise with `ToList()` if you use it twice.
-- `Any()` stops at the first element; `Count() > 0` may not.
+- `Any()` stops at the first element; `Count() > 0` may not. An exception: for collections `Any()` reads their `Count`, which is O(1) almost everywhere but O(k) on a `GetViewBetween` view.
 - `ElementAt(i)` on a non-list is O(i).
 - In tight loops, plain `for` loops over arrays avoid allocations; in interviews, readable LINQ is fine as long as you can state its complexity.
 
+## Newer APIs worth knowing
+
+| Since | API | Replaces |
+| --- | --- | --- |
+| .NET 6 | `MinBy`, `MaxBy`, `Chunk(size)` | `OrderBy(...).First()`, manual batching |
+| .NET 6 | `CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out _)++` | two lookups when counting in a hot loop |
+| .NET 7 | `Order()`, `OrderDescending()` | `OrderBy(x => x)` |
+| .NET 8 | `Random.Shared.Shuffle(array)`, `GetItems` | a hand-written Fisher–Yates |
+| .NET 9 | `CountBy(key)`, `AggregateBy`, `Index()` | `GroupBy(...).Select(g => g.Count())`, a separate counter |
+| .NET 9 | `dict.GetAlternateLookup<ReadOnlySpan<char>>()` | allocating a substring just to look it up |
+| .NET 10 | LINQ `LeftJoin`, `RightJoin` | `GroupJoin` + `SelectMany` + `DefaultIfEmpty` |
+
+In an interview, naming the short form is a plus, but be ready to write what's under it: "I'd use `CountBy`; if you prefer, here's the dictionary loop".
+
 ## Mono / old .NET caveats (this course's practices)
 
-The practices run on Mono with C# 7, which lacks `PriorityQueue`, `GetValueOrDefault`, `TryPop`, `Array.Fill`, ranges (`a[1..^1]`) and records. In a real .NET 8 interview, use them freely; here, write the small helper yourself.
+The practices run on Mono with C# 7, which lacks `PriorityQueue`, `GetValueOrDefault`, `TryPop`, `Array.Fill`, ranges (`a[1..^1]`) and records. In a real interview on modern .NET, use them freely; here, write the small helper yourself.

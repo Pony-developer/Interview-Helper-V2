@@ -47,6 +47,15 @@ A custom API is a message anyone can send through the Web API or SDK, not just y
 
 Pass secrets through the **secure configuration** of the step or, better, environment variables backed by Key Vault (module 6). Unsecure configuration is exported with the solution.
 
+The best secret is the one that doesn't exist. With **Power Platform managed identity** a plug-in gets a token for Key Vault, Storage or your own API without any stored credential:
+
+```csharp
+var identity = (IManagedIdentityService)serviceProvider.GetService(typeof(IManagedIdentityService));
+string token = identity.AcquireToken(new[] { "https://vault.azure.net/.default" });
+```
+
+Entra ID trusts the plug-in because its assembly or package is **signed with your certificate** and the environment id matches, so protect that certificate like a production secret, and use a self-signed one only in development. Never trace the token.
+
 ## The sandbox
 
 Plug-ins in Dataverse online run in **sandbox isolation**: no file system, no registry, no direct process or OS access, and outbound network access only over HTTP/HTTPS to named hosts (no raw IP addresses). That limits what a malicious or compromised plug-in can do, but it doesn't make your logic safe: everything above is still your job. Assemblies can be signed, and **plug-in packages** (dependent assemblies) should come from your own build pipeline only.
