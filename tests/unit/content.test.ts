@@ -38,7 +38,7 @@ describe("quiz options", () => {
       // Small courses vary more, so the limit is loose.
       for (const share of shares(questions)) expect(share, course).toBeLessThan(0.5);
     }
-  });
+  }, 30_000); // the first call loads all the content
 
   it("keeps the order stable, loses nothing and leaves options about the others at the end", () => {
     const options = ["All of them", "One", "Two", "Three"].map((en, i) => ({ id: "abcd"[i], text: { en } }));
@@ -50,7 +50,7 @@ describe("quiz options", () => {
 
   it("doesn't give the answer away by its length", () => {
     // These courses were rewritten: the reasons moved from the right option to the question's note.
-    for (const course of ["frontend-interview", "advanced-csharp", "algorithms", "design-patterns", "nestjs", "dotnet-interview", "dynamics-crm", "databases", "system-design", "cybersecurity", "devops", "git", "typescript", "csharp", "css", "html", "logic-thinking", "javascript"]) {
+    for (const course of ["frontend-interview", "advanced-csharp", "algorithms", "design-patterns", "nestjs", "dotnet-interview", "dynamics-crm", "databases", "system-design", "cybersecurity", "devops", "git", "typescript", "csharp", "css", "html", "logic-thinking", "javascript", "python", "ai-math", "python-data-analysis", "machine-learning", "deep-learning", "llm-engineering", "rag", "ai-agents", "ai-production", "ai-engineer-interview"]) {
       const slides = loadCourseModules(course).courses[0].modules.flatMap((m) => m.slides);
       const questions = slides.flatMap((s) => (s.kind === "quiz" ? s.questions : [])).filter((q) => q.mode === "single");
       for (const lang of ["en", "uk"] as const) {

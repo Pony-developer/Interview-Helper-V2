@@ -11,6 +11,7 @@ import {
   foldKeymap,
   HighlightStyle,
   indentOnInput,
+  indentUnit,
   LanguageSupport,
   StreamLanguage,
   syntaxHighlighting,
@@ -18,6 +19,7 @@ import {
 import { csharp } from "@codemirror/legacy-modes/mode/clike";
 import { dockerFile } from "@codemirror/legacy-modes/mode/dockerfile";
 import { nginx } from "@codemirror/legacy-modes/mode/nginx";
+import { python } from "@codemirror/legacy-modes/mode/python";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { pgSQL } from "@codemirror/legacy-modes/mode/sql";
 import { yaml } from "@codemirror/legacy-modes/mode/yaml";
@@ -70,6 +72,9 @@ export function languageFor(hint: string | undefined): LanguageSupport | null {
     case "pgsql":
     case "postgres":
       return new LanguageSupport(StreamLanguage.define(pgSQL));
+    case "py":
+    case "python":
+      return new LanguageSupport(StreamLanguage.define(python), indentUnit.of("    "));
     case "sh":
     case "bash":
     case "shell":

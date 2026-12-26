@@ -685,4 +685,191 @@ export const paths: PathContent[] = [
     ],
     practiceSkills: ["javascript", "typescript", "nodejs", "async-javascript", "event-loop", "express", "nestjs", "sql", "postgresql", "mongodb", "system-design", "docker", "git"],
   },
+  {
+    slug: "ai-engineer",
+    title: { en: "AI Engineer", uk: "AI Engineer" },
+    summary: {
+      en: "The route to an AI Engineer role, the developer who turns models into working products: Git and Python first, then exact thinking and algorithms, the mathematics behind models, and the SQL and data analysis that feed them, then machine learning, deep learning and transformers, then the core of the job: LLM engineering, retrieval over your own data and AI agents, then DevOps, AI in production and system design, and finally the interview itself and the English you'll use at work.",
+      uk: "Шлях до ролі AI Engineer — розробника, який перетворює моделі на робочі продукти: спершу Git і Python, далі точне мислення й алгоритми, математика, на якій тримаються моделі, та SQL і аналіз даних, що їх живлять, далі машинне навчання, глибоке навчання і трансформери, далі серцевина роботи: розробка з LLM, пошук у власних даних і ШІ-агенти, далі DevOps, ШІ в продакшні та проєктування систем, і насамкінець сама співбесіда та англійська, якою ви користуватиметеся на роботі.",
+    },
+    outcomes: [
+      {
+        en: "Write typed, tested Python and serve it as a web API",
+        uk: "Писати типізований, покритий тестами Python і надавати його як веб-API",
+      },
+      {
+        en: "Explain the linear algebra, probability and gradients behind a model",
+        uk: "Пояснювати лінійну алгебру, ймовірності та градієнти, на яких тримається модель",
+      },
+      {
+        en: "Query, clean and explore data with SQL, NumPy and pandas",
+        uk: "Вибирати, очищати й досліджувати дані за допомогою SQL, NumPy і pandas",
+      },
+      {
+        en: "Train a machine learning model, measure it honestly and spot overfitting and data leaks",
+        uk: "Навчати модель машинного навчання, чесно вимірювати її якість і помічати перенавчання та витік даних",
+      },
+      {
+        en: "Explain how a transformer works, and decide when to prompt, retrieve or fine-tune",
+        uk: "Пояснювати, як працює трансформер, і вирішувати, коли досить промпта, коли потрібен пошук, а коли донавчання",
+      },
+      {
+        en: "Build features on LLM APIs with structured output, tool calling and streaming",
+        uk: "Створювати функції на API мовних моделей зі структурованим виводом, викликом інструментів і стримінгом",
+      },
+      {
+        en: "Build search over your own documents that answers with citations",
+        uk: "Створювати пошук у власних документах, який відповідає з посиланнями на джерела",
+      },
+      {
+        en: "Design agents with safe tools, clear limits and human approval where it matters",
+        uk: "Проєктувати агентів із безпечними інструментами, чіткими межами та підтвердженням людиною там, де це важливо",
+      },
+      {
+        en: "Evaluate, deploy and monitor AI systems, and keep their cost, latency and security under control",
+        uk: "Оцінювати, розгортати й моніторити ШІ-системи та тримати під контролем їхню вартість, затримку й безпеку",
+      },
+      {
+        en: "Explain your design decisions in an interview, in English as well",
+        uk: "Пояснювати свої проєктні рішення на співбесіді, зокрема англійською",
+      },
+    ],
+    steps: [
+      {
+        course: "git",
+        why: {
+          en: "Start with the tool every team uses from day one: prompts, evaluation sets and pipelines are versioned and reviewed just like code. Focus on everyday work and team workflows; the module on Git for Dynamics 365 can be skipped.",
+          uk: "Почніть з інструмента, яким кожна команда користується з першого дня: промпти, набори для оцінювання та конвеєри версіонують і переглядають так само, як код. Зосередьтеся на щоденній роботі та командних процесах; модуль про Git для Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "python",
+        why: {
+          en: "The language of the whole path: the data, machine learning and LLM libraries are all used from Python. Typing, async code and web APIs matter as much as the basics, because an AI feature is also an ordinary service.",
+          uk: "Мова всього шляху: бібліотеками для даних, машинного навчання та LLM користуються саме з Python. Типізація, асинхронний код і веб-API важливі не менше за основи, бо ШІ-функція — це ще й звичайний сервіс.",
+        },
+      },
+      {
+        course: "logic-thinking",
+        why: {
+          en: "Models answer with probabilities, not certainties, so train precise reasoning before the algorithms and the mathematics. The modules on probabilistic thinking, fallacies and biases, and debugging as science matter most here. The course is taught in English, with coding tasks in JavaScript.",
+          uk: "Моделі відповідають імовірностями, а не гарантіями, тож перед алгоритмами й математикою потренуйте точне мислення. Тут найважливіші модулі про ймовірнісне мислення, хибні аргументи й упередження та налагодження як науку. Курс викладається англійською, задачі з кодом — на JavaScript.",
+        },
+      },
+      {
+        course: "algorithms",
+        why: {
+          en: "AI Engineer interviews usually include a coding task, and the same knowledge explains why comparing a query with every stored vector stops scaling. Focus on complexity, hashing, sorting, heaps and graphs. The course is written in C#; the ideas carry over to Python.",
+          uk: "Співбесіди на AI Engineer зазвичай містять задачу з кодом, і ці самі знання пояснюють, чому порівняння запиту з кожним збереженим вектором перестає масштабуватися. Зосередьтеся на складності, хешуванні, сортуванні, купах і графах. Курс написано на C#, але ідеї переносяться на Python.",
+        },
+      },
+      {
+        course: "ai-math",
+        why: {
+          en: "Vectors, gradients and probability return in every course that follows: embeddings are vectors, training is gradient descent, and a model's output is a distribution. Learn them once, before they hide behind a library.",
+          uk: "Вектори, градієнти та ймовірності повертаються в кожному наступному курсі: ембединги — це вектори, навчання — градієнтний спуск, а вихід моделі — розподіл. Опануйте їх один раз, перш ніж вони сховаються за бібліотекою.",
+        },
+      },
+      {
+        course: "databases",
+        why: {
+          en: "The data for a model usually lives in a database, and so do its results. Learn SELECT, joins, aggregation, window functions and indexes: the RAG course builds on them when it stores embeddings.",
+          uk: "Дані для моделі зазвичай живуть у базі, як і результати її роботи. Опануйте SELECT, з'єднання, агрегацію, віконні функції та індекси: на них спирається курс про RAG, коли зберігає ембединги.",
+        },
+      },
+      {
+        course: "python-data-analysis",
+        why: {
+          en: "A model is only as good as its data. Before you train anything, learn to load, clean and question a dataset with NumPy and pandas.",
+          uk: "Модель не буває кращою за свої дані. Перш ніж щось навчати, навчіться завантажувати, очищати й перевіряти набір даних за допомогою NumPy і pandas.",
+        },
+      },
+      {
+        course: "machine-learning",
+        why: {
+          en: "Many business tasks need a simple model, not an LLM. This course also gives you the habits every later one relies on: a baseline, separate test data and a metric chosen before the training.",
+          uk: "Багатьом бізнес-задачам потрібна проста модель, а не LLM. Цей курс дає ще й звички, на які спираються всі наступні: базове рішення, окремі тестові дані та метрика, обрана до навчання.",
+        },
+      },
+      {
+        course: "deep-learning",
+        why: {
+          en: "Look inside the models you'll use every day. Once you know neural networks, embeddings and attention, the context window, the price of a token and fine-tuning stop being magic.",
+          uk: "Зазирніть усередину моделей, якими користуватиметеся щодня. Коли ви знаєте нейронні мережі, ембединги та механізм уваги, контекстне вікно, ціна токена й донавчання перестають бути магією.",
+        },
+      },
+      {
+        course: "llm-engineering",
+        why: {
+          en: "The core of the job starts here: turning a model that writes text into a feature that returns reliable, structured results at a reasonable price.",
+          uk: "Тут починається серцевина роботи: перетворити модель, яка пише текст, на функцію, що повертає надійний структурований результат за розумну ціну.",
+        },
+      },
+      {
+        course: "rag",
+        why: {
+          en: "A model doesn't know your company's documents. Retrieval gives it the right pages at the right moment, and it's one of the most common tasks of an AI Engineer.",
+          uk: "Модель не знає документів вашої компанії. Пошук дає їй потрібні сторінки в потрібний момент, і це одна з найпоширеніших задач AI Engineer.",
+        },
+      },
+      {
+        course: "ai-agents",
+        why: {
+          en: "Tool calling and retrieval come together: an agent plans, acts and checks its own work. It comes after RAG because search is often an agent's first tool.",
+          uk: "Виклик інструментів і пошук сходяться разом: агент планує, діє та перевіряє власну роботу. Курс іде після RAG, бо пошук часто є першим інструментом агента.",
+        },
+      },
+      {
+        course: "devops",
+        why: {
+          en: "An AI service ships like any other: in a container, through a pipeline, with monitoring. Focus on Docker, CI/CD with GitHub Actions, the cloud and observability; the Dynamics 365 module can be skipped.",
+          uk: "ШІ-сервіс постачають так само, як будь-який інший: у контейнері, через конвеєр, із моніторингом. Зосередьтеся на Docker, CI/CD із GitHub Actions, хмарі та спостережуваності; модуль про Dynamics 365 можна пропустити.",
+        },
+      },
+      {
+        course: "ai-production",
+        why: {
+          en: "Then add what ordinary DevOps doesn't cover: the same prompt can give different answers, quality drifts without an error in the log, and users can attack the model with plain text. Evaluation is the skill that separates a demo from a product.",
+          uk: "Далі додайте те, чого немає у звичайному DevOps: той самий промпт може дати різні відповіді, якість погіршується без жодної помилки в логах, а користувачі можуть атакувати модель звичайним текстом. Саме оцінювання відрізняє демо від продукту.",
+        },
+      },
+      {
+        course: "system-design",
+        why: {
+          en: "An AI feature lives inside a larger system. Learn to turn a vague prompt into requirements and numbers, and to use caches, queues and rate limits for a reason: slow, expensive model calls make them even more important. The practices are in JavaScript.",
+          uk: "ШІ-функція живе всередині більшої системи. Навчіться перетворювати розмиту постановку на вимоги й числа та застосовувати кеші, черги й обмеження частоти з причиною: через повільні й дорогі виклики моделей вони ще важливіші. Практики написано на JavaScript.",
+        },
+      },
+      {
+        course: "ai-engineer-interview",
+        why: {
+          en: "Bring it all together for the interview: questions from every course on this path, the design of an AI system, and a clear story about what you've built.",
+          uk: "Зберіть усе разом для співбесіди: питання з кожного курсу цього шляху, проєктування ШІ-системи та зрозуміла розповідь про те, що ви створили.",
+        },
+      },
+      {
+        course: "english-vocabulary",
+        why: {
+          en: "Before the grammar, build the words: the everyday and working vocabulary of a team, from meetings and deadlines to emails and calls. It's the A2–B1 base that the two grammar courses build on.",
+          uk: "Перед граматикою наберіть слів: повсякденна й робоча лексика команди, від зустрічей і дедлайнів до листів і дзвінків. Це база рівня A2–B1, на якій будуються обидва курси граматики.",
+        },
+      },
+      {
+        course: "english-intermediate",
+        why: {
+          en: "AI moves fast, and its documentation, papers and model releases come out in English first. This course gives you the B1–B2 grammar to read them with confidence, and to write clear prompts and messages.",
+          uk: "ШІ розвивається швидко, а документація, наукові статті й описи нових моделей спершу виходять англійською. Цей курс дає граматику рівня B1–B2, щоб упевнено їх читати та писати зрозумілі промпти й повідомлення.",
+        },
+      },
+      {
+        course: "english-upper-intermediate",
+        why: {
+          en: "Then go further: upper-intermediate grammar lets you explain uncertainty and trade-offs precisely, disagree politely, and handle the English of senior-level interviews.",
+          uk: "Далі — глибше: граматика рівня upper-intermediate дає змогу точно пояснювати невизначеність і компроміси, ввічливо не погоджуватися та впоратися з англійською співбесід на senior-позиції.",
+        },
+      },
+    ],
+    // Only skills that already have interview tasks; add python, llm, machine-learning, etc. once they get some.
+    practiceSkills: ["data-analysis", "sql", "postgresql", "algorithms", "system-design", "docker", "ci-cd", "git"],
+  },
 ];

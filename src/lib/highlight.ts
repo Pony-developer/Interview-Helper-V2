@@ -2,7 +2,7 @@ import "server-only";
 
 import { codeToHtml } from "shiki";
 
-const ALIASES: Record<string, string> = { ts: "typescript", js: "javascript", sh: "bash", html: "html", tsx: "tsx" };
+const ALIASES: Record<string, string> = { ts: "typescript", js: "javascript", sh: "bash", py: "python", html: "html", tsx: "tsx" };
 
 /** Server-side syntax highlighting (Shiki). Returns trusted HTML. */
 export async function highlight(code: string, lang = "ts") {

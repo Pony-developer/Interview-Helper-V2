@@ -225,7 +225,7 @@ export default async function CourseSlidePage({ params }: Params) {
             <PracticeSlide
               key={slide.id}
               slideId={slide.id}
-              language={slide.practice.language === "sql" || slide.practice.language === "javascript" || slide.practice.language === "typescript" ? slide.practice.language : "csharp"}
+              language={slide.practice.language === "sql" || slide.practice.language === "javascript" || slide.practice.language === "typescript" || slide.practice.language === "python" ? slide.practice.language : "csharp"}
               setup={slide.practice.setup}
               starter={slide.practice.starter}
               savedCode={mine?.lastCode ?? null}

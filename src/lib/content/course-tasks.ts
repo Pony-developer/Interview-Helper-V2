@@ -136,8 +136,8 @@ export function deriveCourseTasks(
         } else if (slide.language === "git") {
           // Interview tasks have no Git simulator: Git practices stay in the course.
           errors.push(`course-tasks: ${key}/${slide.slug} is a Git practice: skip it`);
-        } else if (slide.language === "config" || slide.language === "english" || slide.language === "logic" || slide.language === "typescript") {
-          // Interview tasks have no checker for DevOps files, English or logic exercises and no TypeScript compiler,
+        } else if (slide.language === "config" || slide.language === "english" || slide.language === "logic" || slide.language === "typescript" || slide.language === "python") {
+          // Interview tasks have no checker for DevOps files, English or logic exercises, no TypeScript compiler and no Python,
           // so these always stay in the course.
           continue;
         } else {

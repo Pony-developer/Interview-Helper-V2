@@ -1,4 +1,5 @@
 import { advancedCsharpModules } from "./advanced-csharp";
+import { aiMathModules } from "./ai-math";
 import { algorithmsModules } from "./algorithms";
 import { csharpModules } from "./csharp";
 import { cssModules } from "./css";
@@ -17,6 +18,15 @@ import { htmlModules } from "./html";
 import { javascriptModules } from "./javascript";
 import { logicModules } from "./logic-thinking";
 import { nestjsModules } from "./nestjs";
+import { machineLearningModules } from "./machine-learning";
+import { deepLearningModules } from "./deep-learning";
+import { llmEngineeringModules } from "./llm-engineering";
+import { ragModules } from "./rag";
+import { aiAgentsModules } from "./ai-agents";
+import { aiEngineerInterviewModules } from "./ai-engineer-interview";
+import { aiProductionModules } from "./ai-production";
+import { pythonDataAnalysisModules } from "./python-data-analysis";
+import { pythonModules } from "./python";
 import { systemDesignModules } from "./system-design";
 import { typescriptModules } from "./typescript";
 import type { ModuleDef } from "./types";
@@ -26,6 +36,7 @@ export type { Localized, ModuleDef, QuizQuestionDef, SlideDef } from "./types";
 /** Modules per course slug. A course without an entry has no published modules yet. */
 export const courseModules: Record<string, ModuleDef[]> = {
   "advanced-csharp": advancedCsharpModules,
+  "ai-math": aiMathModules,
   algorithms: algorithmsModules,
   csharp: csharpModules,
   css: cssModules,
@@ -44,6 +55,15 @@ export const courseModules: Record<string, ModuleDef[]> = {
   javascript: javascriptModules,
   "logic-thinking": logicModules,
   nestjs: nestjsModules,
+  python: pythonModules,
+  "python-data-analysis": pythonDataAnalysisModules,
+  "machine-learning": machineLearningModules,
+  "deep-learning": deepLearningModules,
+  "llm-engineering": llmEngineeringModules,
+  rag: ragModules,
+  "ai-agents": aiAgentsModules,
+  "ai-production": aiProductionModules,
+  "ai-engineer-interview": aiEngineerInterviewModules,
   "system-design": systemDesignModules,
   typescript: typescriptModules,
 };

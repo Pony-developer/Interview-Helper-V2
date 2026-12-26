@@ -8,6 +8,7 @@ import { CodeEditor } from "@/components/admin/CodeEditor";
 import { useRouter } from "@/i18n/navigation";
 import type { RunResult } from "@/lib/runner/csharp";
 import { runJsInBrowser } from "@/lib/runner/js-client";
+import { preloadPython, runPythonInBrowser } from "@/lib/runner/python-client";
 import { preloadSql, runSqlInBrowser } from "@/lib/runner/sql-client";
 import { CertificateEarned } from "./CertificateMeter";
 
@@ -32,12 +33,12 @@ function writeDraft(slideId: string, code: string | null) {
 }
 
 /**
- * SQL and JavaScript run in the browser, so their runs are reported in the C# shapes: a query error or
+ * SQL, JavaScript and Python run in the browser, so their runs are reported in the C# shapes: a query error or
  * an exception becomes a "runtime error" next to the output, and a failure to start is "unavailable".
  */
-type BrowserFailure = "sqlTimeout" | "sqlLoad" | "jsTimeout" | "jsLoad" | "tooLarge";
+type BrowserFailure = "sqlTimeout" | "sqlLoad" | "jsTimeout" | "jsLoad" | "pyTimeout" | "pyLoad" | "tooLarge";
 
-const FILE_NAME = { csharp: "Program.cs", sql: "query.sql", javascript: "main.js", typescript: "main.ts" };
+const FILE_NAME = { csharp: "Program.cs", sql: "query.sql", javascript: "main.js", typescript: "main.ts", python: "main.py" };
 
 export function PracticeSlide({
   slideId,
@@ -50,7 +51,7 @@ export function PracticeSlide({
   signInNote,
 }: {
   slideId: string;
-  language?: "csharp" | "sql" | "javascript" | "typescript";
+  language?: "csharp" | "sql" | "javascript" | "typescript" | "python";
   /** SQL only: the script that creates the practice database. */
   setup?: string;
   starter: string;
@@ -72,12 +73,15 @@ export function PracticeSlide({
   const sql = language === "sql";
   // TypeScript runs in the same worker as JavaScript, once its types are erased.
   const js = language === "javascript" || language === "typescript";
-  // SQL and JavaScript run locally, so anyone can run them; only saving the score needs an account.
-  const runnable = sql || js || canRun;
+  const py = language === "python";
+  // SQL, JavaScript and Python run locally, so anyone can run them; only saving the score needs an account.
+  const local = sql || js || py;
+  const runnable = local || canRun;
 
   useEffect(() => {
     if (sql) preloadSql();
-  }, [sql]);
+    if (py) preloadPython(starter);
+  }, [sql, py, starter]);
 
   function change(next: string) {
     setCode(next);
@@ -88,7 +92,7 @@ export function PracticeSlide({
     if (!runnable || pending) return;
     startTransition(async () => {
       setBrowserFailure(null);
-      const res = sql ? await runSql() : js ? await runJs() : await runPracticeAction(slideId, code);
+      const res = sql ? await runSql() : js || py ? await runProgram() : await runPracticeAction(slideId, code);
       setResponse(res);
       if (res?.ok && res.outcome?.saved) router.refresh();
     });
@@ -107,10 +111,10 @@ export function PracticeSlide({
     return { ok: true, run, outcome: graded.outcome };
   }
 
-  async function runJs(): Promise<RunResponse | null> {
-    const result = await runJsInBrowser(code, { typescript: language === "typescript" });
+  async function runProgram(): Promise<RunResponse | null> {
+    const result = py ? await runPythonInBrowser(code) : await runJsInBrowser(code, { typescript: language === "typescript" });
     if (result.status === "unavailable") {
-      setBrowserFailure(result.reason === "timeout" ? "jsTimeout" : result.reason === "load" ? "jsLoad" : "tooLarge");
+      setBrowserFailure(result.reason === "too-large" ? "tooLarge" : result.reason === "timeout" ? (py ? "pyTimeout" : "jsTimeout") : py ? "pyLoad" : "jsLoad");
       return null;
     }
     const failed = result.status === "syntax-error" || result.error !== null;
@@ -137,10 +141,10 @@ export function PracticeSlide({
   let status: { tone: "pass" | "fail" | "warn"; text: string } | null = null;
   if (browserFailure) status = { tone: "warn", text: t(browserFailure) };
   else if (sql && run_?.status === "ok" && run_.runtimeError) status = { tone: "fail", text: t("sqlError") };
-  else if (js && run_?.status === "ok" && run_.runtimeError) status = { tone: "fail", text: t("jsError") };
+  else if ((js || py) && run_?.status === "ok" && run_.runtimeError) status = { tone: "fail", text: t("jsError") };
   else if (failure) status = { tone: "warn", text: t(failure === "sign-in" ? "signInToRun" : failure === "invalid" ? "tooLarge" : "server") };
   else if (run_?.status === "unavailable") status = { tone: "warn", text: t(run_.reason === "too-large" ? "tooLarge" : run_.reason) };
-  else if (run_?.status === "compile-error") status = { tone: "fail", text: t(js ? "jsSyntaxError" : "compileError") };
+  else if (run_?.status === "compile-error") status = { tone: "fail", text: t(js || py ? "jsSyntaxError" : "compileError") };
   else if (outcome) status = { tone: outcome.passed ? "pass" : "fail", text: outcome.passed ? t("passed") : t("failed") };
 
   return (
@@ -177,13 +181,13 @@ export function PracticeSlide({
           </button>
         </div>
         <div className="p-2 sm:p-3">
-          <CodeEditor value={code} onChange={change} language={language} rows={sql ? 12 : 16} ariaLabel={t(sql ? "sqlEditor" : js ? "jsEditor" : "editor")} />
+          <CodeEditor value={code} onChange={change} language={language} rows={sql ? 12 : 16} ariaLabel={t(sql ? "sqlEditor" : js ? "jsEditor" : py ? "pyEditor" : "editor")} />
         </div>
         <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p className="text-xs leading-relaxed text-forest-200">
-            {sql || js ? (
+            {local ? (
               <>
-                {t(sql ? "sqlPoweredBy" : "jsPoweredBy")} {canRun ? null : signInNote}
+                {t(sql ? "sqlPoweredBy" : py ? "pyPoweredBy" : "jsPoweredBy")} {canRun ? null : signInNote}
               </>
             ) : canRun ? (
               t("poweredBy")
@@ -198,7 +202,7 @@ export function PracticeSlide({
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-2.5 font-bold text-forest-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Play aria-hidden className="h-4 w-4 fill-current" />}
-            {pending ? t(sql ? "sqlRunning" : js ? "jsRunning" : "running") : t("run")}
+            {pending ? t(sql ? "sqlRunning" : py ? "pyRunning" : js ? "jsRunning" : "running") : t("run")}
             <kbd className="hidden rounded border border-forest-950/20 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold sm:inline">{t("shortcut")}</kbd>
           </button>
         </div>
@@ -225,7 +229,7 @@ export function PracticeSlide({
               <div className="h-1 overflow-hidden rounded-full bg-white/10">
                 <div className="h-full w-full animate-shimmer rounded-full bg-[linear-gradient(90deg,transparent,var(--color-gold-400),transparent)] bg-[length:50%_100%] bg-no-repeat" />
               </div>
-              <p className="mt-3 font-mono text-sm text-forest-200">{t(sql ? "sqlRunning" : js ? "jsRunning" : "running")}</p>
+              <p className="mt-3 font-mono text-sm text-forest-200">{t(sql ? "sqlRunning" : py ? "pyRunning" : js ? "jsRunning" : "running")}</p>
             </div>
           ) : (
             <div className="space-y-4 px-5 py-5">

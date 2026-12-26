@@ -361,7 +361,12 @@
       "jsError": "The program stopped with an error.",
       "jsTimeout": "The program ran longer than 5 seconds and was stopped. Check for an endless loop.",
       "jsLoad": "Couldn't start the JavaScript runner. Reload the page and try again.",
-      "jsPoweredBy": "Runs right in your browser. Print results with console.log."
+      "jsPoweredBy": "Runs right in your browser. Print results with console.log.",
+      "pyEditor": "Python editor",
+      "pyRunning": "Running… The first run also downloads Python.",
+      "pyTimeout": "The program ran longer than 15 seconds and was stopped. Check for an endless loop.",
+      "pyLoad": "Couldn't download Python. Check your connection and try again.",
+      "pyPoweredBy": "Python 3.14 runs right in your browser. Print results with print()."
     },
     "english": {
       "right": "Right",
